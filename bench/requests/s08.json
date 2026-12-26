@@ -1,0 +1,59 @@
+{
+ "key": "9522a1b1b0935fdb",
+ "requests": [
+  {
+   "prompt": "tengo una voz de podcast en la pista 1 y se oye un zumbido grave entre 00:18 y 00:42. grabé a 48 khz, el zumbido está también en las pausas y el micro es un dinámico por xlr. cómo lo limpio sin adelgazar la voz?",
+   "wishes": [
+    "r1",
+    "r2",
+    "r3",
+    "r4"
+   ],
+   "must": [
+    "el ruido está en la pista 1 entre 00:18 y 00:42",
+    "un zumbido estable puede venir de la red eléctrica o de un bucle de masa",
+    "un filtro o una ecualización estrecha pueden reducir el zumbido, pero un filtro demasiado alto puede quitar cuerpo a la voz"
+   ]
+  },
+  {
+   "prompt": "estoy mezclando bajo y bombo para un tema a 100 bpm. el bombo pega en 60 hz y el bajo tiene la fundamental cerca de 55 hz; cuando suenan juntos pierden pegada. qué moverías en la eq o la dinámica para que se entiendan mejor?",
+   "wishes": [
+    "r1",
+    "r2",
+    "r4"
+   ],
+   "must": [
+    "las fundamentales del bombo y el bajo están muy próximas y pueden enmascararse",
+    "un recorte moderado en una fuente puede dejar espacio a la otra",
+    "la compresión con sidechain puede hacer que el bajo baje brevemente con cada golpe de bombo"
+   ]
+  },
+  {
+   "prompt": "grabé una guitarra con ampli y en la pista 3 hay un crujido entre 01:12 y 01:19, sobre todo cuando el músico deja de tocar. la señal no llega a 0 dbfs y el cable es nuevo. cómo distinguirías si viene del ampli, la guitarra o la toma?",
+   "wishes": [
+    "r1",
+    "r2",
+    "r3",
+    "r4"
+   ],
+   "must": [
+    "el crujido aparece en la pista 3 entre 01:12 y 01:19",
+    "que no haya clipping digital no descarta ruido del ampli, la guitarra o la conexión",
+    "comparar la señal en pausas y mover controles o cambiar componentes de la cadena ayuda a localizar el origen"
+   ]
+  },
+  {
+   "prompt": "en una sala chica tengo dos monitores activos y un micro de condensador para una charla. al subir el nivel aparece un silbido cerca de 2,5 khz; el micro está a 1,5 m de los monitores y apunta hacia el público. cómo ajustarías la posición y la eq para ganar volumen antes del acople?",
+   "wishes": [
+    "r1",
+    "r2",
+    "r4"
+   ],
+   "must": [
+    "el acople aparece cerca de 2,5 khz",
+    "alejar o reorientar el micro respecto de los monitores puede aumentar la ganancia antes del acople",
+    "un recorte estrecho alrededor de la frecuencia de acople puede ayudar, pero debe ser moderado para conservar claridad"
+   ]
+  }
+ ]
+}

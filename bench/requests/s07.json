@@ -1,0 +1,59 @@
+{
+ "key": "cd5060a3051fcbd0",
+ "requests": [
+  {
+   "prompt": "Estoy montando la portada de una web para una fotógrafa de bodas. Arriba iría una foto a pantalla completa con el texto «Historias que se sienten» y un botón «Ver reportajes». Tengo dos propuestas: texto blanco sobre la foto, o una franja marfil #F4F0E8 debajo de la foto con texto gris oscuro #333333. La foto tiene zonas claras y oscuras. Qué te parece cada opción para que se lea bien y la gente llegue a los reportajes?",
+   "wishes": [
+    "r1",
+    "r2",
+    "r3",
+    "r4"
+   ],
+   "must": [
+    "El texto debe tener contraste suficiente sobre su fondo.",
+    "La franja debajo de la foto ofrece una zona de lectura más predecible que el texto superpuesto.",
+    "El botón debe destacar sin competir con el texto principal."
+   ]
+  },
+  {
+   "prompt": "Estoy preparando una identidad para una cafetería pequeña que se llama Nube. El logo es una nube dibujada a mano y el nombre va en una tipografía redondeada. Para las bolsas y el perfil de Instagram tengo dos combinaciones: azul petróleo #165D66 con crema #F3E9D2, o terracota #B85C38 con rosa pálido #F4D6CC. La clienta quiere algo cálido, pero que se distinga en una estantería llena de bolsas. Cómo ves las dos opciones aplicadas a la marca?",
+   "wishes": [
+    "r1",
+    "r2",
+    "r3",
+    "r4"
+   ],
+   "must": [
+    "El azul petróleo y el crema producen un contraste más marcado que la combinación terracota y rosa pálido.",
+    "La nube dibujada y la tipografía redondeada deben conservar legibilidad en tamaños pequeños.",
+    "La identidad debe funcionar tanto en impresión sobre bolsas como en una imagen de perfil."
+   ]
+  },
+  {
+   "prompt": "Estoy diseñando una carta impresa para un restaurante de tapas, tamaño A4 doblado por la mitad. Hay 18 platos con nombre y precio, agrupados en entrantes, tapas y postres. La dueña quiere una versión con fondo blanco y títulos verde oliva #66734A, y otra con fondo verde oliva #66734A y texto blanco #FFFFFF. Va a imprimirse en papel mate y la luz del local es bastante tenue. Qué opinas de estas dos propuestas?",
+   "wishes": [
+    "r1",
+    "r2",
+    "r3",
+    "r4"
+   ],
+   "must": [
+    "El texto blanco sobre verde oliva puede perder legibilidad si el tamaño es pequeño o la impresión reduce el contraste.",
+    "El fondo blanco facilita la lectura de una lista extensa en condiciones de poca luz.",
+    "Los nombres y precios deben distinguirse con claridad dentro de cada grupo."
+   ]
+  },
+  {
+   "prompt": "Estoy haciendo el envase de una crema facial para una marca artesanal. El tarro es cilíndrico, de vidrio ámbar, de 50 ml; la etiqueta mide 14 cm por 4 cm e incluye el nombre «Lumbre», ingredientes, modo de uso y el símbolo de 12M. La impresión será en una tinta negra sobre papel crema. Cómo organizarías la información para que se lea bien en el tarro?",
+   "wishes": [
+    "r1",
+    "r4"
+   ],
+   "must": [
+    "El nombre de la marca debe tener prioridad visual sobre los textos secundarios.",
+    "Los ingredientes y el modo de uso necesitan un tamaño legible en una etiqueta de 4 cm de alto.",
+    "El símbolo de 12M debe conservarse visible y reconocible."
+   ]
+  }
+ ]
+}

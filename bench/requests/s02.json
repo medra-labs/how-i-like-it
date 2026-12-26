@@ -1,0 +1,58 @@
+{
+ "key": "bf702d8fc69dab02",
+ "requests": [
+  {
+   "prompt": "im devon and im making a little godot platformer. jump sometimes fires twice if i tap fast and the player can jump after walking off a ledge. can you fix this script? not sure if my input setup matters too\n\n```gdscript\nextends CharacterBody2D\n\n@export var speed := 220.0\n@export var jump_velocity := -380.0\nvar gravity := 980.0\nvar jumps := 0\n\nfunc _physics_process(delta):\n    if not is_on_floor():\n        velocity.y += gravity * delta\n    else:\n        jumps = 0\n\n    if Input.is_action_just_pressed(\"jump\") and jumps < 2:\n        velocity.y = jump_velocity\n        jumps += 1\n\n    var direction = Input.get_axis(\"left\", \"right\")\n    velocity.x = direction * speed\n    move_and_slide()\n```",
+   "wishes": [
+    "r1",
+    "r2",
+    "r3",
+    "r4"
+   ],
+   "must": [
+    "The current jump condition permits two jumps, so it needs a one-jump limit for the requested behavior.",
+    "Grounding should be checked after movement or otherwise handle leaving a ledge without resetting the jump count in midair.",
+    "The script uses Godot 4 style CharacterBody2D and move_and_slide()."
+   ]
+  },
+  {
+   "prompt": "hey im devon. my tiny top down game save file keeps loading the default coins even though the json has 17 in it. can you sort out this script? it prints `loaded coins: 0` and im not sure if the path is wrong\n\n```gdscript\nextends Node\n\nvar coins := 0\nconst SAVE_PATH = \"user://save.json\"\n\nfunc save_game():\n    var data = {\"coins\": coins}\n    var file = FileAccess.open(SAVE_PATH, FileAccess.WRITE)\n    file.store_string(JSON.stringify(data))\n\nfunc load_game():\n    var file = FileAccess.open(SAVE_PATH, FileAccess.READ)\n    if file:\n        var data = JSON.parse_string(file.get_as_text())\n        coins = data.coins\n    print(\"loaded coins: \", coins)\n```",
+   "wishes": [
+    "r1",
+    "r2",
+    "r3",
+    "r4"
+   ],
+   "must": [
+    "The script should handle a missing or invalid file or JSON without crashing or assigning an unintended value.",
+    "user:// is the appropriate writable location for a Godot user save file."
+   ]
+  },
+  {
+   "prompt": "im making a pixel art cave and this godot shader makes every pixel look washed out. can you fix the shader? im not sure if the texture import settings are causing the rest of it\n\n```glsl\nshader_type canvas_item;\n\nuniform vec4 tint : source_color = vec4(0.65, 0.75, 1.0, 1.0);\nuniform float brightness = 0.4;\n\nvoid fragment() {\n    vec4 col = texture(TEXTURE, UV);\n    COLOR = vec4(col.rgb + tint.rgb * brightness, col.a * tint.a);\n}\n```",
+   "wishes": [
+    "r1",
+    "r2",
+    "r4"
+   ],
+   "must": [
+    "Adding tint to the sampled RGB can push color channels above 1.0 and wash out the image.",
+    "A multiplicative tint or controlled blend preserves the sampled colors more predictably than unrestricted additive tint.",
+    "Texture import filtering can affect pixel sharpness but does not explain the shader's additive brightness by itself."
+   ]
+  },
+  {
+   "prompt": "got a little enemy spawner in my indie game and enemies sometimes appear on top of the player. can you fix this file? not sure if the spawn positions are meant to be random or just around the edges\n\n```gdscript\nextends Node2D\n\n@export var enemy_scene: PackedScene\n@export var spawn_radius := 100.0\n@export var spawn_count := 3\n\nfunc spawn_enemies():\n    for i in spawn_count:\n        var enemy = enemy_scene.instantiate()\n        enemy.position = Vector2(\n            randf_range(-spawn_radius, spawn_radius),\n            randf_range(-spawn_radius, spawn_radius)\n        )\n        add_child(enemy)\n```",
+   "wishes": [
+    "r1",
+    "r2",
+    "r4"
+   ],
+   "must": [
+    "The current random positions cover a square centered on the spawner, including positions close to its center.",
+    "To keep enemies off the player, spawning should enforce a minimum distance from the player or use a defined perimeter region.",
+    "Because the request does not specify whether spawns should be random around the player or constrained to the screen edges, that design detail cannot be determined from the script alone."
+   ]
+  }
+ ]
+}

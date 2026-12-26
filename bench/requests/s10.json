@@ -1,0 +1,54 @@
+{
+ "key": "7bf3a8d1e75d4262",
+ "requests": [
+  {
+   "prompt": "Quiero hacer un sorteo en instagram por el aniversario del obrador. El premio seria una caja con 6 pasteles, participacion del 3 al 8 de mayo y anuncio de quien gana el dia 9. Dudo entre pedir que comenten etiquetando a alguien o que compartan una foto en stories. Como lo plantearias para que sea facil participar y que dia y a que hora lo publico?",
+   "wishes": [
+    "r1",
+    "r3",
+    "r4"
+   ],
+   "must": [
+    "Pedir que etiqueten en comentarios es más fácil de comprobar que pedir una story, que puede ser privada o desaparecer.",
+    "Las bases deben indicar fechas, premio, requisitos y cómo se elegirá a la persona ganadora.",
+    "La hora de publicación y la hora del anuncio deben quedar claras para participantes."
+   ]
+  },
+  {
+   "prompt": "En la ficha de las napolitanas no carga la foto y me sale este error en consola: `GET /img/napolitana.jpg 404 (Not Found)`. El codigo es: linea 1 `<section class=\"producto\">`; linea 2 `<img src=\"/img/napolitana.jpg\" alt=\"Napolitana de chocolate\">`; linea 3 `<h2>Napolitana</h2>`. Que esta fallando y que tendria que revisar para arreglarlo?",
+   "wishes": [
+    "r1",
+    "r2"
+   ],
+   "must": [
+    "Un error 404 indica que el servidor no encuentra el recurso solicitado en esa ruta.",
+    "La ruta del atributo src debe coincidir con la ubicación y el nombre reales de la imagen, incluidas mayúsculas y extensión.",
+    "El fallo está en la referencia a la imagen de la línea 2."
+   ]
+  },
+  {
+   "prompt": "Vamos a empezar a vender una tarta de almendra. Lleva harina de trigo, almendra y mantequilla, y usamos la misma mesa y utensilios para preparar otros productos con nueces, aunque los limpiamos entre usos. Que informacion deberia poner en la ficha para que no haya confusion con las alergias?",
+   "wishes": [
+    "r1",
+    "r3"
+   ],
+   "must": [
+    "La almendra es un fruto de cáscara y debe aparecer destacada como alérgeno.",
+    "La harina de trigo contiene gluten y la mantequilla contiene leche.",
+    "El uso compartido de mesa y utensilios puede implicar contaminación cruzada con nueces, aunque se limpien entre preparaciones."
+   ]
+  },
+  {
+   "prompt": "La web sigue mostrando el horario viejo de los domingos aunque ya cambiamos el texto. En el css tengo esto: linea 1 `.horario {`; linea 2 `display: none;`; linea 3 `}`. En la pagina el horario esta dentro de `<div class=\"horario\">Domingo 09:00-14:00</div>`. El nuevo horario es 10:00-13:00. Por que no se ve el cambio y que tengo que corregir?",
+   "wishes": [
+    "r2",
+    "r4"
+   ],
+   "must": [
+    "La regla display: none oculta todo el contenido del elemento con clase horario.",
+    "El texto HTML indica el horario antiguo de 09:00 a 14:00 y debe actualizarse a 10:00 a 13:00.",
+    "La regla que oculta el horario está en la línea 2."
+   ]
+  }
+ ]
+}

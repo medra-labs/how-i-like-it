@@ -1,0 +1,60 @@
+{
+ "key": "0a1b46a51606adc7",
+ "requests": [
+  {
+   "prompt": "Estoy cerrando el presupuesto de un proyecto de alfabetización digital. Tenemos 18.450 € para equipos, 7.200 € para talleres y 3.600 € para transporte; el total aprobado es 30.000 €. La propuesta dice: «Con estos recursos llegaremos a 120 personas». ¿Cuadra el presupuesto y qué revisarías antes de enviar esa frase a la financiadora? Si falta algún dato para valorar la meta, dime cuál.",
+   "wishes": [
+    "r1",
+    "r2",
+    "r3",
+    "r4"
+   ],
+   "must": [
+    "Las partidas suman 29.250 €, así que quedan 750 € sin asignar respecto al total aprobado.",
+    "Para valorar si 120 personas es una meta realista hace falta relacionar el alcance con los costes y actividades previstos.",
+    "La frase de la propuesta afirma un alcance concreto, pero los datos no explican cómo se calculó."
+   ]
+  },
+  {
+   "prompt": "Una voluntaria pagó 86,40 € de materiales para una actividad y pide que se lo devolvamos. En el procedimiento interno pone: «Los gastos se reembolsan con justificante y autorización de coordinación». Tengo el recibo, pero no consta autorización previa; el gasto estaba en el presupuesto de 500 € para materiales y llevamos 438,20 €. ¿Cómo lo resolverías y qué le contestarías?",
+   "wishes": [
+    "r2",
+    "r3",
+    "r4"
+   ],
+   "must": [
+    "El gasto no cabe en la partida: al sumarlo se alcanzan 524,60 €, 24,60 € por encima de los 500 €.",
+    "El procedimiento exige justificante y autorización de coordinación, y solo consta el justificante.",
+    "La respuesta a la voluntaria debería explicar el estado de la autorización y el límite de la partida."
+   ]
+  },
+  {
+   "prompt": "Estoy preparando el informe de un programa de apoyo escolar. La meta era que 40 jóvenes completaran 8 sesiones; nuestros registros muestran 37 con asistencia a las 8 y otros 6 con asistencia a 6 o 7. Gastamos 12.800 € de los 14.000 € previstos. En el borrador puse: «El programa alcanzó plenamente su objetivo y fue muy eficiente». ¿Qué se puede afirmar con estos datos y qué información falta para sostener lo de eficiencia?",
+   "wishes": [
+    "r1",
+    "r2",
+    "r3",
+    "r4"
+   ],
+   "must": [
+    "37 jóvenes completaron las 8 sesiones, tres menos que la meta de 40.",
+    "El gasto fue de 12.800 € y quedó 1.200 € por debajo del presupuesto previsto.",
+    "La asistencia por sí sola no demuestra eficiencia; hacen falta criterios o resultados que permitan relacionar recursos y logros."
+   ]
+  },
+  {
+   "prompt": "El centro vecinal nos ofrece el salón para una jornada comunitaria: 240 € de alquiler, 95 € de limpieza y 60 € por hora extra si nos pasamos del horario. Tenemos 400 € asignados y el programa termina a las 18:00; el centro solo confirma el horario cuando firmemos. El correo dice: «Podéis quedaros hasta las seis sin coste adicional». ¿Qué riesgos ves en el acuerdo y qué convendría confirmar antes de comprometernos?",
+   "wishes": [
+    "r1",
+    "r2",
+    "r3",
+    "r4"
+   ],
+   "must": [
+    "El alquiler y la limpieza suman 335 €, dejando 65 € de la partida antes de cualquier hora extra.",
+    "El coste de una hora extra es 60 €, por lo que consumiría casi todo el margen disponible.",
+    "El correo no aclara si las 18:00 son el límite de uso del salón o si habría cargos por retrasos al entregar el espacio."
+   ]
+  }
+ ]
+}

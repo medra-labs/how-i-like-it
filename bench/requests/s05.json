@@ -1,0 +1,58 @@
+{
+ "key": "04d474b91770aa5c",
+ "requests": [
+  {
+   "prompt": "I have results from a small pilot on reminder emails for library research appointments. Of 40 students, 22 received a reminder and 18 did not. Seven of the reminded students missed their appointment, compared with 9 of the others. One anonymous student wrote, “I saw it too late because I was in class.” Could you help me explain what the results suggest and what they do not establish, and how that comment fits with the numbers?",
+   "wishes": [
+    "r2",
+    "r3",
+    "r4"
+   ],
+   "must": [
+    "The missed-appointment rate was 7/22, about 31.8%, in the reminder group and 9/18, 50%, in the no-reminder group.",
+    "The pilot shows an observed difference but does not establish that reminders caused it, especially given the small sample and possible group differences.",
+    "The anonymous comment suggests timing may affect whether a reminder is useful."
+   ]
+  },
+  {
+   "prompt": "I am preparing notes on whether short breaks help people doing repetitive data entry. In our class exercise, 12 volunteers entered records for 45 minutes without a break, and 12 took a five-minute break after 20 minutes. The break group made 14 errors in total and the other group made 21; average completion times were 43 and 44 minutes, respectively. Could you put these results in context with relevant research and explain what conclusions are reasonable?",
+   "wishes": [
+    "r1",
+    "r2",
+    "r3"
+   ],
+   "must": [
+    "The break group recorded 7 fewer errors across 12 volunteers than the no-break group.",
+    "The average completion times differed by only one minute in this exercise.",
+    "The sample is small, and the exercise does not by itself establish that breaks reduce errors in other settings."
+   ]
+  },
+  {
+   "prompt": "I am reviewing a draft protocol for interviewing community garden volunteers about whether they keep attending after their first season. The plan is to invite 30 volunteers from two gardens, interview them once in spring, and ask about attendance during the previous year. We will not collect names, and some volunteers may have stopped attending. What methodological strengths and limitations should I flag, and what relevant prior research might help frame the protocol?",
+   "wishes": [
+    "r1",
+    "r2",
+    "r4"
+   ],
+   "must": [
+    "Recruiting from two gardens may limit how well the findings apply to volunteers elsewhere.",
+    "A single spring interview asking about prior attendance relies on participants’ recall.",
+    "People who stopped attending may be harder to recruit, which could skew the accounts toward continued participation."
+   ]
+  },
+  {
+   "prompt": "For a methods discussion, I am looking at a campus survey about whether students use a quiet study room. Out of 200 students invited by email, 80 responded; 52 respondents said they had used the room at least once that month. We do not know how many nonrespondents used it. Please help me summarize the result, identify the main caveat, and connect it to evidence on survey nonresponse. In the discussion, we refer to one respondent only as “a student” because their identity is unknown.",
+   "wishes": [
+    "r1",
+    "r2",
+    "r3",
+    "r4"
+   ],
+   "must": [
+    "52 of 80 respondents, or 65%, reported using the room at least once that month.",
+    "The 65% figure describes respondents and may not represent all 200 invited students because usage among nonrespondents is unknown.",
+    "The overall response rate was 40%."
+   ]
+  }
+ ]
+}

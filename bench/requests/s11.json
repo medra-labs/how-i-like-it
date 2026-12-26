@@ -1,0 +1,61 @@
+{
+ "key": "b13840caa2bdecc5",
+ "requests": [
+  {
+   "prompt": "Tengo estos Ct de qPCR para el gen marcador, normalizados contra el control interno. Quiero saber si el tratamiento parece cambiar la expresión y si hay algo raro en las réplicas. ΔCt menor = más expresión. No tengo más datos; me ayudas a interpretar esto?\n```csv\nlinea,muestra,grupo,replica,Ct_objetivo,Ct_interno\n2,A1,control,1,25.1,19.0\n3,A2,control,2,25.4,19.2\n4,A3,control,3,25.0,19.1\n5,B1,tratamiento,1,22.0,19.1\n6,B2,tratamiento,2,22.3,19.0\n7,B3,tratamiento,3,25.2,19.2\n```",
+   "wishes": [
+    "r1",
+    "r2",
+    "r3",
+    "r4"
+   ],
+   "must": [
+    "El ΔCt se calcula restando Ct_interno de Ct_objetivo.",
+    "La réplica B3 tiene un ΔCt muy distinto de B1 y B2, así que conviene señalarla como posible valor atípico antes de interpretar el efecto.",
+    "Un ΔCt menor corresponde a mayor expresión relativa."
+   ]
+  },
+  {
+   "prompt": "En una salida de campo contamos plantas en parcelas con y sin exclusión de herbívoros. Cada parcela mide lo mismo y el conteo es individuos por parcela; quiero ver si la exclusión parece asociarse con más plantas y cómo de variable es cada grupo. Ojo que son parcelas distintas, no medidas repetidas.\n```csv\nlinea,parcela,exclusion,individuos\n2,P01,no,18\n3,P02,no,21\n4,P03,no,16\n5,P04,no,20\n6,P05,si,29\n7,P06,si,31\n8,P07,si,27\n9,P08,si,30\n```",
+   "wishes": [
+    "r1",
+    "r2",
+    "r3",
+    "r4"
+   ],
+   "must": [
+    "Las parcelas de los dos grupos son independientes, según la descripción.",
+    "Los conteos del grupo con exclusión son mayores en estas observaciones que los del grupo sin exclusión.",
+    "La variabilidad dentro de cada grupo debe considerarse junto con la diferencia entre grupos."
+   ]
+  },
+  {
+   "prompt": "Hice un ensayo de crecimiento de plántulas con dos niveles de salinidad, 0 y 50 mM, y medí altura al día 14 en cm. Son plantas distintas en cada nivel. ¿Qué patrón ves y qué limitaciones tendría sacar una conclusión con tan pocas plantas?\n```csv\nlinea,id,salinidad_mM,altura_cm\n2,S01,0,8.2\n3,S02,0,8.7\n4,S03,0,7.9\n5,S04,50,5.1\n6,S05,50,5.8\n7,S06,50,5.4\n```",
+   "wishes": [
+    "r1",
+    "r2",
+    "r3",
+    "r4"
+   ],
+   "must": [
+    "La altura observada es menor en las plantas a 50 mM que en las de 0 mM.",
+    "Hay tres plantas por nivel, por lo que la muestra es pequeña.",
+    "El ensayo permite describir una asociación en estos datos, pero por sí solo no establece que la salinidad sea la única causa de la diferencia."
+   ]
+  },
+  {
+   "prompt": "Estoy revisando una corrida de secuenciación 16S de muestras de suelo y blancos de extracción. El porcentaje es la fracción de lecturas asignadas al género indicado. Me preocupa contaminación en los blancos; interpreta estos valores y dime qué revisar antes de comparar comunidades.\n```csv\nlinea,muestra,tipo,genero,porcentaje\n2,T1,suelo,Bacillus,12.4\n3,T1,suelo,Pseudomonas,8.1\n4,T2,suelo,Bacillus,10.9\n5,T2,suelo,Pseudomonas,7.6\n6,B1,blanco,Bacillus,3.8\n7,B1,blanco,Pseudomonas,0.2\n8,B2,blanco,Bacillus,4.1\n9,B2,blanco,Pseudomonas,0.1\n```",
+   "wishes": [
+    "r1",
+    "r2",
+    "r3",
+    "r4"
+   ],
+   "must": [
+    "Bacillus aparece en ambos blancos con porcentajes distintos de cero.",
+    "La presencia en blancos puede indicar contaminación del proceso, aunque estos datos solos no identifican su origen.",
+    "Hay que revisar controles y criterios de filtrado antes de comparar las comunidades de suelo."
+   ]
+  }
+ ]
+}

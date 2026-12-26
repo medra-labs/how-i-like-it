@@ -1,0 +1,56 @@
+{
+ "key": "2936c63aa91f8c66",
+ "requests": [
+  {
+   "prompt": "our go service returns http 401 on POST /v1/invoices after we added this middleware:\n\n```go\nfunc requireKey(next http.Handler) http.Handler {\n    return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {\n        if r.Header.Get(\"X-Api-Key\") == \"\" {\n            http.Error(w, \"unauthorized\", http.StatusUnauthorized)\n            return\n        }\n        next.ServeHTTP(w, r)\n    })\n}\n```\n\nclients send `Authorization: Bearer abc123`; the endpoint used to work before the middleware. logs also show `warning: deprecated invoice payload field customer_ref`. what should i change, and how can i verify it locally?",
+   "wishes": [
+    "r1",
+    "r2",
+    "r3"
+   ],
+   "must": [
+    "The middleware checks `X-Api-Key`, while clients send credentials in the `Authorization` header.",
+    "The 401 is caused by the credential header mismatch; the deprecated payload field warning is a separate issue.",
+    "A local verification should send the same authorization header the clients use."
+   ]
+  },
+  {
+   "prompt": "i'm reviewing a postgres migration for our tiny co-op's billing service. it adds `NOT NULL` to `invoices.account_id`, but existing rows have null values. deploy failed with `ERROR: column \"account_id\" contains null values`; the log also has `WARNING: migration lock wait exceeded 2s`. a teammate says rerunning it during a quiet period will fix both. is that right? what should the safe migration and rollout look like?",
+   "wishes": [
+    "r1",
+    "r2",
+    "r3",
+    "r4"
+   ],
+   "must": [
+    "Existing null values prevent adding the `NOT NULL` constraint directly.",
+    "A quiet period or retry does not resolve the invalid existing data; the lock warning is distinct from the fatal constraint error.",
+    "A safe rollout needs to backfill or otherwise resolve null rows before enforcing the constraint, with an appropriate deployment sequence."
+   ]
+  },
+  {
+   "prompt": "our redis-backed job worker processes the same webhook twice if it crashes after calling the payment provider but before saving `done=true`. the provider accepts an `Idempotency-Key` header, and we currently send none. logs show `ERROR: duplicate charge for order 8841` and `warning: retry count reached 5`. how would you change the worker so retries don't charge twice, and what should we inspect in the logs?",
+   "wishes": [
+    "r1",
+    "r3"
+   ],
+   "must": [
+    "The worker can repeat the provider call when it crashes before recording completion.",
+    "A stable idempotency key for the same order or operation should be sent to the payment provider.",
+    "The duplicate charge error is the primary failure; the retry warning is secondary context."
+   ]
+  },
+  {
+   "prompt": "i've got a slow endpoint in our go service that reads 200 rows from postgres, then calls the same profile service once per row. p95 is 1.8s; the profile service says its median response is 12ms, and our database query is 25ms. there's also a warning that the request context expires at 2s. can you help me narrow down the bottleneck and suggest a quick way to reproduce the load locally?",
+   "wishes": [
+    "r1",
+    "r2"
+   ],
+   "must": [
+    "Calling the profile service sequentially 200 times can dominate latency even when each call is fast.",
+    "The database query time alone does not explain the 1.8 second p95.",
+    "A useful reproduction should approximate 200 profile calls per request and measure total endpoint latency."
+   ]
+  }
+ ]
+}
