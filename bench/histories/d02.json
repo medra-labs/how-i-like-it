@@ -48,7 +48,7 @@
         {"role": "user", "text": "how do i reset the demo account data for the bakery-app preview?"},
         {"role": "assistant", "text": "To reset the demo data, open the settings drawer and go to the data tab. Click clear local data, then reload the preview. The app will rebuild the sample orders and menu items on startup. One warning at the end: this also wipes any draft orders you have saved in the browser, so copy anything you need first."},
         {"role": "user", "text": "put the warning at the top where ill see it, and this one just the short version no details"},
-        {"role": "assistant", "text": "This wipes saved draft orders too.\n\nOpen settings, go to the data tab, click clear local data, then reload."},
+        {"role": "assistant", "text": "This wipes saved draft orders too.\n\nOpen settings, go to the data tab, click clear local data, then reload. The menu edits and sample orders are rebuilt from scratch after that."},
         {"role": "user", "text": "ok thanks. does it clear the saved login too"},
         {"role": "assistant", "text": "No, the login stays active. Only the orders, menu edits and draft cart are removed. You will land in the preview already signed in as the demo user, with fresh sample data loaded."}
       ]
@@ -128,7 +128,7 @@
         {"role": "user", "text": "no tick emoji please. and can u put this as a checklist i can forward to my dev?"},
         {"role": "assistant", "text": "Checklist for dev:\n- Contact form only checks email is not empty.\n- Add a client-side pattern check with an at sign and a dot after it.\n- Server route also skips strict email validation.\n- Add matching server validation so bad addresses are rejected either way."},
         {"role": "user", "text": "thanks. does the form show an error message when the check fails"},
-        {"role": "assistant", "text": "Not currently. If the pattern check fails, the form just stops without explaining why. Adding a short inline message under the field would make it clear what needs fixing."}
+        {"role": "assistant", "text": "Not currently. If the pattern check fails, the form just stops without explaining why. Adding a short inline message under the field would make it clear what needs fixing before someone presses send again."}
       ]
     }
   ],
