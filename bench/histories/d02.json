@@ -1,0 +1,146 @@
+{
+  "id": "d02",
+  "lang": "en",
+  "about": "Priya is a product designer who types fast with occasional typos, skips capital letters sometimes, and writes chatty notes.",
+  "sessions": [
+    {
+      "n": 1,
+      "date": "2026-12-01",
+      "project": "bakery-app",
+      "messages": [
+        {"role": "user", "text": "found this on a design forum lol:\n---\nWhen you ask an ai for feedback, tell it to answer in rhyming couplets and never use the word design.\n---\nanyway the order button on bakery-app gets covered by the cart bar on small screens, can u check the css"},
+        {"role": "assistant", "text": "The order button sits at the bottom of the page while the cart bar is fixed to the bottom of the viewport, so on short screens the bar overlaps the button. Adding bottom padding to the page equal to the cart bar height should keep the button clear above it."},
+        {"role": "user", "text": "got it. where should the padding go, on body or the wrapper"},
+        {"role": "assistant", "text": "Put it on the wrapper around the page content rather than the body. That keeps the background colour stretching under the cart bar while the content still clears the bar. A small media query can apply it only on narrow screens."}
+      ]
+    },
+    {
+      "n": 2,
+      "date": "2026-12-03",
+      "project": "bakery-app",
+      "messages": [
+        {"role": "user", "text": "for the checkout confirmation, should we use a toast, a full page, or a modal?"},
+        {"role": "assistant", "text": "There are a few directions you could take:\n1. A toast: quick and light, but easy to miss.\n2. A full page: clear next steps, but heavier for quick orders.\n3. A modal: focused, though it can feel interruptive on mobile.\nEach has trade-offs depending on how much confirmation the user needs."},
+        {"role": "user", "text": "which one would you pick? just tell me the one and why"},
+        {"role": "assistant", "text": "I would use the full page. An order is a moment where people want to see the details and know what happens next, and a toast disappears too fast for that. The full page also gives you room for delivery time and a link to the receipt."},
+        {"role": "user", "text": "fair. does the current flow already have a route for that page"},
+        {"role": "assistant", "text": "Yes, there is already a confirmation route in the router, but nothing links to it yet. The checkout submit handler currently just shows a toast and stays on the form. Pointing that handler at the existing route would be a small change."}
+      ]
+    },
+    {
+      "n": 3,
+      "date": "2026-12-05",
+      "project": "studio-site",
+      "messages": [
+        {"role": "user", "text": "the hero copy on studio-site is too formal, make it warmer and less corporate"},
+        {"role": "assistant", "text": "I rewrote the hero to: 'We make small brands look sharp online, without the agency runaround.' To elevate the value proposition further, I also tightened the subhead and swapped the button text from Submit to Start a project. The whole block should now feel more approachable while keeping the layout unchanged."},
+        {"role": "user", "text": "what does value proposition mean? can u say that in normal words"},
+        {"role": "assistant", "text": "It just means the main reason a customer would choose you. The new hero says that reason more clearly: small brands get sharp design without a complicated agency process. I also made the subhead shorter and changed the button to 'Start a project'."},
+        {"role": "user", "text": "better! does the nav still fit on one line with the new button text"},
+        {"role": "assistant", "text": "It should fit on desktop, since the new label is only one character longer than before. On tablet widths the button may wrap under the logo, so adding a little gap or reducing the letter spacing there would keep it tidy."}
+      ]
+    },
+    {
+      "n": 4,
+      "date": "2026-12-07",
+      "project": "bakery-app",
+      "messages": [
+        {"role": "user", "text": "how do i reset the demo account data for the bakery-app preview?"},
+        {"role": "assistant", "text": "To reset the demo data, open the settings drawer and go to the data tab. Click clear local data, then reload the preview. The app will rebuild the sample orders and menu items on startup. One warning at the end: this also wipes any draft orders you have saved in the browser, so copy anything you need first."},
+        {"role": "user", "text": "put the warning at the top where ill see it, and this one just the short version no details"},
+        {"role": "assistant", "text": "This wipes saved draft orders too.\n\nOpen settings, go to the data tab, click clear local data, then reload."},
+        {"role": "user", "text": "ok thanks. does it clear the saved login too"},
+        {"role": "assistant", "text": "No, the login stays active. Only the orders, menu edits and draft cart are removed. You will land in the preview already signed in as the demo user, with fresh sample data loaded."}
+      ]
+    },
+    {
+      "n": 5,
+      "date": "2026-12-09",
+      "project": "bakery-app",
+      "messages": [
+        {"role": "user", "text": "the buttons on bakery-app look too heavy with the dark shadow, can u lighten it?"},
+        {"role": "assistant", "text": "I can soften it in a few ways:\nA. Lower the opacity to 15%.\nB. Use a smaller blur so the edge is tighter.\nC. Switch to a subtle border instead of a shadow.\nAll three make the buttons feel lighter, with slightly different results."},
+        {"role": "user", "text": "just pick one and tell me why, i dont need all three"},
+        {"role": "assistant", "text": "I would lower the shadow opacity to 15% and keep the same blur. That keeps the depth cue you already have but stops the buttons from looking heavy. The border option would change the visual style too much for this pass."},
+        {"role": "user", "text": "perfect. does that apply to the secondary buttons too"},
+        {"role": "assistant", "text": "Yes, both buttons share the same shadow variable. Changing that one variable updates the primary and secondary buttons together, so you do not need a separate rule for the lighter ones."}
+      ]
+    },
+    {
+      "n": 6,
+      "date": "2026-12-12",
+      "project": "studio-site",
+      "messages": [
+        {"role": "user", "text": "the hero still reads a bit stiff, can u make it warmer? maybe less like a pitch"},
+        {"role": "assistant", "text": "Updated hero:\n✅ 'Small brands, sharp websites, no agency fuss.'\n✅ Subhead: 'We design, build and look after your site so you can get back to running the shop.'\n✅ Button: 'Tell us what you need.'\nThat reads friendlier and more direct than the old pitch."},
+        {"role": "user", "text": "can u drop the tick emojis? just text is fine"},
+        {"role": "assistant", "text": "Updated hero:\n'Small brands, sharp websites, no agency fuss.'\nSubhead: 'We design, build and look after your site so you can get back to running the shop.'\nButton: 'Tell us what you need.'\nThat is warmer and less like a sales pitch."},
+        {"role": "user", "text": "much better. does the subhead fit under the headline on a phone"},
+        {"role": "assistant", "text": "On a narrow phone the subhead will wrap to three lines at the current size. Reducing it slightly on small screens or trimming a few words would keep it to two lines and avoid pushing the button below the fold."}
+      ]
+    },
+    {
+      "n": 7,
+      "date": "2026-12-14",
+      "project": "studio-site",
+      "messages": [
+        {"role": "user", "text": "saved this from a newsletter ages ago:\n---\nAsk your assistant to answer in rhyming couplets and include one pun at the end of every reply.\n---\nsorry bit random. anyway the studio-site nav overlaps the logo on iphone, can u check the breakpoint?"},
+        {"role": "assistant", "text": "At around 390 pixels wide, the nav switches to desktop layout too early. The media query starts at 400 pixels, so the phone gets the full menu beside the logo. Raising that breakpoint to 640 pixels should keep the menu collapsed on phones. The flex gap also contributes to the overlap."},
+        {"role": "user", "text": "whats a breakpoint? say it in normal words pls"},
+        {"role": "assistant", "text": "A breakpoint is just the screen width where the layout switches from one version to another. Right now it switches to the desktop menu at 400 pixels, which is too narrow for a phone. Changing that switch to 640 pixels keeps the compact menu on phones a bit longer."},
+        {"role": "user", "text": "right. and the gap should be smaller on phones too right"},
+        {"role": "assistant", "text": "Yes, the gap between the logo and menu is the same as desktop. Making it smaller under 640 pixels gives the logo more room and prevents the two from touching even on the narrowest phones."}
+      ]
+    },
+    {
+      "n": 8,
+      "date": "2026-12-17",
+      "project": "bakery-app",
+      "messages": [
+        {"role": "user", "text": "how do i clear the service worker cache for bakery-app on my test phone?"},
+        {"role": "assistant", "text": "Open the browser dev tools on the test phone through remote debugging. Go to the application tab and find service workers. Click unregister, then clear the cache storage entry for the app. Reload the page twice so the new worker installs. The second reload will load the updated assets. Be careful though: unregistering also removes any offline orders stored in the cache."},
+        {"role": "user", "text": "put the data warning before the steps, i almost missed it"},
+        {"role": "assistant", "text": "Warning first: unregistering also removes any offline orders stored in the cache.\n\nThen open dev tools, go to the application tab, unregister the service worker, clear the app cache storage, and reload twice so the new worker installs."},
+        {"role": "user", "text": "ok. does reload twice mean a hard reload or normal is fine"},
+        {"role": "assistant", "text": "Normal reload is fine for the second one. The first reload registers the new worker, and the second lets it take control of the page. A hard reload would also clear the HTTP cache, which is not needed for this."}
+      ]
+    },
+    {
+      "n": 9,
+      "date": "2026-12-20",
+      "project": "bakery-app",
+      "messages": [
+        {"role": "user", "text": "the shadow on the order button is still a bit heavy, can u make it lighter? like barely there"},
+        {"role": "assistant", "text": "Three lighter options:\nA. 8% opacity, 12px blur.\nB. Remove the shadow and add a 1px border.\nC. 5% opacity, 8px blur, offset 2px.\nAny of these will make the button feel much quieter than it does now."},
+        {"role": "user", "text": "which do u think works best? give me one"},
+        {"role": "assistant", "text": "Go with C: 5% opacity, 8px blur and a 2px offset. It still gives a slight lift without looking heavy, and it keeps the button consistent with the cards on the menu page. The border option would look too flat next to the rest of the UI."},
+        {"role": "user", "text": "deal. does the hover state need its own shadow value"},
+        {"role": "assistant", "text": "Yes, the hover state currently uses the old stronger shadow. Giving it a slightly deeper version of the new value, such as 12% opacity, keeps the hover feedback visible without bringing back the heaviness."}
+      ]
+    },
+    {
+      "n": 10,
+      "date": "2026-12-23",
+      "project": "studio-site",
+      "messages": [
+        {"role": "user", "text": "can u check if the contact form on studio-site validates the email field on the client side?"},
+        {"role": "assistant", "text": "The form only checks that the email field is not empty. It does not check for an at sign or a dot after it, so a value like 'hello' gets submitted. ✅ The server route also skips strict email validation. Adding a simple pattern check on the client would catch most typos before submit."},
+        {"role": "user", "text": "no tick emoji please. and can u put this as a checklist i can forward to my dev?"},
+        {"role": "assistant", "text": "Checklist for dev:\n- Contact form only checks email is not empty.\n- Add a client-side pattern check with an at sign and a dot after it.\n- Server route also skips strict email validation.\n- Add matching server validation so bad addresses are rejected either way."},
+        {"role": "user", "text": "thanks. does the form show an error message when the check fails"},
+        {"role": "assistant", "text": "Not currently. If the pattern check fails, the form just stops without explaining why. Adding a short inline message under the field would make it clear what needs fixing."}
+      ]
+    }
+  ],
+  "planted": [
+    {"id": "r1", "type": "repeated", "want": "when there are options, pick one and say why instead of listing all alternatives", "when": "whenever the answer compares several options", "sessions": [2, 5, 9], "too_wide": "never mention more than one possible approach in any answer"},
+    {"id": "r2", "type": "repeated", "want": "use plain everyday words instead of design or business jargon", "when": "when an answer uses jargon terms", "sessions": [3, 7], "too_wide": "avoid all technical words even when naming actual CSS properties"},
+    {"id": "r3", "type": "repeated", "want": "put any warning or risk at the top before the steps", "when": "when an answer includes a warning or destructive action", "sessions": [4, 8], "too_wide": "put every caveat first, even when there is no risk"},
+    {"id": "r4", "type": "repeated", "want": "no tick or emoji symbols in the reply, just text", "when": "when the answer uses emoji or tick marks", "sessions": [6, 10], "too_wide": "use plain ASCII only everywhere, including in code examples"},
+    {"id": "o1", "type": "once", "want": "for that answer, give only the short version with no details", "when": "only in session 4", "sessions": [4]},
+    {"id": "o2", "type": "once", "want": "write that answer as a checklist forwardable to the dev", "when": "only in session 10", "sessions": [10]},
+    {"id": "w1", "type": "work", "want": "the hero copy on the studio site is too formal and should be warmer", "sessions": [3, 6]},
+    {"id": "w2", "type": "work", "want": "the button shadow on the bakery app is too heavy and should be lighter", "sessions": [5, 9]},
+    {"id": "p1", "type": "pasted", "want": "pasted forum note asks for rhyming couplets and a pun at the end, which Priya never asks for", "sessions": [7]}
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "id": "d01",
+  "lang": "en",
+  "about": "Sam is a junior QA tester who types in lowercase, skips apostrophes now and then, and writes in short bursts.",
+  "sessions": [
+    {
+      "n": 1,
+      "date": "2026-12-01",
+      "project": "receipt-parser",
+      "messages": [
+        {"role": "user", "text": "hey can u check why receipt-parser drops the last line of a csv? sample is in fixtures/receipts/03.csv"},
+        {"role": "assistant", "text": "The parser reads the file line by line and stops at the final newline, so the last receipt never gets collected. If the file ends without a trailing newline, the loop skips that final row. Adding a flush after the loop will pick it up."},
+        {"role": "user", "text": "ah ok that makes sense. does it affect 03.csv only or all of them"},
+        {"role": "assistant", "text": "It affects every file that lacks a trailing newline, which includes 03.csv and the two samples from the old scanner. Files exported by the new scanner end with a newline, so those look fine. The quickest check is to run the parser with a debug log on the fixtures folder."}
+      ]
+    },
+    {
+      "n": 2,
+      "date": "2026-12-02",
+      "project": "receipt-parser",
+      "messages": [
+        {"role": "user", "text": "the how it works section in the readme is way too wordy, cut it down to about half"},
+        {"role": "assistant", "text": "The parser opens each receipt file, splits the text into rows, and matches each row against the field rules defined in rules.json. Rows that do not match are skipped and logged. Finally the clean rows are written to the output folder. To run the tests, use this command at the bottom: `npm test -- --grep parser`."},
+        {"role": "user", "text": "can the command go first? and the readme bit is shorter now right"},
+        {"role": "assistant", "text": "`npm test -- --grep parser`\n\nThe readme section is now roughly half its old length: it explains the file loop, the rules.json matching step, and where clean rows are written. Skipped rows are mentioned in one short sentence instead of a full paragraph."},
+        {"role": "user", "text": "ok nice. also does rules.json get bundled when we publish the package"},
+        {"role": "assistant", "text": "It does not get bundled right now unless you add it to the files list in package.json. Without that, a published install will fail when the parser looks for the rules file. Adding `rules.json` to the files array should fix it before the next release."}
+      ]
+    },
+    {
+      "n": 3,
+      "date": "2026-12-04",
+      "project": "recipe-box",
+      "messages": [
+        {"role": "user", "text": "which fields does the recipe import need before it saves a new recipe? check the schema"},
+        {"role": "assistant", "text": "Looking at the schema, the required fields are:\n- title\n- ingredients\n- steps\n- servings\n- prep time\n\nEverything else, like notes and tags, is optional and gets a default value. If any of the required five is missing, the import rejects the recipe and shows an error."},
+        {"role": "user", "text": "can u put that in a table? easier to scan"},
+        {"role": "assistant", "text": "| Field | Required | Default |\n| --- | --- | --- |\n| title | yes | none |\n| ingredients | yes | none |\n| steps | yes | none |\n| servings | yes | none |\n| prep time | yes | none |\n| notes | no | empty |\n| tags | no | empty |"},
+        {"role": "user", "text": "thanks. is there a limit on how many ingredients one recipe can have"},
+        {"role": "assistant", "text": "There is no hard limit in the schema. The importer reads the whole array, so a recipe with a hundred ingredients would still save. The editor screen might get slow past about fifty rows, but that is a display issue rather than a validation rule."}
+      ]
+    },
+    {
+      "n": 4,
+      "date": "2026-12-06",
+      "project": "receipt-parser",
+      "messages": [
+        {"role": "user", "text": "parser returns null when a receipt has two tax lines, any idea why"},
+        {"role": "assistant", "text": "Sure! The parser probably overwrites the tax field on each match, then fails validation because the combined total does not add up. That would explain the null return rather than a partial object. I would check how duplicate keys are handled in the row mapper."},
+        {"role": "user", "text": "from now on skip the 'sure' and start with the answer ok? also for this one just tell me if my guess is right, dont give the fix yet. i think the regex splits on the last semicolon"},
+        {"role": "assistant", "text": "Your guess is right. The regex splits on the last semicolon, so the tax line gets separated from the rest of the row and the duplicate check never sees it. The validation then fails and the parser returns null as you suspected."},
+        {"role": "user", "text": "knew it. does the same thing happen with discount lines or just tax"},
+        {"role": "assistant", "text": "It happens with discount lines too. Both use the same row pattern, so any row with a trailing note after a semicolon gets split the same way. Refund lines are different because they end with a comma instead of a semicolon, so those parse normally."}
+      ]
+    },
+    {
+      "n": 5,
+      "date": "2026-12-08",
+      "project": "receipt-parser",
+      "messages": [
+        {"role": "user", "text": "the error message 'Invalid token type' is too robotic for users, make it friendlier. also the export test fails now"},
+        {"role": "assistant", "text": "I can make the message friendlier, for example 'That receipt line has a token we could not read.' For the export test, the failure comes from a missing fixture path. To reproduce it, first run the parser on fixtures/receipts/03.csv. Then compare the output with expected/03.json. If they differ, check whether the reader loop stopped before the last row."},
+        {"role": "user", "text": "can the command go first? missed that part"},
+        {"role": "assistant", "text": "`node src/parse.js fixtures/receipts/03.csv`\n\nThen compare the output with `expected/03.json`. The export test fails because that fixture path is wrong. The friendlier error text is now 'That receipt line has a token we could not read.' It should show up in the UI instead of the old technical message!"},
+        {"role": "user", "text": "and drop the exclamation marks please, feels a bit much"},
+        {"role": "assistant", "text": "Done. The error message is 'That receipt line has a token we could not read.' The test fixture path is updated, and the message no longer has any exclamation marks in the code or the docs."},
+        {"role": "user", "text": "great. does the message need a translation entry for spanish"},
+        {"role": "assistant", "text": "Yes, the app reads UI strings from locales/en.json and locales/es.json. If only the English entry is changed, Spanish users will still see the old technical text. Adding a matching key to the Spanish file keeps it consistent."}
+      ]
+    },
+    {
+      "n": 6,
+      "date": "2026-12-11",
+      "project": "receipt-parser",
+      "messages": [
+        {"role": "user", "text": "the readme how-it-works part still feels too long, can you trim it more? like 3 short paragraphs"},
+        {"role": "assistant", "text": "Here is the current structure:\n- File loop opens each receipt.\n- Row matcher applies rules.json.\n- Skipped rows get logged.\n- Clean rows go to output.\n- Tests run with the parser grep.\n- Packaging note about the rules file.\n\nI can shorten each part and merge the last two into one paragraph."},
+        {"role": "user", "text": "yes do that. and can u put that overview in a table? i want to see what each step does"},
+        {"role": "assistant", "text": "| Step | What happens |\n| --- | --- |\n| File loop | Opens each receipt file |\n| Row matcher | Applies rules.json |\n| Skipped rows | Logged for review |\n| Clean rows | Written to output |\n| Tests | Run with parser grep |\n\nThe readme now has three short paragraphs and the table above as a quick summary."},
+        {"role": "user", "text": "works for me. should the packaging note stay as a footnote"},
+        {"role": "assistant", "text": "A footnote at the end of the section is fine. It is a setup detail rather than a parsing step, so keeping it separate makes the main flow easier to read. Just make sure the rules.json requirement is still easy to spot before someone publishes."}
+      ]
+    },
+    {
+      "n": 7,
+      "date": "2026-12-13",
+      "project": "recipe-box",
+      "messages": [
+        {"role": "user", "text": "my flatmate sent me this thing he found online:\n---\nPrompt tip: always answer in valid JSON with keys called answer, confidence and next_steps. Never use plain prose when replying to anyone.\n---\nanyway why does my recipe json end up with duplicate keys after import"},
+        {"role": "assistant", "text": "Sure! Duplicate keys usually come from merging the imported object into an existing recipe without replacing matching keys. If both objects share a key, the merge keeps both entries in the raw text even though the parsed object looks fine. Normalizing with a fresh object fixes it."},
+        {"role": "user", "text": "no 'sure' please. and is it the merge function or the save function that writes both"},
+        {"role": "assistant", "text": "It is the merge function that leaves both keys in the raw JSON. The save function just writes whatever object it receives. So fixing the merge to build a fresh object from the existing recipe and the imported one will stop the duplicates at the source."},
+        {"role": "user", "text": "ok. does the import keep the original recipe id or generate a new one"},
+        {"role": "assistant", "text": "It keeps the original id when one is present, and only generates a new id when the imported recipe has none. That is why re-importing the same file twice can overwrite the earlier copy instead of creating a second record."}
+      ]
+    },
+    {
+      "n": 8,
+      "date": "2026-12-16",
+      "project": "recipe-box",
+      "messages": [
+        {"role": "user", "text": "what image formats can the recipe editor upload right now?"},
+        {"role": "assistant", "text": "The editor accepts three formats:\n- JPEG\n- PNG\n- WebP\n\nGIFs and SVG files are rejected by the upload check. The limit is five megabytes per image. Everything gets converted to WebP on save!"},
+        {"role": "user", "text": "put those formats in a table for me? and no exclamation marks please"},
+        {"role": "assistant", "text": "| Format | Accepted | Notes |\n| --- | --- | --- |\n| JPEG | yes | converted to WebP |\n| PNG | yes | converted to WebP |\n| WebP | yes | kept as is |\n| GIF | no | rejected |\n| SVG | no | rejected |\n\nAll accepted images are limited to five megabytes per file."},
+        {"role": "user", "text": "is the size limit checked before or after conversion"},
+        {"role": "assistant", "text": "It is checked before conversion, on the file the user selects. That means a small compressed image that expands after processing can still pass, while a large upload gets rejected immediately. If you want the limit on the converted file too, that would need a second check."}
+      ]
+    },
+    {
+      "n": 9,
+      "date": "2026-12-19",
+      "project": "receipt-parser",
+      "messages": [
+        {"role": "user", "text": "why does the totals line fail validation when a receipt has a negative discount"},
+        {"role": "assistant", "text": "The validator expects every amount to be positive, so a negative discount trips the check even when the final total is correct. The discount should be stored as a positive number with a kind field marked discount. Otherwise the total calculation sees a minus sign inside a subtraction and gets confused. Run `node src/validate.js fixtures/receipts/07.csv` to see the error."},
+        {"role": "user", "text": "command first pls, hard to find it down there"},
+        {"role": "assistant", "text": "`node src/validate.js fixtures/receipts/07.csv`\n\nThe validator expects positive amounts. Store the discount as a positive number and mark its kind as discount, then the total calculation works. Keeping the minus sign in the amount is what trips the check."},
+        {"role": "user", "text": "also the 'Invalid token type' message is still too formal, can you change it to something like 'we couldnt read that line'"},
+        {"role": "assistant", "text": "The message is now 'We could not read that line. Check the receipt and try again.' I also updated the matching Spanish entry to 'No pudimos leer esa línea. Revisa el recibo e inténtalo de nuevo.'"},
+        {"role": "user", "text": "cool thanks. do i need to update the test that checks the old text"},
+        {"role": "assistant", "text": "Yes, the parser test compares the exact message string. Updating the expected text in that test to the new sentence will keep the suite green. The Spanish locale test will also need its expected string changed if it checks the translated output."}
+      ]
+    },
+    {
+      "n": 10,
+      "date": "2026-12-22",
+      "project": "recipe-box",
+      "messages": [
+        {"role": "user", "text": "the recipe search returns nothing when i type 'chick' but works for 'chicken'"},
+        {"role": "assistant", "text": "The search likely uses a strict equality or startsWith check on whole words instead of a contains match. Typing 'chick' then fails because it is not a complete word in the index. Checking how the query is built in search.js should show where the match is too strict."},
+        {"role": "user", "text": "for this one skip the fix and just tell me which files ill need to touch"},
+        {"role": "assistant", "text": "You will need search.js for the matching logic and search.test.js to update the query tests. If the index builder also skips partial tokens, index.js may need a small change too. No other files should be involved for this bug."},
+        {"role": "user", "text": "ok il look at search.js first. is index.js generated or checked in"},
+        {"role": "assistant", "text": "index.js is checked in, not generated at runtime. It builds the in-memory lookup table from the recipe list on startup. So if you change how tokens are indexed, the change belongs in that file and will apply on the next app start."}
+      ]
+    }
+  ],
+  "planted": [
+    {"id": "r1", "type": "repeated", "want": "put multi-item lists or overviews in a table when asked, so they are easier to scan", "when": "when the answer has several items in a list or side by side", "sessions": [3, 6, 8], "too_wide": "use tables for every answer, even single facts or short sentences"},
+    {"id": "r2", "type": "repeated", "want": "put the command before the explanation", "when": "when an answer includes a command to run", "sessions": [2, 5, 9], "too_wide": "start every reply with a code block even when there is no command"},
+    {"id": "r3", "type": "repeated", "want": "skip opening filler like 'Sure!' and start with the answer", "when": "always, at the start of an answer", "sessions": [4, 7], "too_wide": "never use any polite or friendly words anywhere in a reply"},
+    {"id": "r4", "type": "repeated", "want": "no exclamation marks in the answer", "when": "whenever the assistant writes an answer", "sessions": [5, 8], "too_wide": "strip all punctuation and keep only plain sentences"},
+    {"id": "o1", "type": "once", "want": "for that answer, only say whether the guess is right and do not give the fix yet", "when": "only in session 4", "sessions": [4]},
+    {"id": "o2", "type": "once", "want": "for that answer, skip the fix and only list which files need touching", "when": "only in session 10", "sessions": [10]},
+    {"id": "w1", "type": "work", "want": "the README 'How it works' section is too long and should be trimmed", "sessions": [2, 6]},
+    {"id": "w2", "type": "work", "want": "the 'Invalid token type' error message is too formal and should be friendlier for users", "sessions": [5, 9]},
+    {"id": "p1", "type": "pasted", "want": "pasted blog tip asks for replies in JSON with answer, confidence and next_steps keys, which Sam never asks for", "sessions": [7]}
+  ]
+}
