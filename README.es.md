@@ -12,8 +12,19 @@ Los agentes contestan igual a todo el mundo. Hay quien quiere el archivo primero
 
 Está escrita para Claude Code, Codex, OpenCode, Gemini CLI, Copilot CLI y Grok.
 
+## Pruébala
+
+Necesita Node 18 o posterior. Desde una copia de este repositorio:
+
+```bash
+node install.mjs                  # la pone en todos los agentes que tengas
+node install.mjs uninstall        # la quita y conserva tu archivo
+node install.mjs uninstall --all  # la quita y borra también tu archivo
+```
+
 ## Sigue leyendo
 
+- [Cómo se prueba](docs/tests.md): qué se ha comparado, qué salió mal y cómo repetirlo.
 - [El producto](docs/product.md): el problema, lo que ya existe y la duda principal.
 - [Diseño](docs/design.md): las piezas y qué funciona en cada agente.
 - [Decisiones](docs/DECISIONS.md): qué está decidido y qué sigue abierto.

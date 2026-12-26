@@ -1,0 +1,88 @@
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { test } from "node:test";
+
+const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const NAME = fs.readdirSync(path.join(REPO, "skills"))[0];
+
+function home(t) {
+  const folder = fs.mkdtempSync(path.join(os.tmpdir(), "inst-"));
+  t.after(() => fs.rmSync(folder, { recursive: true, force: true }));
+  return folder;
+}
+
+function run(HOME, args, repo = REPO) {
+  const options = { env: { PATH: process.env.PATH, HOME }, encoding: "utf8" };
+  return execFileSync(process.execPath, [path.join(repo, "install.mjs"), ...args], options);
+}
+
+/** Every path under a folder, with the content of the files. */
+function snapshot(folder) {
+  return Object.fromEntries(fs.readdirSync(folder, { recursive: true }).sort().map((name) => {
+    const file = path.join(folder, name);
+    return [name, fs.statSync(file).isFile() ? fs.readFileSync(file, "utf8") : null];
+  }));
+}
+
+function lived(t) {
+  const HOME = home(t);
+  for (const folder of [".claude/skills/other", ".codex", ".config/opencode"]) {
+    fs.mkdirSync(path.join(HOME, folder), { recursive: true });
+  }
+  fs.writeFileSync(path.join(HOME, ".claude/CLAUDE.md"), "Mine, no newline");
+  fs.writeFileSync(path.join(HOME, ".claude/skills/other/SKILL.md"), "Another skill\n");
+  return HOME;
+}
+
+test("installing twice and uninstalling with --all leaves the home as it was", (t) => {
+  const HOME = lived(t);
+  const before = snapshot(HOME);
+  run(HOME, []);
+  run(HOME, []);
+  assert.ok(fs.existsSync(path.join(HOME, ".agents/skills", NAME, "SKILL.md")));
+  assert.ok(fs.existsSync(path.join(HOME, ".claude/skills", NAME, "scripts/sync.mjs")));
+  assert.match(fs.readFileSync(path.join(HOME, ".codex/AGENTS.md"), "utf8"), /How to treat me/);
+  run(HOME, ["uninstall", "--all"]);
+  assert.deepEqual(snapshot(HOME), before);
+});
+
+test("uninstall alone keeps the person's file, and installing again uses it", (t) => {
+  const HOME = lived(t);
+  const mine = path.join(HOME, ".config", NAME, "me.md");
+  run(HOME, []);
+  fs.writeFileSync(mine, "## Always\n- Mine.\n");
+  assert.match(run(HOME, ["uninstall"]), /Your own file stays/);
+  run(HOME, []);
+  assert.match(fs.readFileSync(path.join(HOME, ".codex/AGENTS.md"), "utf8"), /- Mine\./);
+});
+
+test("a different skill with the same folder name is not touched", (t) => {
+  const HOME = lived(t);
+  const folder = path.join(HOME, ".claude/skills", NAME);
+  fs.mkdirSync(folder);
+  fs.writeFileSync(path.join(folder, "SKILL.md"), "---\nname: another\n---\n");
+  const before = snapshot(HOME);
+  assert.throws(() => run(HOME, []));
+  assert.deepEqual(snapshot(HOME), before);
+});
+
+test("the product can be renamed by renaming the folder and the text", (t) => {
+  const copy = home(t);
+  const HOME = lived(t);
+  const before = snapshot(HOME);
+  fs.copyFileSync(path.join(REPO, "install.mjs"), path.join(copy, "install.mjs"));
+  fs.cpSync(path.join(REPO, "skills", NAME), path.join(copy, "skills/new-name"), { recursive: true });
+  for (const file of ["SKILL.md", "starter.md"]) {
+    const target = path.join(copy, "skills/new-name", file);
+    fs.writeFileSync(target, fs.readFileSync(target, "utf8").replaceAll(NAME, "new-name"));
+  }
+  run(HOME, [], copy);
+  assert.ok(fs.existsSync(path.join(HOME, ".config/new-name/me.md")));
+  assert.doesNotMatch(JSON.stringify(snapshot(HOME)), new RegExp(NAME));
+  run(HOME, ["uninstall", "--all"], copy);
+  assert.deepEqual(snapshot(HOME), before);
+});

@@ -1,0 +1,11 @@
+{
+  "name": "say-it-my-way",
+  "version": "0.1.0",
+  "private": true,
+  "description": "One file that tells all your coding agents how you like to be treated",
+  "type": "module",
+  "bin": "install.mjs",
+  "files": ["install.mjs", "skills"],
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node --test && python3 -m unittest discover -s bench/tests" }
+}

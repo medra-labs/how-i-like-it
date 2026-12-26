@@ -8,8 +8,9 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const SKILL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const START = "<!-- say-it-my-way:start (copied from me.md, edit that file instead) -->";
-const END = "<!-- say-it-my-way:end -->";
+const NAME = path.basename(SKILL);
+const START = `<!-- ${NAME}:start (copied from me.md, edit that file instead) -->`;
+const END = `<!-- ${NAME}:end -->`;
 const NOT_COPIED = "## Noticed";
 
 const read = (file) => (fs.existsSync(file) ? fs.readFileSync(file, "utf8") : null);
@@ -18,6 +19,11 @@ const read = (file) => (fs.existsSync(file) ? fs.readFileSync(file, "utf8") : nu
 export function expand(text, env = process.env) {
   const filled = text.replace(/\$\{(\w+):-([^}]*)\}/g, (_, name, fallback) => env[name] || fallback);
   return path.resolve(filled.replace(/^~(?=[\\/]|$)/, env.HOME || os.homedir()));
+}
+
+/** Where the person's file is. HOW_TO_TREAT_ME_FILE changes it. */
+export function personFile(env = process.env) {
+  return expand(env.HOW_TO_TREAT_ME_FILE || `\${XDG_CONFIG_HOME:-~/.config}/${NAME}/me.md`, env);
 }
 
 /** The part of me.md that agents receive. */
@@ -36,7 +42,7 @@ function split(text) {
   const end = text.indexOf(END);
   if (start < 0 && end < 0) return null;
   if (start < 0 || end < start || text.indexOf(START, start + 1) >= 0 || text.indexOf(END, end + 1) >= 0) {
-    throw new Error("the say-it-my-way markers are damaged, fix them by hand");
+    throw new Error(`the ${NAME} markers are damaged, fix them by hand`);
   }
   return [text.slice(0, start), text.slice(end + END.length)];
 }
@@ -117,7 +123,7 @@ export function main(command = "sync", env = process.env, log = console.log, not
     log('Usage: sync.mjs [sync | status | remove | note "what they wanted"]');
     return 2;
   }
-  const mine = expand(env.SAY_IT_MY_WAY_FILE || "${XDG_CONFIG_HOME:-~/.config}/say-it-my-way/me.md", env);
+  const mine = personFile(env);
   if (["sync", "note"].includes(command) && !fs.existsSync(mine)) save(mine, read(path.join(SKILL, "starter.md")));
   if (command === "note") {
     save(mine, withNote(read(mine), note));
