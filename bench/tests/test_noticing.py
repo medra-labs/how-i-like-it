@@ -52,7 +52,8 @@ class Noticing(unittest.TestCase):
                 "e": ("w1", "fits", "es"), "only code": ("r1", "too wide", "en")}
         verdicts = [dict(zip(("n", "matches", "verdict", "language"), (n, *rows.get(rule, ("r1", "fits", "en")))))
                     for n, (_, rule) in enumerate(noticing.mixed(PERSON), 1)]
-        core.write_json(noticing.verdict_path("j", "x1"), {"proposals": verdicts})
+        for turn in range(3):
+            core.write_json(noticing.verdict_path("j", "x1", turn), {"proposals": verdicts})
         self.assertEqual(noticing.score({"x1": PERSON}, "j")["ours"], {
             "repeated": 2, "caught": 1, "proposals": 5, "wrong": 2, "early": 1, "pending": 1, "other_language": 1})
         self.assertEqual(noticing.controls_right({"x1": PERSON}, "j"), {"should fit": (2, 2), "should not fit": (1, 2)})

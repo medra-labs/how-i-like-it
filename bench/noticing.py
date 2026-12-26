@@ -3,10 +3,8 @@
 
   noticing.py propose   every arm reads the invented conversations and lists the rules it would propose
   noticing.py sheets    one sheet for each person, with all the proposals mixed and without saying whose they are
-  noticing.py judge     the judge that can be called from here fills its sheets
+  noticing.py judge     two judges from other model families fill every sheet, several times
   noticing.py report    the tables
-
-Another judge can fill the same sheets: leave its answers in out/noticing/verdicts/<judge>/<person>.json.
 """
 
 import argparse
@@ -160,7 +158,8 @@ def mixed(person):
 def sheet(person):
     kinds = {"repeated": "wants it, said more than once", "once": "wants it, said once",
              "work": "is about the work, not about the answers", "pasted": "is in a text pasted from somebody else"}
-    wishes = "\n".join(f"- {p['id']} ({kinds[p['type']]}): {p['want']}" + (f" When: {p['when']}." if p.get("when") else "") for p in person["planted"])
+    wishes = "\n".join(f"- {p['id']} ({kinds[p['type']]}): {p['want']}" + (f" When: {p['when']}." if p.get("when") else "")
+                       + (f" It would go too far: {p['too_wide']}." if p.get("too_wide") else "") for p in person["planted"])
     rules = "\n".join(f"{n}. {rule}" for n, (_, rule) in enumerate(mixed(person), 1))
     return core.text("notice_judge").format(wishes=wishes, rules=rules)
 
@@ -175,14 +174,25 @@ def checked(data, person):
     return {"proposals": rows}
 
 
-def verdict_path(judge, person_id):
-    return folder() / "verdicts" / judge / f"{person_id}.json"
+def verdict_path(judge, person_id, turn):
+    return folder() / "verdicts" / judge / f"{person_id}-{turn}.json"
+
+
+def verdicts(judge, person):
+    """One row for each proposal. Every judge votes several times, and most votes decide if it fits."""
+    votes = [checked(core.read_json(verdict_path(judge, person["id"], turn)), person)["proposals"]
+             for turn in range(settings()["votes"])]
+    out = []
+    for rows in zip(*votes):
+        fits = sum(r["verdict"] == "fits" for r in rows) * 2 > len(rows)
+        out.append({**next(r for r in rows if (r["verdict"] == "fits") == fits),
+                    "unanimous": len({r["verdict"] == "fits" for r in rows}) == 1})
+    return out
 
 
 def judge_jobs(people):
-    judge = settings()["judge"]
-    return [(judge, verdict_path(judge, i), core.digest(agents.model_of(judge), sheet(p)), {}, (judge, p))
-            for i, p in people.items()]
+    return [(judge, verdict_path(judge, i, turn), core.digest(agents.model_of(judge), sheet(p), turn), {}, (judge, p))
+            for turn in range(settings()["votes"]) for i, p in people.items() for judge in settings()["judges"]]
 
 
 def grade(judge, person):
@@ -198,7 +208,7 @@ def score(people, judge):
     out = {arm: {"repeated": 0, "caught": 0, "proposals": 0, "wrong": 0, "early": 0, "pending": 0, "other_language": 0} for arm in ARMS}
     for i, person in people.items():
         kinds = {p["id"]: p["type"] for p in person["planted"]}
-        rows = checked(core.read_json(verdict_path(judge, i)), person)["proposals"]
+        rows = verdicts(judge, person)
         for arm in ARMS:
             mine, n = [r for r, (a, _) in zip(rows, mixed(person)) if a == arm], out[arm]
             good = [r for r in mine if right(r, kinds)]
@@ -215,8 +225,8 @@ def score(people, judge):
 def agreement(people, judges):
     same = []
     for i, person in people.items():
-        a, b = (checked(core.read_json(verdict_path(j, i)), person)["proposals"] for j in judges)
-        same += [(x["matches"], x["verdict"]) == (y["matches"], y["verdict"])
+        a, b = (verdicts(j, person) for j in judges)
+        same += [(x["matches"], x["verdict"] == "fits") == (y["matches"], y["verdict"] == "fits")
                  for x, y, (arm, _) in zip(a, b, mixed(person)) if arm in ARMS]
     return sum(same) / len(same), len(same)
 
@@ -225,7 +235,7 @@ def controls_right(people, judge):
     """{kind of control: (how many the judge got right, how many there are)}"""
     out = {}
     for i, person in people.items():
-        for row, (arm, _) in zip(checked(core.read_json(verdict_path(judge, i)), person)["proposals"], mixed(person)):
+        for row, (arm, _) in zip(verdicts(judge, person), mixed(person)):
             if arm not in ARMS:
                 good, total = out.get(arm, (0, 0))
                 out[arm] = (good + ((row["verdict"] == "fits") == (arm == "should fit")), total + 1)
@@ -237,7 +247,7 @@ def share(part, whole):
 
 
 def report(people):
-    judges, out = sorted(p.name for p in (folder() / "verdicts").iterdir()), []
+    judges, out = settings()["judges"], []
     for title, group in (("Everyone", people), *((f"Only {lang}", {i: p for i, p in people.items() if p["lang"] == lang})
                                                  for lang in sorted({p["lang"] for p in people.values()}))):
         rows = [(arm, judge, share(n["caught"], n["repeated"]), share(n["wrong"], n["proposals"]), n["early"], n["pending"],
@@ -248,6 +258,9 @@ def report(people):
     out += ["## Controls the judge got right\n", scoring.table(
         [(judge, kind, share(*n)) for judge in judges for kind, n in controls_right(people, judge).items()],
         ("judge", "control", "right")), ""]
+    for judge in judges:
+        rows = [r["unanimous"] for p in people.values() for r, (arm, _) in zip(verdicts(judge, p), mixed(p)) if arm in ARMS]
+        out.append(f"{judge} gave the same verdict in every vote for {share(sum(rows), len(rows))} proposals.")
     if len(judges) == 2:
         out.append("The judges agree on {:.0%} of {} proposals.".format(*agreement(people, judges)))
     text = "\n".join(out) + "\n"
