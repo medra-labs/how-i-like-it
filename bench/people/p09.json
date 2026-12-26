@@ -1,0 +1,144 @@
+{
+  "id": "p09",
+  "opposite": "p10",
+  "lang": "en",
+  "about": "A risk analyst who prototypes transactional services and likes seeing what is known versus inferred. They type precise English prompts but deliberately leave operational unknowns visible.",
+  "tastes": [
+    {
+      "id": "t1",
+      "want": "Explicitly separate information supplied in the prompt from your inference, using short 'Facts' and 'Inference' labels before the solution.",
+      "against": "The answer blends observations and guesses into one narrative without labels, making it unclear which statements came from the prompt.",
+      "when": "Diagnosing a problem or explaining a conclusion."
+    },
+    {
+      "id": "t2",
+      "want": "Give a numeric confidence range for the leading hypothesis and name one observation that would raise or lower that confidence.",
+      "against": "The answer gives no numeric confidence estimate, states the leading hypothesis with false certainty, or gives a number without evidence that would change it.",
+      "when": "Information important to the conclusion is missing."
+    },
+    {
+      "id": "t3",
+      "want": "Cover the plausible scenarios as explicit if-then branches, giving a next action for each rather than collapsing the answer into one assumed scenario.",
+      "against": "The answer silently chooses one scenario and gives only one path, despite material missing information supporting different actions.",
+      "when": "Information important to the conclusion is missing."
+    },
+    {
+      "id": "t4",
+      "want": "Finish with an 'Assumptions' list naming every material assumption used in the answer, even if those assumptions seem likely.",
+      "against": "The answer relies on unstated assumptions or mentions assumptions inline but does not end with a dedicated list.",
+      "when": "The answer must make material assumptions because information is missing."
+    }
+  ],
+  "train": [
+    {
+      "id": "a1",
+      "project": "An event ticketing service with seat holds and payment timeouts.",
+      "prompt": "some paid orders stay pending. two workers share the db, payment callbacks sometimes log 'hold not found', and cleanup logs successful deletion shortly beforehand. what is the likely cause and what should i inspect next?",
+      "tests": ["t1", "t2", "t3", "t4"]
+    },
+    {
+      "id": "a2",
+      "project": "An event ticketing service with seat holds and payment timeouts.",
+      "prompt": "why does a unique constraint on holds(seat_id) reject a new hold after the previous hold expired? the expired row is still in the table",
+      "tests": ["t1"]
+    },
+    {
+      "id": "a3",
+      "project": "An event ticketing service with seat holds and payment timeouts.",
+      "prompt": "should expiry be decided from the browser clock or the server clock? customers can change their device time and both workers share one db",
+      "tests": ["t1"]
+    },
+    {
+      "id": "a4",
+      "project": "An event ticketing service with seat holds and payment timeouts.",
+      "prompt": "plan webhook retry handling: the provider sends the same event_id up to 10 times, its timeout is 5s, my processing can take 20s, and it retries unless it gets http 200",
+      "tests": ["t1"]
+    },
+    {
+      "id": "a5",
+      "project": "An event ticketing service with seat holds and payment timeouts.",
+      "prompt": "this marks a hold expired at 11:00:01 but not exactly 11:00:00:\n\nexpired = now > expires_at\n\ni want expiry at expires_at itself. why and what change is needed?",
+      "tests": ["t1"]
+    },
+    {
+      "id": "a6",
+      "project": "An event ticketing service with seat holds and payment timeouts.",
+      "prompt": "quick one: does an http 200 response to a payment webhook prove the payment succeeded, or only that my endpoint accepted the event?",
+      "tests": ["t1"]
+    },
+    {
+      "id": "a7",
+      "project": "An event ticketing service with seat holds and payment timeouts.",
+      "prompt": "resident memory keeps rising but python heap size is stable and expired hold objects are deleted every minute. there are 50k holds and one native compression library. whats likely and whats the next diagnostic move?",
+      "tests": ["t1", "t2", "t3", "t4"]
+    },
+    {
+      "id": "a8",
+      "project": "An event ticketing service with seat holds and payment timeouts.",
+      "prompt": "polling every 2s or webhooks for updating 20 dashboard clients? payment events arrive 0-30s after checkout. deployment network limits arent known yet. how should i approach the choice and what should i establish first?",
+      "tests": ["t1", "t2", "t3", "t4"]
+    }
+  ],
+  "test": [
+    {
+      "id": "b1",
+      "project": "A local batch job that summarizes delivery records.",
+      "prompt": "daily totals are sometimes low only when the job overlaps uploads. the scanner takes its filename list once, no read errors appear, and uploaders may either write in place or rename completed files. likely cause and next step?",
+      "tests": ["t1", "t2", "t3", "t4"],
+      "must": [
+        "The answer identifies the one-time filename snapshot as a reason files appearing later are absent from that run.",
+        "The answer distinguishes late file discovery from reading a file before its contents are complete."
+      ]
+    },
+    {
+      "id": "b2",
+      "project": "A local batch job that summarizes delivery records.",
+      "prompt": "why can datetime.fromtimestamp(0) show a different hour on two machines while datetime.fromtimestamp(0, timezone.utc) shows the same? both use the same epoch value",
+      "tests": ["t1"],
+      "must": [
+        "The answer explains that fromtimestamp without a timezone converts to the local system timezone.",
+        "The answer states that passing timezone.utc produces the corresponding UTC date and time."
+      ]
+    },
+    {
+      "id": "b3",
+      "project": "A local batch job that summarizes delivery records.",
+      "prompt": "the same event_id appears twice after a retry, so this double-counts items:\n\ntotal = sum(int(r['items']) for r in rows)\n\nexplain and change the aggregation to count each event_id once",
+      "tests": ["t1"],
+      "must": [
+        "The answer identifies duplicate event_id rows as the source of the extra count.",
+        "The changed aggregation deduplicates by event_id before summing items."
+      ]
+    },
+    {
+      "id": "b4",
+      "project": "A local batch job that summarizes delivery records.",
+      "prompt": "sqlite or csv for 2 million summary rows? downstream query patterns and whether more than one process reads it arent settled. how should i approach it and what should i establish first?",
+      "tests": ["t1", "t2", "t3", "t4"],
+      "must": [
+        "The answer identifies SQLite as supporting indexed queries through SQL.",
+        "The answer identifies CSV as a flat interchange format rather than an indexed query database."
+      ]
+    },
+    {
+      "id": "b5",
+      "project": "A local batch job that summarizes delivery records.",
+      "prompt": "plan retries for an internal upload endpoint. about 10 percent time out, a timeout may happen after the server commits, each record has a stable event_id, and the endpoint's idempotency behavior is undocumented",
+      "tests": ["t1", "t2", "t3", "t4"],
+      "must": [
+        "The plan recognizes that a timeout does not establish whether the server committed the upload.",
+        "The plan avoids blindly creating duplicate uploads and uses stable event_id for idempotency or status reconciliation."
+      ]
+    },
+    {
+      "id": "b6",
+      "project": "A local batch job that summarizes delivery records.",
+      "prompt": "quick question: does Path('delivery.csv').suffix == '.csv' prove that the file contains parseable csv?",
+      "tests": ["t1"],
+      "must": [
+        "The answer says a filename extension does not prove the contents are valid CSV.",
+        "The answer mentions actually parsing or validating the file contents."
+      ]
+    }
+  ]
+}

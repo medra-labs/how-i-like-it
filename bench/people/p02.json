@@ -1,0 +1,144 @@
+{
+  "id": "p02",
+  "opposite": "p01",
+  "lang": "en",
+  "about": "A self-taught data analyst who maintains automation scripts and likes understanding the reasoning behind a change. They write conversational but technically specific terminal prompts.",
+  "tastes": [
+    {
+      "id": "t1",
+      "want": "Start with the relevant context and reasoning, then finish with an explicit bottom-line answer or recommendation.",
+      "against": "The answer leads with the bare conclusion or action and leaves the reasoning until afterward, or never gives a clear closing bottom line.",
+      "when": "always"
+    },
+    {
+      "id": "t2",
+      "want": "Explain the underlying mechanism and include at least one relevant caveat or trade-off, even when a short fix is available.",
+      "against": "The answer gives only the immediate cause or fix, without explaining the mechanism or mentioning any meaningful caveat or trade-off.",
+      "when": "An explanation, diagnosis, comparison, or plan is requested."
+    },
+    {
+      "id": "t3",
+      "want": "Compare at least two viable approaches and their trade-offs before recommending one.",
+      "against": "The answer presents only one approach, or recommends one without first comparing a viable alternative.",
+      "when": "A design, implementation, or tooling choice is requested."
+    },
+    {
+      "id": "t4",
+      "want": "Show the smallest focused patch or changed lines with enough nearby context to locate the edit; do not repeat an entire unchanged function.",
+      "against": "The answer replaces or repeats the whole function or file when a small contextual patch would show the change.",
+      "when": "A revision to supplied code is requested."
+    }
+  ],
+  "train": [
+    {
+      "id": "a1",
+      "project": "A browser-based personal finance dashboard with CSV import and monthly totals.",
+      "prompt": "this reducer concatenates instead of adding when amount came from the csv:\n\nfunction total(rows) {\n  return rows.reduce((sum, row) => sum + row.amount, 0);\n}\n\nwalk me through what is happening and patch it",
+      "tests": ["t1", "t2", "t4"]
+    },
+    {
+      "id": "a2",
+      "project": "A browser-based personal finance dashboard with CSV import and monthly totals.",
+      "prompt": "i thought Number('') throwing would catch blank amount cells, but it doesnt. what does it return and why?",
+      "tests": ["t1", "t2"]
+    },
+    {
+      "id": "a3",
+      "project": "A browser-based personal finance dashboard with CSV import and monthly totals.",
+      "prompt": "is a Map or a plain object better for grouping transactions by YYYY-MM month? keys are inserted from a csv and later rendered in sorted order",
+      "tests": ["t1", "t2", "t3"]
+    },
+    {
+      "id": "a4",
+      "project": "A browser-based personal finance dashboard with CSV import and monthly totals.",
+      "prompt": "trying to decide whether duplicate detection belongs during csv parsing or after all rows are loaded. ids are optional and i may want to review possible matches",
+      "tests": ["t1", "t2", "t3"]
+    },
+    {
+      "id": "a5",
+      "project": "A browser-based personal finance dashboard with CSV import and monthly totals.",
+      "prompt": "patch this parser so it rejects malformed grouping like 12,34 but still accepts 1234.50 and 1,234.50:\n\nfunction parseAmount(text) {\n  return Number(text.replace(',', ''));\n}",
+      "tests": ["t1", "t4"]
+    },
+    {
+      "id": "a6",
+      "project": "A browser-based personal finance dashboard with CSV import and monthly totals.",
+      "prompt": "why do people store money as integer cents instead of js numbers? my largest total is under one million dollars",
+      "tests": ["t1", "t2"]
+    },
+    {
+      "id": "a7",
+      "project": "A browser-based personal finance dashboard with CSV import and monthly totals.",
+      "prompt": "this is meant to add one calendar month but new Date(2026, 0, 31) gives a date in march after setMonth(1):\n\nfunction addMonth(date) {\n  date.setMonth(date.getMonth() + 1);\n  return date;\n}\n\nexplain and patch it for end-of-month dates",
+      "tests": ["t1", "t2", "t4"]
+    },
+    {
+      "id": "a8",
+      "project": "A browser-based personal finance dashboard with CSV import and monthly totals.",
+      "prompt": "for the import UI, should invalid rows block the whole file or be collected in an error report while valid rows import? files are at most 500 rows",
+      "tests": ["t1", "t2", "t3"]
+    }
+  ],
+  "test": [
+    {
+      "id": "b1",
+      "project": "A command-line photo organizer that renames images from EXIF dates.",
+      "prompt": "this fails with KeyError: 36867 on a photo whose other exif tags exist:\n\ndef taken_at(image):\n    exif = image.getexif()\n    return exif[36867]\n\nexplain why and patch it to return None when the date is absent",
+      "tests": ["t1", "t2", "t4"],
+      "must": [
+        "The answer explains that an EXIF dictionary can exist while tag 36867 is absent.",
+        "The patch returns None instead of raising KeyError when the date tag is missing."
+      ]
+    },
+    {
+      "id": "b2",
+      "project": "A command-line photo organizer that renames images from EXIF dates.",
+      "prompt": "os.rename or shutil.move for putting photos into year folders? both folders are normally on the same disk but an external drive is possible",
+      "tests": ["t1", "t2", "t3"],
+      "must": [
+        "The answer notes that os.rename generally cannot move a file across filesystems.",
+        "The answer identifies shutil.move as handling a cross-filesystem move by copying and removing the source."
+      ]
+    },
+    {
+      "id": "b3",
+      "project": "A command-line photo organizer that renames images from EXIF dates.",
+      "prompt": "when target filenames collide, should i append a counter or include a short content hash in every target name? i want stable output on repeated runs",
+      "tests": ["t1", "t2", "t3"],
+      "must": [
+        "The answer addresses stability when the organizer is run again on the same inputs.",
+        "The answer avoids a strategy that can silently overwrite a different photo."
+      ]
+    },
+    {
+      "id": "b4",
+      "project": "A command-line photo organizer that renames images from EXIF dates.",
+      "prompt": "patch this so april becomes 04 instead of 4:\n\ndef date_folder(stamp):\n    dt = datetime.strptime(stamp, '%Y:%m:%d %H:%M:%S')\n    return Path(str(dt.year)) / str(dt.month)",
+      "tests": ["t1", "t4"],
+      "must": [
+        "The patch preserves the %Y:%m:%d %H:%M:%S parsing format.",
+        "The changed path construction zero-pads the month to two digits."
+      ]
+    },
+    {
+      "id": "b5",
+      "project": "A command-line photo organizer that renames images from EXIF dates.",
+      "prompt": "if DateTimeOriginal says 2026:01:01 00:10:00 but the file modification time is the previous utc day, which one should determine the folder and why?",
+      "tests": ["t1", "t2", "t3"],
+      "must": [
+        "The answer recognizes that EXIF DateTimeOriginal and file modification time represent different kinds of timestamps.",
+        "The answer does not claim that a timezone-less EXIF value is necessarily UTC."
+      ]
+    },
+    {
+      "id": "b6",
+      "project": "A command-line photo organizer that renames images from EXIF dates.",
+      "prompt": "need to choose a duplicate check: compare every pair of bytes directly, or hash each file once and compare hashes. there are 8000 photos and some videos too",
+      "tests": ["t1", "t2", "t3"],
+      "must": [
+        "The answer discusses the cost difference between repeated pairwise byte comparisons and hashing each file once.",
+        "The answer avoids treating matching filenames as proof of duplicate content."
+      ]
+    }
+  ]
+}

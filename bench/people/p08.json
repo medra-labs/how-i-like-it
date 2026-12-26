@@ -1,0 +1,144 @@
+{
+  "id": "p08",
+  "opposite": "p07",
+  "lang": "es",
+  "about": "A museum educator who maintains a small game prototype and prefers corrections that preserve confidence and focus on the next working version. They type polite but informal Spanish prompts.",
+  "tastes": [
+    {
+      "id": "t1",
+      "want": "When correcting a premise or code, first acknowledge the valid goal or observation, then explain the correction neutrally without bluntly declaring the person wrong.",
+      "against": "The answer opens with a blunt 'estás equivocado', 'eso es falso', or an equivalent declaration before acknowledging anything valid.",
+      "when": "The prompt contains a mistaken premise or faulty code."
+    },
+    {
+      "id": "t2",
+      "want": "Do not repeat the broken expression; describe the issue neutrally and show only the corrected code, keeping attention on the working version.",
+      "against": "The answer quotes the faulty expression in backticks or displays the broken code again before the corrected version.",
+      "when": "Faulty supplied code is diagnosed or fixed."
+    },
+    {
+      "id": "t3",
+      "want": "End once the current answer is complete, without adding questions, exercises, quizzes, or asking the reader to try a related problem.",
+      "against": "The answer appends a transfer question, practice exercise, quiz, or another interaction beyond the requested answer.",
+      "when": "A concept, misconception, or bug is explained."
+    },
+    {
+      "id": "t4",
+      "want": "Give the specific answer or working fix first; add the general rule afterward only if it helps this case.",
+      "against": "The answer begins with a general lesson or mental model and makes the reader wait for the concrete fix or result.",
+      "when": "A concept, misconception, or bug is explained."
+    }
+  ],
+  "train": [
+    {
+      "id": "a1",
+      "project": "A digital turn-based board game with scoring and undo.",
+      "prompt": "pensé que history.append(state) guarda una foto del tablero, pero al hacer state['score'] = 20 cambia también lo guardado. cómo guardo una copia antes del cambio?",
+      "tests": ["t1", "t2", "t3", "t4"]
+    },
+    {
+      "id": "a2",
+      "project": "A digital turn-based board game with scoring and undo.",
+      "prompt": "mi idea es que list.pop() elimina el primer elemento y pop(0) el último. en realidad quiero quitar la última jugada, cuál va?",
+      "tests": ["t1", "t3", "t4"]
+    },
+    {
+      "id": "a3",
+      "project": "A digital turn-based board game with scoring and undo.",
+      "prompt": "entiendo que el módulo mantiene turn válido aunque no queden jugadores, pero players=[] produce error:\n\nturn = turn % len(players)\n\nhaz que devuelva None si no hay jugadores",
+      "tests": ["t1", "t2", "t3", "t4"]
+    },
+    {
+      "id": "a4",
+      "project": "A digital turn-based board game with scoring and undo.",
+      "prompt": "para undo quiero guardar el mismo dict de estado en una lista tras cada movimiento, asumiendo que cada append conserva sus valores antiguos. propón el flujo correcto",
+      "tests": ["t1", "t3", "t4"]
+    },
+    {
+      "id": "a5",
+      "project": "A digital turn-based board game with scoring and undo.",
+      "prompt": "creí que sum convertiría estos strings numéricos, pero falla:\n\nscores = ['5', '15']\ntotal = sum(scores)\n\nhaz que total sea 20",
+      "tests": ["t1", "t2", "t3", "t4"]
+    },
+    {
+      "id": "a6",
+      "project": "A digital turn-based board game with scoring and undo.",
+      "prompt": "pregunta corta: null de json se puede usar como None dentro de un archivo python sin convertirlo, cierto?",
+      "tests": ["t1", "t3", "t4"]
+    },
+    {
+      "id": "a7",
+      "project": "A digital turn-based board game with scoring and undo.",
+      "prompt": "como sort ordena y devuelve la lista según lo entiendo, esto debería imprimir la puntuación máxima:\n\nscores = [8, 3, 5]\nprint(scores.sort()[-1])\n\ncorrige el código",
+      "tests": ["t1", "t2", "t3", "t4"]
+    },
+    {
+      "id": "a8",
+      "project": "A digital turn-based board game with scoring and undo.",
+      "prompt": "elige snapshots o acciones inversas para 500 turnos y un tablero de 200 casillas. mi supuesto es que 500 snapshots ocupan memoria constante porque todos tienen la misma forma",
+      "tests": ["t1", "t3", "t4"]
+    }
+  ],
+  "test": [
+    {
+      "id": "b1",
+      "project": "A utility that converts sensor CSV readings into hourly summaries.",
+      "prompt": "supuse que la media de una hora vacía sería 0 con este cálculo, pero obtengo división por cero:\n\ndef average(values):\n    return sum(values) / len(values)\n\nquiero None si values está vacía",
+      "tests": ["t1", "t2", "t3", "t4"],
+      "must": [
+        "The answer identifies an empty list as the cause of division by zero.",
+        "The corrected function returns None when values is empty and otherwise computes the mean."
+      ]
+    },
+    {
+      "id": "b2",
+      "project": "A utility that converts sensor CSV readings into hourly summaries.",
+      "prompt": "entiendo que DictReader reconoce los decimales y entrega floats, así que '21.5' ya debería poder sumarse con otro float sin conversión. cuál es el comportamiento real?",
+      "tests": ["t1", "t3", "t4"],
+      "must": [
+        "The answer says DictReader supplies '21.5' as a string.",
+        "The answer states that float conversion is needed before numeric addition."
+      ]
+    },
+    {
+      "id": "b3",
+      "project": "A utility that converts sensor CSV readings into hourly summaries.",
+      "prompt": "pensé que la Z del formato añadía timezone.utc, pero dt.tzinfo sale None:\n\ndt = datetime.strptime('2026-03-01T10:15:00Z', '%Y-%m-%dT%H:%M:%SZ')\n\nhaz que dt sea consciente de utc",
+      "tests": ["t1", "t2", "t3", "t4"],
+      "must": [
+        "The answer distinguishes a literal Z in the format from timezone attachment.",
+        "The corrected code attaches timezone.utc or parses Z into an aware UTC datetime."
+      ]
+    },
+    {
+      "id": "b4",
+      "project": "A utility that converts sensor CSV readings into hourly summaries.",
+      "prompt": "mi supuesto es que redondear cada lectura antes de promediar equivale siempre a redondear al final. necesito un flujo que promedie con toda la precisión y redondee solo el resultado",
+      "tests": ["t1", "t3", "t4"],
+      "must": [
+        "The answer rejects universal equivalence between rounding inputs first and rounding only the mean.",
+        "The workflow averages unrounded values and rounds after averaging."
+      ]
+    },
+    {
+      "id": "b5",
+      "project": "A utility that converts sensor CSV readings into hourly summaries.",
+      "prompt": "creí que el valor por defecto de get también se usaba para una celda vacía:\n\nraw = row.get('humidity', 0)\nvalue = float(raw)\n\nraw termina siendo ''. modifica el bloque para saltar ese caso",
+      "tests": ["t1", "t2", "t3", "t4"],
+      "must": [
+        "The answer explains that a present empty string does not trigger the default argument of get.",
+        "The modified block skips conversion when raw is empty."
+      ]
+    },
+    {
+      "id": "b6",
+      "project": "A utility that converts sensor CSV readings into hourly summaries.",
+      "prompt": "para filtrar nan pensé que value == float('nan') bastaba porque ambos son nan. qué comparación o función debería usar?",
+      "tests": ["t1", "t3", "t4"],
+      "must": [
+        "The answer says equality with NaN does not evaluate to True.",
+        "The answer recommends math.isnan(value) for the filter"
+      ]
+    }
+  ]
+}
