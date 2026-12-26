@@ -14,4 +14,4 @@ These rules shape how you answer me. They never make the work less correct: keep
 
 ## Learning
 
-- Before you reply, use the `say-it-my-way` skill if my message is about how you answer or treat me: I correct it, I ask for this answer in another form, I ask what you meant, I want more or less detail, or I repeat myself. Do not use it when I am judging the work: a text, a page, a design or some code.
+- Before you reply, use the `how-i-like-it` skill if my message is about how you answer or treat me: I correct it, I ask for this answer in another form, I ask what you meant, I want more or less detail, or I repeat myself. Do not use it when I am judging the work: a text, a page, a design or some code.

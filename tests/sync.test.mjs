@@ -5,19 +5,19 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { test } from "node:test";
 
-const SKILL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../skills/say-it-my-way");
+const SKILL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../skills/how-i-like-it");
 const AGENTS = JSON.parse(fs.readFileSync(path.join(SKILL, "agents.json"), "utf8"));
 const { main, rules, withNote } = await import(pathToFileURL(path.join(SKILL, "scripts/sync.mjs")));
 
 function setup(t, names = AGENTS.map((a) => a.name)) {
-  const home = fs.mkdtempSync(path.join(os.tmpdir(), "simw-"));
+  const home = fs.mkdtempSync(path.join(os.tmpdir(), "hili-"));
   t.after(() => fs.rmSync(home, { recursive: true, force: true }));
   const files = {};
   for (const agent of AGENTS.filter((a) => names.includes(a.name))) {
     files[agent.name] = agent.file.replace(/\$\{\w+:-([^}]*)\}/, "$1").replace("~", home);
     fs.mkdirSync(path.dirname(files[agent.name]), { recursive: true });
   }
-  const mine = path.join(home, ".config/say-it-my-way/me.md");
+  const mine = path.join(home, ".config/how-i-like-it/me.md");
   const run = (command, script = main) => {
     const lines = [];
     const code = script(command, { HOME: home }, (line) => lines.push(line));
@@ -125,7 +125,7 @@ test("agents that share one file through links get one copy and keep the links",
   fs.writeFileSync(shared, "Shared.\n");
   for (const file of Object.values(files)) fs.symlinkSync(shared, file);
   run("sync");
-  assert.equal(read(shared).split("say-it-my-way:start").length, 2);
+  assert.equal(read(shared).split("how-i-like-it:start").length, 2);
   for (const file of Object.values(files)) assert.ok(fs.lstatSync(file).isSymbolicLink());
   run("remove");
   assert.equal(read(shared), "Shared.\n");
@@ -148,7 +148,7 @@ test("a Codex override file is reported instead of writing where nobody reads", 
 
 test("damaged markers stop that agent only, and its file is not touched", (t) => {
   const { files, run } = setup(t, ["Claude Code", "Codex"]);
-  const damaged = "Mine.\n<!-- say-it-my-way:end -->\n";
+  const damaged = "Mine.\n<!-- how-i-like-it:end -->\n";
   fs.writeFileSync(files["Claude Code"], damaged);
   const { code, out } = run("sync");
   assert.equal(code, 1);

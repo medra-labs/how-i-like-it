@@ -78,6 +78,16 @@ test("a different skill with the same folder name is not touched", (t) => {
   assert.deepEqual(snapshot(HOME), before);
 });
 
+test("the product has one name everywhere", () => {
+  const text = (file) => fs.readFileSync(path.join(REPO, file), "utf8");
+  const title = "How I Like It";
+  assert.equal(title.toLowerCase().replaceAll(" ", "-"), NAME);
+  assert.equal(JSON.parse(text("package.json")).name, NAME);
+  for (const file of ["README.md", "README.es.md"]) assert.ok(text(file).startsWith(`# ${title}\n`), file);
+  assert.match(text(`skills/${NAME}/SKILL.md`), new RegExp(`^---\nname: ${NAME}\n[^]*\n# ${title}\n`));
+  for (const file of ["starter.md", "starter.es.md"]) assert.ok(text(`skills/${NAME}/${file}`).includes(`\`${NAME}\``), file);
+});
+
 test("the product can be renamed by renaming the folder and the text", (t) => {
   const copy = home(t);
   const HOME = lived(t);

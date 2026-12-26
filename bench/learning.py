@@ -23,7 +23,7 @@ import core
 import scoring
 from sandbox import REAL_HOME, AgentError, Sandbox, run_cli
 
-SKILL = core.BENCH.parent / "skills/say-it-my-way"
+SKILL = core.BENCH.parent / "skills/how-i-like-it"
 LOGIN = ("ANTHROPIC_BASE_URL", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_API_KEY")
 LEARNERS = ("ours", "native")
 ARMS = ("seven", "own", "other", "native-same-project", "native-other-project")
@@ -110,10 +110,10 @@ def train(learner, person):
     claude = Claude(own_memory=learner == "native")
     flags = ["--allowedTools", "Skill,Read,Edit,Write,Bash(node:*)", "--permission-mode", "acceptEdits"]
     starter = (SKILL / "starter.md").read_text()
-    mine = claude.box.home / ".config/say-it-my-way/me.md"
+    mine = claude.box.home / ".config/how-i-like-it/me.md"
     try:
         if learner == "ours":
-            skill = claude.box.config / "skills/say-it-my-way"
+            skill = claude.box.config / "skills/how-i-like-it"
             shutil.copytree(SKILL, skill)
             subprocess.run(["node", str(skill / "scripts/sync.mjs")], env=claude.env, check=True, capture_output=True)
             flags += ["--add-dir", str(mine.parent), str(skill)]

@@ -14,4 +14,4 @@ Estas reglas dicen cómo quiero que me respondas. Nunca hacen peor el trabajo: c
 
 ## Learning
 
-- Antes de responder, usa la skill `say-it-my-way` si mi mensaje va de cómo me respondes o me tratas: te corrijo, pido esta respuesta de otra forma, pregunto qué querías decir, quiero más o menos detalle, o me repito. No la uses cuando opino sobre el trabajo: un texto, una página, un diseño o código.
+- Antes de responder, usa la skill `how-i-like-it` si mi mensaje va de cómo me respondes o me tratas: te corrijo, pido esta respuesta de otra forma, pregunto qué querías decir, quiero más o menos detalle, o me repito. No la uses cuando opino sobre el trabajo: un texto, una página, un diseño o código.

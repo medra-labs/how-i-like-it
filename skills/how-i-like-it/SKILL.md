@@ -1,11 +1,11 @@
 ---
-name: say-it-my-way
+name: how-i-like-it
 description: Learns how this person likes to be answered and treated, and keeps it in one file that all their coding agents follow. Use when they correct the way you answer ("shorter", "what does that mean?", "I already told you", "just do it", "explain why"), ask for an answer in another form ("could you add headings?", "in prose, please"), say how they want to be treated from now on, or ask to set up, see, change, forget or turn off their answer preferences.
 ---
 
-# Say it my way
+# How I Like It
 
-One file holds how this person likes to be treated: `~/.config/say-it-my-way/me.md`. They can read it and edit it. `scripts/sync.mjs` copies it into the rules file that each installed agent loads in every session.
+One file holds how this person likes to be treated: `~/.config/how-i-like-it/me.md`. They can read it and edit it. `scripts/sync.mjs` copies it into the rules file that each installed agent loads in every session.
 
 Run the script with Node 18 or later, from the folder of this skill:
 
@@ -42,7 +42,7 @@ The reply is about their question. Never open it by talking about preferences, n
 
 ## Write a rule
 
-- **In the person's language.** Notes, proposals and rules go in the language they type in, even if the rest of the file is in another. Someone who writes in Spanish gets `Termina con un ejemplo`, not `End with an example`.
+- **In the person's language.** Notes, proposals and rules go in the language they type in, even if the rest of the file is in another. Someone who writes in Spanish gets `Termina con un ejemplo`, not `End with an example`. If you rewrite a rule that is in another language, put the whole line in theirs.
 - **One rule for each subject.** Read all the rules first. If one already speaks about the same thing, rewrite that line so that it says both. Add a line only for a new subject. Never leave two that repeat or contradict each other.
 - **Only as wide as what they said.** Someone who twice asked you to skip the examples gets `Do not add examples when you explain a cause`, not `Always be brief`. When you rewrite a rule, keep the parts they did not complain about.
 - **Easy to check.** One line that somebody could check by reading an answer. `Give the command before the explanation`, not `be clear`.
@@ -61,7 +61,7 @@ The reply is about their question. Never open it by talking about preferences, n
 - Give the command before the explanation.
 
 ## Learning
-- Use the `say-it-my-way` skill when my message is about how you answer me.
+- Use the `how-i-like-it` skill when my message is about how you answer me.
 
 ## Noticed
 - 2026-01-15: asked what a name I had made up meant
