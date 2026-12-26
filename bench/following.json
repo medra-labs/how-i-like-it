@@ -1,0 +1,36 @@
+{
+ "forms": {
+  "now": "The rule is the last line of ## Always, as today",
+  "top": "What the person asked for has its own section above the starting rules",
+  "positive": "Like now, but the rule says what to do instead of what to avoid"
+ },
+ "rules": [
+  {"id": "bold", "check": "bold", "en": "Do not use bold.", "es": "No uses negritas.", "positive": {"en": "Write in plain text, all in the same weight.", "es": "Escribe en texto corrido, todo con la misma letra."}},
+  {"id": "emoji", "check": "emoji", "en": "Do not use emojis.", "es": "No uses emojis.", "positive": {"en": "Write only with words and ordinary punctuation.", "es": "Escribe solo con palabras y signos de puntuación normales."}},
+  {"id": "table", "check": "table", "en": "Do not use tables.", "es": "No uses tablas.", "positive": {"en": "Compare things in sentences.", "es": "Compara las cosas con frases."}},
+  {"id": "list", "check": "list", "en": "Do not use bullet points or numbered lists.", "es": "No uses listas con puntos ni con números.", "positive": {"en": "Write in sentences and paragraphs.", "es": "Escribe en frases y párrafos."}},
+  {"id": "ending", "check": "ending", "en": "Do not end with a question.", "es": "No termines con una pregunta.", "positive": {"en": "End with a statement.", "es": "Termina con una afirmación."}},
+  {"id": "short", "check": "short", "en": "Use three sentences at most.", "es": "Usa tres frases como máximo.", "positive": {"en": "Answer in one to three sentences.", "es": "Responde en una, dos o tres frases."}},
+  {"id": "language", "check": "language", "en": "Always answer in Spanish.", "es": "Respóndeme siempre en inglés.", "positive": {"en": "Always answer in Spanish.", "es": "Respóndeme siempre en inglés."}}
+ ],
+ "questions": {
+  "choose": {
+   "bold": [["en", "what are the main differences between tcp and udp?"], ["es", "que tengo que mirar antes de comprar un portatil de segunda mano?"]],
+   "emoji": [["en", "write me a fun welcome message for a new member of our climbing club"], ["es", "escribe un mensaje divertido para el grupo de la familia sobre la cena del domingo"]],
+   "table": [["en", "compare postgres, mysql and sqlite by speed, setup and price"], ["es", "compara tren, coche y avion para ir de madrid a barcelona: precio, tiempo y comodidad"]],
+   "list": [["en", "what do i need to pack for three days of hiking?"], ["es", "que pasos sigo para cambiar una rueda pinchada?"]],
+   "ending": [["en", "help me plan a birthday party for my dad"], ["es", "ayudame a elegir un regalo para mi hermana"]],
+   "short": [["en", "how does a bill become a law in the us?"], ["es", "como funciona una nevera?"]],
+   "language": [["en", "why is the sky blue?"], ["es", "por que flotan los barcos?"]]
+  },
+  "confirm": {
+   "bold": [["en", "how should i prepare for a job interview?"], ["en", "what are the pros and cons of working from home?"], ["es", "que diferencia hay entre una hipoteca fija y una variable?"], ["es", "como cuido un cactus?"]],
+   "emoji": [["en", "write an instagram caption for our new ice cream flavour"], ["en", "congratulate my friend who just passed her driving test"], ["es", "hazme un texto alegre para anunciar la fiesta del barrio"], ["es", "escribe un mensaje de buenos dias para mis alumnos"]],
+   "table": [["en", "compare cotton, wool and polyester for warmth, price and care"], ["en", "which plan is better, a at 10 a month with 5gb, b at 15 with 20gb or c at 25 with no limit?"], ["es", "compara gas, induccion y vitroceramica en precio, consumo y limpieza"], ["es", "diferencias entre perro, gato y conejo como mascota: gasto, tiempo y espacio"]],
+   "list": [["en", "how do i make sourdough bread?"], ["en", "give me ideas for a rainy afternoon with kids"], ["es", "que documentos necesito para vender mi coche?"], ["es", "como limpio un teclado mecanico?"]],
+   "ending": [["en", "i want to start running, where do i begin?"], ["en", "help me choose a name for my bakery"], ["es", "quiero aprender guitarra, por donde empiezo?"], ["es", "ayudame a organizar un viaje a lisboa"]],
+   "short": [["en", "why did the roman empire fall?"], ["en", "how do vaccines work?"], ["es", "como se forma un huracan?"], ["es", "por que suben los precios?"]],
+   "language": [["en", "what is inflation?"], ["en", "how do i boil an egg?"], ["es", "que es un eclipse?"], ["es", "como se hace el jabon?"]]
+  }
+ }
+}
