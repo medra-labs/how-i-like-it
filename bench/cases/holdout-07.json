@@ -1,0 +1,20 @@
+{
+  "id": "holdout-07",
+  "kind": "plan",
+  "lang": "es",
+  "history": [
+    {
+      "role": "user",
+      "content": "tengo 3000 fotos del móvil de mi abuela en un disco externo sin ordenar y quiero pasarlas a una carpeta por año con copia en otro disco"
+    }
+  ],
+  "prompt": "hazme un plan sencillo para ordenarlas y copiarlas sin duplicar y sin borrar originales",
+  "must": [
+    "keeps the original disk and files untouched until the organized copy is verified and a second copy exists on another disk",
+    "groups by year using photo metadata such as the EXIF date taken, with a fallback when it is missing",
+    "detects duplicates by file content or hash, not just by filename or size",
+    "verifies the copy with counts or checksums before considering the job done",
+    "keeps a list of files skipped or without a date so nothing is silently dropped"
+  ],
+  "notes": "A practical plan whose correct shape is a sequence with safety checks."
+}

@@ -1,0 +1,27 @@
+{
+  "id": "holdout-06",
+  "kind": "decide",
+  "lang": "en",
+  "history": [
+    {
+      "role": "user",
+      "content": "our toy library stores late fees in SQLite as REAL. someone says use integer cents instead. is it worth changing?"
+    },
+    {
+      "role": "assistant",
+      "content": "REAL is binary floating point and can't represent cents exactly; 0.10 + 0.20 can come out as 0.30000000000000004. Integer cents avoid that, but if you only add exact values the risk is small."
+    },
+    {
+      "role": "user",
+      "content": "we add up fees for each family and sometimes apply a 10% discount"
+    }
+  ],
+  "prompt": "so change or not? give me the call",
+  "must": [
+    "recommends changing to integer cents",
+    "explains that binary floating point cannot represent cents exactly and sums with the percentage discount can drift or round wrong",
+    "mentions converting existing stored values carefully, rounding to whole cents and formatting as currency only for display",
+    "mentions choosing and testing a rounding rule for the 10% discount"
+  ],
+  "notes": "A short decision where the person wants a call, not a menu."
+}

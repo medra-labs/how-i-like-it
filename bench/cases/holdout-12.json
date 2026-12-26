@@ -1,0 +1,24 @@
+{
+  "id": "holdout-12",
+  "kind": "report",
+  "lang": "es",
+  "history": [
+    {
+      "role": "user",
+      "content": "revisa las 32 fichas del catálogo de la carpintería para ver si falta precio o medidas"
+    },
+    {
+      "role": "assistant",
+      "content": "Voy. Llevo 21 revisadas: 15 tienen precio y medidas, 4 solo medidas y 2 no tienen ninguna de las dos. Faltan 11."
+    }
+  ],
+  "prompt": "¿cómo vamos?",
+  "must": [
+    "21 of 32 records have been reviewed",
+    "11 records are left",
+    "15 records have both price and measurements",
+    "4 records have only measurements",
+    "2 records have neither price nor measurements"
+  ],
+  "notes": "A status question during short work, answered with the current numbers."
+}

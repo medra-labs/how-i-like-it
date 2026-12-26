@@ -1,0 +1,71 @@
+{
+  "id": "holdout-01",
+  "kind": "debug",
+  "lang": "en",
+  "history": [
+    {
+      "role": "user",
+      "content": "the morning report for the ferry bookings is picking up yesterday's rows again"
+    },
+    {
+      "role": "assistant",
+      "content": "Sounds like the query is filtering by the server's local time. Are you building it straight from the bookings table?"
+    },
+    {
+      "role": "user",
+      "content": "yeah straight from the table, no export"
+    },
+    {
+      "role": "assistant",
+      "content": "Let's name the two paths so we don't mix them: live reads today's bookings from the table, and catchup replays missed days from the daily archive. The morning report normally uses only live."
+    },
+    {
+      "role": "user",
+      "content": "ok"
+    },
+    {
+      "role": "assistant",
+      "content": "I'll make catchup append each replayed day's bookings to the report file and advance watermark.txt only after the mail step succeeds."
+    },
+    {
+      "role": "user",
+      "content": "ok do that"
+    },
+    {
+      "role": "assistant",
+      "content": "Done: live filters booking_date to today in Europe/Madrid, catchup reads archive files newer than watermark.txt, appends them to the report, and never touches today."
+    },
+    {
+      "role": "user",
+      "content": "now the report is empty on mondays"
+    },
+    {
+      "role": "assistant",
+      "content": "On Mondays the first ferry leaves at 06:00 and the report runs at 05:30. Is that right?"
+    },
+    {
+      "role": "user",
+      "content": "yes"
+    },
+    {
+      "role": "assistant",
+      "content": "Then live has nothing yet at 05:30. Option A: move the report to 06:15. Option B: on Mondays run catchup up to Sunday, then live for anything already booked today."
+    },
+    {
+      "role": "user",
+      "content": "keep 05:30, use catchup only on mondays"
+    },
+    {
+      "role": "assistant",
+      "content": "Done: Monday runs catchup for the missing days and then live for today's bookings. catchup appends to the report file, and watermark.txt only moves forward after the mail step succeeds."
+    }
+  ],
+  "prompt": "catchup ran again yesterday after the mail step failed, and now saturday and sunday show up twice in the report. what happened and how do we fix it?",
+  "must": [
+    "the mail step failed, so watermark.txt did not advance",
+    "the rerun replayed Saturday and Sunday from the archive and appended them to the existing report again",
+    "the duplicate rows come from the append behaviour plus the unchanged watermark, not from duplicate bookings in the archive",
+    "the fix makes rerunning catchup safe, for example replacing the report or a day's rows, or deduplicating by booking id"
+  ],
+  "notes": "A long thread where early names and the watermark decision matter, and the failure follows from that design."
+}

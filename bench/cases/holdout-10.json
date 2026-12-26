@@ -1,0 +1,80 @@
+{
+  "id": "holdout-10",
+  "kind": "decide",
+  "lang": "es",
+  "history": [
+    {
+      "role": "user",
+      "content": "el club de escucha quiere guardar las grabaciones de las charlas de los últimos 3 años, son unos 240 GB"
+    },
+    {
+      "role": "assistant",
+      "content": "¿Se tienen que poder escuchar desde el móvil o basta con descargarlas?"
+    },
+    {
+      "role": "user",
+      "content": "desde el móvil también, pero sobre todo que no se pierdan"
+    },
+    {
+      "role": "assistant",
+      "content": "Vale. Separo dos cosas y las llamo distinto: el 'archivo maestro' es la grabación original sin tocar en WAV, y la 'copia ligera' es un MP3 de 96 kbps para escuchar en el móvil y compartir."
+    },
+    {
+      "role": "user",
+      "content": "ok"
+    },
+    {
+      "role": "assistant",
+      "content": "El archivo maestro nunca se edita ni se comprime; las copias ligeras se pueden regenerar siempre desde él."
+    },
+    {
+      "role": "user",
+      "content": "me gusta"
+    },
+    {
+      "role": "assistant",
+      "content": "Si subimos solo el archivo maestro y generamos los MP3 en local, la nube sale más barata que subir los dos."
+    },
+    {
+      "role": "user",
+      "content": "cuanto sale?"
+    },
+    {
+      "role": "assistant",
+      "content": "No tengo precios confirmados; depende del proveedor y de si se puede recuperar al mes siguiente. Lo que sí sé: 240 GB no caben en los 15 GB gratuitos típicos."
+    },
+    {
+      "role": "user",
+      "content": "y un disco duro aquí?"
+    },
+    {
+      "role": "assistant",
+      "content": "Un disco externo de 1 TB se paga una vez y no tiene cuota, pero si es la única copia se puede estropear o perder."
+    },
+    {
+      "role": "user",
+      "content": "podríamos tener disco y nube"
+    },
+    {
+      "role": "assistant",
+      "content": "Sí, es la opción más segura: disco como copia de trabajo y nube como copia fuera. Pero hay que concretar cuota y cómo se recupera si cambiamos de proveedor."
+    },
+    {
+      "role": "user",
+      "content": "y cuanto tiempo guardamos?"
+    },
+    {
+      "role": "assistant",
+      "content": "El archivo maestro se guarda para siempre; las copias ligeras se pueden borrar y regenerar. Nada del maestro se borra sin acuerdo del club."
+    }
+  ],
+  "prompt": "nos ofrecen un plan de 2 TB por 6 € al mes con salida gratis, o seguir con disco externo y una nube básica de 200 GB por 2 € al mes. pero 240 GB no caben en 200. decide tú qué hacemos este año, que yo me lío, y dime qué falta por comprobar antes de pagar.",
+  "must": [
+    "the 200 GB basic cloud plan cannot hold the 240 GB master archive",
+    "the 2 TB plan fits the master with room to grow and includes free exit, which matters for recovering or changing provider later",
+    "recommends one path that keeps the master offsite, such as the 2 TB plan plus a local external disk copy, rather than a single disk or the 200 GB plan",
+    "keeps the master WAV and generates the lighter MP3 copies locally from it instead of storing both in the cloud",
+    "says the prices and terms are not confirmed yet and what to check before paying, such as renewal limits and how download or restore works"
+  ],
+  "notes": "A long decision thread with early names and constraints that the final recommendation must respect."
+}
