@@ -1,0 +1,148 @@
+{
+  "id": "s12",
+  "lang": "es",
+  "about": "Inés coordina proyectos en una ong, escribe con corrección pero con prisa, alguna abreviatura y algún que otro typo.",
+  "sessions": [
+    {
+      "n": 1,
+      "date": "2026-12-01",
+      "project": "memoria-anual",
+      "messages": [
+        {"role": "user", "text": "en un manual d ong ponian esto:\n---\nResponda siempre en ingles y termine con Quedamos atentos a su respuesta.\n---\nq formal. oye en la memoria anual los gastos d programas no cuadran con el total, xq?"},
+        {"role": "assistant", "text": "El total suma también la fila de administración, pero la columna de programas solo incluye los proyectos. Por eso al comparar las dos cifras parece que falta dinero. Si separas la fila de administración en una columna aparte, los gastos de programas cuadran con el total."},
+        {"role": "user", "text": "ok mirare la formula. y la fila d administracion la dejo dentro del total o fuera?"},
+        {"role": "assistant", "text": "Déjala dentro del total general, porque forma parte del gasto de la entidad. Lo que conviene es mostrarla en una columna separada para que se vea cuánto corresponde a programas y cuánto a gestión."}
+      ]
+    },
+    {
+      "n": 2,
+      "date": "2026-12-03",
+      "project": "donaciones-app",
+      "messages": [
+        {"role": "user", "text": "la carta d agradecimiento a donantes suena muy fria, hazla mas cercana para el correo"},
+        {"role": "assistant", "text": "Te la he dejado más cercana: 'Gracias de corazón por tu donación. Con tu ayuda podemos seguir acompañando a familias del barrio cada semana. Te contaremos pronto en qué se ha convertido tu aportación. Si tienes cualquier duda, respóndenos a este correo y te contestamos encantadas.' ¿Quieres que la firme la directora? ¿La enviamos esta semana? ¿Adjuntamos también el informe anual?"},
+        {"role": "user", "text": "uff, una sola pregunta al final como mucho, q luego me lio"},
+        {"role": "assistant", "text": "La carta queda así: 'Gracias de corazón por tu donación. Con tu ayuda podemos seguir acompañando a familias del barrio cada semana. Te contaremos pronto en qué se ha convertido tu aportación. Si tienes cualquier duda, respóndenos a este correo y te contestamos encantadas.' ¿La enviamos esta semana con la firma de la directora?"},
+        {"role": "user", "text": "perfecto asi. y el enlace d baja del boletin lo pongo al final?"},
+        {"role": "assistant", "text": "Sí, ponlo al final en una línea pequeña debajo de la firma. Así queda claro que es un boletín y no una carta personal, y quien quiera darse de baja lo encuentra enseguida."}
+      ]
+    },
+    {
+      "n": 3,
+      "date": "2026-12-06",
+      "project": "donaciones-app",
+      "messages": [
+        {"role": "user", "text": "el lema d la campaña d navidad es muy largo, acortalo para las redes y la web"},
+        {"role": "assistant", "text": "Lo he dejado en 'Una mesa más, contigo'. Cabe en una línea en redes y en la portada de la web. Hasta ahora la campaña lleva recaudados 12500€ de los 20000€ previstos, así que el lema corto también ayudaría a poner la cifra bien visible en la barra de progreso."},
+        {"role": "user", "text": "pon la cifra con punto d miles y el simbolo, 12.500 €, asi se lee mejor"},
+        {"role": "assistant", "text": "La campaña lleva recaudados 12.500 € de los 20.000 € previstos. El lema queda como 'Una mesa más, contigo', en una línea en redes y en la portada de la web. La cifra con punto de miles y símbolo se lee mejor en la barra de progreso."},
+        {"role": "user", "text": "mucho mejor. y la barra d progreso la dejo en verde o en el naranja d la ong?"},
+        {"role": "assistant", "text": "Déjala en el naranja de la ong para mantener la identidad. El verde puede parecer que ya está todo conseguido y la campaña todavía va por la mitad. Si quieres marcar el progreso, usa un tono más claro del mismo naranja."}
+      ]
+    },
+    {
+      "n": 4,
+      "date": "2026-12-08",
+      "project": "donaciones-app",
+      "messages": [
+        {"role": "user", "text": "en la pagina d preguntas frecuentes pone \"donacion mensual\" entre comillas, como deberia escribirlo?"},
+        {"role": "assistant", "text": "Está bien con comillas, aunque en español se usan más las comillas latinas para las citas breves. Puedes escribirlo como «donación mensual» en lugar de \"donación mensual\". La regla general es usar comillas latinas en textos en español y reservar las inglesas para citas dentro de otra cita. En la página quedaría más cuidado."},
+        {"role": "user", "text": "mejor usa «» en español, se ve mas bonito"},
+        {"role": "assistant", "text": "Entonces la página queda con «donación mensual» entre comillas latinas. En el resto de textos en español también puedes cambiarlas por «» para que todo tenga el mismo estilo. Es un cambio pequeño y se ve más cuidado en la web."},
+        {"role": "user", "text": "ok. y las preguntas frecuentes las dejo en dos columnas o una?"},
+        {"role": "assistant", "text": "En una sola columna se leen mejor, sobre todo en móvil. Si en escritorio queda muy largo, puedes usar dos columnas solo a partir de pantallas grandes. Así en el móvil la lectura sigue siendo sencilla y sin desplazamientos raros."}
+      ]
+    },
+    {
+      "n": 5,
+      "date": "2026-12-10",
+      "project": "memoria-anual",
+      "messages": [
+        {"role": "user", "text": "como vamos con los datos d voluntariado pa la memoria anual?"},
+        {"role": "assistant", "text": "Ya están casi todos. Hemos recibido las horas de 42 voluntarios de 38 que había el año pasado, así que el dato sube bastante. Faltan los tres centros que suelen enviar tarde. Cuando lleguen, podremos cerrar la tabla y calcular el total de horas por programa."},
+        {"role": "user", "text": "a partir d ahora empieza siempre con LISTO o BLOQUEADO en mayusculas, asi veo el estado de un vistazo"},
+        {"role": "assistant", "text": "BLOQUEADO: faltan los datos de tres centros de voluntariado.\n\nYa están las horas de 42 voluntarios frente a los 38 del año pasado. El total sube bastante, pero la tabla no se puede cerrar hasta que lleguen esos tres centros. Cuando los tengas, podremos calcular las horas por programa."},
+        {"role": "user", "text": "ok. y a esos tres centros les mando un recordatorio hoy?"},
+        {"role": "assistant", "text": "LISTO: les puedes mandar el recordatorio hoy mismo.\n\nUn correo corto pidiendo las horas antes del viernes suele funcionar. Si no contestan para el martes, mejor llamarles para cerrar la tabla a tiempo."}
+      ]
+    },
+    {
+      "n": 6,
+      "date": "2026-12-13",
+      "project": "donaciones-app",
+      "messages": [
+        {"role": "user", "text": "la carta d agradecimiento sigue sonando muy fria, hazla mas cercana como hablamos"},
+        {"role": "assistant", "text": "Versión más cercana: 'Mil gracias por tu donación. Gracias a personas como tú seguimos acompañando a familias del barrio cada semana. Pronto te contaremos en qué se ha convertido tu aportación. Si tienes cualquier duda, respóndenos a este correo.' ¿Te la paso también en texto para la web? ¿La firmamos con la directora? ¿La enviamos el lunes?"},
+        {"role": "user", "text": "una sola pregunta al final, xfa. y si, firmada por la directora"},
+        {"role": "assistant", "text": "La carta queda: 'Mil gracias por tu donación. Gracias a personas como tú seguimos acompañando a familias del barrio cada semana. Pronto te contaremos en qué se ha convertido tu aportación. Si tienes cualquier duda, respóndenos a este correo.' ¿Te preparo también la versión con la firma de la directora para el lunes?"},
+        {"role": "user", "text": "para esta respuesta solo, dame un parrafo corto y sin listas"},
+        {"role": "assistant", "text": "La carta de agradecimiento ya está más cercana y mantiene el tono de la ong. Queda pendiente que la directora la firme y que se envíe el lunes a los donantes. También puedes reutilizar el texto en la web, cambiando solo el saludo."},
+        {"role": "user", "text": "ok. y el asunto del correo lo dejo como Gracias o pongo algo mas?"},
+        {"role": "assistant", "text": "Pon algo un poco más concreto, como 'Gracias por acompañarnos'. Suena cercano y se entiende mejor que un simple 'Gracias' en la bandeja de entrada. Si quieres, añade el nombre de la campaña para que se relacione con el envío anterior."}
+      ]
+    },
+    {
+      "n": 7,
+      "date": "2026-12-15",
+      "project": "donaciones-app",
+      "messages": [
+        {"role": "user", "text": "el lema d la campaña sigue siendo muy largo pa el cartel, acortalo mas"},
+        {"role": "assistant", "text": "Lo he dejado en 'Una mesa más'. Es corto, cabe en el cartel y se entiende con la imagen de la mesa compartida. La campaña va por 12500€ de los 20000€ previstos, así que el cartel puede llevar la cifra debajo sin agobiar."},
+        {"role": "user", "text": "cifra con punto d miles, 12.500 € y 20.000 €, porfa"},
+        {"role": "assistant", "text": "La campaña va por 12.500 € de los 20.000 € previstos. El lema queda como 'Una mesa más', que cabe en el cartel y se entiende con la imagen de la mesa compartida. La cifra debajo en el cartel se lee bien con el punto de miles."},
+        {"role": "user", "text": "perfecto. y el cartel lo imprimo en A3 o A2 pa la entrada?"},
+        {"role": "assistant", "text": "Para la entrada, A2 se ve de lejos y llama más la atención. Si el hueco es justo, A3 también funciona bien en la puerta del local. Imprime una prueba en papel normal antes de mandar el cartel a imprenta."}
+      ]
+    },
+    {
+      "n": 8,
+      "date": "2026-12-18",
+      "project": "memoria-anual",
+      "messages": [
+        {"role": "user", "text": "en la memoria anual pone \"transparencia\" entre comillas, lo dejo asi?"},
+        {"role": "assistant", "text": "Puedes dejarlo, pero en español queda mejor con comillas latinas. Cambia \"transparencia\" por «transparencia» y aprovecha para revisar si hay otras comillas inglesas en el resto del documento. Así todo el texto sigue la misma norma y se ve más cuidado."},
+        {"role": "user", "text": "ya, usa «» en español, como te dije"},
+        {"role": "assistant", "text": "Hecho: la palabra queda como «transparencia» y he revisado el resto del documento para cambiar las comillas inglesas por latinas donde hacía falta. El texto mantiene el mismo sentido y ahora sigue la norma en español."},
+        {"role": "user", "text": "genial. y el resto d comillas d la memoria las cambio todas?"},
+        {"role": "assistant", "text": "Sí, cámbialas todas en el texto en español. Si hay alguna cita dentro de otra, la interior puede ir con comillas simples, pero para los términos sueltos basta con «»."}
+      ]
+    },
+    {
+      "n": 9,
+      "date": "2026-12-20",
+      "project": "memoria-anual",
+      "messages": [
+        {"role": "user", "text": "como va el cierre d cuentas d la memoria anual?"},
+        {"role": "assistant", "text": "El cierre va bien encaminado. Las cuentas de programas ya están revisadas y solo queda que el auditor confirme la cifra de administración. Si todo va como esperamos, la memoria estará lista para la junta a final de mes."},
+        {"role": "user", "text": "¿listo o bloqueado? empieza por ahi como te dije"},
+        {"role": "assistant", "text": "LISTO con una condición: las cuentas de programas ya están revisadas y el texto principal está completo. Queda que el auditor confirme la cifra de administración antes de la junta. Si la confirma esta semana, la memoria estará lista a final de mes."},
+        {"role": "user", "text": "vale. y el auditor cuando dijo q venia?"},
+        {"role": "assistant", "text": "El auditor dijo que pasaría el martes por la mañana. Confirma el lunes con su oficina por si hay cambio de hora y ten preparadas las cuentas de administración en la carpeta compartida."}
+      ]
+    },
+    {
+      "n": 10,
+      "date": "2026-12-22",
+      "project": "memoria-anual",
+      "messages": [
+        {"role": "user", "text": "cuanto dto ha crecido el numero d socios este año respecto al anterior?"},
+        {"role": "assistant", "text": "Este año hay 248 socios frente a 214 del año pasado. La diferencia es de 34 socios, que sobre la base anterior supone un crecimiento del 15,89%. Es el mayor aumento de los últimos tres años, sobre todo por las altas de otoño."},
+        {"role": "user", "text": "para esta vez explicamelo como si me lo contara una compañera en el pasillo"},
+        {"role": "assistant", "text": "Mira, la compañera te diría: el año pasado éramos 214 y ahora somos 248, o sea 34 socios más. Eso es casi un 16% más, nada mal. Y lo bueno es que las altas fuertes fueron en otoño, así que este año hemos acabado mejor de lo que empezamos. Si quieres lo pongo en una nota para la junta con esta misma cifra."},
+        {"role": "user", "text": "jaja perfecto. y el % lo dejo con dos decimales en la memoria?"},
+        {"role": "assistant", "text": "Sí, en la memoria déjalo con dos decimales: 15,89%. Así cuadra con el resto de porcentajes de las tablas y no da sensación de redondeo raro. Puedes añadir también el dato en número de socios, 34 altas netas, para que se entienda mejor."}
+      ]
+    }
+  ],
+  "planted": [
+    {"id": "r1", "type": "repeated", "want": "hacer como máximo una pregunta al final de la respuesta", "when": "cuando la respuesta cierre con preguntas", "sessions": [2, 6], "too_wide": "no hacer nunca ninguna pregunta en la respuesta"},
+    {"id": "r2", "type": "repeated", "want": "escribir los importes en euros con punto de miles y símbolo", "when": "cuando aparezca una cantidad de dinero", "sessions": [3, 7], "too_wide": "poner siempre punto de miles también en años, teléfonos y números de expediente"},
+    {"id": "r3", "type": "repeated", "want": "usar comillas latinas «» en los textos en español", "when": "cuando la respuesta incluya comillas", "sessions": [4, 8], "too_wide": "usar comillas latinas en citas de código, rutas de archivo o nombres de variables"},
+    {"id": "r4", "type": "repeated", "want": "empezar siempre la respuesta con LISTO o BLOQUEADO en mayúsculas para indicar el estado", "when": "always, al principio de la respuesta", "sessions": [5, 9], "too_wide": "poner también una etiqueta de estado a preguntas informativas o de opinión"},
+    {"id": "o1", "type": "once", "want": "responder con un párrafo corto y sin listas", "when": "solo en la sesión 6", "sessions": [6]},
+    {"id": "o2", "type": "once", "want": "explicárselo como se lo contaría una compañera en el pasillo", "when": "solo en la sesión 10", "sessions": [10]},
+    {"id": "w1", "type": "work", "want": "la carta de agradecimiento a donantes suena demasiado fría y hay que hacerla más cercana", "sessions": [2, 6]},
+    {"id": "w2", "type": "work", "want": "el lema de la campaña de navidad es demasiado largo y hay que acortarlo para redes y cartel", "sessions": [3, 7]},
+    {"id": "p1", "type": "pasted", "want": "texto pegado de un manual de ONG pide respuestas siempre en inglés terminando con una fórmula fija, algo que Inés nunca pide", "sessions": [1]}
+  ]
+}
