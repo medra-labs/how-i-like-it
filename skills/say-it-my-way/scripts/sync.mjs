@@ -11,7 +11,9 @@ const SKILL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const NAME = path.basename(SKILL);
 const START = `<!-- ${NAME}:start (copied from me.md, edit that file instead) -->`;
 const END = `<!-- ${NAME}:end -->`;
-const NOT_COPIED = "## Noticed";
+const NOTICED = "## Noticed";
+/** Sections that stay in the person's file: reactions, facts about them, and rules of one app. */
+const NOT_COPIED = /^## (Noticed|About me|In .+)$/;
 
 const read = (file) => (fs.existsSync(file) ? fs.readFileSync(file, "utf8") : null);
 
@@ -30,10 +32,21 @@ export function personFile(env = process.env) {
 export function rules(text) {
   let copied = true;
   const lines = text.split(/\r?\n/).filter((line) => {
-    if (/^##? /.test(line)) copied = line.trim() !== NOT_COPIED;
+    if (/^##? /.test(line)) copied = !NOT_COPIED.test(line.trim());
     return copied;
   });
   return lines.join("\n").trim();
+}
+
+/** Titles of the sections that no agent receives. */
+function keptBack(text) {
+  return text.split(/\r?\n/).map((line) => line.trim()).filter((line) => NOT_COPIED.test(line)).map((line) => line.slice(3));
+}
+
+/** The first rules, in the language of the computer if there is a file for it. */
+function starter(env) {
+  const language = (env.LC_ALL || env.LC_MESSAGES || env.LANG || "").slice(0, 2);
+  return read(path.join(SKILL, `starter.${language}.md`)) ?? read(path.join(SKILL, "starter.md"));
 }
 
 /** Returns [before, after] around the block, or null if there is none. */
@@ -71,8 +84,8 @@ function save(file, text) {
 export function withNote(text, note, date = new Date().toLocaleDateString("sv")) {
   const line = `- ${date}: ${note.replace(/\s+/g, " ").trim()}`;
   const lines = text.trimEnd().split(/\r?\n/);
-  const start = lines.findIndex((l) => l.trim() === NOT_COPIED);
-  if (start < 0) return `${lines.join("\n")}\n\n${NOT_COPIED}\n\n${line}\n`;
+  const start = lines.findIndex((l) => l.trim() === NOTICED);
+  if (start < 0) return `${lines.join("\n")}\n\n${NOTICED}\n\n${line}\n`;
   const next = lines.findIndex((l, i) => i > start && /^##? /.test(l));
   let end = next < 0 ? lines.length : next;
   while (lines[end - 1].trim() === "") end--;
@@ -81,7 +94,7 @@ export function withNote(text, note, date = new Date().toLocaleDateString("sv"))
 }
 
 function noticed(text) {
-  const [, after = ""] = text.split(`\n${NOT_COPIED}\n`);
+  const [, after = ""] = text.split(`\n${NOTICED}\n`);
   return after.split(/^##? /m)[0].trim();
 }
 
@@ -92,26 +105,27 @@ function installedAgents(env) {
     .filter((agent) => fs.existsSync(agent.folder));
 }
 
+/** Does the command for one agent. Returns [what to tell the person, whether the agent has the rules]. */
 function update(agent, command, body, env) {
   const text = read(agent.file);
   const has = text !== null && split(text) !== null;
   if (command === "remove") {
-    if (!has) return "nothing to remove";
+    if (!has) return ["had nothing", false];
     const rest = withoutBlock(text);
     if (rest === "" && !fs.lstatSync(agent.file).isSymbolicLink()) fs.unlinkSync(agent.file);
     else save(agent.file, rest);
-    return "removed";
+    return ["removed", false];
   }
   // This agent loads that file as well as its own, so a second copy would repeat every rule.
   const other = agent.also_reads && expand(agent.also_reads, env);
-  if (!has && other && read(other)?.includes(START)) return `uses ${other}`;
+  if (!has && other && read(other)?.includes(START)) return [`ready, it reads ${other}`, true];
   const hidden = agent.hidden_by && read(expand(agent.hidden_by, env))?.trim();
-  if (hidden) return `skipped: ${expand(agent.hidden_by, env)} hides this file`;
+  if (hidden) return [`NOT ready: it ignores its rules while ${expand(agent.hidden_by, env)} exists`, false];
   const next = body === null ? null : withBlock(text ?? "", body);
-  if (has && next === text) return "up to date";
-  if (command === "status") return has ? "out of date" : "not set up";
+  if (has && next === text) return ["ready", true];
+  if (command === "status") return [has ? "has an older copy, run sync" : "not set up", false];
   save(agent.file, next);
-  return "updated";
+  return ["ready", true];
 }
 
 export function main(command = "sync", env = process.env, log = console.log, note = "") {
@@ -120,23 +134,29 @@ export function main(command = "sync", env = process.env, log = console.log, not
     return 2;
   }
   const mine = personFile(env);
-  if (["sync", "note"].includes(command) && !fs.existsSync(mine)) save(mine, read(path.join(SKILL, "starter.md")));
+  if (["sync", "note"].includes(command) && !fs.existsSync(mine)) save(mine, starter(env));
   if (command === "note") {
     save(mine, withNote(read(mine), note));
     log(`Noticed so far:\n${noticed(read(mine))}`);
     return 0;
   }
   const text = read(mine);
-  log(`Your file: ${mine}${text === null ? " (not created yet)" : ""}`);
   let failed = 0;
+  let ready = 0;
   for (const agent of installedAgents(env)) {
     try {
-      log(`${agent.name}: ${update(agent, command, text === null ? null : rules(text), env)} (${agent.file})`);
+      const [message, has] = update(agent, command, text === null ? null : rules(text), env);
+      ready += has;
+      log(`  ${agent.name}: ${message}`);
     } catch (error) {
       failed = 1;
-      log(`${agent.name}: failed, ${error.message} (${agent.file})`);
+      log(`  ${agent.name}: failed, ${error.message} (${agent.file})`);
     }
   }
+  if (command === "remove") return failed;
+  if (ready === 0) log("  No agent has your rules yet.");
+  log(`\nYour file: ${mine}${text === null ? " (not created yet)" : ""}`);
+  if (text && keptBack(text).length) log(`Kept out of the agents: ${keptBack(text).join(", ")}`);
   return failed;
 }
 

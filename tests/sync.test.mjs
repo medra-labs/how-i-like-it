@@ -63,11 +63,29 @@ test("an edit in the person's file replaces the old copy", (t) => {
   const { files, mine, run } = setup(t, ["Codex"]);
   run("sync");
   fs.writeFileSync(mine, "## Always\n- Only this.\n");
-  assert.match(run("status").out, /Codex: out of date/);
+  assert.match(run("status").out, /Codex: has an older copy/);
   run("sync");
   assert.match(read(files.Codex), /Only this/);
   assert.doesNotMatch(read(files.Codex), /Answer what I asked/);
-  assert.match(run("status").out, /Codex: up to date/);
+  assert.match(run("status").out, /Codex: ready/);
+});
+
+test("facts about the person and rules of an app stay in the file, and the person is told", (t) => {
+  const { files, mine, run } = setup(t, ["Codex"]);
+  run("sync");
+  fs.writeFileSync(mine, "## Always\n- A\n## About me\n- diet\n## In Home Budget\n- refunds\n## When deciding\n- B\n## Inbox\n- C\n");
+  assert.match(run("sync").out, /Kept out of the agents: About me, In Home Budget$/);
+  assert.doesNotMatch(read(files.Codex), /diet|refunds/);
+  assert.match(read(files.Codex), /- A\n## When deciding\n- B\n## Inbox\n- C/);
+});
+
+test("the first rules come in the language of the computer, with the same sections", (t) => {
+  const { home, mine } = setup(t, ["Codex"]);
+  main("sync", { HOME: home, LANG: "es_ES.UTF-8" }, () => {});
+  const headings = (text) => text.match(/^#+ .*/gm);
+  assert.equal(read(mine), read(path.join(SKILL, "starter.es.md")));
+  assert.deepEqual(headings(read(mine)), headings(read(path.join(SKILL, "starter.md"))));
+  assert.equal(read(mine).match(/^- /gm).length, read(path.join(SKILL, "starter.md")).match(/^- /gm).length);
 });
 
 test("what was only noticed never reaches an agent", () => {
@@ -124,7 +142,7 @@ test("OpenCode gets its own file even when Claude's exists", (t) => {
 test("a Codex override file is reported instead of writing where nobody reads", (t) => {
   const { files, run } = setup(t, ["Codex"]);
   fs.writeFileSync(path.join(path.dirname(files.Codex), "AGENTS.override.md"), "Override.\n");
-  assert.match(run("sync").out, /Codex: skipped/);
+  assert.match(run("sync").out, /Codex: NOT ready/);
   assert.ok(!fs.existsSync(files.Codex));
 });
 

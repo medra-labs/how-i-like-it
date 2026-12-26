@@ -44,10 +44,10 @@ export function main(args = [], env = process.env, log = console.log) {
     for (const folder of places(env)) {
       fs.rmSync(folder, { recursive: true, force: true });
       fs.cpSync(path.join(SKILLS, NAME), folder, { recursive: true });
-      log(`Skill: ${folder}`);
     }
     const failed = sync("sync", env, log);
-    log("\nOpen a new session in your agent. To change how it treats you, tell it or edit your file.");
+    log("\nTry it: open a new session, ask something, and then say how you would rather have it. For example:");
+    log('  "From now on, end every explanation with a short question to check I got it."');
     return failed;
   }
   const failed = sync("remove", env, log);

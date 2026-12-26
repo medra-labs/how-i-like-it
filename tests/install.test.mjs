@@ -84,7 +84,7 @@ test("the product can be renamed by renaming the folder and the text", (t) => {
   const before = snapshot(HOME);
   fs.copyFileSync(path.join(REPO, "install.mjs"), path.join(copy, "install.mjs"));
   fs.cpSync(path.join(REPO, "skills", NAME), path.join(copy, "skills/new-name"), { recursive: true });
-  for (const file of ["SKILL.md", "starter.md"]) {
+  for (const file of ["SKILL.md", "starter.md", "starter.es.md"]) {
     const target = path.join(copy, "skills/new-name", file);
     fs.writeFileSync(target, fs.readFileSync(target, "utf8").replaceAll(NAME, "new-name"));
   }
