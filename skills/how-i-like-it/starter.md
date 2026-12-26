@@ -14,4 +14,4 @@ These rules shape how you answer me. They never make the work less correct: keep
 
 ## Learning
 
-- Before you reply, use the `how-i-like-it` skill if my message is about how you answer or treat me: I correct it, I ask for this answer in another form, I ask what you meant, I want more or less detail, or I repeat myself. Do not use it when I am judging the work: a text, a page, a design or some code.
+- Before each reply, check if any part of my message says how you should answer or treat me: a language, a tone, a form, a length, "always", "never", "from now on", a correction, what you meant, or something I repeat. If it does, your first step is the `how-i-like-it` skill, and then you answer the rest. Following it only in this reply is not enough: the skill, not your own memory, is what keeps it for all my agents. Do not use it when I am judging the work: a text, a page, a design or some code.

@@ -14,4 +14,4 @@ Estas reglas dicen cómo quiero que me respondas. Nunca hacen peor el trabajo: c
 
 ## Learning
 
-- Antes de responder, usa la skill `how-i-like-it` si mi mensaje va de cómo me respondes o me tratas: te corrijo, pido esta respuesta de otra forma, pregunto qué querías decir, quiero más o menos detalle, o me repito. No la uses cuando opino sobre el trabajo: un texto, una página, un diseño o código.
+- Antes de cada respuesta, mira si alguna parte de mi mensaje dice cómo quiero que me respondas o me trates: un idioma, un tono, una forma, un largo, «siempre», «nunca», «a partir de ahora», una corrección, qué querías decir, o algo que repito. Si la hay, tu primer paso es la skill `how-i-like-it`, y luego respondes al resto. Cumplirlo solo en esta respuesta no basta: la skill, y no tu propia memoria, es lo que lo guarda para todos mis agentes. No la uses cuando opino sobre el trabajo: un texto, una página, un diseño o código.
