@@ -30,6 +30,8 @@ Do not learn from silence, an approval, an interruption, a message pasted from s
 
 **They said how they want it from now on.** Write the rule, run the script and tell them in one line: `Saved: explain any name I make up.`
 
+Say `Saved` only after the script has said `ready`. If you could not write the file or run the script, say so in one line: `Not saved: I cannot write outside this project. Paste this line in your file: ...`. Never promise "from now on" for something that is only in this conversation.
+
 **They reacted, or asked for this answer in another form.** "I don't follow", "could you add headings?" and "in prose, please" all count. Doing what they ask is not enough: the next session will not know. Before you reply, run `node scripts/sync.mjs note "wanted headings to scan the answer"` with what they wanted in a few words. It adds the date and prints everything noticed so far. Then reply to what they asked, and look at that list:
 
 - Nothing earlier of the same kind: do not mention the note.
