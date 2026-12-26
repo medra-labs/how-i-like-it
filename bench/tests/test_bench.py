@@ -98,6 +98,7 @@ class Judge(unittest.TestCase):
 
     def test_verdict_is_parsed_from_noise(self):
         self.assertEqual(judge.parse('ok {"winner": 2, "why": "x"}')["winner"], "2")
+        self.assertEqual(judge.parse('{"winner": "1", "why": "has {0} in it"}')["winner"], "1")
         with self.assertRaises(ValueError):
             judge.parse("no idea")
 

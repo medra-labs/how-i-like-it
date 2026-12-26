@@ -25,9 +25,10 @@ def build(case, first, second):
 
 
 def parse(text):
-    for match in re.finditer(r"\{.*?\}", text, re.S):
+    # Decode from each "{" so braces inside the reason do not cut the object short.
+    for match in re.finditer(r"\{", text):
         try:
-            data = json.loads(match.group())
+            data, _ = json.JSONDecoder().raw_decode(text, match.start())
         except json.JSONDecodeError:
             continue
         if str(data.get("winner")) in ("1", "2", "tie"):
