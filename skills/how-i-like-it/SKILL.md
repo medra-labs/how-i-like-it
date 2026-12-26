@@ -1,6 +1,6 @@
 ---
 name: how-i-like-it
-description: Learns how this person likes to be answered and treated, and keeps it in one file that all their coding agents follow. Use when they correct the way you answer ("shorter", "what does that mean?", "I already told you", "just do it", "explain why"), ask for an answer in another form ("could you add headings?", "in prose, please"), say how they want to be treated from now on, or ask to set up, see, change, forget or turn off their answer preferences.
+description: Learns how this person likes to be answered and treated, and keeps it in one file that all their coding agents follow. Use when they correct the way you answer ("shorter", "what does that mean?", "I already told you", "just do it", "explain why"), ask for an answer in another form ("could you add headings?", "in prose, please"), say how they want to be treated from now on, or ask to set up, see, change, forget or turn off their answer preferences, or ask what they keep correcting.
 ---
 
 # How I Like It
@@ -39,6 +39,10 @@ Do not learn from silence, an approval, an interruption, a message pasted from s
 If they say yes, write the rule, delete the notes it came from and run the script. If they say no, put `rejected:` before those notes and do not propose it again.
 
 The reply is about their question. Never open it by talking about preferences, notes or this skill.
+
+## Look back
+
+If they ask what they keep correcting, or want you to learn from past conversations, follow [look-back.md](look-back.md). It asks before it reads anything. Never start it on your own.
 
 ## Write a rule
 

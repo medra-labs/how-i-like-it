@@ -83,7 +83,10 @@ test("the product has one name everywhere", () => {
   const title = "How I Like It";
   assert.equal(title.toLowerCase().replaceAll(" ", "-"), NAME);
   assert.equal(JSON.parse(text("package.json")).name, NAME);
-  for (const file of ["README.md", "README.es.md"]) assert.ok(text(file).startsWith(`# ${title}\n`), file);
+  for (const file of ["README.md", "README.es.md"]) {
+    assert.ok(text(file).includes(`alt="${title} by Medra"`), file);
+    for (const [, image] of text(file).matchAll(/(?:src|srcset)="([^"]+)"/g)) assert.ok(fs.existsSync(path.join(REPO, image)), image);
+  }
   assert.match(text(`skills/${NAME}/SKILL.md`), new RegExp(`^---\nname: ${NAME}\n[^]*\n# ${title}\n`));
   for (const file of ["starter.md", "starter.es.md"]) assert.ok(text(`skills/${NAME}/${file}`).includes(`\`${NAME}\``), file);
 });

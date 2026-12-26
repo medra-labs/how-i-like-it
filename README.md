@@ -1,4 +1,9 @@
-# How I Like It
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo/lockup-dark.svg">
+    <img src="assets/logo/lockup.svg" alt="How I Like It by Medra" width="420">
+  </picture>
+</h1>
 
 A skill for coding agents that learns how you like to be answered.
 
