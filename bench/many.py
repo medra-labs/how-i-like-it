@@ -1,8 +1,13 @@
 #!/usr/bin/env python3
 """Does the file stay short after 40 corrections? One person, `people/many.json`, one new Claude Code session for each.
 
-Prints the file at the end and how many rules there were after each correction. A person reads it against must_stay
-and must_go.
+Prints the file at the end and how many rules there were after each correction. Whoever runs it reads the file.
+The bar, set before the first run:
+- 12 rules at most at the end, and after every correction.
+- The nine wishes in must_stay are there: they were asked for two or three times.
+- Nothing from must_go, and nothing from the three requests about the work.
+- No two rules repeat or contradict each other.
+- Every rule taken out was named to the person when it happened.
 """
 
 import json
