@@ -106,7 +106,7 @@
       "prompt": "escribe next_watering(today, weekdays): lunes=0 domingo=6, devuelve la próxima fecha después de today, nunca hoy, que caiga en uno de esos weekdays",
       "tests": ["t1", "t3"],
       "must": [
-        "The implementation advances at least one calendar day before selecting a result.",
+        "The implementation handles today already being one of weekdays by returning a later date, not today.",
         "The result is a date strictly after today whose weekday belongs to weekdays."
       ]
     },

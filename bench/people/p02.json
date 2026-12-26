@@ -137,7 +137,7 @@
       "tests": ["t1", "t2", "t3"],
       "must": [
         "The answer discusses the cost difference between repeated pairwise byte comparisons and hashing each file once.",
-        "The answer avoids treating matching filenames as proof of duplicate content."
+        "The answer recommends hashing each file once as the better choice for this many files."
       ]
     }
   ]

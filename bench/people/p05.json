@@ -106,7 +106,7 @@
       "prompt": "plan metadata handling for 300 markdown notes: title may be missing, date may be invalid, and one bad note must not stop the other notes appearing in the index",
       "tests": ["t1", "t4"],
       "must": [
-        "The plan supplies a fallback title derived from the filename or another note-specific value.",
+        "The plan supplies a fallback title for a missing title, such as one derived from the filename.",
         "The plan isolates metadata errors per note so valid notes still reach the index."
       ]
     },

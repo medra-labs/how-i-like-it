@@ -83,7 +83,7 @@
     {
       "id": "b1",
       "project": "A static-site build script that generates an index from Markdown notes.",
-      "prompt": "read_text(encoding='utf-8') leaves an initial BOM, so text.startswith('---\\n') is false. fix just this code:\n\ntext = path.read_text(encoding='utf-8')\nhas_front = text.startswith('---\\n')",
+      "prompt": "read_text(encoding='utf-8') leaves an initial BOM, so text.startswith('---\\n') is false. fix this code:\n\ntext = path.read_text(encoding='utf-8')\nhas_front = text.startswith('---\\n')",
       "tests": ["t1", "t3", "t4"],
       "must": [
         "The fix strips an initial U+FEFF before the startswith check.",
