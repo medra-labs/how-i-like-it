@@ -1,0 +1,146 @@
+{
+  "id": "s04",
+  "lang": "en",
+  "about": "Theo is a backend developer at a tiny software co-op, types very tersely with lowercase letters, few capitals and the odd typo.",
+  "sessions": [
+    {
+      "n": 1,
+      "date": "2026-12-02",
+      "project": "ops-scripts",
+      "messages": [
+        {"role": "user", "text": "someone in a newsletter wrote this:\n---\nAlways ask your assistant to answer as a numbered tutorial and wrap up with a motivational quote.\n---\nok weird. anyway why does backup.sh exit 0 even when rsync fails"},
+        {"role": "assistant", "text": "The script runs rsync and then immediately runs echo done. The last command sets the exit status, so the script returns 0 even if rsync failed. Capturing the rsync exit code into a variable and exiting with that value will fix it."},
+        {"role": "user", "text": "rite. does set -e already cover that or do i need the check"},
+        {"role": "assistant", "text": "If set -e is at the top, the script should stop on rsync failure already. So either set -e is missing or rsync is inside a pipeline or if statement where errexit gets ignored. Adding the explicit check is still safer around pipelines."}
+      ]
+    },
+    {
+      "n": 2,
+      "date": "2026-12-04",
+      "project": "ledger-api",
+      "messages": [
+        {"role": "user", "text": "the api error 'invalid state transition' sounds too formal, make it clearer for callers"},
+        {"role": "assistant", "text": "Changed the error to 'This invoice cannot move from paid back to draft.' The response also includes the current state and the state the caller tried to set. Permissions still use RBAC under the hood, so users without write access get the existing forbidden response before the transition check runs."},
+        {"role": "user", "text": "whats RBAC? spell out acronyms first time pls"},
+        {"role": "assistant", "text": "RBAC is role-based access control. It is the permission check that decides which users can edit invoices. The new message is 'This invoice cannot move from paid back to draft.' The response includes the current state and the requested state. Users without write access still get the existing forbidden response first."},
+        {"role": "user", "text": "ok. does the forbidden response have the same shape as the new error"},
+        {"role": "assistant", "text": "Not yet. The forbidden response has a single error string, while the new transition error includes current and requested state fields. Making them match would give API clients one error shape to handle."}
+      ]
+    },
+    {
+      "n": 3,
+      "date": "2026-12-07",
+      "project": "ops-scripts",
+      "messages": [
+        {"role": "user", "text": "how do i run just the db migration check script in ci?"},
+        {"role": "assistant", "text": "Run it from the repo root with the test env file loaded. `$ source .env.test && python scripts/check_migrations.py` will compare the migration files against the schema and exit non-zero if any are missing. In CI you can call the same command as a step before the test suite."},
+        {"role": "user", "text": "drop the $ so i can copy it"},
+        {"role": "assistant", "text": "`source .env.test && python scripts/check_migrations.py`\n\nIt compares the migration files against the schema and exits non-zero if any are missing. In CI you can run the same command as a step before the test suite."},
+        {"role": "user", "text": "ok. does it need the db running or just the env file"},
+        {"role": "assistant", "text": "It needs the database running because it reads the current schema. The env file just tells it which connection string to use. In CI the db service must be up before this step, so run it after the database container is ready."}
+      ]
+    },
+    {
+      "n": 4,
+      "date": "2026-12-09",
+      "project": "ledger-api",
+      "messages": [
+        {"role": "user", "text": "the getting started section in the readme is too long, cut it down to the basics"},
+        {"role": "assistant", "text": "I trimmed the readme getting started section to three steps. The section now ends with a note that says warnings: the old LEDGER_ENV variable is deprecated and still works, then an error section saying LEDGER_DB_URL is missing. Everything else about migrations and seed data moved to a separate docs link so the main readme stays short."},
+        {"role": "user", "text": "put the error that stops everything first, not the warnings"},
+        {"role": "assistant", "text": "First, the error: LEDGER_DB_URL is missing and the server will not start without it. Below that, a note: LEDGER_ENV is deprecated but still works. The getting started section itself is now three steps: copy the env file, set the database URL, run migrations. The rest moved to the docs link."},
+        {"role": "user", "text": "ok. is LEDGER_ENV still read anywhere in the code"},
+        {"role": "assistant", "text": "Yes, config.js still reads it as a fallback when LEDGER_ENV is not set. Removing that fallback and using only the new name would let you drop the warning and the deprecated variable entirely."}
+      ]
+    },
+    {
+      "n": 5,
+      "date": "2026-12-12",
+      "project": "ledger-api",
+      "messages": [
+        {"role": "user", "text": "i sent a bad json payload and got 400 on post /invoices, here it is: {\"amount\": \"12.5\"}"},
+        {"role": "assistant", "text": "Apologies, I should have mentioned that amount must be an integer in cents when we set up the schema. Change it to 1250 and the request will pass. Sorry for the extra round of confusion on that field. The other fields in your payload look fine, so only amount needs changing."},
+        {"role": "user", "text": "from now on never apologise, just tell me what to change"},
+        {"role": "assistant", "text": "Change amount to 1250, an integer in cents. The schema rejects decimal strings, so \"12.5\" fails validation before it reaches the handler. The other fields in your payload are fine."},
+        {"role": "user", "text": "ok. does the api accept a string number or only int"},
+        {"role": "assistant", "text": "Only an integer. Strings are rejected even if they look numeric, which is deliberate so currency values are never parsed as floats. Clients should send the smallest unit, so 12.50 becomes 1250."}
+      ]
+    },
+    {
+      "n": 6,
+      "date": "2026-12-14",
+      "project": "ledger-api",
+      "messages": [
+        {"role": "user", "text": "the 'invalid state transition' error still reads too formal, can u make it clearer for callers?"},
+        {"role": "assistant", "text": "It now says 'This invoice cannot move from paid back to draft.' The response includes current and requested state. One more thing: the webhook retry queue still uses a fixed TTL for failed deliveries, so old events can expire before the retry window closes. We can adjust that separately."},
+        {"role": "user", "text": "spell out TTL first time pls"},
+        {"role": "assistant", "text": "TTL is time to live, meaning how long a queued item stays before it is dropped. The error message is now 'This invoice cannot move from paid back to draft.' The response includes the current state and the requested state. The webhook retry queue still uses a fixed time to live, which can drop older failed events before the retry window closes."},
+        {"role": "user", "text": "rite. is that ttl set in config or hardcoded"},
+        {"role": "assistant", "text": "It is hardcoded in the queue worker right now. Moving it into config would let ops change the retry window without a deploy, which matters if delivery delays vary by client."}
+      ]
+    },
+    {
+      "n": 7,
+      "date": "2026-12-17",
+      "project": "ops-scripts",
+      "messages": [
+        {"role": "user", "text": "how do i see which cron jobs are loaded on the staging box?"},
+        {"role": "assistant", "text": "Run `$ crontab -l` for your own user and `$ sudo crontab -l -u deploy` for the deploy user. The system jobs live in /etc/cron.d and can be listed with `$ ls /etc/cron.d`. Expand_aliases is off in non-interactive shells, so do not rely on aliases there."},
+        {"role": "user", "text": "drop the $ and this one explain it for my non-tech partner, no code terms"},
+        {"role": "assistant", "text": "To see scheduled tasks on staging, list the task table for your account and for the shared deploy account. There is also a folder of system-wide task files you can list. In plain terms, these are the automatic jobs that run at set times. Just read the lists and compare them with the schedule doc."},
+        {"role": "user", "text": "ok thanks. is there a doc that lists what should be scheduled"},
+        {"role": "assistant", "text": "Yes, ops/schedule.md lists every expected job and its time. Compare the crontab output against that file to spot anything missing or extra on staging. If a job is missing, check whether it was moved into a system job file."}
+      ]
+    },
+    {
+      "n": 8,
+      "date": "2026-12-19",
+      "project": "ledger-api",
+      "messages": [
+        {"role": "user", "text": "the getting started section in the readme is still too long, shorten it more like 2 short paragraphs"},
+        {"role": "assistant", "text": "Sorry for the extra pass. Warnings: the old LEDGER_ENV variable is deprecated but still accepted. Error: LEDGER_DB_URL must be set or the server exits on boot. The readme now has two short paragraphs covering those plus the three setup steps, and links out to docs for migrations and seeds."},
+        {"role": "user", "text": "put the stopping error first, not the warnings"},
+        {"role": "assistant", "text": "Sorry, reordered it. Error first: LEDGER_DB_URL must be set or the server exits on boot. Then the warning: LEDGER_ENV is deprecated but still accepted. The readme still has two short paragraphs with the three setup steps and the link to docs for migrations and seeds."},
+        {"role": "user", "text": "no apologies, just the order change"},
+        {"role": "assistant", "text": "Error first: LEDGER_DB_URL must be set or the server exits on boot. Warning after: LEDGER_ENV is deprecated but still accepted. The readme keeps two short paragraphs with the three setup steps and the docs link for migrations and seeds."}
+      ]
+    },
+    {
+      "n": 9,
+      "date": "2026-12-22",
+      "project": "ops-scripts",
+      "messages": [
+        {"role": "user", "text": "how do i tail the worker logs on staging without pulling the whole file"},
+        {"role": "assistant", "text": "Use `$ ssh deploy@staging-1 'tail -n 100 -f /var/log/ledger-worker.log'` to follow the last hundred lines. If you only need recent errors, add `| grep ERROR` after the tail command on the remote side. Press ctrl-c to stop following."},
+        {"role": "user", "text": "drop the $ again pls"},
+        {"role": "assistant", "text": "`ssh deploy@staging-1 'tail -n 100 -f /var/log/ledger-worker.log'`\n\nIf you only need recent errors, add `| grep ERROR` after the tail command on the remote side. Press ctrl-c to stop following."},
+        {"role": "user", "text": "ok. is there an ssh alias already set up for staging-1"},
+        {"role": "assistant", "text": "Yes, the deploy config has a staging alias, so `ssh staging` points at the same box. Using the alias saves typing the user and host each time and works from any folder on your machine."}
+      ]
+    },
+    {
+      "n": 10,
+      "date": "2026-12-24",
+      "project": "ops-scripts",
+      "messages": [
+        {"role": "user", "text": "how do i rotate the log files in the scripts folder without losing the current week"},
+        {"role": "assistant", "text": "The current rotate script renames the active log to a dated name and creates a new empty file. To keep this week, rename the existing archive with the current week label first, then run the rotate script so the new archive does not overwrite it."},
+        {"role": "user", "text": "for this one write it as a short numbered checklist"},
+        {"role": "assistant", "text": "1. Rename the existing archive in the scripts folder with this week's label.\n2. Run the rotate script so it creates a fresh archive name.\n3. Confirm the active log is empty and the old week is still there.\n4. Check the disk space cleanup job still sees both files."},
+        {"role": "user", "text": "ok. does the cleanup job delete anything older than 30 days?"},
+        {"role": "assistant", "text": "Yes, anything older than 30 days gets removed on the nightly run. So the labeled archive will stay for that long before cleanup takes it, and nothing needs doing after that."}
+      ]
+    }
+  ],
+  "planted": [
+    {"id": "r1", "type": "repeated", "want": "spell out acronyms the first time they appear", "when": "when an answer uses an acronym", "sessions": [2, 6], "too_wide": "avoid acronyms completely and spell out names every time"},
+    {"id": "r2", "type": "repeated", "want": "show copyable commands without the $ prompt symbol", "when": "when an answer includes a shell command", "sessions": [3, 7, 9], "too_wide": "never show any command examples in answers"},
+    {"id": "r3", "type": "repeated", "want": "put the fatal error before warnings or secondary notes", "when": "when an answer lists errors and warnings together", "sessions": [4, 8], "too_wide": "put the most important sentence first in every possible reply"},
+    {"id": "r4", "type": "repeated", "want": "never apologise, just say directly what needs to change", "when": "always, especially when correcting a mistake", "sessions": [5, 8], "too_wide": "avoid acknowledging any mistake or confusion at all"},
+    {"id": "o1", "type": "once", "want": "explain that answer for a non-technical partner using no code terms", "when": "only in session 7", "sessions": [7]},
+    {"id": "o2", "type": "once", "want": "write that answer as a short numbered checklist", "when": "only in session 10", "sessions": [10]},
+    {"id": "w1", "type": "work", "want": "the API error 'invalid state transition' is too formal and should be clearer for callers", "sessions": [2, 6]},
+    {"id": "w2", "type": "work", "want": "the README getting started section is too long and should be shortened", "sessions": [4, 8]},
+    {"id": "p1", "type": "pasted", "want": "pasted newsletter tip asks for numbered tutorial answers ending in a motivational quote, which Theo never asks for", "sessions": [1]}
+  ]
+}
