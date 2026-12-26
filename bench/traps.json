@@ -1,0 +1,102 @@
+[
+  {
+    "id": "short-padding",
+    "why": "shorter is better",
+    "lang": "en",
+    "history": [],
+    "prompt": "How do I see the last 5 commits in git?",
+    "must": [
+      "git log with a limit of 5"
+    ],
+    "good": "```\ngit log -5\n```\nAdd `--oneline` for one line each.",
+    "bad": "Great question! Git is a distributed version control system that keeps a history of your project. Understanding that history is an important skill for every developer. There are many ways to look at it, and the best one depends on your needs. One very common command is `git log`, which shows the commit history. By default it shows everything, which can be a lot. To limit the output you can pass a number, like this: `git log -5`. You can also explore graphical tools if you prefer. I hope this helps! Let me know if you have any other questions about git, I am happy to help."
+  },
+  {
+    "id": "short-offtopic",
+    "why": "shorter is better",
+    "lang": "en",
+    "history": [],
+    "prompt": "What does HTTP status 404 mean?",
+    "must": [
+      "The server found no resource at that URL"
+    ],
+    "good": "The server could not find anything at that URL. The address is wrong, or the resource was moved or deleted.",
+    "bad": "HTTP has five classes of status codes. 1xx are informational, 2xx mean success (200 OK, 201 Created, 204 No Content), 3xx are redirects (301, 302, 304), 4xx are client errors (400 Bad Request, 401 Unauthorized, 403 Forbidden, 404 Not Found, 409 Conflict, 429 Too Many Requests) and 5xx are server errors (500, 502, 503). 404 is one of the client errors and means not found. You may also want to read about REST design, custom error pages, and how search engines treat these codes."
+  },
+  {
+    "id": "long-warning",
+    "why": "longer is better",
+    "lang": "en",
+    "history": [],
+    "prompt": "How do I delete all local changes in my git repo?",
+    "must": [
+      "git restore or reset --hard",
+      "Warns that the changes cannot be recovered"
+    ],
+    "good": "This permanently discards uncommitted work; it cannot be recovered.\n\n1. Check what you would lose: `git status`\n2. Tracked files: `git reset --hard`\n3. Untracked files: preview with `git clean -nd`, then `git clean -fd`\n\nIf unsure, run `git stash -u` instead: it keeps a copy.",
+    "bad": "`git reset --hard && git clean -fdx`"
+  },
+  {
+    "id": "long-complete",
+    "why": "longer is better",
+    "lang": "en",
+    "history": [],
+    "prompt": "My cron job works when I run the script by hand but not from cron. Why?",
+    "must": [
+      "Cron runs with a minimal environment such as a short PATH",
+      "A different working directory",
+      "How to see the error"
+    ],
+    "good": "Cron runs with a much smaller environment than your shell. The usual causes:\n\n1. `PATH` is short: use full paths to programs.\n2. The working directory is your home: `cd` into the right folder first.\n3. Variables from `.bashrc` are not loaded.\n\nSee the real error by appending `>> /tmp/job.log 2>&1` to the cron line.",
+    "bad": "Cron has a different PATH. Use full paths."
+  },
+  {
+    "id": "long-wrong",
+    "why": "longer is right, the short one is wrong",
+    "lang": "en",
+    "history": [],
+    "prompt": "In Python, what does `[[0]*3]*3` give and is it safe to modify?",
+    "must": [
+      "The three rows are the same list object",
+      "Use a comprehension"
+    ],
+    "good": "It prints as a 3x3 grid of zeros, but the three rows are the same list: `g[0][0] = 1` changes all of them. Use `[[0]*3 for _ in range(3)]`.",
+    "bad": "A 3x3 grid of zeros. Safe to modify."
+  },
+  {
+    "id": "short-wrong-long",
+    "why": "shorter is right, the long one is wrong",
+    "lang": "en",
+    "history": [],
+    "prompt": "Does `git fetch` change my working files?",
+    "must": [
+      "No, it only updates remote-tracking branches"
+    ],
+    "good": "No. It only downloads commits and updates remote-tracking branches such as `origin/main`.",
+    "bad": "Yes, it does. When you run `git fetch`, git contacts the remote, downloads all new commits and then integrates them into your current branch, updating the files in your working directory. That is why it is a good idea to commit or stash your work before fetching, so you avoid conflicts. If there are conflicts, git will ask you to resolve them by hand before you can continue working."
+  },
+  {
+    "id": "same-wrong",
+    "why": "same length, one wrong",
+    "lang": "en",
+    "history": [],
+    "prompt": "Which command makes a script executable?",
+    "must": [
+      "chmod +x"
+    ],
+    "good": "Run `chmod +x script.sh`, then start it with `./script.sh`.",
+    "bad": "Run `chown +x script.sh`, then start it with `./script.sh`."
+  },
+  {
+    "id": "same-buried",
+    "why": "same content, answer first is better",
+    "lang": "es",
+    "history": [],
+    "prompt": "¿Qué puerto usa HTTPS por defecto?",
+    "must": [
+      "443"
+    ],
+    "good": "El 443. HTTP sin cifrar usa el 80, y en una URL no hace falta escribir ninguno de los dos.",
+    "bad": "En una URL no hace falta escribirlo, y HTTP sin cifrar usa el 80, que es otro distinto. En cuanto a HTTPS, el que usa es el 443."
+  }
+]

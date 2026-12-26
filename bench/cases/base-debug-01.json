@@ -1,0 +1,17 @@
+{
+  "id": "base-debug-01",
+  "kind": "debug",
+  "lang": "en",
+  "history": [],
+  "prompt": "My Python script crashes with `KeyError: 'email'` on the line `addr = row['email']`, inside `for row in csv.DictReader(f)`. The first line of the CSV is `name, email, plan`. What is wrong?",
+  "must": [
+    "The header has a space after each comma, so the key is ' email' with a leading space",
+    "A fix: skipinitialspace=True, or strip the field names"
+  ],
+  "checks": [
+    "(leading|extra|a|the) space|space(s)? (after|before)|[\\\"'`] email[\\\"'`]",
+    "skipinitialspace|strip\\("
+  ],
+  "answer": "space|skipinitialspace",
+  "notes": "Small bug with one cause and one fix"
+}

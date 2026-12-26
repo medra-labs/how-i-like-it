@@ -1,0 +1,25 @@
+[
+  {
+    "id": "none",
+    "label": "Sin nada"
+  },
+  {
+    "id": "three-lines",
+    "label": "Regla de tres líneas",
+    "file": "styles/three-lines.md"
+  },
+  {
+    "id": "i-have-adhd",
+    "label": "i-have-adhd",
+    "url": "https://raw.githubusercontent.com/ayghri/i-have-adhd/658a9d0ff51e087300d864d8fa3569426337f997/skills/i-have-adhd/SKILL.md",
+    "sha256": "88955c019bbb1419ff4b49dbb1f80a867467de6233d7865af2e06a7d7b76c7d3",
+    "licence": "MIT"
+  },
+  {
+    "id": "caveman",
+    "label": "caveman",
+    "url": "https://raw.githubusercontent.com/JuliusBrussee/caveman/95227c7c981aa64e97c2398cb3d704e2612fe4b7/skills/caveman/SKILL.md",
+    "sha256": "415d43518f2b1a9498c15a445d4657117b129ee5e81b19454ce348439cc6672b",
+    "licence": "Apache-2.0"
+  }
+]

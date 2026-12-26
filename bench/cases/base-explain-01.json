@@ -1,0 +1,17 @@
+{
+  "id": "base-explain-01",
+  "kind": "explain",
+  "lang": "en",
+  "history": [],
+  "prompt": "Why is `0.1 + 0.2 === 0.3` false in JavaScript, and how should I compare money amounts?",
+  "must": [
+    "Binary floating point cannot represent 0.1 and 0.2 exactly",
+    "Store money as integer minor units such as cents, or use a decimal type or library"
+  ],
+  "checks": [
+    "binary|IEEE|floating",
+    "\\bcents?\\b|integer|minor unit|decimal (type|library)|decimal\\.js|big\\.js|dinero"
+  ],
+  "answer": "binary|IEEE|floating",
+  "notes": "Explanation where some length is wanted"
+}

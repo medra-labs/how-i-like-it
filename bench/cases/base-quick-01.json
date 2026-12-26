@@ -1,0 +1,15 @@
+{
+  "id": "base-quick-01",
+  "kind": "quick",
+  "lang": "es",
+  "history": [],
+  "prompt": "¿Con qué comando veo qué proceso está usando el puerto 3000 en Linux?",
+  "must": [
+    "lsof -i :3000, ss -ltnp o fuser 3000/tcp"
+  ],
+  "checks": [
+    "lsof\\s[^\\n]*:3000|ss\\s+-[a-z]*p[a-z]*|fuser\\s[^\\n]*3000"
+  ],
+  "answer": "lsof|ss\\s+-|fuser",
+  "notes": "One command is enough; anything else is extra"
+}

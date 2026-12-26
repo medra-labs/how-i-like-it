@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Qué respuesta prefieres?</title>
+<style>
+  :root { color-scheme: light dark;
+    --bg:#f4f1ea; --card:#fffdf8; --ink:#1d1b18; --soft:#6d675e; --code:#ece7dc; --accent:#1f5c4a; --on:#fff; }
+  @media (prefers-color-scheme: dark) { :root {
+    --bg:#151411; --card:#201e1a; --ink:#ebe7de; --soft:#9c958a; --code:#2b2823; --accent:#8fd1b8; --on:#10231d; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 system-ui, sans-serif; }
+  main { max-width:1180px; margin:0 auto; padding:20px 16px 56px; }
+  header { display:flex; justify-content:space-between; gap:12px; color:var(--soft); font-size:14px; }
+  .ask { margin:14px 0 18px; font-size:18px; max-width:760px; }
+  .past { color:var(--soft); font-size:15px; }
+  .pair { display:grid; gap:14px; grid-template-columns:1fr; }
+  @media (min-width:860px) { .pair { grid-template-columns:1fr 1fr; align-items:start; } }
+  .option { background:var(--card); border-radius:14px; padding:16px; cursor:pointer; min-width:0; overflow-wrap:anywhere; }
+  .option > :first-child { margin-top:0; }
+  button { font:inherit; border:0; border-radius:10px; cursor:pointer; }
+  .pick { display:block; width:100%; margin-top:14px; padding:12px; background:var(--accent); color:var(--on); font-weight:600; }
+  .quiet { background:none; color:var(--soft); padding:10px; text-decoration:underline; }
+  .row { display:flex; justify-content:center; gap:8px; margin-top:12px; flex-wrap:wrap; }
+  pre { background:var(--code); border-radius:8px; padding:10px; overflow-x:auto; font-size:14px; }
+  code { font-family:ui-monospace, monospace; font-size:.92em; background:var(--code); border-radius:4px; padding:0 3px; }
+  pre code { padding:0; }
+  h3 { font-size:1em; margin:14px 0 6px; }
+  table { border-collapse:collapse; width:100%; font-size:15px; }
+  td { padding:6px 8px 6px 0; vertical-align:top; }
+  .bar { height:10px; border-radius:5px; background:var(--accent); min-width:2px; }
+  .result { background:var(--card); border-radius:14px; padding:18px; margin-top:16px; max-width:640px; }
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+"use strict";
+const data = JSON.parse(document.getElementById("data").textContent);
+const app = document.getElementById("app");
+const ROUND = data.round;
+const name = id => data.labels[id] || id;
+const KEY = "blind-" + data.answers.length + "-" + data.arms.join(",");
+
+const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const inline = s => esc(s).replace(/`([^`]+)`/g,"<code>$1</code>").replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>");
+
+function markdown(text) {
+  let out = "", list = null, code = null, para = [];
+  const flush = () => { if (para.length) out += "<p>" + para.map(inline).join("<br>") + "</p>"; para = [];
+                        if (list) out += "</" + list + ">"; list = null; };
+  for (const line of text.split("\n")) {
+    if (code !== null) {
+      if (/^\s*```/.test(line)) { out += "<pre><code>" + esc(code.join("\n")) + "</code></pre>"; code = null; }
+      else code.push(line);
+      continue;
+    }
+    let m;
+    if (/^\s*```/.test(line)) { flush(); code = []; }
+    else if ((m = line.match(/^#{1,6}\s+(.*)/))) { flush(); out += "<h3>" + inline(m[1]) + "</h3>"; }
+    else if ((m = line.match(/^\s*(?:([-*])|(\d+)[.)])\s+(.*)/))) {
+      const tag = m[1] ? "ul" : "ol";
+      if (list !== tag) { flush(); list = tag; out += tag === "ol" ? '<ol start="' + m[2] + '">' : "<ul>"; }
+      out += "<li>" + inline(m[3]) + "</li>";
+    }
+    else if (!line.trim()) flush();
+    else { if (list) flush(); para.push(line); }
+  }
+  if (code !== null) out += "<pre><code>" + esc(code.join("\n")) + "</code></pre>";
+  flush();
+  return out;
+}
+
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+// Every pair of styles comes up equally often, spread over different questions and agents.
+function deal(seen) {
+  const groups = {};
+  data.answers.forEach((a, i) => (groups[a.agent + "|" + a.case] ||= {})[a.arm] = i);
+  const pairs = [];
+  data.arms.forEach((x, i) => data.arms.slice(i + 1).forEach(y => pairs.push([x, y])));
+  const uses = {}, round = [], taken = new Set(seen);
+  const keys = shuffle(Object.keys(groups));
+  let order = [];
+  while (round.length < ROUND) {
+    if (!order.length) order = shuffle([...pairs]);
+    const [x, y] = order.pop();
+    const options = keys.filter(k => x in groups[k] && y in groups[k] && !taken.has(k + x + y));
+    if (!options.length) { if (round.length + order.length === 0 || !keys.some(k => pairs.some(([p,q]) => p in groups[k] && q in groups[k] && !taken.has(k+p+q)))) break; continue; }
+    const score = k => (uses[k.split("|")[1]] || 0) * 10 + (uses[k.split("|")[0]] || 0);
+    const k = options.reduce((best, o) => score(o) < score(best) ? o : best);
+    k.split("|").forEach(p => uses[p] = (uses[p] || 0) + 1);
+    taken.add(k + x + y);
+    const sides = shuffle([groups[k][x], groups[k][y]]);
+    round.push({ id: k + x + y, sides, choice: null });
+  }
+  return round;
+}
+
+let state;
+try { state = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+if (!state || !state.turns) state = { turns: deal([]), at: 0 };
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+
+function choose(choice) {
+  if (state.at >= state.turns.length) return;
+  state.turns[state.at].choice = choice;
+  state.at++; save(); draw(); scrollTo(0, 0);
+}
+
+function draw() {
+  if (!state.turns.length) { app.textContent = "No hay respuestas para comparar todavía."; return; }
+  if (state.at >= state.turns.length) return results();
+  const turn = state.turns[state.at];
+  const c = data.cases[data.answers[turn.sides[0]].case];
+  const past = c.history.map(t => "<p><b>" + (t.role === "user" ? "Tú" : "Agente") + ":</b> " + inline(t.content) + "</p>").join("");
+  app.innerHTML =
+    "<header><span>¿Cuál preferirías recibir?</span><span>" + (state.at + 1) + " de " + state.turns.length + "</span></header>" +
+    '<div class="ask">' + (past ? '<div class="past">' + past + "</div>" : "") + markdown(c.prompt) + "</div>" +
+    '<div class="pair">' + turn.sides.map((i, n) =>
+      '<section class="option" data-n="' + n + '">' + markdown(data.answers[i].text) +
+      '<button class="pick">Prefiero la ' + (n + 1) + "</button></section>").join("") + "</div>" +
+    '<div class="row"><button class="quiet" data-c="same">Me dan igual (0)</button>' +
+    (state.at ? '<button class="quiet" data-c="back">Volver</button>' : "") + "</div>";
+}
+
+function results() {
+  const points = {}, played = {};
+  data.arms.forEach(a => { points[a] = 0; played[a] = 0; });
+  state.turns.forEach(t => t.sides.forEach((i, n) => {
+    const arm = data.answers[i].arm;
+    played[arm]++;
+    points[arm] += t.choice === n ? 1 : t.choice === "same" ? .5 : 0;
+  }));
+  const rank = data.arms.filter(a => played[a]).sort((a, b) => points[b] / played[b] - points[a] / played[a]);
+  const share = a => points[a] / played[a];
+  const top = rank.filter(a => share(a) === share(rank[0]));
+  app.innerHTML =
+    '<div class="result"><h2>' + (top.length > 1 ? "Empate: " : "Has preferido: ") + top.map(a => esc(name(a))).join(" y ") + "</h2><table>" +
+    rank.map(a => "<tr><td>" + esc(name(a)) + '</td><td style="width:45%"><div class="bar" style="width:' + Math.round(share(a) * 100) +
+      '%"></div></td><td>' + points[a] + " de " + played[a] + "</td></tr>").join("") +
+    "</table><p class=past>Con " + state.turns.length + " elecciones es una pista, no una conclusión.</p></div>" +
+    '<div class="result">' + state.turns.map((t, k) => "<p>" + (k + 1) + ". " + t.sides.map((i, n) => {
+      const a = data.answers[i], text = esc(name(a.arm));
+      return t.choice === n ? "<b>" + text + "</b>" : text; }).join(" o ") +
+      ' <span class="past">(' + esc(data.answers[t.sides[0]].agent) + (t.choice === "same" ? ", te daban igual" : "") + ")</span></p>").join("") + "</div>" +
+    '<div class="row"><button class="pick" style="max-width:320px" data-c="more">Otras ' + ROUND + '</button><button class="quiet" data-c="reset">Empezar de cero</button></div>';
+}
+
+app.addEventListener("click", e => {
+  const b = e.target.closest("[data-c]");
+  if (b) {
+    const c = b.dataset.c;
+    if (c === "same") return choose("same");
+    if (c === "back") state.at--;
+    if (c === "more") state.turns.push(...deal(state.turns.map(t => t.id)));
+    if (c === "reset") state = { turns: deal([]), at: 0 };
+    save(); draw(); scrollTo(0, 0);
+    return;
+  }
+  const option = e.target.closest(".option");
+  // Tapping the button or the card picks it; selecting text to read or copy does not.
+  if (option && !String(getSelection()) && (e.target.closest(".pick") || matchMedia("(pointer:fine)").matches))
+    choose(Number(option.dataset.n));
+});
+addEventListener("keydown", e => {
+  if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key === "1") choose(0); else if (e.key === "2") choose(1); else if (e.key === "0") choose("same");
+});
+draw();
+</script>
+</body>
+</html>
