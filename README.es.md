@@ -5,11 +5,18 @@
   </picture>
 </h1>
 
-Una skill para agentes de código que aprende cómo te gusta que te respondan.
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/cover/cover-dark.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/cover/cover.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/cover/cover-animated-dark.svg">
+  <img src="assets/cover/cover-animated.svg" alt="Una persona dice: «Keep it short». El primer agente contesta: «Got it». Los otros dos tienen debajo unas comillas, que significan lo mismo." width="100%">
+</picture>
+
+**Di una vez cómo te gusta que te respondan y lo sabrán todos tus agentes de código.**
 
 [English](README.md)
 
-Hay una primera versión escrita, pero todavía no se ha comparado con otros estilos. No cuentes con ella aún.
+How I Like It es una skill en su primera versión. Todavía no está demostrado que dé mejores respuestas, así que no cuentes con ella aún.
 
 ## La idea
 

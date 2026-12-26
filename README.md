@@ -5,11 +5,18 @@
   </picture>
 </h1>
 
-A skill for coding agents that learns how you like to be answered.
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/cover/cover-dark.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/cover/cover.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/cover/cover-animated-dark.svg">
+  <img src="assets/cover/cover-animated.svg" alt="A person says: Keep it short. The first agent answers: Got it. Two more agents have ditto marks below, meaning the same." width="100%">
+</picture>
+
+**Say once how you like to be answered, and all your coding agents know it.**
 
 [Español](README.es.md)
 
-A first version is written, and it has not been compared with other styles yet. Do not rely on it yet.
+How I Like It is a skill in its first version. It has not been shown to give better answers yet, so do not rely on it.
 
 ## The idea
 
