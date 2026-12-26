@@ -102,10 +102,6 @@ function update(agent, command, body, env) {
     else save(agent.file, rest);
     return "removed";
   }
-  // Creating this file would stop the agent from reading the one it uses today.
-  if (text === null && agent.reads_instead && fs.existsSync(expand(agent.reads_instead, env))) {
-    return `uses ${expand(agent.reads_instead, env)}`;
-  }
   // This agent loads that file as well as its own, so a second copy would repeat every rule.
   const other = agent.also_reads && expand(agent.also_reads, env);
   if (!has && other && read(other)?.includes(START)) return `uses ${other}`;

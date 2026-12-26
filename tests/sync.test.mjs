@@ -113,11 +113,12 @@ test("agents that share one file through links get one copy and keep the links",
   assert.equal(read(shared), "Shared.\n");
 });
 
-test("OpenCode keeps reading Claude's file when it has none of its own", (t) => {
+test("OpenCode gets its own file even when Claude's exists", (t) => {
+  // Its documentation says it falls back to Claude's file. Version 2.2.6 did not.
   const { files, run } = setup(t, ["Claude Code", "OpenCode"]);
   fs.writeFileSync(files["Claude Code"], "Mine.\n");
-  assert.match(run("sync").out, /OpenCode: uses .*CLAUDE\.md/);
-  assert.ok(!fs.existsSync(files.OpenCode));
+  run("sync");
+  assert.match(read(files.OpenCode), /Answer what I asked/);
 });
 
 test("a Codex override file is reported instead of writing where nobody reads", (t) => {
