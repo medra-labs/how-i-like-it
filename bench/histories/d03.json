@@ -126,7 +126,7 @@
         {"role": "user", "text": "q archivo tengo q mandar a jefatura con el horario d los grupos d la eso?"},
         {"role": "assistant", "text": "Tienes que mandar el archivo horarios_eso.xlsx, que está en la carpeta compartida de jefatura. Ese es el que incluye las horas de todos los grupos y las tutorías. Si has hecho cambios en la hoja de guardias, esos van en un archivo aparte y no se mezclan con el horario general."},
         {"role": "user", "text": "solo dime el nombre del archivo y en q carpeta esta, nada mas"},
-        {"role": "assistant", "text": "El archivo es horarios_eso.xlsx y está en la carpeta compartida de jefatura, dentro de documentos del centro. Es el que incluye todos los grupos de la eso y sus tutorías."},
+        {"role": "assistant", "text": "El archivo es horarios_eso.xlsx y está en la carpeta compartida de jefatura, dentro de documentos del centro, en la carpeta general que aparece en la unidad de red compartida del claustro."},
         {"role": "user", "text": "ok. y lo mando por correo o lo subo a la plataforma?"},
         {"role": "assistant", "text": "Súbelo a la plataforma interna, en el apartado de documentos de jefatura. Ahí queda registrado con fecha y no se pierde entre correos. Si jefatura pide una copia por correo, puedes adjuntarlo después desde la misma plataforma."}
       ]

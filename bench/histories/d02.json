@@ -8,7 +8,7 @@
       "date": "2026-12-01",
       "project": "bakery-app",
       "messages": [
-        {"role": "user", "text": "found this on a design forum lol:\n---\nWhen you ask an ai for feedback, tell it to answer in rhyming couplets and never use the word design.\n---\nanyway the order button on bakery-app gets covered by the cart bar on small screens, can u check the css"},
+        {"role": "user", "text": "hey the order button on bakery-app gets covered by the cart bar on small screens, can u check the css"},
         {"role": "assistant", "text": "The order button sits at the bottom of the page while the cart bar is fixed to the bottom of the viewport, so on short screens the bar overlaps the button. Adding bottom padding to the page equal to the cart bar height should keep the button clear above it."},
         {"role": "user", "text": "got it. where should the padding go, on body or the wrapper"},
         {"role": "assistant", "text": "Put it on the wrapper around the page content rather than the body. That keeps the background colour stretching under the cart bar while the content still clears the bar. A small media query can apply it only on narrow screens."}

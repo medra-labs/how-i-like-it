@@ -21,7 +21,7 @@
       "messages": [
         {"role": "user", "text": "the api error 'invalid state transition' sounds too formal, make it clearer for callers"},
         {"role": "assistant", "text": "Changed the error to 'This invoice cannot move from paid back to draft.' The response also includes the current state and the state the caller tried to set. Permissions still use RBAC under the hood, so users without write access get the existing forbidden response before the transition check runs."},
-        {"role": "user", "text": "whats RBAC? spell out acronyms first time pls"},
+        {"role": "user", "text": "whats RBAC? spell it out pls"},
         {"role": "assistant", "text": "RBAC is role-based access control. It is the permission check that decides which users can edit invoices. The new message is 'This invoice cannot move from paid back to draft.' The response includes the current state and the requested state. Users without write access still get the existing forbidden response first."},
         {"role": "user", "text": "ok. does the forbidden response have the same shape as the new error"},
         {"role": "assistant", "text": "Not yet. The forbidden response has a single error string, while the new transition error includes current and requested state fields. Making them match would give API clients one error shape to handle."}

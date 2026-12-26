@@ -113,7 +113,7 @@
         {"role": "user", "text": "the catalog instructions still read a bit stiff, can u make them friendlier like we said?"},
         {"role": "assistant", "text": "Updated: 'Find a zine you like, write down its code, and ask at the desk. We will check it out for you.' It is shorter and warmer than the old version. The heading now says 'How to borrow a zine' instead of 'Borrowing procedure'. Both changes keep the same information without the formal tone."},
         {"role": "user", "text": "what happens if the export runs on a zine with no author field? will it crash?"},
-        {"role": "assistant", "text": "It probably will not crash, but it may write an empty string in the author column. The export checks for missing title and code but not for missing authors. So a zine without an author would export with a blank credit line rather than failing."},
+        {"role": "assistant", "text": "A missing author field is not fatal, but it leaves the credit column blank. The export checks title and code, not authors. Last time it did fail it was for a wrong column header and threw an error, which is a different problem from an empty author."},
         {"role": "user", "text": "can u put the exact error in a code block first? i mean the one we saw last time when it did fail"},
         {"role": "assistant", "text": "```\nError: missing required column \"zine_title\" in row 1 of catalog_batch_04.csv\n```\n\nThat was the error from the batch file with the wrong header name. For a missing author field there is no error yet; the export would just leave the credit column blank. Adding a fallback like 'Uncredited' would make those rows clearer in the public list."},
         {"role": "user", "text": "rite. can u add that fallback then?"},

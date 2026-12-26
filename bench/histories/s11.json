@@ -76,7 +76,7 @@
         {"role": "user", "text": "en csv porfa, como el otro dia"},
         {"role": "assistant", "text": "```csv\ngroup,mean,sd\ncontrol,0.42,0.08\ndosis_baja,0.55,0.11\ndosis_alta,0.61,0.14\n```\nEl control es el grupo con menos dispersión de los tres, y dosis alta tiene la desviación más grande, en parte porque le falta una réplica."},
         {"role": "user", "text": "para esta vez hazme un resumen en dos frases q pueda pegar en el correo a mi tutora"},
-        {"role": "assistant", "text": "El grupo control tuvo una media de 0.42 con una desviación de 0.08, menos dispersión que los otros dos grupos. Dosis alta mostró la media más alta, 0.61, pero también la mayor dispersión, 0.14, con una réplica menos. Te sugiero comentarle a la tutora que conviene recuperar esa réplica de octubre."}
+        {"role": "assistant", "text": "El grupo control tuvo una media de 0.42 con una desviación de 0.08, menos dispersión que los otros dos grupos. Dosis alta mostró la media más alta, 0.61, pero también la mayor dispersión, 0.14, con una réplica menos."}
       ]
     },
     {

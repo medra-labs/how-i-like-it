@@ -76,7 +76,7 @@
         {"role": "user", "text": "y q deberia oir para saber q el compresor esta bien?"},
         {"role": "assistant", "text": "El título queda como 'Directo sin sustos'. Con el umbral a -18 dB deberías oír las frases bajas más claras y las risas sin subidas bruscas. Si notas que la voz suena apretada o sin aire, sube el umbral a -16 dB. Si las partes bajas siguen desapareciendo, bájalo a -20 dB."},
         {"role": "user", "text": "para esta vez hazme un resumen en 3 puntos para el grupo"},
-        {"role": "assistant", "text": "1. Título nuevo: 'Directo sin sustos', en una línea.\n2. Compresor de voz con umbral a -18 dB.\n3. Objetivo: frases bajas claras y risas sin subidas bruscas.\n\nSi al escucharlo la voz suena apretada, subir el umbral a -16 dB."},
+        {"role": "assistant", "text": "1. Título nuevo para la portada: 'Directo sin sustos', en una sola línea.\n2. Compresor de voz con umbral a -18 dB para las partes bajas.\n3. Objetivo: frases bajas claras y risas sin subidas bruscas."},
         {"role": "user", "text": "ok. y la musica d fondo la bajo otros 2 db?"},
         {"role": "assistant", "text": "Sí, bájala otros 2 dB.\nLa voz quedará más delante.\nY la música seguirá notándose en las pausas.\nNo hace falta tocar nada más.\nSi suena demasiado baja, déjala 1 dB por encima."}
       ]

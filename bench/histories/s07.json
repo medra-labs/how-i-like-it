@@ -101,7 +101,7 @@
       "messages": [
         {"role": "user", "text": "el eslogan d la cafeteria sigue siendo muy largo para el rotulo d la fachada, acortalo mas"},
         {"role": "assistant", "text": "Te propongo tres opciones más cortas:\nA. 'Café despacio'\nB. 'Barrio y café'\nC. 'Hecho despacio'\nLas tres caben de sobra en el rótulo y mantienen el tono cercano. La A es la más directa, la B nombra el barrio y la C se queda solo con el ritmo del café."},
-        {"role": "user", "text": "me gusta mas cual? dime la tuya y ya, como mucho una alternativa"},
+        {"role": "user", "text": "cual te gusta mas? dime la tuya y ya, como mucho una alternativa"},
         {"role": "assistant", "text": "Me quedo con la A, 'Café despacio'. Es corta, se lee de lejos y mantiene la idea de calma que ya tenéis en la marca. Como mucho, la C, 'Hecho despacio', si quieres que el rótulo no repita la palabra café."},
         {"role": "user", "text": "perfecto me quedo con Cafe despacio. y en el logo lo pongo en una linea o en dos?"},
         {"role": "assistant", "text": "En una línea queda más limpio y cabe bien debajo del nombre del local. Si el rótulo es muy estrecho, en dos líneas también funciona, pero pierde algo de fuerza visual."}
