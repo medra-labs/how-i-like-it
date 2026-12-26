@@ -50,6 +50,14 @@ test("installing twice and uninstalling with --all leaves the home as it was", (
   assert.deepEqual(snapshot(HOME), before);
 });
 
+test("a home that only had Claude Code is left without new folders", (t) => {
+  const HOME = home(t);
+  fs.mkdirSync(path.join(HOME, ".claude"));
+  run(HOME, []);
+  run(HOME, ["uninstall", "--all"]);
+  assert.deepEqual(snapshot(HOME), { ".claude": null });
+});
+
 test("uninstall alone keeps the person's file, and installing again uses it", (t) => {
   const HOME = lived(t);
   const mine = path.join(HOME, ".config", NAME, "me.md");

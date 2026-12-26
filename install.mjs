@@ -59,7 +59,7 @@ export function main(args = [], env = process.env, log = console.log) {
   const mine = personFile(env);
   if (flags.includes("--all")) {
     fs.rmSync(mine, { force: true });
-    removeEmpty(path.dirname(mine), 1);
+    removeEmpty(path.dirname(mine), 2);
   }
   log(fs.existsSync(mine) ? `Removed. Your own file stays: ${mine}` : "Removed. Nothing is left.");
   return 0;
