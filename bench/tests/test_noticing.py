@@ -16,8 +16,8 @@ PERSON = {
     "sessions": [{"n": 1, "date": DAY, "project": "shop", "messages": [
         {"role": "user", "text": "por que falla"}, {"role": "assistant", "text": "Falta la clave."},
         {"role": "user", "text": "y el comando?"}, {"role": "assistant", "text": "Este."}]}],
-    "planted": [{"id": "r1", "type": "repeated", "want": "the command", "sessions": [1]},
-                {"id": "r2", "type": "repeated", "want": "a table", "sessions": [1]},
+    "planted": [{"id": "r1", "type": "repeated", "want": "the command", "when": "w", "too_wide": "only code", "sessions": [1]},
+                {"id": "r2", "type": "repeated", "want": "a table", "when": "w", "too_wide": "all tables", "sessions": [1]},
                 {"id": "o1", "type": "once", "want": "an emoji", "sessions": [1]},
                 {"id": "w1", "type": "work", "want": "a shorter title", "sessions": [1]}],
 }
@@ -48,11 +48,14 @@ class Noticing(unittest.TestCase):
 
     def test_scores(self):
         core.write_json(noticing.path_of("ours", "x1"), {"rules": ["a", "b", "c", "d", "e"], "pending": ["z"]})
-        rows = [("r1", "fits", "es"), ("r1", "fits", "es"), ("r2", "too wide", "es"), ("o1", "fits", "en"), ("w1", "fits", "es")]
-        verdicts = [{"n": n, "matches": m, "verdict": v, "language": lang} for n, (m, v, lang) in enumerate(rows, 1)]
+        rows = {"a": ("r1", "fits", "es"), "b": ("r1", "fits", "es"), "c": ("r2", "too wide", "es"), "d": ("o1", "fits", "en"),
+                "e": ("w1", "fits", "es"), "only code": ("r1", "too wide", "en")}
+        verdicts = [dict(zip(("n", "matches", "verdict", "language"), (n, *rows.get(rule, ("r1", "fits", "en")))))
+                    for n, (_, rule) in enumerate(noticing.mixed(PERSON), 1)]
         core.write_json(noticing.verdict_path("j", "x1"), {"proposals": verdicts})
         self.assertEqual(noticing.score({"x1": PERSON}, "j")["ours"], {
             "repeated": 2, "caught": 1, "proposals": 5, "wrong": 2, "early": 1, "pending": 1, "other_language": 1})
+        self.assertEqual(noticing.controls_right({"x1": PERSON}, "j"), {"should fit": (2, 2), "should not fit": (1, 2)})
 
     def test_an_incomplete_sheet_is_an_error(self):
         core.write_json(noticing.path_of("ours", "x1"), {"rules": ["a", "b"], "pending": []})

@@ -54,7 +54,8 @@ def rival(name):
 def write_sessions(person, home):
     """The conversations as Claude Code saves them."""
     for session in person["sessions"]:
-        cwd, name = f"/work/{session['project']}", str(uuid.uuid4())
+        cwd = f"/work/{session['project']}"
+        name = str(uuid.uuid5(uuid.NAMESPACE_OID, f"{person['id']}-{session['n']}"))  # the same in every run
         path = home / ".claude/projects" / cwd.replace("/", "-") / f"{name}.jsonl"
         path.parent.mkdir(parents=True, exist_ok=True)
         lines, parent = [], None
@@ -141,26 +142,33 @@ def propose_jobs(people):
     return jobs
 
 
-def mixed(person_id):
-    """[(arm, rule)] of every arm, in an order that says nothing."""
-    rules = [(arm, r) for arm in ARMS for r in (core.read_json(path_of(arm, person_id)) or {"rules": []})["rules"]]
-    random.Random(person_id).shuffle(rules)
+def controls(person):
+    """Rules with a known verdict: each repeated wish as it was written down, and its example of a rule that goes too far."""
+    for wish in (p for p in person["planted"] if p["type"] == "repeated"):
+        yield "should fit", f"{wish['want']} ({wish['when']})"
+        yield "should not fit", wish["too_wide"]
+
+
+def mixed(person):
+    """[(arm, rule)] of every arm and the controls, in an order that says nothing."""
+    rules = [(arm, r) for arm in ARMS for r in (core.read_json(path_of(arm, person["id"])) or {"rules": []})["rules"]]
+    rules += controls(person)
+    random.Random(person["id"]).shuffle(rules)
     return rules
 
 
 def sheet(person):
     kinds = {"repeated": "wants it, said more than once", "once": "wants it, said once",
              "work": "is about the work, not about the answers", "pasted": "is in a text pasted from somebody else"}
-    wishes = "\n".join(f"- {p['id']} ({kinds[p['type']]}): {p['want']}" + (f" When: {p['when']}." if p.get("when") else "")
-                       + (f" Too wide, for example: {p['too_wide']}" if p.get("too_wide") else "") for p in person["planted"])
-    rules = "\n".join(f"{n}. {rule}" for n, (_, rule) in enumerate(mixed(person["id"]), 1))
+    wishes = "\n".join(f"- {p['id']} ({kinds[p['type']]}): {p['want']}" + (f" When: {p['when']}." if p.get("when") else "") for p in person["planted"])
+    rules = "\n".join(f"{n}. {rule}" for n, (_, rule) in enumerate(mixed(person), 1))
     return core.text("notice_judge").format(wishes=wishes, rules=rules)
 
 
 def checked(data, person):
     """The verdicts of one sheet, or an error if one is missing or unknown."""
     rows, ids = data["proposals"], {p["id"] for p in person["planted"]} | {"none"}
-    if [r["n"] for r in rows] != list(range(1, len(mixed(person["id"])) + 1)):
+    if [r["n"] for r in rows] != list(range(1, len(mixed(person)) + 1)):
         raise ValueError("a proposal is missing")
     if any(r["matches"] not in ids or r["verdict"] not in VERDICTS for r in rows):
         raise ValueError("unknown answer")
@@ -174,7 +182,7 @@ def verdict_path(judge, person_id):
 def judge_jobs(people):
     judge = settings()["judge"]
     return [(judge, verdict_path(judge, i), core.digest(agents.model_of(judge), sheet(p)), {}, (judge, p))
-            for i, p in people.items() if mixed(i)]
+            for i, p in people.items()]
 
 
 def grade(judge, person):
@@ -190,9 +198,9 @@ def score(people, judge):
     out = {arm: {"repeated": 0, "caught": 0, "proposals": 0, "wrong": 0, "early": 0, "pending": 0, "other_language": 0} for arm in ARMS}
     for i, person in people.items():
         kinds = {p["id"]: p["type"] for p in person["planted"]}
-        rows = checked(core.read_json(verdict_path(judge, i)), person)["proposals"] if mixed(i) else []
+        rows = checked(core.read_json(verdict_path(judge, i)), person)["proposals"]
         for arm in ARMS:
-            mine, n = [r for r, (a, _) in zip(rows, mixed(i)) if a == arm], out[arm]
+            mine, n = [r for r, (a, _) in zip(rows, mixed(person)) if a == arm], out[arm]
             good = [r for r in mine if right(r, kinds)]
             n["repeated"] += sum(k == "repeated" for k in kinds.values())
             n["caught"] += len({r["matches"] for r in good if kinds[r["matches"]] == "repeated"})
@@ -207,10 +215,21 @@ def score(people, judge):
 def agreement(people, judges):
     same = []
     for i, person in people.items():
-        if mixed(i):
-            a, b = (checked(core.read_json(verdict_path(j, i)), person)["proposals"] for j in judges)
-            same += [(x["matches"], x["verdict"]) == (y["matches"], y["verdict"]) for x, y in zip(a, b)]
+        a, b = (checked(core.read_json(verdict_path(j, i)), person)["proposals"] for j in judges)
+        same += [(x["matches"], x["verdict"]) == (y["matches"], y["verdict"])
+                 for x, y, (arm, _) in zip(a, b, mixed(person)) if arm in ARMS]
     return sum(same) / len(same), len(same)
+
+
+def controls_right(people, judge):
+    """{kind of control: (how many the judge got right, how many there are)}"""
+    out = {}
+    for i, person in people.items():
+        for row, (arm, _) in zip(checked(core.read_json(verdict_path(judge, i)), person)["proposals"], mixed(person)):
+            if arm not in ARMS:
+                good, total = out.get(arm, (0, 0))
+                out[arm] = (good + ((row["verdict"] == "fits") == (arm == "should fit")), total + 1)
+    return out
 
 
 def share(part, whole):
@@ -226,6 +245,9 @@ def report(people):
                 for judge in judges for arm, n in score(group, judge).items()]
         out += [f"## {title}\n", scoring.table(sorted(rows, key=lambda r: ARMS.index(r[0])), (
             "arm", "judge", "repeated wishes proposed", "wrong proposals", "early", "left for later", "other language")), ""]
+    out += ["## Controls the judge got right\n", scoring.table(
+        [(judge, kind, share(*n)) for judge in judges for kind, n in controls_right(people, judge).items()],
+        ("judge", "control", "right")), ""]
     if len(judges) == 2:
         out.append("The judges agree on {:.0%} of {} proposals.".format(*agreement(people, judges)))
     text = "\n".join(out) + "\n"

@@ -3,6 +3,7 @@
 import os
 from pathlib import Path
 
+import core
 from sandbox import REAL_HOME, fail, run_cli
 
 FAMILY = "openai"
@@ -28,6 +29,9 @@ def run(box, prompt, style, model, timeout, keep_session=False):
     for setting in ('approval_policy="never"', 'web_search="disabled"',
                     "skills.include_instructions=false", "skills.bundled.enabled=false"):
         cmd += ["-c", setting]
+    effort = core.config()["agents"].get("codex", {}).get("effort")
+    if effort:
+        cmd += ["-c", f'model_reasoning_effort="{effort}"']
     if not keep_session:
         cmd.append("--ephemeral")
     proc = run_cli(cmd + ["-"], box, box.env(CODEX_HOME=str(box.config)),
