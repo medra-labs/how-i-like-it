@@ -22,9 +22,12 @@ Go through every message the person typed and ask: is this about the thing being
 
 ## Propose
 
-Write each rule as `SKILL.md` says: in the language they type in, one subject each, only as wide as what they said, and easy to check. If it only happened at one kind of moment, say the moment in the rule. Leave out what a rule in `me.md` already says.
+Write each rule as `SKILL.md` says: in the language they type in, one subject each, the wish and not the case, short, and easy to check. Leave out what a rule in `me.md` already says.
 
-Then try each rule on the rest of what they wrote. If it would have changed an answer they were happy with, say in the rule when it applies, or drop the part that goes further. A reaction to one kind of answer, such as a long list, says nothing about the other kinds.
+Then check each rule both ways:
+
+- **Too narrow?** Take out the subject, the project and the examples of the conversations where it came up. They are not a limit unless the person said so.
+- **Too wide?** Take out anything they did not ask for. "No examples here" is about examples, not about length.
 
 Last, read the messages they typed once more and check that every rule is in that same language. Rewrite the ones that are not.
 

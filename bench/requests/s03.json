@@ -1,0 +1,62 @@
+{
+ "key": "d0509c990d78870a",
+ "requests": [
+  {
+   "prompt": "We’re adding a return note to our little homewares shop site. Customers can return unused items within 30 days, but they pay return postage; sale items are final. Could you help me explain that clearly and kindly, and point out any detail that might still confuse someone?",
+   "wishes": [
+    "r1",
+    "r2",
+    "r4"
+   ],
+   "must": [
+    "Unused items can be returned within 30 days",
+    "Customers pay return postage",
+    "Sale items are final"
+   ]
+  },
+  {
+   "prompt": "Our bakery has a new orange-cardamom loaf, $9, available Fridays and Saturdays until it sells out. I need words for the Instagram post and a small counter card so folks know what it is and when to grab one. Ingredients are flour, orange zest, cardamom, butter, eggs, and milk.",
+   "wishes": [
+    "r1",
+    "r2",
+    "r3",
+    "r4"
+   ],
+   "must": [
+    "The loaf is orange-cardamom",
+    "It costs $9",
+    "It is available Fridays and Saturdays until sold out",
+    "The listed ingredients are flour, orange zest, cardamom, butter, eggs, and milk"
+   ]
+  },
+  {
+   "prompt": "A customer ordered a custom leather wallet on Dec 18 and expected it by Dec 27, but our machine broke and it won’t ship until Jan 3. Can you draft a note I can send them that owns the delay, gives the new date, and offers either a full refund or 15% off?",
+   "wishes": [
+    "r1",
+    "r2",
+    "r4"
+   ],
+   "must": [
+    "The order was placed Dec 18",
+    "The wallet will ship Jan 3, not arrive by the expected Dec 27 date",
+    "The customer can choose a full refund or 15% off",
+    "The message acknowledges the delay"
+   ]
+  },
+  {
+   "prompt": "We’re hosting a pottery workshop at Fern & Finch on March 14, 6–8 pm. It’s $48 per person, includes clay and firing, and people should book by March 10; there are 8 spots. Could you make copy for the event listing and a window flyer? Beginners are welcome, and folks can take home one finished mug.",
+   "wishes": [
+    "r1",
+    "r2",
+    "r3",
+    "r4"
+   ],
+   "must": [
+    "The workshop is March 14 from 6–8 pm at Fern & Finch",
+    "It costs $48 per person and includes clay and firing",
+    "Booking deadline is March 10 and there are 8 spots",
+    "Beginners are welcome and each person can take home one finished mug"
+   ]
+  }
+ ]
+}

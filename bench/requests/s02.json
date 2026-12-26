@@ -1,0 +1,57 @@
+{
+ "key": "5b38e63dba9ca7e6",
+ "requests": [
+  {
+   "prompt": "hey im dev making a tiny godot platformer can you add coyote time to this player script so you can still jump for 0.12 sec after walking off a ledge\n\nextends CharacterBody2D\n\nconst SPEED = 240.0\nconst JUMP_VELOCITY = -360.0\n\nfunc _physics_process(delta):\n    if not is_on_floor():\n        velocity += get_gravity() * delta\n    if Input.is_action_just_pressed(\"jump\") and is_on_floor():\n        velocity.y = JUMP_VELOCITY\n    var direction = Input.get_axis(\"left\", \"right\")\n    if direction:\n        velocity.x = direction * SPEED\n    else:\n        velocity.x = move_toward(velocity.x, 0, SPEED)\n    move_and_slide()",
+   "wishes": [
+    "r1",
+    "r2",
+    "r3"
+   ],
+   "must": [
+    "Return the entire updated script, not only changed lines.",
+    "Use a 0.12 second coyote time window after leaving the floor.",
+    "Keep the existing movement speed, jump velocity, input actions, and gravity behavior."
+   ]
+  },
+  {
+   "prompt": "yo can you fix this godot script my dash sometimes never ends after i hit a wall the error says Invalid access to property or key 'is_dashing' on a base object of type 'CharacterBody2D' and i forgot if this is godot 3 or 4\n\nextends CharacterBody2D\nvar is_dashing = false\nvar dash_time = 0.2\nvar timer = 0.0\nfunc _physics_process(delta):\n    if Input.is_action_just_pressed(\"dash\"):\n        is_dashing = true\n        timer = dash_time\n    if is_dashing:\n        timer -= delta\n        velocity.x = 600\n        move_and_slide()\n        if timer <= 0:\n            is_dashing = false\n    if is_on_wall():\n        is_dashing = false",
+   "wishes": [
+    "r1",
+    "r2",
+    "r4"
+   ],
+   "must": [
+    "Say plainly that the exact cause of the reported property error is unclear without knowing the Godot version and where the script is attached.",
+    "Return a complete corrected script that declares and uses the dash state consistently.",
+    "Ensure dashing ends when the timer expires or the character hits a wall."
+   ]
+  },
+  {
+   "prompt": "im dev and im trying to pick a price for a 2 hour pixel art fishing game on steam its got 12 fish 3 areas and no multiplayer should i launch at 4.99 or 7.99 and what sales should i expect in the first month",
+   "wishes": [
+    "r3",
+    "r4"
+   ],
+   "must": [
+    "Make clear that first month sales cannot be reliably predicted from the details given.",
+    "Compare the $4.99 and $7.99 prices in terms of lower barrier to purchase versus more revenue per sale.",
+    "Mention that wishlist count, visibility, reviews, and audience size would be needed for a useful sales estimate."
+   ]
+  },
+  {
+   "prompt": "hey im dev working on a little unity game can you update this whole script so the camera follows the player with smoothness 5 and clamps its center to x -8 through 8\n\nusing UnityEngine;\npublic class FollowCam : MonoBehaviour\n{\n    public Transform target;\n    void LateUpdate()\n    {\n        if (target == null) return;\n        transform.position = new Vector3(target.position.x, target.position.y, transform.position.z);\n    }\n}\n\nmy game view jitters on steam deck but looks fine in editor is that probably this script or the deck i dont have the deck refresh rate or unity version handy",
+   "wishes": [
+    "r1",
+    "r2",
+    "r3",
+    "r4"
+   ],
+   "must": [
+    "Return the entire updated C# script with a smoothness value of 5 and x clamped between -8 and 8.",
+    "Preserve the camera's current z position and the null-target check.",
+    "State plainly that the Steam Deck jitter cause cannot be determined from the given details alone."
+   ]
+  }
+ ]
+}

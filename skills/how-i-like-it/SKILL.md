@@ -50,8 +50,10 @@ If they ask what they keep correcting, or want you to learn from past conversati
 
 - **In the person's language.** Look at the messages they type, not at this page, the rest of the file or the agent's answers. Notes and proposals too. If you rewrite a rule that is in another language, put the whole line in theirs.
 - **One rule for each subject.** Read all the rules first. If one already speaks about the same thing, rewrite that line so that it says both. Add a line only for a new subject. Never leave two that repeat or contradict each other.
-- **Only as wide as what they said.** Someone who twice asked you to skip the examples gets `Do not add examples when you explain a cause`, not `Always be brief`. When you rewrite a rule, keep the parts they did not complain about.
-- **Easy to check.** One line that somebody could check by reading an answer. `Give the command before the explanation`, not `be clear`.
+- **The wish, not the case.** Write what they want, not what the talk was about when they said it. Someone who asks for a table while choosing a phone gets `Compare things in a table`, with nothing about phones. Name a moment only if they named it ("when I am debugging") or if the wish means nothing outside it (`When you name a colour, give its hex code`).
+- **No other wish.** Someone who twice asked you to skip the examples gets `Do not give me examples`, not `Always be brief`. When you rewrite a rule, keep the parts they did not complain about.
+- **Short.** It is read at a glance: one plain sentence, without examples or reasons. Their words go in the proposal, not in the rule.
+- **Easy to check.** Somebody could check it by reading an answer. `Give the command before the explanation`, not `be clear`.
 - **In its place.** If they want it only at some moments, put it under a heading that says when, such as `## When debugging`. Otherwise put it under `## Always`.
 - **Few.** The file holds 12 rules at most, counting those it came with. The script counts them and says when there are too many. See below.
 - No secrets, names of other people or details of a project. Rules about code belong in the project's own rules file.

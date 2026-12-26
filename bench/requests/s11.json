@@ -1,0 +1,65 @@
+{
+ "key": "d86fd92390a2f329",
+ "requests": [
+  {
+   "prompt": "toy con unos datos de qPCR, me sacas el ΔCt (Ct_gen - Ct_ref) por muestra y comparas control vs estres? CSV: linea 1 cabecera `Muestra,Grupo,Ct_gen,Ct_ref`; linea 2 `S1,control,22.4,18.1`; linea 3 `S2,control,23.0,18.5`; linea 4 `S3,estres,25.2,18.0`; linea 5 `S4,estres,24.8,17.9`. Resume medias y diferencia en tabla para pegar, y dime qué harías despues para comprobarlo bien.",
+   "wishes": [
+    "r1",
+    "r2",
+    "r3",
+    "r4"
+   ],
+   "must": [
+    "Calcular ΔCt por muestra como Ct_gen menos Ct_ref: S1 4.3, S2 4.5, S3 7.2 y S4 6.9.",
+    "La media de ΔCt es 4.4 en control y 7.05 en estres; la diferencia estres-control es 2.65.",
+    "Conservar literalmente los nombres de columna Muestra, Grupo, Ct_gen y Ct_ref en cualquier tabla o referencia a campos.",
+    "Relacionar los valores calculados con las líneas 2 a 5 del CSV y cerrar con una acción concreta que le toque hacer a Pablo."
+   ]
+  },
+  {
+   "prompt": "en el muestreo de campo me salieron estos conteos de riqueza por transecto. CSV linea 1 `Transecto,Habitat,Riqueza,Individuos`; linea 2 `T1,borde,12,31`; linea 3 `T2,borde,15,28`; linea 4 `T3,interior,8,22`; linea 5 `T4,interior,10,25`. Comparame los habitats, pon los datos/resumen en tabla copiable y dime si con n tan chico tiene sentido hacer un test o mejor describirlo por ahora.",
+   "wishes": [
+    "r1",
+    "r2",
+    "r3",
+    "r4"
+   ],
+   "must": [
+    "La media de Riqueza es 13.5 en borde y 9 en interior, una diferencia de 4.5.",
+    "La media de Individuos es 29.5 en borde y 23.5 en interior, una diferencia de 6.",
+    "Cualquier resumen debe mantener los nombres exactos Transecto, Habitat, Riqueza e Individuos y atribuir los datos a las líneas 2 a 5.",
+    "Señalar que solo hay dos transectos por habitat y que la comparación inferencial tiene muy poca replicación; terminar con un siguiente paso concreto para Pablo."
+   ]
+  },
+  {
+   "prompt": "estoy midiendo fluorescencia en celulas y no se si el tratamiento cambia mucho. CSV linea 1 `Condicion,Celula,Intensidad`; linea 2 `ctrl,C1,102`; linea 3 `ctrl,C2,98`; linea 4 `ctrl,C3,105`; linea 5 `droga,C4,130`; linea 6 `droga,C5,127`; linea 7 `droga,C6,133`. Saca media y diferencia droga-ctrl, devuelve una tabla que pueda pegar en R y explica que conclusion descriptiva se puede sacar sin venderlo como prueba definitiva.",
+   "wishes": [
+    "r1",
+    "r2",
+    "r3",
+    "r4"
+   ],
+   "must": [
+    "La intensidad media de ctrl es 101.67 y la de droga es 130; la diferencia droga-ctrl es aproximadamente 28.33.",
+    "Mantener exactamente los nombres de columna Condicion, Celula e Intensidad.",
+    "Vincular las medias con las líneas 2 a 4 para ctrl y 5 a 7 para droga, indicando que son tres células por condición.",
+    "Explicar que los datos muestran mayor intensidad descriptiva en droga, pero no bastan por sí solos para una conclusión definitiva; terminar con una acción concreta para Pablo."
+   ]
+  },
+  {
+   "prompt": "tengo una curva de crecimiento de dos cepas, OD600 medido cada 2h. CSV linea 1 `Cepa,Tiempo_h,OD600`; linea 2 `A,0,0.05`; linea 3 `A,2,0.12`; linea 4 `A,4,0.31`; linea 5 `B,0,0.05`; linea 6 `B,2,0.09`; linea 7 `B,4,0.18`. Resume como cambia cada una y la diferencia a las 4h en una tablita para copiar, y dime que medicion me convendria hacer despues para comparar mejor el crecimiento.",
+   "wishes": [
+    "r1",
+    "r2",
+    "r3",
+    "r4"
+   ],
+   "must": [
+    "Aumenta de OD600 0.05 a 0.31 entre 0 y 4 horas; B aumenta de 0.05 a 0.18.",
+    "A las 4 horas, la diferencia A-B en OD600 es 0.13.",
+    "Conservar exactamente los nombres de columna Cepa, Tiempo_h y OD600 y citar las líneas de origen: 2 a 4 para A, 5 a 7 para B.",
+    "Proponer una medición posterior útil, por ejemplo añadir puntos temporales para estimar la curva o repetir réplicas biológicas, y terminar con una acción para Pablo."
+   ]
+  }
+ ]
+}

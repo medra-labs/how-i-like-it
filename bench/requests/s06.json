@@ -1,0 +1,58 @@
+{
+ "key": "b2e6f20102af89d1",
+ "requests": [
+  {
+   "prompt": "I have a small spreadsheet formula problem... In cell D2 I use `=IF(B2>0,C2/B2,0)` to calculate average daily flow from total flow in C2 and days in B2. When B2 is blank, the sheet shows zero, which could look like a real measurement. Could you suggest a formula that displays `No days entered` when B2 is blank, and explain what a conditional formula does in everyday terms? Please give me the steps to replace the formula, and my draft note says `e.g., enter the number of monitoring days in column B`...",
+   "wishes": [
+    "r1",
+    "r2",
+    "r3"
+   ],
+   "must": [
+    "Give a formula that checks whether B2 is blank before dividing.",
+    "Keep the existing average calculation when B2 contains a positive number.",
+    "Explain that a conditional formula chooses a result based on whether a check is true or false."
+   ]
+  },
+  {
+   "prompt": "I am checking a culvert inspection note... My draft says, `The inlet is partially obstructed, e.g. by leaves and gravel.` Is that abbreviation suitable for a formal report, and could you show me how to revise that sentence? Also, give me numbered steps for checking the other notes for the same issue, with a plain comparison for what an abbreviation is.",
+   "wishes": [
+    "r1",
+    "r2",
+    "r3"
+   ],
+   "must": [
+    "Explain that `e.g.` means `for example` and spell it out in the suggested report sentence.",
+    "Provide a revised sentence that keeps the meaning about leaves and gravel obstructing the inlet.",
+    "Give a short sequence for checking and revising other report notes."
+   ]
+  },
+  {
+   "prompt": "I need to adjust a short Python script for a bridge inspection log... The file is `inspection.py`. It currently has these lines:\n```python\nspan_m = 18.0\nload_kn = 240.0\nstress = load_kn / span_m\nprint(stress)\n```\nThe output is `13.333333333333334`, but I need it rounded to two decimal places. Please show the exact replacement line and explain rounding with an everyday example. Tell me what other lines or files should stay untouched.",
+   "wishes": [
+    "r2",
+    "r3",
+    "r4"
+   ],
+   "must": [
+    "Replace the print line with one that displays the stress rounded to two decimal places.",
+    "State that the values and calculation in the other lines should not change.",
+    "Explain rounding as keeping a chosen number of digits, like reporting money to the nearest cent."
+   ]
+  },
+  {
+   "prompt": "A surveying CSV I received has columns `station,easting,northing,elevation`, and one row is `S12,510.2,840.7,NaN`. I want to write a short Python example in `check_survey.py` that reports which rows have missing elevation values, using pandas. Can you give me code and numbered steps to run it? Please explain what `NaN` means in plain language, and say which input data or other files I should leave alone...",
+   "wishes": [
+    "r1",
+    "r2",
+    "r3",
+    "r4"
+   ],
+   "must": [
+    "Provide pandas code that identifies rows whose elevation is missing.",
+    "Explain `NaN` as a marker for a value that is unavailable or missing.",
+    "Give clear numbered steps for saving and running the example, and identify the input CSV as unchanged."
+   ]
+  }
+ ]
+}

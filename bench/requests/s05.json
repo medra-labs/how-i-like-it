@@ -1,0 +1,57 @@
+{
+ "key": "8dc6fca399997acc",
+ "requests": [
+  {
+   "prompt": "I am preparing a short evidence summary on whether remote work affects employee retention. Allen and colleagues (2019) followed 240 employees at one technology company for a year: 62% of remote employees stayed, compared with 55% of office-based employees. The study was observational, and the groups differed in job role. A second study by Rivera (2021) surveyed 80 employees at two firms and found no clear difference in intention to stay, but it measured intentions rather than actual departures. Please summarize the findings and say what can and cannot be concluded from these results. Include the study citations in the answer, since I need to trace them later.",
+   "wishes": [
+    "r1",
+    "r2",
+    "r3"
+   ],
+   "must": [
+    "Cite Allen and colleagues as 2019 and Rivera as 2021.",
+    "State the observed retention rates of 62% and 55%, and note the observational design and job-role differences.",
+    "Distinguish actual retention from intention to stay and avoid claiming the studies establish causation."
+   ]
+  },
+  {
+   "prompt": "I have results from a small campus survey about library study spaces. Of 120 respondents, 72 said they usually study alone and 48 said they usually study with others. Among solo studiers, 45 reported that finding a quiet seat was difficult; among group studiers, 18 reported difficulty finding a table large enough. One respondent wrote, “I come after my shift and there are no quiet seats.” Their name is withheld and their gender is not recorded. Please summarize the main patterns and explain what the survey does not let us infer, including whether these results represent all campus students.",
+   "wishes": [
+    "r2",
+    "r3",
+    "r4"
+   ],
+   "must": [
+    "Report the respondent counts and the two reported space problems accurately.",
+    "Note that the results come from 120 respondents and do not by themselves establish that they represent all campus students.",
+    "Use singular they when referring to the unnamed respondent."
+   ]
+  },
+  {
+   "prompt": "I am comparing two papers for a brief note on sleep and memory. Chen (2018) randomly assigned 60 adults to either a full night of sleep or four hours of sleep before a word-recall task; the full-sleep group recalled an average of 18 words and the restricted-sleep group recalled 13. Malik and Jones (2022) studied 300 university students using self-reported sleep and course grades; they found a small association between longer sleep and higher grades, but did not control for stress or workload. A colleague whose gender I do not know suggested that the second paper proves sleep improves grades. Please assess that claim and give me a careful comparison of what the two studies support.",
+   "wishes": [
+    "r1",
+    "r2",
+    "r4"
+   ],
+   "must": [
+    "Cite Chen as 2018 and Malik and Jones as 2022.",
+    "Distinguish the randomized word-recall result from the observational association with grades.",
+    "Explain that the second study cannot establish that sleep caused higher grades, and use singular they for the colleague."
+   ]
+  },
+  {
+   "prompt": "For our community garden project, 34 plots were assigned to either weekly text reminders or no reminders. At the end of eight weeks, 14 of 17 plots in the reminder group had been watered at least six times, compared with 9 of 17 in the other group. We did not record who actually received or read each text, and two plots in the no-reminder group had volunteers who said they reminded one another. One volunteer, whose gender is not listed, said the texts were useful. Please give me a concise summary of the findings and the main limitation, and tell me whether the difference is enough to claim the reminders caused better watering.",
+   "wishes": [
+    "r2",
+    "r3",
+    "r4"
+   ],
+   "must": [
+    "Report the watering counts as 14 of 17 versus 9 of 17 after eight weeks.",
+    "Mention that receipt or reading of texts was not tracked and that some control plots had peer reminders.",
+    "Avoid a definite causal claim and refer to the volunteer with singular they."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "key": "47bf99613d5f32f7",
+ "requests": [
+  {
+   "prompt": "Estoy armando la portada de mi portfolio. Tengo dos opciones para el bloque inicial: A) foto grande a la izquierda y texto a la derecha, B) fondo liso y texto centrado. El fondo de B sería #F2EDE5 y el texto #263238. Cual te convence mas y como llamarias en español a esa parte que en la plantilla aparece como “hero”?",
+   "wishes": [
+    "r1",
+    "r2",
+    "r3",
+    "r4"
+   ],
+   "must": [
+    "Elegir A o B y explicar brevemente por qué",
+    "Dar como mucho una alternativa",
+    "Usar un término en español para “hero”, como “sección principal”",
+    "Si menciona colores, incluir sus hexadecimales"
+   ]
+  },
+  {
+   "prompt": "Estoy haciendo una identidad para una ceramista. Opción A: símbolo de sol terracota #C96B4B con nombre en serif. Opción B: símbolo azul #557C83 con nombre en sans serif. Cual te gusta mas para que se sienta artesanal pero actual? Y en español, como le digo al cliente que le voy a mandar un “mockup” del logo aplicado en una tarjeta?",
+   "wishes": [
+    "r1",
+    "r2",
+    "r3",
+    "r4"
+   ],
+   "must": [
+    "Recomendar una de las dos opciones con una razón",
+    "Proponer como mucho una alternativa",
+    "Sugerir un término español para “mockup”, como “muestra” o “vista previa”",
+    "Si menciona colores, incluir los códigos hexadecimales"
+   ]
+  },
+  {
+   "prompt": "Tengo que diseñar un carrusel de instagram para anunciar talleres de encuadernacion. En la primera diapositiva va titulo, fecha y una foto; estoy entre poner el titulo encima de la foto o dejarlo en una franja clara abajo. La paleta es verde #3F6252 y crema #F4EBDD. Que opcion elegirias? Tambien queria saber como nombrarias en español el “layout” de las diapositivas en la entrega al cliente.",
+   "wishes": [
+    "r1",
+    "r2",
+    "r3",
+    "r4"
+   ],
+   "must": [
+    "Elegir una ubicación para el título y justificarla",
+    "Dar como mucho una alternativa",
+    "Proponer un término español para “layout”, como “disposición” o “composición”",
+    "Si menciona colores, incluir sus hexadecimales"
+   ]
+  },
+  {
+   "prompt": "Estoy ajustando la pagina de precios de una fotógrafa. El botón principal dice “Reserva tu sesión” y ahora es coral #D76A55 sobre fondo blanco; la otra versión usa azul #42677A. Cual color te parece mas claro y confiable para el boton? En el texto de entrega puse que voy a revisar el “responsive”, como lo escribirias en español?",
+   "wishes": [
+    "r1",
+    "r2",
+    "r3",
+    "r4"
+   ],
+   "must": [
+    "Elegir coral o azul y explicar brevemente la elección",
+    "Dar como mucho una alternativa",
+    "Sugerir una expresión en español para “responsive”, como “adaptación a móviles”",
+    "Si menciona colores, incluir sus códigos hexadecimales"
+   ]
+  }
+ ]
+}

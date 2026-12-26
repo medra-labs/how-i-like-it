@@ -1,0 +1,58 @@
+{
+ "key": "c30d986c14a9edc8",
+ "requests": [
+  {
+   "prompt": "tengo una voz grabada con un sm7b, a 15 cm y con filtro antipop. suena opaca y un poco embarrada. en el daw tengo eq paramétrico de 4 bandas. qué tocarías primero?",
+   "wishes": [
+    "r1",
+    "r2",
+    "r4"
+   ],
+   "must": [
+    "proponer primero un ajuste concreto de eq, con frecuencias y cantidades aproximadas",
+    "indicar qué debería escuchar para saber si la voz quedó más clara sin ponerse áspera",
+    "dar los pasos en frases cortas"
+   ]
+  },
+  {
+   "prompt": "en la grabación de entrevista hay un zumbido de 50 hz. está en la pista 3, la del lavalier de ana, desde 02:14 hasta 02:40. uso reaper y tengo reaeq. cómo lo limpio sin adelgazar demasiado la voz?",
+   "wishes": [
+    "r1",
+    "r2",
+    "r3",
+    "r4"
+   ],
+   "must": [
+    "señalar la pista 3 y el tramo 02:14–02:40 como el problema",
+    "dar primero una acción concreta con reaeq, por ejemplo un corte estrecho en 50 hz y sus armónicos si hace falta",
+    "explicar qué escuchar para comprobar que bajó el zumbido sin perder cuerpo en la voz"
+   ]
+  },
+  {
+   "prompt": "en reaper, el render final tiene un clic corto en 01:08. viene de la pista 7, ambiente estéreo; en el proyecto el clip empieza justo en ese punto y no tiene fade. cómo lo arreglo?",
+   "wishes": [
+    "r2",
+    "r3",
+    "r4"
+   ],
+   "must": [
+    "ubicar el clic en la pista 7, en 01:08",
+    "indicar primero cómo aplicar un fade corto al inicio del clip y volver a renderizar",
+    "recomendar comprobar que el clic desapareció y que el ambiente no entra tarde"
+   ]
+  },
+  {
+   "prompt": "en una sala chica estoy mezclando un bajo eléctrico por di. picos cerca de -6 dbfs y ratio 4:1, ataque 10 ms, release 100 ms. se me dispara en las notas fuertes. qué ajuste pruebo en el compresor?",
+   "wishes": [
+    "r1",
+    "r2",
+    "r4"
+   ],
+   "must": [
+    "proponer primero un cambio concreto, como bajar el umbral hasta obtener unos 3–5 db de reducción en las notas fuertes",
+    "decir que se escuche si el bajo queda más parejo sin perder el golpe inicial",
+    "mantener la respuesta en pasos o frases cortas"
+   ]
+  }
+ ]
+}

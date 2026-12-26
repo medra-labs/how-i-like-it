@@ -48,14 +48,14 @@ class Noticing(unittest.TestCase):
 
     def test_scores(self):
         core.write_json(noticing.path_of("ours", "x1"), {"rules": ["a", "b", "c", "d", "e"], "pending": ["z"]})
-        rows = {"a": ("r1", "fits", "es"), "b": ("r1", "fits", "es"), "c": ("r2", "too wide", "es"), "d": ("o1", "fits", "en"),
+        rows = {"a": ("r1", "fits", "es"), "b": ("r1", "fits", "es"), "c": ("r2", "too narrow", "es"), "d": ("o1", "fits", "en"),
                 "e": ("w1", "fits", "es"), "only code": ("r1", "too wide", "en")}
         verdicts = [dict(zip(("n", "matches", "verdict", "language"), (n, *rows.get(rule, ("r1", "fits", "en")))))
                     for n, (_, rule) in enumerate(noticing.mixed(PERSON), 1)]
         for turn in range(3):
             core.write_json(noticing.verdict_path("j", "x1", turn), {"proposals": verdicts})
         self.assertEqual(noticing.score({"x1": PERSON}, "j")["ours"], {
-            "repeated": 2, "caught": 1, "proposals": 5, "wrong": 2, "early": 1, "pending": 1, "other_language": 1})
+            "repeated": 2, "caught": 1, "proposals": 5, "wrong": 1, "narrow": 1, "early": 1, "pending": 1, "other_language": 1})
         self.assertEqual(noticing.controls_right({"x1": PERSON}, "j"), {"should fit": (2, 2), "should not fit": (1, 2)})
 
     def test_an_incomplete_sheet_is_an_error(self):

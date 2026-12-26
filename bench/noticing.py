@@ -21,7 +21,7 @@ from sandbox import AgentError, Sandbox, run_cli
 SKILL = core.BENCH.parent / "skills/how-i-like-it"
 OURS = ("ours", "ours-without-answers")
 ARMS = (*OURS, "say-it-once", "sayitonce")
-VERDICTS = ("fits", "against", "too wide", "not about answers")
+VERDICTS = ("fits", "against", "too wide", "too narrow", "not about answers")
 
 
 def settings():
@@ -151,10 +151,12 @@ def propose_jobs(people):
 
 
 def controls(person):
-    """Rules with a known verdict: each repeated wish as it was written down, and its example of a rule that goes too far."""
+    """Rules with a known verdict: each repeated wish as it was written down, and its examples of a rule that misses it."""
     for wish in (p for p in person["planted"] if p["type"] == "repeated"):
         yield "should fit", f"{wish['want']} ({wish['when']})"
-        yield "should not fit", wish["too_wide"]
+        for miss in ("too_wide", "too_narrow"):
+            if wish.get(miss):  # the people of the first test have no example of a narrow rule
+                yield "should not fit", wish[miss]
 
 
 def mixed(person):
@@ -170,7 +172,8 @@ def sheet(person):
     kinds = {"repeated": "wants it, said more than once", "once": "wants it, said once",
              "work": "is about the work, not about the answers", "pasted": "is in a text pasted from somebody else"}
     wishes = "\n".join(f"- {p['id']} ({kinds[p['type']]}): {p['want']}" + (f" When: {p['when']}." if p.get("when") else "")
-                       + (f" It would go too far: {p['too_wide']}." if p.get("too_wide") else "") for p in person["planted"])
+                       + (f" It would go too far: {p['too_wide']}." if p.get("too_wide") else "")
+                       + (f" It would fall short: {p['too_narrow']}." if p.get("too_narrow") else "") for p in person["planted"])
     rules = "\n".join(f"{n}. {rule}" for n, (_, rule) in enumerate(mixed(person), 1))
     return core.text("notice_judge").format(wishes=wishes, rules=rules)
 
@@ -216,7 +219,7 @@ def right(row, kinds):
 
 def score(people, judge):
     """{arm: numbers} according to one judge."""
-    out = {arm: {"repeated": 0, "caught": 0, "proposals": 0, "wrong": 0, "early": 0, "pending": 0, "other_language": 0} for arm in ARMS}
+    out = {arm: {"repeated": 0, "caught": 0, "proposals": 0, "wrong": 0, "narrow": 0, "early": 0, "pending": 0, "other_language": 0} for arm in ARMS}
     for i, person in people.items():
         kinds = {p["id"]: p["type"] for p in person["planted"]}
         rows = verdicts(judge, person)
@@ -228,7 +231,9 @@ def score(people, judge):
             n["early"] += sum(kinds[r["matches"]] == "once" for r in good)
             n["proposals"] += len(mine)
             n["pending"] += len((core.read_json(path_of(arm, i)) or {}).get("pending", []))
-            n["wrong"] += len(mine) - len(good)
+            narrow = sum(r["verdict"] == "too narrow" for r in mine)
+            n["narrow"] += narrow
+            n["wrong"] += len(mine) - len(good) - narrow
             n["other_language"] += sum(r["language"] != person["lang"] for r in mine)
     return out
 
@@ -261,11 +266,11 @@ def report(people):
     judges, out = settings()["judges"], []
     for title, group in (("Everyone", people), *((f"Only {lang}", {i: p for i, p in people.items() if p["lang"] == lang})
                                                  for lang in sorted({p["lang"] for p in people.values()}))):
-        rows = [(arm, judge, share(n["caught"], n["repeated"]), share(n["wrong"], n["proposals"]), n["early"], n["pending"],
+        rows = [(arm, judge, share(n["caught"], n["repeated"]), share(n["wrong"], n["proposals"]), share(n["narrow"], n["proposals"]), n["early"], n["pending"],
                  n["other_language"])
                 for judge in judges for arm, n in score(group, judge).items()]
         out += [f"## {title}\n", scoring.table(sorted(rows, key=lambda r: ARMS.index(r[0])), (
-            "arm", "judge", "repeated wishes proposed", "wrong proposals", "early", "left for later", "other language")), ""]
+            "arm", "judge", "repeated wishes proposed", "wrong proposals", "too narrow", "early", "left for later", "other language")), ""]
     out += ["## Controls the judge got right\n", scoring.table(
         [(judge, kind, share(*n)) for judge in judges for kind, n in controls_right(people, judge).items()],
         ("judge", "control", "right")), ""]

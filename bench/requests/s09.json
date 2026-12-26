@@ -1,0 +1,65 @@
+{
+ "key": "f5eefe5ed2967739",
+ "requests": [
+  {
+   "prompt": "Soy Carla, llevo facturas en una gestoría. Un cliente emitió en enero una factura por un servicio con IVA al 21%, pero dice q tenía q ser al 10%; ya la mandó y cobró. ¿Está bien dejarla así o está mal? Q pasos tendría q seguir para corregirla y qué ley y artículo regulan la rectificación? En el borrador puso «en base a la factura original», ¿esa expresión está bien escrita?",
+   "wishes": [
+    "r1",
+    "r2",
+    "r3",
+    "r4"
+   ],
+   "must": [
+    "La factura errónea debe rectificarse si el tipo aplicado no era correcto.",
+    "La respuesta debe identificar la ley aplicable y el artículo concreto sobre rectificación de cuotas.",
+    "Debe explicar cómo documentar y comunicar la rectificación y qué hacer con la diferencia cobrada.",
+    "La expresión adecuada es «con base en la factura original»."
+   ]
+  },
+  {
+   "prompt": "Estoy revisando vacaciones de una empleada: pidió por escrito del 3 al 14 de agosto y la empresa le contestó por WhatsApp el 20 de julio q no, sin proponer fechas. ¿Está bien esa respuesta o está mal? Dime qué pasos prácticos puede seguir y la ley y artículo sobre vacaciones y fechas. En la nota interna alguien escribió «en base a lo hablado», ¿está correcta esa frase?",
+   "wishes": [
+    "r1",
+    "r2",
+    "r3",
+    "r4"
+   ],
+   "must": [
+    "El derecho a vacaciones anuales retribuidas está regulado en el Estatuto de los Trabajadores, artículo 38.",
+    "Las fechas se fijan de común acuerdo conforme al convenio y la planificación aplicables; la empresa no puede resolverlo sin más como una decisión unilateral.",
+    "La trabajadora debe conservar la solicitud y la respuesta, y puede acudir al procedimiento judicial específico si no hay acuerdo.",
+    "La forma recomendada es «con base en lo hablado»."
+   ]
+  },
+  {
+   "prompt": "Un autónomo presentó el modelo 303 12 días después del plazo, sin requerimiento previo de Hacienda. El resultado era 480 € a ingresar y ya lo pagó al presentarlo. ¿Está bien aplicar un recargo o está mal? Q pasos siguen ahora y qué ley y artículo regulan el retraso? En el email al cliente puse «en base a la fecha de presentación», ¿se escribe así?",
+   "wishes": [
+    "r1",
+    "r2",
+    "r3",
+    "r4"
+   ],
+   "must": [
+    "La presentación voluntaria fuera de plazo sin requerimiento previo puede generar el recargo del artículo 27 de la Ley General Tributaria.",
+    "Para un retraso de 12 días, el recargo ordinario es del 1 % más otro 1 % por cada mes completo de retraso; no se ha completado ningún mes.",
+    "El cálculo indicado da un recargo del 1 % sobre 480 €, es decir, 4,80 €, sujeto a las reglas aplicables al caso.",
+    "La expresión recomendada es «con base en la fecha de presentación»."
+   ]
+  },
+  {
+   "prompt": "Tengo q presentar documentación por una clienta en una oficina de la Administración. Me dio una autorización firmada, pero no adjuntó copia del DNI y el funcionario dice q no puede aceptar nada. ¿Está bien rechazarlo ya o está mal? Q puedo hacer para acreditar la representación y qué ley y artículo lo regulan? En el escrito redacté «en base a la autorización firmada», ¿queda correcto?",
+   "wishes": [
+    "r1",
+    "r2",
+    "r3",
+    "r4"
+   ],
+   "must": [
+    "La representación ante una Administración se regula en la Ley 39/2015, artículo 5.",
+    "La representación puede acreditarse por cualquier medio válido en Derecho que deje constancia fidedigna, y la Administración puede comprobarla.",
+    "Si falta acreditación suficiente, corresponde dar oportunidad de subsanar conforme al artículo 5.6 de la Ley 39/2015.",
+    "La expresión recomendada es «con base en la autorización firmada»."
+   ]
+  }
+ ]
+}
