@@ -130,7 +130,7 @@
         {"role": "user", "text": "para esta vez contéstame como si me lo explicaras a una clienta q no sabe d diseño"},
         {"role": "assistant", "text": "Dile que el eslogan en una sola línea se lee rápido, como el nombre de una tienda en un cartel. Si lo partimos en dos, se ve más apretado y en las cosas pequeñas, como la taza o el móvil, cuesta más reconocerlo. Es como escribir una frase corta en una camiseta: mejor que sobre que no que se amontone."},
         {"role": "user", "text": "jaja muy bueno, me lo apunto tal cual. y el tamaño minimo del logo cual seria?"},
-        {"role": "assistant", "text": "El tamaño mínimo es 24 píxeles de ancho para pantalla y 18 milímetros para impresión. Por debajo de eso el eslogan deja de leerse y conviene usar solo el símbolo o el nombre del local."}
+        {"role": "assistant", "text": "El tamaño mínimo es 24 píxeles de ancho para pantalla y 18 milímetros para impresión. Por debajo de eso el eslogan deja de leerse y conviene usar solo el símbolo o el nombre del local. Guárdalo también en versión vertical para las redes."}
       ]
     }
   ],
