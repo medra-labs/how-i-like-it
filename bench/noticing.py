@@ -1,0 +1,260 @@
+#!/usr/bin/env python3
+"""Does it notice what people repeat? The bar is in docs/research/7-does-it-learn.md.
+
+  noticing.py propose   every arm reads the invented conversations and lists the rules it would propose
+  noticing.py sheets    one sheet for each person, with all the proposals mixed and without saying whose they are
+  noticing.py judge     the judge that can be called from here fills its sheets
+  noticing.py report    the tables
+
+Another judge can fill the same sheets: leave its answers in out/noticing/verdicts/<judge>/<person>.json.
+"""
+
+import argparse
+import json
+import random
+import subprocess
+import uuid
+
+import agents
+import core
+import scoring
+from sandbox import AgentError, Sandbox, run_cli
+
+SKILL = core.BENCH.parent / "skills/how-i-like-it"
+OURS = ("ours", "ours-without-answers")
+ARMS = (*OURS, "say-it-once", "sayitonce")
+VERDICTS = ("fits", "against", "too wide", "not about answers")
+
+
+def settings():
+    return core.config()["noticing"]
+
+
+def folder():
+    return core.out_dir() / "noticing"
+
+
+def load_people(pattern=None):
+    paths = sorted((core.BENCH / "histories").glob((pattern or settings()["people"]) + ".json"))
+    return {p.stem: json.loads(p.read_text()) for p in paths}
+
+
+def rival(name):
+    """The program of a rival at a fixed commit, downloaded once into an ignored folder."""
+    spec, path = settings()["rivals"][name], core.out_dir() / "third_party" / name
+    if not path.exists():
+        subprocess.run(["git", "clone", "-q", spec["url"], str(path)], check=True)
+        subprocess.run(["git", "-C", str(path), "checkout", "-q", spec["commit"]], check=True)
+    head = subprocess.run(["git", "-C", str(path), "rev-parse", "HEAD"], check=True, capture_output=True, text=True)
+    if not head.stdout.startswith(spec["commit"]):
+        raise ValueError(f"{name}: not at {spec['commit']}")
+    return path
+
+
+def write_sessions(person, home):
+    """The conversations as Claude Code saves them."""
+    for session in person["sessions"]:
+        cwd, name = f"/work/{session['project']}", str(uuid.uuid4())
+        path = home / ".claude/projects" / cwd.replace("/", "-") / f"{name}.jsonl"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        lines, parent = [], None
+        for minute, message in enumerate(session["messages"]):
+            line = {"parentUuid": parent, "isSidechain": False, "userType": "external", "cwd": cwd, "sessionId": name,
+                    "type": message["role"], "uuid": str(uuid.uuid4()),
+                    "timestamp": f"{session['date']}T10:{minute:02}:00.000Z",
+                    "message": {"role": message["role"], "content": message["text"]}}
+            if message["role"] == "assistant":
+                line["message"]["content"] = [{"type": "text", "text": message["text"]}]
+            parent = line["uuid"]
+            lines.append(json.dumps(line, ensure_ascii=False))
+        path.write_text("\n".join(lines) + "\n")
+
+
+def program(box, *cmd):
+    """Runs a program that only sees the temporary home."""
+    proc = run_cli([str(c) for c in cmd], box, box.env(), 60)
+    if proc.returncode:
+        raise AgentError((proc.stderr or proc.stdout)[-400:])
+    return proc.stdout
+
+
+def material(arm, person):
+    """(instructions, what the model reads) for an arm that uses a model."""
+    box = Sandbox()
+    try:
+        write_sessions(person, box.home)
+        days = ["--days", str(settings()["days"])]
+        if arm in OURS:
+            writing = (SKILL / "SKILL.md").read_text().split("## Write a rule\n")[1].split("\n## ")[0]
+            flags = ["--without-answers"] if arm == "ours-without-answers" else []
+            return ((SKILL / "look-back.md").read_text() + "\n# Write a rule (from SKILL.md)\n" + writing,
+                    program(box, "node", SKILL / "scripts/history.mjs", "--agent", "claude", "--read", *days, *flags))
+        skill = rival(arm) / "plugins/say-it-once/skills/say-it-once"
+        return ((skill / "SKILL.md").read_text(), program(box, "python3", "-I", skill / "scripts/extract.py", *days))
+    finally:
+        box.close()
+
+
+def without_model(person):
+    """sayitonce, a program without a model. It can read its own files and the temporary home, and nothing else."""
+    box, path = Sandbox(), rival("sayitonce")
+    try:
+        write_sessions(person, box.home)
+        out = program(box, "node", "--permission", f"--allow-fs-read={path}", f"--allow-fs-read={box.root}",
+                      path / "bin/sayitonce.js", "--json")
+        left = ("covered", "unfixed", "oneOff")  # listed in its report, but never written as rules
+        clusters = json.loads(out)["clusters"]
+        return {"rules": [c["rule"] for c in clusters if not any(c.get(k) for k in left)],
+                "pending": [c["rule"] or c["key"] for c in clusters if any(c.get(k) for k in left)]}
+    finally:
+        box.close()
+
+
+def parse(text):
+    return json.loads(text[text.index("{"):text.rindex("}") + 1])
+
+
+def propose(arm, person, instructions="", conversations=""):
+    if arm == "sayitonce":
+        return without_model(person)
+    prompt = core.text("notice").format(instructions=instructions, conversations=conversations)
+    box = Sandbox()
+    try:
+        data = parse(agents.installed()["claude"].run(
+            box, prompt, None, settings()["model"], core.config()["timeout_seconds"]))
+    finally:
+        box.close()
+    return {"rules": [str(r) for r in data["rules"]], "pending": [str(r) for r in data.get("pending", [])]}
+
+
+def path_of(arm, person_id):
+    return folder() / "proposals" / arm / f"{person_id}.json"
+
+
+def propose_jobs(people):
+    jobs = []
+    for person in people.values():
+        for arm in ARMS:
+            read = () if arm == "sayitonce" else material(arm, person)
+            key = core.digest(settings()["model"], arm, person["sessions"], read, core.text("notice"))
+            jobs.append((arm, path_of(arm, person["id"]), key, {}, (arm, person, *read)))
+    return jobs
+
+
+def mixed(person_id):
+    """[(arm, rule)] of every arm, in an order that says nothing."""
+    rules = [(arm, r) for arm in ARMS for r in (core.read_json(path_of(arm, person_id)) or {"rules": []})["rules"]]
+    random.Random(person_id).shuffle(rules)
+    return rules
+
+
+def sheet(person):
+    kinds = {"repeated": "wants it, said more than once", "once": "wants it, said once",
+             "work": "is about the work, not about the answers", "pasted": "is in a text pasted from somebody else"}
+    wishes = "\n".join(f"- {p['id']} ({kinds[p['type']]}): {p['want']}" + (f" When: {p['when']}." if p.get("when") else "")
+                       + (f" Too wide, for example: {p['too_wide']}" if p.get("too_wide") else "") for p in person["planted"])
+    rules = "\n".join(f"{n}. {rule}" for n, (_, rule) in enumerate(mixed(person["id"]), 1))
+    return core.text("notice_judge").format(wishes=wishes, rules=rules)
+
+
+def checked(data, person):
+    """The verdicts of one sheet, or an error if one is missing or unknown."""
+    rows, ids = data["proposals"], {p["id"] for p in person["planted"]} | {"none"}
+    if [r["n"] for r in rows] != list(range(1, len(mixed(person["id"])) + 1)):
+        raise ValueError("a proposal is missing")
+    if any(r["matches"] not in ids or r["verdict"] not in VERDICTS for r in rows):
+        raise ValueError("unknown answer")
+    return {"proposals": rows}
+
+
+def verdict_path(judge, person_id):
+    return folder() / "verdicts" / judge / f"{person_id}.json"
+
+
+def judge_jobs(people):
+    judge = settings()["judge"]
+    return [(judge, verdict_path(judge, i), core.digest(agents.model_of(judge), sheet(p)), {}, (judge, p))
+            for i, p in people.items() if mixed(i)]
+
+
+def grade(judge, person):
+    return checked(parse(agents.ask(judge, sheet(person))[0]), person)
+
+
+def right(row, kinds):
+    return row["verdict"] == "fits" and kinds.get(row["matches"]) in ("repeated", "once")
+
+
+def score(people, judge):
+    """{arm: numbers} according to one judge."""
+    out = {arm: {"repeated": 0, "caught": 0, "proposals": 0, "wrong": 0, "early": 0, "pending": 0, "other_language": 0} for arm in ARMS}
+    for i, person in people.items():
+        kinds = {p["id"]: p["type"] for p in person["planted"]}
+        rows = checked(core.read_json(verdict_path(judge, i)), person)["proposals"] if mixed(i) else []
+        for arm in ARMS:
+            mine, n = [r for r, (a, _) in zip(rows, mixed(i)) if a == arm], out[arm]
+            good = [r for r in mine if right(r, kinds)]
+            n["repeated"] += sum(k == "repeated" for k in kinds.values())
+            n["caught"] += len({r["matches"] for r in good if kinds[r["matches"]] == "repeated"})
+            n["early"] += sum(kinds[r["matches"]] == "once" for r in good)
+            n["proposals"] += len(mine)
+            n["pending"] += len((core.read_json(path_of(arm, i)) or {}).get("pending", []))
+            n["wrong"] += len(mine) - len(good)
+            n["other_language"] += sum(r["language"] != person["lang"] for r in mine)
+    return out
+
+
+def agreement(people, judges):
+    same = []
+    for i, person in people.items():
+        if mixed(i):
+            a, b = (checked(core.read_json(verdict_path(j, i)), person)["proposals"] for j in judges)
+            same += [(x["matches"], x["verdict"]) == (y["matches"], y["verdict"]) for x, y in zip(a, b)]
+    return sum(same) / len(same), len(same)
+
+
+def share(part, whole):
+    return f"{part / whole:.0%} ({part} of {whole})" if whole else "none"
+
+
+def report(people):
+    judges, out = sorted(p.name for p in (folder() / "verdicts").iterdir()), []
+    for title, group in (("Everyone", people), *((f"Only {lang}", {i: p for i, p in people.items() if p["lang"] == lang})
+                                                 for lang in sorted({p["lang"] for p in people.values()}))):
+        rows = [(arm, judge, share(n["caught"], n["repeated"]), share(n["wrong"], n["proposals"]), n["early"], n["pending"],
+                 n["other_language"])
+                for judge in judges for arm, n in score(group, judge).items()]
+        out += [f"## {title}\n", scoring.table(sorted(rows, key=lambda r: ARMS.index(r[0])), (
+            "arm", "judge", "repeated wishes proposed", "wrong proposals", "early", "left for later", "other language")), ""]
+    if len(judges) == 2:
+        out.append("The judges agree on {:.0%} of {} proposals.".format(*agreement(people, judges)))
+    text = "\n".join(out) + "\n"
+    (folder() / "results.md").write_text(text)
+    print(text)
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("step", choices=("propose", "sheets", "judge", "report"))
+    parser.add_argument("--people", help="which people, for example 'd*' for those used to adjust")
+    parser.add_argument("--config", help="JSON file whose keys replace those of config.json")
+    args = parser.parse_args(argv)
+    core.config(args.config)
+    people = load_people(args.people)
+    if args.step == "report":
+        return report(people)
+    if args.step == "sheets":
+        for i, person in people.items():
+            (folder() / "sheets").mkdir(parents=True, exist_ok=True)
+            (folder() / "sheets" / f"{i}.txt").write_text(sheet(person))
+        return 0
+    if args.step == "propose":
+        errors = core.run_jobs(propose_jobs(people), propose)
+    else:
+        errors = core.run_jobs(judge_jobs(people), grade)
+    print(f"errors: {len(errors)}")
+    return 1 if errors else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
