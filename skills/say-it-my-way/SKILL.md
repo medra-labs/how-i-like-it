@@ -12,6 +12,7 @@ Run the script with Node 18 or later, from the folder of this skill:
 | Command | What it does |
 |---|---|
 | `node scripts/sync.mjs` | Creates `me.md` from `starter.md` if it is missing, then updates every installed agent |
+| `node scripts/sync.mjs note "..."` | Adds a dated line to `## Noticed` and prints that section |
 | `node scripts/sync.mjs status` | Shows the file and which agents have it. Changes nothing |
 | `node scripts/sync.mjs remove` | Takes the rules out of every agent. Keeps `me.md` |
 
@@ -23,16 +24,21 @@ Run the script with Node 18 or later, from the folder of this skill:
 
 ## Learn
 
-First decide what the correction is about. "Shorter" or "I don't like it" is usually about the work: a page, a text for somebody else, some code. Fix the work and learn nothing. Learn only when it is about how you answer or treat the person.
+First decide what the correction is about. If your last message held a text, a page, a design or code that they asked for, "shorter" or "I don't like it" is about that. Fix it and learn nothing, not even a note. Learn only when it is about how you answer or treat the person.
 
 Do not learn from silence, an approval, an interruption, a message pasted from somewhere else, or a message written by another agent.
 
 **They said how they want it from now on.** Write the rule, run the script and tell them in one line: `Saved: explain any name I make up.`
 
-**They only reacted.** Fix this answer first. Then look in `## Noticed`:
+**They only reacted.** Before you reply, run `node scripts/sync.mjs note "wanted the reason, not only the command"` with what they wanted in a few words. It adds the date and prints everything noticed so far. Then reply to what they asked, and look at that list:
 
-- Nothing like it there: add a line with the date and what happened. Do not mention it.
-- Something like it from an earlier moment: propose one rule, in one line, at the next pause. Never in the middle of a problem or when they are angry. Save it only if they say yes, and delete the lines it came from. If they say no, write `rejected:` before the line and do not propose it again.
+- Nothing earlier of the same kind: do not mention the note.
+- Something earlier of the same kind: end the reply with one line that proposes one rule, such as `Shall I always give the reason with a command?` Skip the line if they are angry. Two reactions are of the same kind when one rule would have prevented both.
+- A rule in the file already covers it: you did not follow it. Follow it now and propose nothing, unless you can make that rule more exact.
+
+If they say yes, write the rule, delete the notes it came from and run the script. If they say no, put `rejected:` before those notes and do not propose it again.
+
+The reply is about their question. Never open it by talking about preferences, notes or this skill.
 
 ## Write a rule
 

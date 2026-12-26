@@ -7,7 +7,7 @@ import { test } from "node:test";
 
 const SKILL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../skills/say-it-my-way");
 const AGENTS = JSON.parse(fs.readFileSync(path.join(SKILL, "agents.json"), "utf8"));
-const { main, rules } = await import(pathToFileURL(path.join(SKILL, "scripts/sync.mjs")));
+const { main, rules, withNote } = await import(pathToFileURL(path.join(SKILL, "scripts/sync.mjs")));
 
 function setup(t, names = AGENTS.map((a) => a.name)) {
   const home = fs.mkdtempSync(path.join(os.tmpdir(), "simw-"));
@@ -73,6 +73,24 @@ test("an edit in the person's file replaces the old copy", (t) => {
 test("what was only noticed never reaches an agent", () => {
   const text = "# Me\n## Always\n- A\n## Noticed\n- secret\n### Detail\n- secret\n## When debugging\n- B\n";
   assert.equal(rules(text), "# Me\n## Always\n- A\n## When debugging\n- B");
+});
+
+test("a note goes under Noticed, wherever that section is", () => {
+  const note = "- 2026-01-02: wanted the reason";
+  const add = (text) => withNote(text, "wanted\n the reason", "2026-01-02");
+  assert.equal(add("## Always\n- A\n"), `## Always\n- A\n\n## Noticed\n\n${note}\n`);
+  assert.equal(add("## Noticed\n\n- old\n\n## Always\n- A\n"), `## Noticed\n\n- old\n${note}\n\n## Always\n- A\n`);
+  assert.equal(add("## Always\n- A\n\n## Noticed\n"), `## Always\n- A\n\n## Noticed\n\n${note}\n`);
+});
+
+test("note keeps the rules, prints what was noticed and does not touch the agents", (t) => {
+  const { files, mine, run } = setup(t, ["Codex"]);
+  const lines = [];
+  main("note", { HOME: path.dirname(path.dirname(path.dirname(mine))) }, (l) => lines.push(l), "wanted the reason");
+  assert.match(lines.join("\n"), /Noticed so far:\n- \d{4}-\d\d-\d\d: wanted the reason$/);
+  assert.equal(rules(read(mine)), read(path.join(SKILL, "starter.md")).trim());
+  assert.ok(!fs.existsSync(files.Codex));
+  assert.equal(run("note").code, 2);
 });
 
 test("status changes nothing", (t) => {

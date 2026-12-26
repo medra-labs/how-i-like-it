@@ -61,6 +61,24 @@ function save(file, text) {
   fs.renameSync(temporary, target);
 }
 
+/** Adds a dated line to the section that is never copied, and returns the new text. */
+export function withNote(text, note, date = new Date().toLocaleDateString("sv")) {
+  const line = `- ${date}: ${note.replace(/\s+/g, " ").trim()}`;
+  const lines = text.trimEnd().split(/\r?\n/);
+  const start = lines.findIndex((l) => l.trim() === NOT_COPIED);
+  if (start < 0) return `${lines.join("\n")}\n\n${NOT_COPIED}\n\n${line}\n`;
+  const next = lines.findIndex((l, i) => i > start && /^##? /.test(l));
+  let end = next < 0 ? lines.length : next;
+  while (lines[end - 1].trim() === "") end--;
+  lines.splice(end, 0, ...(end === start + 1 ? ["", line] : [line]));
+  return `${lines.join("\n")}\n`;
+}
+
+function noticed(text) {
+  const [, after = ""] = text.split(`\n${NOT_COPIED}\n`);
+  return after.split(/^##? /m)[0].trim();
+}
+
 function installedAgents(env) {
   const list = JSON.parse(read(path.join(SKILL, "agents.json")));
   return list
@@ -94,13 +112,18 @@ function update(agent, command, body, env) {
   return "updated";
 }
 
-export function main(command = "sync", env = process.env, log = console.log) {
-  if (!["sync", "status", "remove"].includes(command)) {
-    log("Usage: sync.mjs [sync | status | remove]");
+export function main(command = "sync", env = process.env, log = console.log, note = "") {
+  if (!["sync", "status", "remove", "note"].includes(command) || (command === "note" && !note.trim())) {
+    log('Usage: sync.mjs [sync | status | remove | note "what they wanted"]');
     return 2;
   }
   const mine = expand(env.SAY_IT_MY_WAY_FILE || "${XDG_CONFIG_HOME:-~/.config}/say-it-my-way/me.md", env);
-  if (command === "sync" && !fs.existsSync(mine)) save(mine, read(path.join(SKILL, "starter.md")));
+  if (["sync", "note"].includes(command) && !fs.existsSync(mine)) save(mine, read(path.join(SKILL, "starter.md")));
+  if (command === "note") {
+    save(mine, withNote(read(mine), note));
+    log(`Noticed so far:\n${noticed(read(mine))}`);
+    return 0;
+  }
   const text = read(mine);
   log(`Your file: ${mine}${text === null ? " (not created yet)" : ""}`);
   let failed = 0;
@@ -116,5 +139,5 @@ export function main(command = "sync", env = process.env, log = console.log) {
 }
 
 if (process.argv[1] && fs.realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  process.exitCode = main(process.argv[2]);
+  process.exitCode = main(process.argv[2], process.env, console.log, process.argv.slice(3).join(" "));
 }

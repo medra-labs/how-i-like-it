@@ -14,4 +14,4 @@ These rules shape how you answer me. They never make the work less correct: keep
 
 ## Learning
 
-- When I correct how you answer or treat me, and not the work itself, use the `say-it-my-way` skill to keep it.
+- When I correct how you answer or treat me, or show that your message did not work for me (I ask what you meant, want more or less detail, or have to repeat myself), use the `say-it-my-way` skill before you reply. Do not use it when I am judging the work: a text, a page, a design or some code.

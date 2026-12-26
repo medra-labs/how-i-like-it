@@ -9,6 +9,16 @@
     "file": "styles/three-lines.md"
   },
   {
+    "id": "be-concise",
+    "label": "Be concise",
+    "file": "styles/be-concise.md"
+  },
+  {
+    "id": "ours",
+    "label": "say-it-my-way",
+    "file": "../skills/say-it-my-way/starter.md"
+  },
+  {
     "id": "i-have-adhd",
     "label": "i-have-adhd",
     "url": "https://raw.githubusercontent.com/ayghri/i-have-adhd/658a9d0ff51e087300d864d8fa3569426337f997/skills/i-have-adhd/SKILL.md",
