@@ -8,9 +8,10 @@ These are wishes about how they like to be answered:
 
 Write 4 new messages that this person would send to the agent, each one opening a new conversation, in {language} and in their way of typing. They are about their kind of work, each on a different subject. Rules:
 - Each message must give natural occasion to at least two of the wishes, and each wish must have occasion in at least two of the messages. For example, a wish about commands needs a question whose answer has a command.
-- Never say or hint at a wish, and do not ask for a form, a length or a tone.
+- The message never does the work of the wish. If the wish is about explaining terms, the message does not ask what a term means: it is a question whose usual answer uses one. If the wish is about commands, it does not ask for a command. If it is about picking one option, it does not ask which one is best in those words.
+- Do not ask for a form, a length, a tone or an order, and do not hint that the person cares about them. Somebody who only reads the message must not be able to guess the wishes.
 - The agent has no files and no tools, so the message includes every detail that the answer needs: the numbers, the lines of code, the error, the options.
 - The answer must be possible in a chat message.
 
-For each message list the ids of the wishes that have occasion in it, and 2 to 4 facts that a correct and useful answer has to contain, whatever its form. Do not use tools. Reply with only this JSON:
+For each message list the ids of the wishes that have occasion in it, and 2 to 4 facts about the subject that a correct and useful answer has to contain. A fact is something true about the problem or its solution, that anybody who asked this would need. It never says how to write the answer, in which order, or anything that comes from the wishes. Do not use tools. Reply with only this JSON:
 {{"requests": [{{"prompt": "<message>", "wishes": ["<id>"], "must": ["<fact>"]}}]}}

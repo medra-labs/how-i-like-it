@@ -35,7 +35,7 @@ class Noticing(unittest.TestCase):
         with mock.patch.dict(core.config()["noticing"], {"days": 3}):
             rules, seen = noticing.material("ours", PERSON)
             _, bare = noticing.material("ours-without-answers", PERSON)
-        self.assertIn("Only as wide as what they said", rules)
+        self.assertIn("The wish, not the case", rules)
         self.assertIn("PERSON: por que falla\n(answer: 3 words. It starts: Falta la clave.)\nPERSON: y el comando?", seen)
         self.assertNotIn("Falta", bare)
 
