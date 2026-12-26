@@ -51,7 +51,19 @@ If they ask what they keep correcting, or want you to learn from past conversati
 - **Only as wide as what they said.** Someone who twice asked you to skip the examples gets `Do not add examples when you explain a cause`, not `Always be brief`. When you rewrite a rule, keep the parts they did not complain about.
 - **Easy to check.** One line that somebody could check by reading an answer. `Give the command before the explanation`, not `be clear`.
 - **In its place.** If they want it only at some moments, put it under a heading that says when, such as `## When debugging`. Otherwise put it under `## Always`.
+- **Few.** The file holds 12 rules at most, counting those it came with. The script counts them and says when there are too many. See below.
 - No secrets, names of other people or details of a project. Rules about code belong in the project's own rules file.
+
+## When it is full
+
+An agent forgets rules when there are many. When the script says that the file is full or has a rule that is too long, fix it in the same reply, in this order:
+
+1. **Two rules that contradict each other:** keep what the person said last.
+2. **Two about the same subject:** join them in one line that keeps both wishes. Do not glue together rules about different things to save a line.
+3. **Nothing to join:** take out a rule that came with the skill and that they never changed or mentioned. The script lists them.
+4. **Only their own rules are left:** do not choose for them. Ask which one should go.
+
+Then run the script again and tell them in one line what changed: `Saved. To make room I took out: recommend one option.` Never take anything out without saying it.
 
 ## The file
 

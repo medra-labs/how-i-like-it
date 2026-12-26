@@ -38,6 +38,28 @@ export function rules(text) {
   return lines.join("\n").trim();
 }
 
+/** How many rules and how long, before the person is told. HOW_TO_TREAT_ME_RULES and HOW_TO_TREAT_ME_LENGTH change them. */
+const LIMITS = { rules: 12, length: 300 };
+
+/** What makes the file too much to follow, in lines for the person. Changes nothing. The line that turns learning on is not a rule. */
+export function tooMuch(text, env = process.env) {
+  const most = Number(env.HOW_TO_TREAT_ME_RULES) || LIMITS.rules;
+  const longest = Number(env.HOW_TO_TREAT_ME_LENGTH) || LIMITS.length;
+  const list = (body) => rules(body.replace(/^## Learning\s*$[^]*?(?=^##? |$(?![^]))/m, "")).split("\n").filter((line) => line.startsWith("- "));
+  const mine = list(text);
+  const out = [];
+  if (mine.length > most) {
+    const came = fs.readdirSync(SKILL).filter((name) => /^starter.*\.md$/.test(name)).flatMap((name) => list(read(path.join(SKILL, name))));
+    out.push(`TOO MANY RULES: ${mine.length}, and the limit is ${most}. Join two about the same subject or take one out, and tell the person which.`);
+    const untouched = mine.filter((line) => came.includes(line));
+    if (untouched.length) out.push("These came with the skill and the person never changed them:", ...untouched.map((line) => `  ${line}`));
+  } else if (mine.length === most) {
+    out.push(`${mine.length} rules, the limit. The next one has to take the place of another.`);
+  }
+  for (const line of mine.filter((rule) => rule.length > longest)) out.push(`TOO LONG, more than ${longest} characters: ${line.slice(0, 60)}...`);
+  return out;
+}
+
 /** Titles of the sections that no agent receives. */
 function keptBack(text) {
   return text.split(/\r?\n/).map((line) => line.trim()).filter((line) => NOT_COPIED.test(line)).map((line) => line.slice(3));
@@ -157,6 +179,7 @@ export function main(command = "sync", env = process.env, log = console.log, not
   if (ready === 0) log("  No agent has your rules yet.");
   log(`\nYour file: ${mine}${text === null ? " (not created yet)" : ""}`);
   if (text && keptBack(text).length) log(`Kept out of the agents: ${keptBack(text).join(", ")}`);
+  if (text) tooMuch(text, env).forEach((line) => log(line));
   return failed;
 }
 

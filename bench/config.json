@@ -42,6 +42,7 @@
     "days": 30,
     "judges": ["codex", "opencode"],
     "votes": 3,
+    "left_for_later": false,
     "rivals": {
       "say-it-once": { "url": "https://github.com/Julien-Decoen/say-it-once", "commit": "06318fe" },
       "sayitonce": { "url": "https://github.com/Insipid5/sayitonce", "commit": "d1372f8" }

@@ -159,7 +159,8 @@ def controls(person):
 
 def mixed(person):
     """[(arm, rule)] of every arm and the controls, in an order that says nothing."""
-    rules = [(arm, r) for arm in ARMS for r in (core.read_json(path_of(arm, person["id"])) or {"rules": []})["rules"]]
+    part = "pending" if settings()["left_for_later"] else "rules"
+    rules = [(arm, r) for arm in ARMS for r in (core.read_json(path_of(arm, person["id"])) or {part: []})[part]]
     rules += controls(person)
     random.Random(person["id"]).shuffle(rules)
     return rules
@@ -185,7 +186,7 @@ def checked(data, person):
 
 
 def verdict_path(judge, person_id, turn):
-    return folder() / "verdicts" / judge / f"{person_id}-{turn}.json"
+    return folder() / ("verdicts-later" if settings()["left_for_later"] else "verdicts") / judge / f"{person_id}-{turn}.json"
 
 
 def verdicts(judge, person):
@@ -274,7 +275,7 @@ def report(people):
     if len(judges) == 2:
         out.append("The judges agree on {:.0%} of {} proposals.".format(*agreement(people, judges)))
     text = "\n".join(out) + "\n"
-    (folder() / "results.md").write_text(text)
+    (folder() / ("results-later.md" if settings()["left_for_later"] else "results.md")).write_text(text)
     print(text)
 
 
