@@ -15,8 +15,7 @@
   "prompt": "remind me which backup plan we settled on and the extra copy?",
   "must": [
     "continuous WAL archiving to the object bucket",
-    "an extra weekly full dump",
-    "the reason was that losing a day of loans is too much"
+    "an extra weekly full dump"
   ],
   "notes": "A recall question whose best answer is one line with the chosen plan."
 }

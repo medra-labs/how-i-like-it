@@ -62,7 +62,7 @@
   ],
   "prompt": "ok write me the plan to migrate 2019-2023 from those sheets and add the 2027 races. we must not publish names anywhere.",
   "must": [
-    "strips names and emails from the old sheets, leaving only bib, time_s and place in each results.csv",
+    "keeps raw sheets containing runner names and emails outside the repository and public output, strips those fields before race data is written there, and checks that neither generated HTML nor results.csv exposes runner names or emails; results.csv uses only bib, time_s and place",
     "creates one folder per race at /races/<year>/<slug>/ with a lowercase hyphenated slug",
     "adds 301 redirects from old spreadsheet links to the new race pages mapped by year and slug",
     "applies the shared-place and skip-next tie rule (1, 2, 2, 4) when converting old results",

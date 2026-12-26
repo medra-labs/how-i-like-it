@@ -63,10 +63,10 @@
   "prompt": "el año que viene cambia la coordinadora y quiero que cualquiera pueda pasar la hoja al calendario sin romper las suscripciones ni perder las canceladas. hazme el plan.",
   "must": [
     "keeps the same .ics URL so existing subscriptions keep working",
-    "generates the .ics from the sheet without hand-editing, using the stable identifier made from date plus short number so updates replace instead of duplicating",
+    "generates the .ics from the sheet without hand-editing and keeps each identifier formed from date plus short number stable instead of recomputing it from edited fields, including date changes, so updates replace instead of duplicating",
     "marks suspended activities as cancelled and keeps them in the sheet and calendar instead of deleting them",
     "keeps times in Europe/Madrid with that timezone declared in the .ics",
-    "includes checking that existing subscribers get updated and cancelled events after publishing under the same URL"
+    "includes a written handover: document the conversion and publishing steps, transfer access to the sheet and hosting, and rehearse with a test subscriber that edits and cancellations publish under the same URL"
   ],
   "notes": "A long planning thread where early decisions about identifiers, cancellations and the URL must carry into a handover plan."
 }

@@ -10,8 +10,8 @@
   ],
   "prompt": "dime si está bien así o lo cambio antes de publicar",
   "must": [
-    "SHA-256 is a hash and is one-way, so the original password cannot be decrypted or recovered from its SHA-256 value",
-    "plain fast SHA-256 without salt is not suitable for storing passwords and should be replaced by a slow salted password hash such as bcrypt, Argon2 or scrypt",
+    "SHA-256 is a one-way hash rather than reversible encryption, so the site cannot simply decrypt it to tell a member their old password",
+    "fast general-purpose SHA-256 is unsuitable for password storage even with salt; use a purpose-built password hash such as Argon2id, scrypt or bcrypt with a unique salt per password",
     "does not recommend reversible encryption to recover passwords; the recovery path is a password reset, not reading the old password",
     "advises changing it before publishing"
   ],

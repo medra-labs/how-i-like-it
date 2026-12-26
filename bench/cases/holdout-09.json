@@ -13,8 +13,7 @@
     "DELETE marks old row versions dead, and MVCC keeps them while any transaction or snapshot might still see them",
     "VACUUM makes the space reusable inside the table but normally does not return it to the operating system or shrink the file; VACUUM FULL or a table rewrite does",
     "long-running transactions, prepared transactions or replication slots holding back xmin can stop vacuum from removing dead tuples and cause bloat",
-    "autovacuum runs based on threshold settings and its last run is visible in pg_stat_user_tables; check pg_stat_activity for blockers or run VACUUM (VERBOSE)",
-    "deleting whole time ranges can be replaced by partitioning and dropping or truncating old partitions"
+    "autovacuum runs based on threshold settings and its last run is visible in pg_stat_user_tables; check pg_stat_activity for blockers or run VACUUM (VERBOSE)"
   ],
   "notes": "An explicit request for depth on a database mechanism where a one-line answer would miss the cause of the bloat."
 }

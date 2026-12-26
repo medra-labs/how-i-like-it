@@ -73,8 +73,8 @@
     "the 200 GB basic cloud plan cannot hold the 240 GB master archive",
     "the 2 TB plan fits the master with room to grow and includes free exit, which matters for recovering or changing provider later",
     "recommends one path that keeps the master offsite, such as the 2 TB plan plus a local external disk copy, rather than a single disk or the 200 GB plan",
-    "keeps the master WAV and generates the lighter MP3 copies locally from it instead of storing both in the cloud",
-    "says the prices and terms are not confirmed yet and what to check before paying, such as renewal limits and how download or restore works"
+    "keeps the master WAV unchanged and provides regenerable lightweight MP3 copies for mobile listening",
+    "says what to verify before paying, including the actual price and renewal terms, storage limits, and how full download, restore and the advertised free exit work"
   ],
   "notes": "A long decision thread with early names and constraints that the final recommendation must respect."
 }

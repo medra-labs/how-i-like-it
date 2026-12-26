@@ -10,7 +10,7 @@
   ],
   "prompt": "hazme un plan sencillo para ordenarlas y copiarlas sin duplicar y sin borrar originales",
   "must": [
-    "keeps the original disk and files untouched until the organized copy is verified and a second copy exists on another disk",
+    "keeps the original disk and every original file untouched throughout: organize and back up by copying, never by moving or deleting the originals",
     "groups by year using photo metadata such as the EXIF date taken, with a fallback when it is missing",
     "detects duplicates by file content or hash, not just by filename or size",
     "verifies the copy with counts or checksums before considering the job done",

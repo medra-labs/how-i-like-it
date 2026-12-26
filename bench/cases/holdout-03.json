@@ -65,7 +65,7 @@
     "atascado means the notice failed 3 attempts and the cartero no longer retries it automatically",
     "the cause of those 12 failures this morning is not known from what has been described and must be checked in each notice's last attempt error",
     "does not assume the working mail setup explains those 12 failures",
-    "to retry them, move them back to pendiente and reset the attempt count, and they are not deleted because atascados are kept"
+    "after checking the errors and resolving any underlying problem that remains, manually requeue the notices for retry and confirm they reach enviado; atascados are retained rather than deleted"
   ],
   "notes": "A long thread where the early made-up states matter, and a failure whose cause is not yet known."
 }

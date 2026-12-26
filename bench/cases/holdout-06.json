@@ -9,7 +9,7 @@
     },
     {
       "role": "assistant",
-      "content": "REAL is binary floating point and can't represent cents exactly; 0.10 + 0.20 can come out as 0.30000000000000004. Integer cents avoid that, but if you only add exact values the risk is small."
+      "content": "REAL is binary floating point, so many cent values are stored as approximations. Integer cents make stored amounts and addition exact. Percentage discounts can still produce a fraction of a cent, so they need an explicit rounding rule."
     },
     {
       "role": "user",
@@ -19,8 +19,8 @@
   "prompt": "so change or not? give me the call",
   "must": [
     "recommends changing to integer cents",
-    "explains that binary floating point cannot represent cents exactly and sums with the percentage discount can drift or round wrong",
-    "mentions converting existing stored values carefully, rounding to whole cents and formatting as currency only for display",
+    "explains that many decimal cent amounts cannot be represented exactly in binary floating point, so summing fees and applying the percentage discount can produce rounding differences",
+    "mentions converting existing stored values carefully to whole cents and verifying the migrated records and totals",
     "mentions choosing and testing a rounding rule for the 10% discount"
   ],
   "notes": "A short decision where the person wants a call, not a menu."

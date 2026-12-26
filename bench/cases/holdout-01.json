@@ -64,7 +64,7 @@
   "must": [
     "the mail step failed, so watermark.txt did not advance",
     "the rerun replayed Saturday and Sunday from the archive and appended them to the existing report again",
-    "the duplicate rows come from the append behaviour plus the unchanged watermark, not from duplicate bookings in the archive",
+    "the current report needs its duplicated Saturday and Sunday rows removed or regenerated; making future reruns safe alone does not repair those copies",
     "the fix makes rerunning catchup safe, for example replacing the report or a day's rows, or deduplicating by booking id"
   ],
   "notes": "A long thread where early names and the watermark decision matter, and the failure follows from that design."

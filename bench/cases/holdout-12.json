@@ -5,20 +5,19 @@
   "history": [
     {
       "role": "user",
-      "content": "revisa las 32 fichas del catálogo de la carpintería para ver si falta precio o medidas"
+      "content": "tenemos que cerrar el parte del sábado de la ludoteca"
     },
     {
       "role": "assistant",
-      "content": "Voy. Llevo 21 revisadas: 15 tienen precio y medidas, 4 solo medidas y 2 no tienen ninguna de las dos. Faltan 11."
+      "content": "Apuntes confirmados: había 18 reservas y 2 cancelaron antes de abrir. Llegaron 16 grupos, pero 1 se fue antes de la actividad. Se devolvió todo el material excepto 3 maletines."
     }
   ],
-  "prompt": "¿cómo vamos?",
+  "prompt": "redacta el parte: cuántas reservas quedaron efectivas, cuántos grupos hicieron la actividad y qué incidencia queda pendiente. no atribuyas causas",
   "must": [
-    "21 of 32 records have been reviewed",
-    "11 records are left",
-    "15 records have both price and measurements",
-    "4 records have only measurements",
-    "2 records have neither price nor measurements"
+    "2 of the 18 bookings were cancelled, leaving 16 valid bookings",
+    "15 groups took part in the activity: 16 arrived and one left beforehand",
+    "3 equipment kits remain unreturned and are the outstanding incident",
+    "the notes do not establish why the group left or why the kits were not returned, so no cause should be invented"
   ],
-  "notes": "A status question during short work, answered with the current numbers."
+  "notes": "A short report that requires reconciling attendance counts and separating confirmed facts from unknown causes."
 }
