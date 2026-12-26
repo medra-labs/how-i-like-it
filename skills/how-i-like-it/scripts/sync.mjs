@@ -91,7 +91,9 @@ export function withBlock(text, body) {
 export function withoutBlock(text) {
   const around = split(text);
   if (!around) return text;
-  return around[0].replace(/\n$/, "") + around[1].replace(/^\n/, "");
+  const [before, after] = [around[0].replace(/\n$/, ""), around[1].replace(/^\n/, "")];
+  const glued = before && after && !/\n$/.test(before) && !/^\r?\n/.test(after);
+  return before + (glued ? "\n" : "") + after;
 }
 
 function save(file, text) {

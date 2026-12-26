@@ -51,6 +51,25 @@ test("remove gives back each file byte for byte", (t) => {
   }
 });
 
+test("remove keeps what the person wrote before, after and around the copy", (t) => {
+  for (const [before, after, left] of [
+    ["Mine.\n", "Later.\n", "Mine.\nLater.\n"],
+    ["No newline", "Later.\n", "No newline\nLater.\n"],
+    ["Mine.\n", "\n## Mine too\n", "Mine.\n\n## Mine too\n"],
+    [null, "Later.\n", "Later.\n"],
+  ]) {
+    const { files, run } = setup(t, ["Claude Code"]);
+    const file = files["Claude Code"];
+    if (before !== null) fs.writeFileSync(file, before);
+    run("sync");
+    fs.appendFileSync(file, after);
+    fs.writeFileSync(file, `Top.\n${read(file)}`);
+    run("sync");
+    run("remove");
+    assert.equal(read(file), `Top.\n${left}`);
+  }
+});
+
 test("remove deletes a rules file that only sync had created", (t) => {
   const { files, run } = setup(t, ["Codex"]);
   run("sync");
