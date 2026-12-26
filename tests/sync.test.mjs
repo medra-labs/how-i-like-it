@@ -1,0 +1,156 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { test } from "node:test";
+
+const SKILL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../skills/say-it-my-way");
+const AGENTS = JSON.parse(fs.readFileSync(path.join(SKILL, "agents.json"), "utf8"));
+const { main, rules } = await import(pathToFileURL(path.join(SKILL, "scripts/sync.mjs")));
+
+function setup(t, names = AGENTS.map((a) => a.name)) {
+  const home = fs.mkdtempSync(path.join(os.tmpdir(), "simw-"));
+  t.after(() => fs.rmSync(home, { recursive: true, force: true }));
+  const files = {};
+  for (const agent of AGENTS.filter((a) => names.includes(a.name))) {
+    files[agent.name] = agent.file.replace(/\$\{\w+:-([^}]*)\}/, "$1").replace("~", home);
+    fs.mkdirSync(path.dirname(files[agent.name]), { recursive: true });
+  }
+  const mine = path.join(home, ".config/say-it-my-way/me.md");
+  const run = (command, script = main) => {
+    const lines = [];
+    const code = script(command, { HOME: home }, (line) => lines.push(line));
+    return { code, out: lines.join("\n") };
+  };
+  return { home, files, mine, run };
+}
+
+const read = (file) => fs.readFileSync(file, "utf8");
+
+test("sync creates the person's file and reaches every installed agent", (t) => {
+  const { files, mine, run } = setup(t);
+  for (const file of Object.values(files)) fs.writeFileSync(file, "Mine.\n");
+  assert.equal(run("sync").code, 0);
+  assert.equal(read(mine), read(path.join(SKILL, "starter.md")));
+  assert.equal(read(files.Grok), "Mine.\n", "Grok already reads Claude's file");
+  delete files.Grok;
+  for (const file of Object.values(files)) assert.match(read(file), /^Mine\.\n[^]*Answer what I asked/);
+});
+
+test("remove gives back each file byte for byte", (t) => {
+  for (const before of ["Mine.\n", "No newline at the end", "Windows\r\n", "\n\n", "Ends blank\n\n"]) {
+    const { files, mine, run } = setup(t, ["Claude Code"]);
+    const file = files["Claude Code"];
+    fs.writeFileSync(file, before);
+    run("sync");
+    run("sync");
+    run("remove");
+    assert.equal(read(file), before);
+    assert.ok(fs.existsSync(mine));
+  }
+});
+
+test("remove deletes a rules file that only sync had created", (t) => {
+  const { files, run } = setup(t, ["Codex"]);
+  run("sync");
+  assert.ok(fs.existsSync(files.Codex));
+  run("remove");
+  assert.ok(!fs.existsSync(files.Codex));
+});
+
+test("an edit in the person's file replaces the old copy", (t) => {
+  const { files, mine, run } = setup(t, ["Codex"]);
+  run("sync");
+  fs.writeFileSync(mine, "## Always\n- Only this.\n");
+  assert.match(run("status").out, /Codex: out of date/);
+  run("sync");
+  assert.match(read(files.Codex), /Only this/);
+  assert.doesNotMatch(read(files.Codex), /Answer what I asked/);
+  assert.match(run("status").out, /Codex: up to date/);
+});
+
+test("what was only noticed never reaches an agent", () => {
+  const text = "# Me\n## Always\n- A\n## Noticed\n- secret\n### Detail\n- secret\n## When debugging\n- B\n";
+  assert.equal(rules(text), "# Me\n## Always\n- A\n## When debugging\n- B");
+});
+
+test("status changes nothing", (t) => {
+  const { files, mine, run } = setup(t);
+  assert.match(run("status").out, /not created yet/);
+  assert.match(run("status").out, /Claude Code: not set up/);
+  assert.ok(!fs.existsSync(mine));
+  for (const file of Object.values(files)) assert.ok(!fs.existsSync(file));
+});
+
+test("agents that share one file through links get one copy and keep the links", (t) => {
+  const { home, files, run } = setup(t, ["Claude Code", "Codex"]);
+  const shared = path.join(home, "shared.md");
+  fs.writeFileSync(shared, "Shared.\n");
+  for (const file of Object.values(files)) fs.symlinkSync(shared, file);
+  run("sync");
+  assert.equal(read(shared).split("say-it-my-way:start").length, 2);
+  for (const file of Object.values(files)) assert.ok(fs.lstatSync(file).isSymbolicLink());
+  run("remove");
+  assert.equal(read(shared), "Shared.\n");
+});
+
+test("OpenCode keeps reading Claude's file when it has none of its own", (t) => {
+  const { files, run } = setup(t, ["Claude Code", "OpenCode"]);
+  fs.writeFileSync(files["Claude Code"], "Mine.\n");
+  assert.match(run("sync").out, /OpenCode: uses .*CLAUDE\.md/);
+  assert.ok(!fs.existsSync(files.OpenCode));
+});
+
+test("a Codex override file is reported instead of writing where nobody reads", (t) => {
+  const { files, run } = setup(t, ["Codex"]);
+  fs.writeFileSync(path.join(path.dirname(files.Codex), "AGENTS.override.md"), "Override.\n");
+  assert.match(run("sync").out, /Codex: skipped/);
+  assert.ok(!fs.existsSync(files.Codex));
+});
+
+test("damaged markers stop that agent only, and its file is not touched", (t) => {
+  const { files, run } = setup(t, ["Claude Code", "Codex"]);
+  const damaged = "Mine.\n<!-- say-it-my-way:end -->\n";
+  fs.writeFileSync(files["Claude Code"], damaged);
+  const { code, out } = run("sync");
+  assert.equal(code, 1);
+  assert.match(out, /Claude Code: failed/);
+  assert.equal(read(files["Claude Code"]), damaged);
+  assert.match(read(files.Codex), /Answer what I asked/);
+});
+
+test("each agent can be taken off the list and the rest still work", async (t) => {
+  for (const gone of AGENTS) {
+    const { home, files, run } = setup(t);
+    const copy = path.join(home, "skill");
+    fs.cpSync(SKILL, copy, { recursive: true });
+    fs.writeFileSync(path.join(copy, "agents.json"), JSON.stringify(AGENTS.filter((a) => a !== gone)));
+    const script = await import(pathToFileURL(path.join(copy, "scripts/sync.mjs")));
+    for (const file of Object.values(files)) fs.writeFileSync(file, "Mine.\n");
+    assert.equal(run("sync", script.main).code, 0);
+    for (const [name, file] of Object.entries(files)) {
+      const expected = name === "Grok" ? gone.name === "Claude Code" : name !== gone.name;
+      assert.equal(read(file).includes("Answer what I asked"), expected, `${name} without ${gone.name}`);
+    }
+  }
+});
+
+test("each line of the starter, learning included, can be deleted", (t) => {
+  const { files, mine, run } = setup(t, ["Codex"]);
+  run("sync");
+  const starter = read(mine);
+  for (const line of starter.split("\n").filter((l) => l.startsWith("- "))) {
+    fs.writeFileSync(mine, starter.replace(`${line}\n`, ""));
+    assert.equal(run("sync").code, 0);
+    assert.ok(!read(files.Codex).includes(line));
+    assert.equal(read(files.Codex).match(/^- /gm).length, starter.match(/^- /gm).length - 1);
+  }
+});
+
+test("SKILL.md follows the open format", () => {
+  const [, front] = read(path.join(SKILL, "SKILL.md")).split("---\n");
+  const { name, description } = Object.fromEntries(front.trim().split("\n").map((l) => l.split(/: (.*)/s)));
+  assert.equal(name, path.basename(SKILL));
+  assert.ok(description.length <= 1024);
+});

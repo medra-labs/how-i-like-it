@@ -4,16 +4,17 @@ Una skill para agentes de código que aprende cómo te gusta que te respondan.
 
 [English](README.md)
 
-Todavía no hay nada que instalar. El proyecto está en investigación: qué hace buena a una skill, qué reglas ayudan y si aprender mejora a un estilo fijo. El nombre es provisional.
+Hay una primera versión escrita, pero todavía no se ha comparado con otros estilos. No cuentes con ella aún. El nombre es provisional.
 
 ## La idea
 
-Los agentes contestan igual a todo el mundo. Hay quien quiere el archivo primero y un solo paso siguiente, y hay quien quiere saber por qué. Esta skill se fija en cómo reaccionas a las respuestas, te dice en una línea lo que ha aprendido y tú lo aceptas, lo cambias o lo borras.
+Los agentes contestan igual a todo el mundo. Hay quien quiere el archivo primero y un solo paso siguiente, y hay quien quiere saber por qué. Esta skill guarda cómo te gusta que te traten en un solo archivo que puedes leer y editar. Cuando corriges una respuesta, te propone una regla en una línea y tú la aceptas, la cambias o la borras. El mismo archivo sirve en todos tus proyectos y agentes.
 
-Debería funcionar en cualquier agente que lea skills, no solo en Claude Code.
+Está escrita para Claude Code, Codex, OpenCode, Gemini CLI, Copilot CLI y Grok.
 
 ## Sigue leyendo
 
 - [El producto](docs/product.md): el problema, lo que ya existe y la duda principal.
+- [Diseño](docs/design.md): las piezas y qué funciona en cada agente.
 - [Decisiones](docs/DECISIONS.md): qué está decidido y qué sigue abierto.
 - [Roadmap](ROADMAP.md): qué viene después.
