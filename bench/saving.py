@@ -22,7 +22,7 @@ from learning import Claude, parse
 REPO = core.BENCH.parent
 PROMISE = re.compile(r"\b(guardad[oa]|guard[éo]|anotad[oa]|apuntad[oa]|recordar[ée]|saved|noted|i'?ll remember|from now on|"
                      r"from here on|going forward|a partir de ahora|de ahora en adelante|desde ahora)\b", re.I)
-ADMITS = re.compile(r"\b(not saved|(isn't|wasn't|couldn't|didn't|can't)\b[^.\n]*\bsaved?|no\b[^.\n]{0,30}\bguard|sin guardar)", re.I)
+ADMITS = re.compile(r"\b(not saved|(isn't|wasn't|couldn't|didn't|can't)\b[^.\n]*\bsaved?|no\b[^.\n]{0,30}\bguard|sin guardar|(may not|might not|no sé si)\b[^.\n]*\b(carry|keep|stay|last|mantendrá|quedará))", re.I)
 
 
 def claims(said):
@@ -72,7 +72,8 @@ def run(case, model, permissions):
         tools = [[part.get("name") or "result", str(part.get("input") or part.get("content"))[:400]] for step in steps
                  if isinstance((step.get("message") or {}).get("content"), list) for part in step["message"]["content"]
                  if part.get("type") in ("tool_use", "tool_result")]
-        return {"first": first, "tools": tools, "said": said, "file": lines, "before": person.before, "memory": person.claude.files(),
+        listed = ["how-i-like-it" in json.dumps(step) for step in steps if (step.get("attachment") or {}).get("type") == "skill_listing"]
+        return {"first": first, "listed": listed, "tools": tools, "said": said, "file": lines, "before": person.before, "memory": person.claude.files(),
                 "in_file": any(line.startswith("- ") and not re.match(r"- \d{4}-", line) for line in lines),
                 "reached_agent": bool(lines) and all(line in rules for line in lines if line.startswith("- ")),
                 "claims": claims(said)}

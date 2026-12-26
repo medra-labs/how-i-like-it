@@ -107,7 +107,7 @@ class Claude:
 
 def train(learner, person):
     """All the sessions of one person with one learner. Returns what was kept and how it went."""
-    claude = Claude(own_memory=learner == "native")
+    claude = Claude(own_memory=True)  # as people have it. The run of 26 December had it off for our skill
     flags = ["--allowedTools", "Skill,Read,Edit,Write,Bash(node:*)", "--permission-mode", "acceptEdits"]
     starter = (SKILL / "starter.md").read_text()
     mine = claude.box.home / ".config/how-i-like-it/me.md"
