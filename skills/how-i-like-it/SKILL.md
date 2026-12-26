@@ -46,7 +46,7 @@ If they ask what they keep correcting, or want you to learn from past conversati
 
 ## Write a rule
 
-- **In the person's language.** Notes, proposals and rules go in the language they type in, even if the rest of the file is in another. Someone who writes in Spanish gets `Termina con un ejemplo`, not `End with an example`. If you rewrite a rule that is in another language, put the whole line in theirs.
+- **In the person's language.** Look at the messages they type, not at this page, the rest of the file or the agent's answers. Notes and proposals too. If you rewrite a rule that is in another language, put the whole line in theirs.
 - **One rule for each subject.** Read all the rules first. If one already speaks about the same thing, rewrite that line so that it says both. Add a line only for a new subject. Never leave two that repeat or contradict each other.
 - **Only as wide as what they said.** Someone who twice asked you to skip the examples gets `Do not add examples when you explain a cause`, not `Always be brief`. When you rewrite a rule, keep the parts they did not complain about.
 - **Easy to check.** One line that somebody could check by reading an answer. `Give the command before the explanation`, not `be clear`.

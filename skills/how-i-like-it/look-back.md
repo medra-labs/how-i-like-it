@@ -26,6 +26,8 @@ Write each rule as `SKILL.md` says: in the language they type in, one subject ea
 
 Then try each rule on the rest of what they wrote. If it would have changed an answer they were happy with, say in the rule when it applies, or drop the part that goes further. A reaction to one kind of answer, such as a long list, says nothing about the other kinds.
 
+Last, read the messages they typed once more and check that every rule is in that same language. Rewrite the ones that are not.
+
 Show a numbered list, the most repeated first. Under each rule put the dates and the few words of theirs it comes from. Ask which ones to save. Save only those, without the quotes: `me.md` holds rules, not conversations.
 
 If a rule that is already in `me.md` is still being asked for after it was saved, say so and propose to make it more exact or to take it out. Never take one out on your own.

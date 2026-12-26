@@ -62,3 +62,8 @@ class Noticing(unittest.TestCase):
         core.write_json(noticing.path_of("ours", "x1"), {"rules": ["a", "b"], "pending": []})
         with self.assertRaises(ValueError):
             noticing.checked({"proposals": [{"n": 1, "matches": "r1", "verdict": "fits", "language": "es"}]}, PERSON)
+
+    def test_the_last_answer_counts(self):
+        self.assertEqual(noticing.parse('{"rules": ["a"]}\nIn English:\n{"rules": ["b"]}'), {"rules": ["b"]})
+        with self.assertRaises(ValueError):
+            noticing.parse("nothing")

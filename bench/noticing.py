@@ -95,12 +95,12 @@ def material(arm, person):
 
 
 def without_model(person):
-    """sayitonce, a program without a model. It can read its own files and the temporary home, and nothing else."""
+    """sayitonce, a program without a model. Its home is the temporary one."""
     box, path = Sandbox(), rival("sayitonce")
     try:
         write_sessions(person, box.home)
-        out = program(box, "node", "--permission", f"--allow-fs-read={path}", f"--allow-fs-read={box.root}",
-                      path / "bin/sayitonce.js", "--json")
+        # It looks for rules files in every folder above a project, so reading is open. Writing and other programs are not.
+        out = program(box, "node", "--permission", "--allow-fs-read=*", path / "bin/sayitonce.js", "--json")
         left = ("covered", "unfixed", "oneOff")  # listed in its report, but never written as rules
         clusters = json.loads(out)["clusters"]
         return {"rules": [c["rule"] for c in clusters if not any(c.get(k) for k in left)],
@@ -110,7 +110,17 @@ def without_model(person):
 
 
 def parse(text):
-    return json.loads(text[text.index("{"):text.rindex("}") + 1])
+    """The last JSON object in the text: a model may correct itself and write it twice."""
+    found, at, reader = None, text.find("{"), json.JSONDecoder()
+    while at >= 0:
+        try:
+            found, end = reader.raw_decode(text, at)
+        except json.JSONDecodeError:
+            end = at + 1
+        at = text.find("{", end)
+    if found is None:
+        raise ValueError(f"no JSON in: {text[-200:]}")
+    return found
 
 
 def propose(arm, person, instructions="", conversations=""):
