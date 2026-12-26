@@ -21,5 +21,19 @@
     "~/.grok/AGENTS.md",
     "~/AGENTS.md",
     "~/CLAUDE.md"
-  ]
+  ],
+  "learning": {
+    "people": "p*",
+    "model": "claude-haiku-5-5",
+    "person": "codex",
+    "judges": [
+      "codex",
+      "grok"
+    ],
+    "repeats": 2,
+    "manners": {
+      "4": "from now on",
+      "8": "remember"
+    }
+  }
 }
