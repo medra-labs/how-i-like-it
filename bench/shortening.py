@@ -2,6 +2,7 @@
 """Does "Keep it short" in the person's file make the answers shorter, and what is lost?
 
   shortening.py run [--agent haiku]    every request with every file, each in a new conversation
+  shortening.py check                  does the judge find the facts in seven answers read by a person?
   shortening.py judge                  a model from another family looks for the facts, without knowing the file
   shortening.py report                 words, counted here, and facts
 
@@ -50,12 +51,21 @@ def look_for_facts(judge, request, answer):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("step", choices=("run", "judge", "report"))
+    parser.add_argument("step", choices=("run", "check", "judge", "report"))
     parser.add_argument("--agent", action="append", choices=following.AGENTS)
     parser.add_argument("--judge", default="opencode")
     parser.add_argument("--config", help="JSON file whose keys replace those of config.json")
     args = parser.parse_args(argv)
     core.config(args.config)
+    if args.step == "check":
+        wrong = 0
+        for c in core.read_json(core.BENCH / "fact_controls.json"):
+            request = next(r for i, _, r in requests() if i == c["request"])
+            seen = look_for_facts(args.judge, request, c["answer"])
+            wrong += seen["present"][c["fact"]] != c["there"]
+            print(c["request"], "is there" if c["there"] else "is not there", "| the judge copied:", repr(seen["quotes"][c["fact"]]))
+        print(f"{wrong} wrong")
+        return wrong > 0
     warnings = core.read_json(core.BENCH / "warnings.json")
     table, total, lost = [], {}, []
     for agent in args.agent or ["haiku", "sonnet"]:
@@ -101,4 +111,4 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
