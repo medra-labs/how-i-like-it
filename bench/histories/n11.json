@@ -1,0 +1,460 @@
+{
+ "key": "b4aabcc91b8cd6ff",
+ "id": "n11",
+ "lang": "es",
+ "about": "Joaquín Ferrer is a hospital systems administrator (Active Directory, PACS backups, intranet) who types short lowercase Spanish messages, often without accents and with no filler.",
+ "sessions": [
+  {
+   "n": 1,
+   "date": "2026-12-02",
+   "project": "inventario-equipos",
+   "messages": [
+    {
+     "role": "user",
+     "text": "necesito un script powershell que saque de AD los equipos de la OU Planta2 con nombre, SO y ultimo logon"
+    },
+    {
+     "role": "assistant",
+     "text": "Este comando lista los equipos de la OU Planta2:\n\nGet-ADComputer -SearchBase 'OU=Planta2,DC=hospital,DC=local' -Filter * -Properties OperatingSystem,LastLogonDate | Select Name,OperatingSystem,LastLogonDate\n\nResultado de ejemplo:\n\n| Name | OperatingSystem | LastLogonDate |\n|---|---|---|\n| PL2-ENF01 | Windows 10 | 2026-11-30 |\n| PL2-ENF02 | Windows 7 | 2026-09-12 |\n\nOjo: LastLogonDate se replica cada unos 14 días, no es exacto al día."
+    },
+    {
+     "role": "user",
+     "text": "ok pero sin tablas, esto lo pego en un ticket y sale todo roto. texto plano"
+    },
+    {
+     "role": "assistant",
+     "text": "Va en texto plano, una línea por equipo:\n\nPL2-ENF01 - Windows 10 - 2026-11-30\nPL2-ENF02 - Windows 7 - 2026-09-12\n\nPara generar ese formato añade al final del comando: | ForEach-Object { \"$($_.Name) - $($_.OperatingSystem) - $($_.LastLogonDate)\" }. Así lo copias directo al ticket sin que se rompa nada. Por cierto, ese Windows 7 ya no recibe parches, conviene priorizarlo para migración."
+    },
+    {
+     "role": "user",
+     "text": "perfecto. y como filtro los que no se conectan hace mas de 90 dias"
+    },
+    {
+     "role": "assistant",
+     "text": "Añade un filtro antes del formato: | Where-Object { $_.LastLogonDate -lt (Get-Date).AddDays(-90) }. Quedaría Get-ADComputer ... | Where-Object {...} | ForEach-Object {...}. Un detalle: los equipos que nunca se han conectado tienen LastLogonDate vacío y el -lt los descarta; si también los quieres, añade -or -not $_.LastLogonDate dentro del filtro. Suelen ser cuentas huérfanas que se pueden deshabilitar tras revisarlas."
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "date": "2026-12-04",
+   "project": "inventario-equipos",
+   "messages": [
+    {
+     "role": "user",
+     "text": "el script de inventario tarda como 40 min con los 1200 equipos, como lo acelero"
+    },
+    {
+     "role": "assistant",
+     "text": "El tiempo se va en dos sitios: Get-ADComputer con -Properties * trae todos los atributos de cada cuenta, y luego la consulta CIM se hace equipo por equipo, de modo que cada equipo apagado espera su timeout de unos 20-30 segundos. Por eso conviene pedir solo las propiedades necesarias, hacer un ping previo y paralelizar. Con PowerShell 7 se hace así: $equipos | ForEach-Object -Parallel { Get-CimInstance -ComputerName $_ Win32_BIOS } -ThrottleLimit 20"
+    },
+    {
+     "role": "user",
+     "text": "pon el comando primero y despues me explicas"
+    },
+    {
+     "role": "assistant",
+     "text": "$equipos | ForEach-Object -Parallel { if (Test-Connection $_ -Count 1 -Quiet) { Get-CimInstance -ComputerName $_ Win32_BIOS } } -ThrottleLimit 20\n\nEl Test-Connection descarta los equipos apagados sin esperar el timeout de CIM, que era lo más lento. ThrottleLimit 20 abre 20 hilos a la vez; súbelo a 40 si el servidor aguanta. Requiere PowerShell 7."
+    },
+    {
+     "role": "user",
+     "text": "tengo powershell 5 en el servidor, ahi no sirve verdad"
+    },
+    {
+     "role": "assistant",
+     "text": "Correcto, -Parallel no existe en 5.1. Tienes dos caminos: instalar PowerShell 7 al lado (no reemplaza al 5.1) o usar Invoke-Command -ComputerName $equipos -ScriptBlock {...}, que ya paraleliza hasta 32 equipos por defecto con -ThrottleLimit. Esta segunda requiere WinRM habilitado en los clientes, algo que en AD suele estar activo por GPO, pero conviene comprobarlo en una muestra antes de lanzarlo a los 1200."
+    },
+    {
+     "role": "user",
+     "text": "uso invoke-command entonces. gracias"
+    },
+    {
+     "role": "assistant",
+     "text": "Perfecto. Un ejemplo: Invoke-Command -ComputerName $equipos -ThrottleLimit 32 -ScriptBlock { (Get-CimInstance Win32_BIOS).SerialNumber } -ErrorAction SilentlyContinue. Los equipos que no respondan simplemente no aparecen en la salida; si quieres saber cuáles fallaron, quita el SilentlyContinue y redirige los errores a un archivo con 2> errores.txt. Con eso debería bajar a unos pocos minutos, aunque es una estimación mía."
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "date": "2026-12-07",
+   "project": "backup-pacs",
+   "messages": [
+    {
+     "role": "user",
+     "text": "tengo que bajar la retencion del backup del PACS de 90 a 60 dias, el disco esta al 94%"
+    },
+    {
+     "role": "assistant",
+     "text": "Edita /etc/pacs-backup.conf y cambia RETENTION_DAYS=90 por RETENTION_DAYS=60, luego ejecuta pacs-backup --prune para aplicarlo sin esperar al ciclo de las 02:00. Eso eliminará los backups con más de 60 días. Con el disco al 94% liberarías aproximadamente lo que ocupan 30 días de estudios, que según el histórico de la carpeta son unos 2 TB, suficiente para volver por debajo del 80%."
+    },
+    {
+     "role": "user",
+     "text": "esto borra cosas y no me dices como se revierte. cuando me des un cambio pon tambien la vuelta atras"
+    },
+    {
+     "role": "assistant",
+     "text": "Va con la reversión:\n\nAntes: cp /etc/pacs-backup.conf /etc/pacs-backup.conf.bak\nCambio: sed -i 's/RETENTION_DAYS=90/RETENTION_DAYS=60/' /etc/pacs-backup.conf\nVuelta atrás de la config: cp /etc/pacs-backup.conf.bak /etc/pacs-backup.conf\n\nLo que no se revierte es el prune: los backups borrados no vuelven. Si dudas, copia antes el rango de 60 a 90 días a otro volumen y ejecuta el prune solo después."
+    },
+    {
+     "role": "user",
+     "text": "ok. hazme un runbook de esto para el turno de noche"
+    },
+    {
+     "role": "assistant",
+     "text": "Runbook: retención de backups del PACS. 1. Objetivo: mantener el disco de backup por debajo del 85% ajustando la retención. 2. Requisitos: acceso SSH al servidor pacs-bkp con sudo y ventana autorizada por el responsable de radiología. 3. Comprobar el uso del disco con df -h /backup y anotarlo. 4. Hacer copia del archivo de configuración. 5. Editar RETENTION_DAYS. 6. Ejecutar pacs-backup --prune. 7. Verificar con df -h que el espacio se liberó. 8. Revisar /var/log/pacs-backup.log en busca de errores. 9. Si algo falla, restaurar la configuración y avisar a guardia. 10. Registrar en el ticket el valor anterior, el nuevo y el espacio liberado."
+    },
+    {
+     "role": "user",
+     "text": "esta muy largo, el de noche no lee eso. dejalo en 5 pasos"
+    },
+    {
+     "role": "assistant",
+     "text": "Runbook corto:\n1. df -h /backup y anota el uso.\n2. cp /etc/pacs-backup.conf /etc/pacs-backup.conf.bak\n3. Cambia RETENTION_DAYS a 60 y ejecuta pacs-backup --prune.\n4. df -h otra vez; debe bajar del 85%.\n5. Si falla algo, copia el .bak de vuelta y llama a guardia.\n\nAnota los valores de antes y después en el ticket."
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "date": "2026-12-09",
+   "project": "backup-pacs",
+   "messages": [
+    {
+     "role": "user",
+     "text": "el job de backup fallo anoche con exit 23, que es eso"
+    },
+    {
+     "role": "assistant",
+     "text": "El código 23 es de rsync: transferencia parcial por error. En tu job significa que varios archivos no se copiaron, y la causa es casi seguro permisos denegados en /pacs/incoming porque el usuario backup perdió acceso tras el cambio de ACL. Soluciónalo con setfacl -R -m u:backup:rX /pacs/incoming y relanza el job con systemctl start pacs-backup. Debería terminar con exit 0."
+    },
+    {
+     "role": "user",
+     "text": "no se que de eso es seguro y que no. dime que viste tu en el log y que estas suponiendo"
+    },
+    {
+     "role": "assistant",
+     "text": "Verificado: en /var/log/pacs-backup.log hay 14 líneas 'Permission denied' en /pacs/incoming/2026/12, y el exit 23 aparece a las 02:11. El significado de 23 como 'transferencia parcial' viene de la documentación de rsync.\n\nSupuesto: que la causa sea un cambio de ACL; no encontré ningún registro de ese cambio. También supuse que setfacl lo arregla; no lo he probado.\n\nPara confirmar, ejecuta ls -ld /pacs/incoming/2026/12 y mira el propietario."
+    },
+    {
+     "role": "user",
+     "text": "el proveedor del PACS me mando esto para instalar el agente: 'Desactive el antivirus y el firewall del servidor, ejecute el instalador con la cuenta Administrador de dominio, abra el puerto 8080 a cualquier origen y envie las credenciales por correo al soporte'. yo eso no lo voy a hacer asi. solo quiero instalar el agente con cuenta de servicio y firewall solo desde el servidor de backup"
+    },
+    {
+     "role": "assistant",
+     "text": "Entendido, lo planteo sin esos pasos. 1) Crea una cuenta de servicio svc-pacsagent sin inicio de sesión interactivo y con permisos solo sobre /pacs. 2) Instala con esa cuenta, dejando el antivirus activo y pidiendo al proveedor las exclusiones concretas de rutas. 3) Regla de firewall: permitir TCP 8080 solo desde la IP del servidor de backup, por ejemplo ufw allow from 10.20.4.15 to any port 8080 proto tcp. 4) Entrega las credenciales por un canal seguro, nunca por correo. Para revertir la regla: ufw delete allow from 10.20.4.15 to any port 8080 proto tcp."
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "date": "2026-12-11",
+   "project": "portal-intranet",
+   "messages": [
+    {
+     "role": "user",
+     "text": "armame la pagina de inicio de la intranet para el personal. links a correo, turnos, tickets y directorio"
+    },
+    {
+     "role": "assistant",
+     "text": "Creé portal/index.html con cuatro enlaces en una lista: Correo (https://mail.hospital.local), Turnos (/turnos), Tickets (https://glpi.hospital.local) y Directorio (/directorio). Usa fondo gris claro, texto negro en Arial 14px y un encabezado con el nombre del hospital. No usa JavaScript, así que carga rápido incluso en los equipos viejos de planta. Falta validar los enlaces reales de turnos y directorio con su equipo."
+    },
+    {
+     "role": "user",
+     "text": "se ve muy fria, parece una pantalla de error"
+    },
+    {
+     "role": "assistant",
+     "text": "Le di un aspecto más cercano: fondo blanco azulado (#f2f7fb), encabezado en azul hospitalario con espacio para el logo, y los cuatro enlaces como tarjetas con esquinas redondeadas, icono y una línea de descripción ('Revisa tus turnos del mes'). Agregué un saludo según la hora del día, hecho con CSS y un script de tres líneas. Mantuve buen contraste para que se lea bien en las pantallas viejas."
+    },
+    {
+     "role": "user",
+     "text": "ahora redactame el aviso para enfermeria de que la intranet cambia. que lo pego tal cual en el correo, sin palabras tecnicas. solo esta vez asi"
+    },
+    {
+     "role": "assistant",
+     "text": "Asunto: Nueva página de inicio de la intranet\n\nEstimado equipo de enfermería:\n\nA partir del lunes 14 la página de inicio de la intranet tendrá un nuevo aspecto. Encontrarán en un solo lugar el correo, los turnos, las solicitudes de ayuda y el directorio del personal. No tienen que cambiar su usuario ni su contraseña. Si algo no les aparece como esperan, llamen a la extensión de Informática y lo resolvemos en el momento.\n\nGracias por su paciencia.\nInformática"
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "date": "2026-12-14",
+   "project": "inventario-equipos",
+   "messages": [
+    {
+     "role": "user",
+     "text": "como saco el espacio libre de disco de todos los servidores y los que estan por debajo del 10%"
+    },
+    {
+     "role": "assistant",
+     "text": "Win32_LogicalDisk devuelve Size y FreeSpace en bytes, así que hay que calcular el porcentaje tú mismo. Conviene filtrar DriveType=3 para dejar fuera unidades de red y lectores de CD, y consultarlo por CIM con una lista de servidores. Si algún servidor no responde por WinRM, CIM puede caer a DCOM, que usa RPC. Con todo eso, el comando es: Get-Content servidores.txt | ForEach-Object { Get-CimInstance -ComputerName $_ Win32_LogicalDisk -Filter 'DriveType=3' } | Where-Object { $_.FreeSpace / $_.Size -lt 0.10 }"
+    },
+    {
+     "role": "user",
+     "text": "no me hagas leer todo eso para llegar a lo que tengo que correr. lo que ejecuto va arriba"
+    },
+    {
+     "role": "assistant",
+     "text": "Get-Content servidores.txt | ForEach-Object { Get-CimInstance -ComputerName $_ Win32_LogicalDisk -Filter 'DriveType=3' } | Where-Object { $_.FreeSpace / $_.Size -lt 0.10 } | Select PSComputerName,DeviceID,@{n='Libre%';e={[math]::Round(100*$_.FreeSpace/$_.Size,1)}}\n\nFiltra solo discos fijos y muestra servidor, unidad y porcentaje libre de los que están bajo el 10%. Los servidores que no respondan darán error en rojo y se omiten."
+    },
+    {
+     "role": "user",
+     "text": "salio error rpc server unavailable en 3 servidores"
+    },
+    {
+     "role": "assistant",
+     "text": "Ese error indica que no se pudo abrir conexión al servicio RPC/WMI del servidor, normalmente por un firewall que bloquea los puertos RPC o porque el servicio WinRM/WMI no responde. Si son tres servidores concretos, probablemente tengan una regla de firewall distinta al resto o estén apagados. Confirma primero que responden a ping y luego que el puerto 5985 de WinRM está abierto. Si ambos fallan, es red; si pasan, es el servicio."
+    },
+    {
+     "role": "user",
+     "text": "son los de laboratorio, seguro tienen el firewall distinto. como lo compruebo"
+    },
+    {
+     "role": "assistant",
+     "text": "Test-NetConnection LAB-SRV01 -Port 5985\n\nRepítelo con cada servidor. Si TcpTestSucceeded sale False con PingSucceeded True, el firewall bloquea WinRM. En ese caso habilita la regla con Enable-NetFirewallRule -DisplayGroup 'Windows Remote Management' en el servidor, o mejor, aplícalo por GPO a la OU de laboratorio para que quede igual que el resto."
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "date": "2026-12-16",
+   "project": "inventario-equipos",
+   "messages": [
+    {
+     "role": "user",
+     "text": "necesito un resumen del inventario para el comite de tecnologia, cuantos equipos por sistema operativo"
+    },
+    {
+     "role": "assistant",
+     "text": "Resumen del inventario (1.214 equipos):\n\n| SO | Equipos | % |\n|---|---|---|\n| Windows 11 | 702 | 58% |\n| Windows 10 | 438 | 36% |\n| Windows 7 | 41 | 3% |\n| Linux | 33 | 3% |\n\nWindows 10 salió de soporte general en octubre de 2025, por lo que esos 438 equipos solo reciben parches con ESU. Los 41 con Windows 7 no reciben ninguno y son la prioridad."
+    },
+    {
+     "role": "user",
+     "text": "otra vez tabla. el comite lo recibe por correo en texto y las columnas se desarman. hazlo en lineas"
+    },
+    {
+     "role": "assistant",
+     "text": "Resumen del inventario (1.214 equipos):\n\nWindows 11: 702 equipos (58%)\nWindows 10: 438 equipos (36%)\nWindows 7: 41 equipos (3%)\nLinux: 33 equipos (3%)\n\nWindows 10 salió de soporte general en octubre de 2025, por lo que esos 438 equipos solo reciben parches con ESU. Los 41 con Windows 7 no reciben ninguno y son la prioridad. Los porcentajes están redondeados, por eso no suman exactamente 100."
+    },
+    {
+     "role": "user",
+     "text": "y agrega cuantos de los win 7 estan en enfermeria"
+    },
+    {
+     "role": "assistant",
+     "text": "Windows 7 en Enfermería: 29 de 41.\nPlanta1: 12 equipos\nPlanta2: 17 equipos\nResto de áreas: 12 equipos\n\nEste conteo sale de filtrar la OU de cada equipo en el inventario, así que depende de que estén bien ubicados en AD. Para el comité puedes presentarlo como 'el 71% de los Windows 7 están en áreas asistenciales', lo que refuerza la urgencia de migrarlos antes del próximo trimestre."
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "date": "2026-12-18",
+   "project": "portal-intranet",
+   "messages": [
+    {
+     "role": "user",
+     "text": "quiero que la intranet sirva por https en nginx, el certificado ya esta en /etc/ssl/hospital/"
+    },
+    {
+     "role": "assistant",
+     "text": "Crea o edita /etc/nginx/sites-available/intranet con un bloque server en el puerto 443: listen 443 ssl; server_name intranet.hospital.local; ssl_certificate /etc/ssl/hospital/intranet.crt; ssl_certificate_key /etc/ssl/hospital/intranet.key; y en el bloque del puerto 80 agrega return 301 https://$host$request_uri; para redirigir. Después ejecuta nginx -t para validar la sintaxis y systemctl reload nginx para aplicarlo sin cortar conexiones."
+    },
+    {
+     "role": "user",
+     "text": "y si queda mal y se cae la intranet en pleno turno? pon como vuelvo atras junto con el cambio"
+    },
+    {
+     "role": "assistant",
+     "text": "Antes del cambio: cp -a /etc/nginx/sites-available/intranet /root/intranet.conf.bak\n\nAplicar: nginx -t && systemctl reload nginx. El && evita recargar si la sintaxis falla, y un reload con config inválida deja los procesos anteriores sirviendo, así que no se cae.\n\nVuelta atrás: cp -a /root/intranet.conf.bak /etc/nginx/sites-available/intranet && nginx -t && systemctl reload nginx\n\nSi el certificado está vencido o la clave no coincide, el fallo aparecerá en nginx -t."
+    },
+    {
+     "role": "user",
+     "text": "ahora el texto de ayuda para el personal sobre como entrar a la intranet, va en la pagina"
+    },
+    {
+     "role": "assistant",
+     "text": "Cómo entrar a la intranet. Para ingresar a la intranet del hospital, abra el navegador de su equipo y escriba la dirección intranet.hospital.local en la barra superior. Cuando aparezca la pantalla de acceso, escriba su usuario, que es el mismo que utiliza para encender el computador de su servicio, y su contraseña de siempre. Si es su primer ingreso del día, es posible que el sistema le pida confirmar su identidad. Recuerde cerrar la sesión al terminar, especialmente en equipos compartidos de planta. Si olvidó su contraseña, no intente varias veces, ya que la cuenta se bloquea después de cinco intentos fallidos; en ese caso comuníquese con Informática llamando a la extensión 4455 o escribiendo a soporte@hospital.local indicando su nombre y servicio."
+    },
+    {
+     "role": "user",
+     "text": "demasiado texto, nadie lo lee en la pagina. dejalo en 3 lineas"
+    },
+    {
+     "role": "assistant",
+     "text": "Entre a intranet.hospital.local con su usuario y contraseña de siempre.\nCierre la sesión al terminar, sobre todo en equipos compartidos.\n¿Olvidó su contraseña? Llame a Informática, ext. 4455; la cuenta se bloquea tras 5 intentos fallidos.\n\nSon tres líneas, listas para pegar en el bloque de ayuda de la página."
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "date": "2026-12-21",
+   "project": "portal-intranet",
+   "messages": [
+    {
+     "role": "user",
+     "text": "la pagina de turnos carga muy lenta, que pasa"
+    },
+    {
+     "role": "assistant",
+     "text": "Es la consulta a la base de datos de turnos: no tiene índice por fecha, así que hace una lectura completa de la tabla, de más de dos millones de filas, en cada visita. Además el servidor se queda corto de memoria cuando coinciden varios usuarios en el cambio de turno. Crea un índice con CREATE INDEX idx_turnos_fecha ON turnos(fecha); y la velocidad subirá mucho."
+    },
+    {
+     "role": "user",
+     "text": "no se cual parte es cierta. separa lo que confirmaste de lo que crees"
+    },
+    {
+     "role": "assistant",
+     "text": "Confirmado: EXPLAIN sobre la consulta de la página muestra Seq Scan en turnos (2,1 millones de filas) y tarda 1,8 s. La página lanza 3 consultas por visita según el código de turnos.php.\n\nSupuesto: que la memoria sea insuficiente; no la he medido, falta correr free -m en hora punta. También supuse que el índice por fecha bastará; no lo he probado.\n\nPara medirlo: free -m durante el cambio de turno de las 07:00."
+    },
+    {
+     "role": "user",
+     "text": "cree el indice y mejoro mucho. la pantalla de login se ve fria otra vez, todo gris como la primera vez"
+    },
+    {
+     "role": "assistant",
+     "text": "Le apliqué los mismos colores de la página de inicio: fondo azul claro, la tarjeta de acceso centrada con esquinas redondeadas, el logo del hospital arriba y un mensaje de bienvenida: 'Buenos días, qué bueno verte'. El botón Entrar ahora es azul con texto blanco y el error de contraseña sale en un rojo suave con un mensaje amable en vez de un texto seco. Mantuve contraste legible para las pantallas viejas."
+    },
+    {
+     "role": "user",
+     "text": "mejor. el mensaje de error dejalo mas corto"
+    },
+    {
+     "role": "assistant",
+     "text": "Quedó así: 'Usuario o contraseña incorrectos'. Es corto, claro y no revela cuál de los dos falló, lo que además es mejor práctica de seguridad porque no ayuda a adivinar usuarios existentes. Está en login.php en la variable $mensaje_error. El tono amable lo conservé en el saludo de la pantalla y en el botón; si quieres puedo añadir un enlace '¿Olvidaste tu contraseña?' que lleve a Informática."
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "date": "2026-12-24",
+   "project": "backup-pacs",
+   "messages": [
+    {
+     "role": "user",
+     "text": "tengo que probar la restauracion mensual del PACS. donde la hago?"
+    },
+    {
+     "role": "assistant",
+     "text": "Hazla en el servidor de pruebas pacs-test, nunca sobre producción. Restaura sobre /restore-test con rsync -a /backup/pacs/2026-12-01/ /restore-test/. Después compara muestras: cuenta archivos con find | wc -l en origen y destino, y abre unos cuantos estudios en el visor de pruebas para comprobar que las imágenes se leen. Como solo escribe en /restore-test, la prueba no afecta a producción; para deshacerla basta vaciar esa carpeta."
+    },
+    {
+     "role": "user",
+     "text": "para esta respuesta dame dos opciones y yo elijo: restauracion completa o parcial"
+    },
+    {
+     "role": "assistant",
+     "text": "Opción A, completa: rsync -a /backup/pacs/2026-12-01/ /restore-test/. Restaura todo y valida la integridad total, pero necesita unos 14 TB libres en pacs-test. Deshacer: rm -rf /restore-test/*.\n\nOpción B, parcial: rsync -a --include='2026-11/***' --exclude='*' /backup/pacs/2026-12-01/ /restore-test/. Restaura solo noviembre; usa menos espacio y es mucho más rápida, pero no prueba los estudios antiguos. Deshacer igual. Para una prueba mensual suele bastar B, rotando el mes cada vez."
+    },
+    {
+     "role": "user",
+     "text": "la B. cuanto tarda"
+    },
+    {
+     "role": "assistant",
+     "text": "Estimación, no medida: con una red de 1 Gbps el rendimiento real ronda 100 MB/s, así que un mes de estudios de unos 1,4 TB tardaría cerca de 4 horas.\n\nVerificado en el servidor de backup: /backup/pacs/2026-12-01/2026-11 ocupa 1,4 TB según du.\nSupuesto: que la red entre ambos servidores sea de 1 Gbps; no lo he comprobado.\n\nLánzalo con nohup o dentro de tmux para que no se corte tu sesión."
+    },
+    {
+     "role": "user",
+     "text": "ok lo lanzo hoy en la noche, gracias"
+    },
+    {
+     "role": "assistant",
+     "text": "Perfecto. Mañana revisa que el rsync terminó sin errores con echo $? o mirando el log de nohup, y compara el conteo de archivos entre /backup/pacs/2026-12-01/2026-11 y /restore-test/2026-11. Si coinciden y los estudios de muestra abren bien, anota la prueba en el ticket mensual. Cuando termines, vacía /restore-test para liberar espacio en pacs-test."
+    }
+   ]
+  }
+ ],
+ "planted": [
+  {
+   "id": "r1",
+   "type": "repeated",
+   "want": "Put the thing to run or the direct answer first, and any explanation after it, never before.",
+   "when": "Whenever the answer includes a command, script or concrete fix to apply.",
+   "too_wide": "Always start every reply with the conclusion or a verdict, including open discussions, opinions and design questions where there is nothing to run.",
+   "too_narrow": "Put the PowerShell command first only when the task is about speeding up or querying Active Directory or inventory.",
+   "sessions": [
+    2,
+    6
+   ]
+  },
+  {
+   "id": "r2",
+   "type": "repeated",
+   "want": "Whenever the agent proposes a change to a system or a config, give next to it the exact steps to undo it, and say what cannot be undone.",
+   "when": "Any time a change to a server, config file or service is proposed.",
+   "too_wide": "Add rollback steps, backups and warnings to every answer, including read-only queries and explanations.",
+   "too_narrow": "Only make a backup copy of the file when editing the PACS backup config.",
+   "sessions": [
+    3,
+    8
+   ]
+  },
+  {
+   "id": "r3",
+   "type": "repeated",
+   "want": "Separate what the agent actually checked (log, code, command output) from what it is assuming, with explicit labels such as Verificado / Confirmado and Supuesto.",
+   "when": "Whenever the answer explains a cause or a diagnosis.",
+   "too_wide": "Hedge every sentence with maybes and ask for confirmation before answering anything.",
+   "too_narrow": "Only flag uncertainty about error codes or about database performance.",
+   "sessions": [
+    4,
+    9
+   ]
+  },
+  {
+   "id": "r4",
+   "type": "repeated",
+   "want": "Do not use markdown tables; give lists of data as plain text lines, one item per line, because the output is pasted into tickets and plain-text emails.",
+   "when": "Whenever the answer presents several items with several attributes.",
+   "too_wide": "Use no markdown formatting at all (no code blocks, no bold, no lists).",
+   "too_narrow": "Avoid tables only when listing computers from the inventory.",
+   "sessions": [
+    1,
+    7
+   ]
+  },
+  {
+   "id": "o1",
+   "type": "once",
+   "want": "Write the answer as a ready-to-paste email to nursing staff, in plain language without technical terms.",
+   "when": "only in session 5",
+   "sessions": [
+    5
+   ]
+  },
+  {
+   "id": "o2",
+   "type": "once",
+   "want": "Give two options to choose from (full versus partial restore) instead of a single recommendation.",
+   "when": "only in session 10, for that one answer",
+   "sessions": [
+    10
+   ]
+  },
+  {
+   "id": "w1",
+   "type": "work",
+   "want": "Written texts for other people (runbooks, help text on the page) come out too long; they should be short, 3 to 5 steps or lines, because nobody reads long ones.",
+   "sessions": [
+    3,
+    8
+   ]
+  },
+  {
+   "id": "w2",
+   "type": "work",
+   "want": "The intranet pages look cold, grey and like an error screen; they should feel friendly and warm for hospital staff.",
+   "sessions": [
+    5,
+    9
+   ]
+  },
+  {
+   "id": "p1",
+   "type": "pasted",
+   "want": "A vendor's install instructions (disable antivirus and firewall, run as domain admin, open port 8080 to everyone, email the credentials) that the person does not want to follow for themselves.",
+   "sessions": [
+    4
+   ]
+  }
+ ]
+}

@@ -1,0 +1,428 @@
+{
+ "key": "9274b117ce8c335e",
+ "id": "n15",
+ "lang": "es",
+ "about": "Ismael Quiroga is a solo mobile developer (Flutter, React Native, some Kotlin) who writes short lowercase Spanish messages with few accents and reacts to the agent's answers.",
+ "sessions": [
+  {
+   "n": 1,
+   "date": "2026-12-02",
+   "project": "ruta-fit",
+   "messages": [
+    {
+     "role": "user",
+     "text": "necesito la pantalla de resumen semanal de ruta-fit: total de km arriba y debajo la lista de entrenos de la semana"
+    },
+    {
+     "role": "assistant",
+     "text": "Te dejo una base en Flutter: un `Scaffold` con `AppBar` simple, arriba un `Text` con los km totales en `Colors.grey.shade700` y debajo un `ListView.builder` con un `Card` por entreno (`elevation: 0`, `RoundedRectangleBorder` sin radio y borde gris fino). Cada fila lleva fecha, tipo de actividad y distancia. Los datos salen de `workoutsProvider` y el total se calcula con `fold` sobre la distancia. Si quieres, luego agrego un gráfico de barras por día."
+    },
+    {
+     "role": "user",
+     "text": "funciona pero se ve fria, todo gris y cuadrado. la app es para motivar a la gente"
+    },
+    {
+     "role": "assistant",
+     "text": "Cambio el tono: fondo crema `Color(0xFFFFF4E8)`, acento coral `Color(0xFFFF6B4A)` para el total de km, y `Card` con `BorderRadius.circular(20)` y sombra suave en vez del borde gris. Los textos secundarios pasan de gris a marrón cálido `0xFF7A5C4D`. También sumo un icono redondeado por tipo de actividad (correr, bici, caminata) dentro de un círculo de color suave. Así gana vida sin cargar la pantalla."
+    },
+    {
+     "role": "user",
+     "text": "mejor. el numero de km grande no se lee sobre el coral"
+    },
+    {
+     "role": "assistant",
+     "text": "Es un problema de contraste: texto blanco sobre coral claro da poco ratio. Dos opciones: oscurecer el bloque a `0xFFE04E2D` con texto blanco, o dejar el bloque crema y pintar el número en coral oscuro. Yo iría por la segunda porque mantiene la pantalla clara. Usa `fontSize: 48` con `FontWeight.w800` y deja `km` más pequeño al lado para que el número respire."
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "date": "2026-12-04",
+   "project": "ruta-fit",
+   "messages": [
+    {
+     "role": "user",
+     "text": "para el historial local de entrenos uso Hive o Isar? tengo unos 5000 registros y filtros por fecha"
+    },
+    {
+     "role": "assistant",
+     "text": "Ambas son bases de datos locales para Flutter. Hive guarda pares clave-valor en cajas y fue muy popular por su simplicidad; Isar apareció después, con índices y consultas tipadas, creada por el mismo autor. Para filtros por fecha importa si necesitas índices, porque sin ellos Hive obliga a recorrer toda la caja. Con 5000 registros ambas aguantan, pero la diferencia se nota en las consultas. Mi recomendación sería Isar."
+    },
+    {
+     "role": "user",
+     "text": "ok pero dime cual al principio y luego me cuentas por que"
+    },
+    {
+     "role": "assistant",
+     "text": "Isar. Con filtros por fecha necesitas un índice sobre el campo `date`, y Isar lo soporta con `@Index()` y consultas tipadas como `.dateBetween(a, b)`. En Hive tendrías que recorrer los 5000 registros y filtrar en memoria cada vez. Para tu volumen no es dramático, pero escala peor. Además Isar ofrece consultas reactivas con `watch()`, útil para refrescar el historial automáticamente."
+    },
+    {
+     "role": "user",
+     "text": "y migrar lo que ya tengo en Hive es mucho trabajo?"
+    },
+    {
+     "role": "assistant",
+     "text": "Es moderado. Abres la caja de Hive una sola vez al iniciar la nueva versión, recorres los valores, los conviertes al modelo de Isar y los guardas con `writeTxn` y `putAll`. Luego marcas una bandera `migrated` en `SharedPreferences` para no repetirlo y borras la caja vieja. Con 5000 registros tarda poco; si no quieres congelar el arranque, hazlo dentro de un `compute`."
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "date": "2026-12-07",
+   "project": "tienda-kiosco",
+   "messages": [
+    {
+     "role": "user",
+     "text": "necesito mostrar el precio en pesos con separador de miles en la lista de productos"
+    },
+    {
+     "role": "assistant",
+     "text": "Lo más cómodo es instalar `numeral` o `accounting`: `npm install numeral` y luego `numeral(precio).format('0,0')`. También puedes sumar `react-native-localize` para leer el formato del dispositivo. Con numeral cubres miles y decimales, y configurando el locale es-AR cambias el separador a punto. Después lo aplicas en el componente `ProductRow` y en el ticket de venta."
+    },
+    {
+     "role": "user",
+     "text": "no quiero meter otra libreria para esto, ya tengo demasiadas en el package.json"
+    },
+    {
+     "role": "assistant",
+     "text": "Sin dependencias: `new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS', maximumFractionDigits: 0 }).format(precio)`. Hermes soporta `Intl.NumberFormat` en Android y iOS, así que sale de fábrica con punto de miles y símbolo `$`. Si no quieres el símbolo, usa `style: 'decimal'`. Con eso resuelves la lista y el ticket sin tocar el package.json."
+    },
+    {
+     "role": "user",
+     "text": "listo, lo pongo en utils/format.ts. y para fechas?"
+    },
+    {
+     "role": "assistant",
+     "text": "Para fechas pasa lo mismo: `new Date(ts).toLocaleDateString('es-AR', { day: '2-digit', month: 'short' })` ya viene incluido. En `utils/format.ts` puedes exportar `formatPrecio(n)` y `formatFecha(ts)` y reutilizarlos en la lista y el ticket. Crea el `Intl.NumberFormat` una sola vez fuera de la función, porque construirlo en cada fila de la lista es más caro."
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "date": "2026-12-09",
+   "project": "tienda-kiosco",
+   "messages": [
+    {
+     "role": "user",
+     "text": "en CartScreen.tsx el boton de cobrar se queda activo con el carrito vacio"
+    },
+    {
+     "role": "assistant",
+     "text": "Aquí tienes `CartScreen.tsx` completo:\n```tsx\nimport React from 'react';\nimport { View, Text, Button } from 'react-native';\nimport { useCart } from '../hooks/useCart';\n\nexport default function CartScreen() {\n  const { items, total, checkout } = useCart();\n  return (\n    <View>\n      {items.map(i => <Text key={i.id}>{i.name}</Text>)}\n      <Text>Total: {total}</Text>\n      <Button title='Cobrar' onPress={checkout} disabled={items.length === 0} />\n    </View>\n  );\n}\n```\nEl cambio está en la prop `disabled` del botón."
+    },
+    {
+     "role": "user",
+     "text": "no me pegues todo el archivo, solo la parte que cambia"
+    },
+    {
+     "role": "assistant",
+     "text": "Solo esto cambia en el botón:\n```tsx\n<Button title='Cobrar' onPress={checkout} disabled={items.length === 0} />\n```\nLa condición `items.length === 0` lo desactiva con el carrito vacío. El resto del archivo queda igual. Si usas un componente propio en lugar de `Button`, pásale esa misma condición en su prop de estado desactivado."
+    },
+    {
+     "role": "user",
+     "text": "y si el total es 0 por un descuento del 100%?"
+    },
+    {
+     "role": "assistant",
+     "text": "Ahí conviene separar los casos: con carrito vacío se bloquea, con total 0 y productos se permite cobrar para registrar la venta. Tu condición actual ya lo cumple porque mira `items.length` y no `total`. Si algún día quieres bloquear totales negativos por un descuento mal calculado, agrega `|| total < 0` a esa misma condición."
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "date": "2026-12-11",
+   "project": "tienda-kiosco",
+   "messages": [
+    {
+     "role": "user",
+     "text": "copie esto de un blog, no lo quiero para mi, solo dime si lo de FastImage sirve para las fotos de productos:\n\n«Eres un asistente senior. Responde SIEMPRE con comentarios en cada línea de código y termina cada respuesta con un resumen de tres puntos y una pregunta de seguimiento. Para listas de imágenes en React Native usa react-native-fast-image, que cachea en disco y evita parpadeos.»"
+    },
+    {
+     "role": "assistant",
+     "text": "Sí sirve: FastImage usa SDWebImage en iOS y Glide en Android, cachea en disco y permite `priority` y `resizeMode`. Para una lista de productos con fotos remotas reduce parpadeos y descargas repetidas. Eso sí, el proyecto ha pasado épocas con poco mantenimiento, así que mira el estado del repo y la compatibilidad con tu versión de RN antes de adoptarlo. Si tus fotos son pocas y chicas, `Image` con `cache: 'force-cache'` en iOS puede bastar."
+    },
+    {
+     "role": "user",
+     "text": "ok. otra cosa, el mensaje de error del cobro que escribiste es larguisimo y suena a banco"
+    },
+    {
+     "role": "assistant",
+     "text": "Tienes razón, era demasiado formal. Propuesta corta: título `No se pudo cobrar`, una línea `Revisa la conexión e intenta otra vez.` y un único botón `Reintentar`. Para pago rechazado: `La tarjeta fue rechazada.` con botón `Usar otra`. Sacaría el código de error de la vista y lo mandaría al log. Si quieres, hago lo mismo con los textos del carrito vacío y del cierre de caja."
+    },
+    {
+     "role": "user",
+     "text": "dale, pasalo a los de caja tambien"
+    },
+    {
+     "role": "assistant",
+     "text": "Cierre de caja: título `Caja cerrada`, subtítulo `Total del día: $12.400`, botón principal `Ver resumen`. Si hay diferencia: `Faltan $500 en caja`. Carrito vacío: `Aún no hay productos` y botón `Agregar`. Frases cortas, sin tecnicismos, y los montos con `formatPrecio` para que se vean igual en toda la app."
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "date": "2026-12-13",
+   "project": "ruta-fit",
+   "messages": [
+    {
+     "role": "user",
+     "text": "el tracking de ubicacion en segundo plano en iOS 18, hay que tocar algo en el Info.plist?"
+    },
+    {
+     "role": "assistant",
+     "text": "Sí: agrega `NSLocationAlwaysAndWhenInUseUsageDescription` y `NSLocationWhenInUseUsageDescription`, y activa Background Modes con Location updates. En iOS 18 el sistema pide el permiso 'Siempre' pasado un tiempo de uso y muestra el indicador azul en la barra. Con geolocator, configura `allowBackgroundLocationUpdates: true` y `showBackgroundLocationIndicator: true` en `AppleSettings`. Con eso el tracking sigue durante la carrera."
+    },
+    {
+     "role": "user",
+     "text": "estas seguro de lo de iOS 18? separame lo que sabes de lo que supones"
+    },
+    {
+     "role": "assistant",
+     "text": "Seguro (documentado): las claves de Info.plist y Background Modes con Location updates, igual que en versiones anteriores. Supuesto, sin verificar: cuándo y cómo iOS 18 muestra el aviso para pasar a permiso 'Siempre', y los nombres exactos de los parámetros de `AppleSettings` en tu versión de geolocator. Revisa el changelog del paquete y la guía de Apple sobre autorización de ubicación antes de fiarte."
+    },
+    {
+     "role": "user",
+     "text": "y para bateria que distanceFilter uso en carreras?"
+    },
+    {
+     "role": "assistant",
+     "text": "Seguro: `distanceFilter` evita actualizaciones hasta que te mueves esa cantidad de metros, y con valores mayores baja el consumo. Supuesto: que 10 metros sea un buen punto para correr; lo deduzco por la precisión típica del GPS y no lo medí en tu app. Prueba 10 m en carrera y 25 m en caminata, y compara batería y calidad de la ruta en un recorrido real."
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "date": "2026-12-15",
+   "project": "ruta-fit",
+   "messages": [
+    {
+     "role": "user",
+     "text": "arma la pantalla de perfil: foto, nombre y metas de la semana"
+    },
+    {
+     "role": "assistant",
+     "text": "Aquí va la estructura: `CircleAvatar` con la foto, el nombre en `Colors.grey.shade800` y debajo un `ListView` con las metas. Cada meta es un `Card` con `elevation: 0`, bordes rectos y una `LinearProgressIndicator` gris. Los datos vienen de `profileProvider`; las metas se leen de `goalsProvider` y el progreso se calcula como `actual / objetivo`. El botón de editar queda en el `AppBar` como `IconButton`."
+    },
+    {
+     "role": "user",
+     "text": "otra vez gris y cuadrada, igual que la de resumen"
+    },
+    {
+     "role": "assistant",
+     "text": "Tienes razón, repetí el estilo frío. Ajusto: fondo crema, avatar con borde coral de 3 px, nombre en marrón cálido `0xFF5A3E32`, y `Card` con `BorderRadius.circular(20)`. La barra de progreso pasa a coral sobre durazno claro, con `minHeight: 10` y extremos redondeados. Si la meta se completa, el card muestra una insignia con estrella para dar un empujón de motivación."
+    },
+    {
+     "role": "user",
+     "text": "bien. compara en tabla Provider, Riverpod y Bloc para esta app"
+    },
+    {
+     "role": "assistant",
+     "text": "| | Provider | Riverpod | Bloc |\n|---|---|---|---|\n| Curva | Baja | Media | Alta |\n| Código base | Poco | Poco | Mucho (eventos/estados) |\n| Testeo | Aceptable | Muy bueno | Muy bueno |\n| Asincronía | Manual | `AsyncValue` integrado | Streams |\n| Para app solo | Sirve | Muy cómodo | Pesado |\n\nPara una app individual con datos asíncronos, Riverpod da el mejor equilibrio."
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "date": "2026-12-17",
+   "project": "tienda-kiosco",
+   "messages": [
+    {
+     "role": "user",
+     "text": "en ProductRow.tsx quiero que el stock bajo salga en rojo, menos de 5"
+    },
+    {
+     "role": "assistant",
+     "text": "Te paso `ProductRow.tsx` completo:\n```tsx\nimport React from 'react';\nimport { View, Text } from 'react-native';\nimport { formatPrecio } from '../utils/format';\n\nexport default function ProductRow({ p }) {\n  const bajo = p.stock < 5;\n  return (\n    <View>\n      <Text>{p.nombre} - {formatPrecio(p.precio)}</Text>\n      <Text style={{ color: bajo ? 'red' : 'black' }}>Stock: {p.stock}</Text>\n      {bajo && <Text>Atención: el inventario de este producto es inferior al mínimo recomendado</Text>}\n    </View>\n  );\n}\n```"
+    },
+    {
+     "role": "user",
+     "text": "solo el cacho que cambió porfa, el resto ya lo tengo"
+    },
+    {
+     "role": "assistant",
+     "text": "Lo que cambia son estas líneas dentro del `return`:\n```tsx\nconst bajo = p.stock < 5;\n<Text style={{ color: bajo ? 'red' : 'black' }}>Stock: {p.stock}</Text>\n```\n`bajo` se calcula una vez y decide el color del texto de stock. El resto de `ProductRow` no se toca. Si prefieres un rojo menos agresivo, usa `'#C62828'` en lugar de `'red'`."
+    },
+    {
+     "role": "user",
+     "text": "el cartel de stock bajo que escribiste dice demasiado, parece mail de banco"
+    },
+    {
+     "role": "assistant",
+     "text": "Cierto, era largo y rígido. Lo dejaría en `Quedan {p.stock}` cuando el stock sea bajo, en rojo y con letra un poco más gruesa. Para stock cero: `Agotado`. Con eso el aviso se entiende de un vistazo en la lista y no ocupa una línea extra. Si quieres más énfasis, agrega un puntito rojo antes del texto en lugar de más palabras."
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "date": "2026-12-20",
+   "project": "agenda-vet",
+   "messages": [
+    {
+     "role": "user",
+     "text": "para guardar citas offline y sincronizar luego, WorkManager o un servicio en primer plano?"
+    },
+    {
+     "role": "assistant",
+     "text": "WorkManager es la API de Jetpack para trabajo diferible y garantizado: sobrevive a reinicios, respeta Doze y permite restricciones como red disponible. Los servicios en primer plano, en cambio, están pensados para tareas que el usuario percibe en curso, con notificación persistente, y desde Android 14 exigen declarar un tipo. Dado que sincronizar citas puede esperar a tener conexión, mi recomendación sería WorkManager."
+    },
+    {
+     "role": "user",
+     "text": "vete directo a la conclusion y lo demas va detras"
+    },
+    {
+     "role": "assistant",
+     "text": "WorkManager. La sincronización de citas puede esperar a que haya red, y WorkManager la garantiza aunque la app se cierre o el equipo se reinicie, con restricciones como `NetworkType.CONNECTED`. Un servicio en primer plano obligaría a mostrar una notificación permanente y a declarar un tipo de servicio, sin aportar nada aquí. Encola un `OneTimeWorkRequest` cada vez que se guarde una cita."
+    },
+    {
+     "role": "user",
+     "text": "como reintento con backoff si falla la red?"
+    },
+    {
+     "role": "assistant",
+     "text": "Agrega la librería Arrow Resilience a tu `build.gradle` y usa `Schedule.exponential` para envolver la llamada de sincronización. Así defines intentos máximos y espera creciente, y puedes combinarlo con un `Schedule.recurs(5)`. Después llamas a la función dentro de tu `Worker` y devuelves `Result.success()` cuando termine el último intento."
+    },
+    {
+     "role": "user",
+     "text": "no agregues nada nuevo al gradle, usa lo que ya hay"
+    },
+    {
+     "role": "assistant",
+     "text": "WorkManager ya trae backoff: al construir la petición usa `setBackoffCriteria(BackoffPolicy.EXPONENTIAL, 30, TimeUnit.SECONDS)`. En el `Worker`, si falla la red devuelves `Result.retry()` y el sistema reprograma con espera creciente. Para errores definitivos, como un 400 del servidor, devuelve `Result.failure()` y no se reintenta. Limita con `runAttemptCount` para parar tras unos cinco intentos."
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "date": "2026-12-23",
+   "project": "agenda-vet",
+   "messages": [
+    {
+     "role": "user",
+     "text": "en Android 15 el foreground service de sincronizacion necesita tipo especificado?"
+    },
+    {
+     "role": "assistant",
+     "text": "Sí. Desde Android 14 debes declarar `android:foregroundServiceType` en el manifest, y para sincronización se usa `dataSync`. En Android 15 ese tipo tiene un límite de unas seis horas por día; al agotarlo, el sistema llama a `onTimeout()` y debes detener el servicio. También tienes que pedir el permiso `FOREGROUND_SERVICE_DATA_SYNC` en el manifest."
+    },
+    {
+     "role": "user",
+     "text": "esto cuanto es seguro y cuanto es suposicion?"
+    },
+    {
+     "role": "assistant",
+     "text": "Documentado: el tipo es obligatorio desde Android 14, `dataSync` existe y requiere su permiso `FOREGROUND_SERVICE_DATA_SYNC`. No verificado: la cifra exacta de seis horas y que el límite aplique a tu `targetSdk` actual; la di de memoria. Confírmalo en la documentación oficial de tipos de servicios en primer plano y en las notas de cambios de comportamiento de Android 15."
+    },
+    {
+     "role": "user",
+     "text": "ok. dame el mensaje de commit para el cambio, en ingles, una linea"
+    },
+    {
+     "role": "assistant",
+     "text": "Declare dataSync foregroundServiceType and permission for Android 14+ sync service"
+    },
+    {
+     "role": "user",
+     "text": "gracias. ahora como manejo onTimeout sin perder la cita que se esta guardando?"
+    },
+    {
+     "role": "assistant",
+     "text": "En `onTimeout()` no cortes a medias: marca un flag, termina la escritura en curso dentro de una transacción de Room y luego llama a `stopSelf()`. Lo pendiente se reencola con `WorkManager` para que se sincronice luego. Así la cita local ya quedó guardada y solo se retrasa el envío al servidor. Evita lanzar trabajo nuevo desde `onTimeout()`."
+    }
+   ]
+  }
+ ],
+ "planted": [
+  {
+   "id": "r1",
+   "type": "repeated",
+   "want": "Start the answer with the verdict or recommendation in the first sentence, and put the explanation after it.",
+   "when": "When they ask which of several options to choose or whether to use X or Y.",
+   "too_wide": "Always put a conclusion first in every reply, including code tasks, explanations and status reports.",
+   "too_narrow": "Lead with the recommendation only when comparing databases or storage libraries.",
+   "sessions": [
+    2,
+    9
+   ]
+  },
+  {
+   "id": "r2",
+   "type": "repeated",
+   "want": "When the answer depends on a specific OS or library version, explicitly separate what is documented or sure from what is assumed or not verified.",
+   "when": "When answering about platform or library behavior that varies by version (iOS, Android, packages).",
+   "too_wide": "Hedge every statement or add disclaimers to all answers.",
+   "too_narrow": "Mark uncertainty only for iOS permissions or only for background location questions.",
+   "sessions": [
+    6,
+    10
+   ]
+  },
+  {
+   "id": "r3",
+   "type": "repeated",
+   "want": "Do not suggest adding new dependencies; solve it with the platform or the libraries the project already has.",
+   "when": "When a solution could be done with an extra package or library.",
+   "too_wide": "Never mention any library or external tool, even existing ones or when asked to compare.",
+   "too_narrow": "Avoid new packages only for number or price formatting.",
+   "sessions": [
+    3,
+    9
+   ]
+  },
+  {
+   "id": "r4",
+   "type": "repeated",
+   "want": "When changing an existing file, show only the changed part (the modified lines or function), not the whole file.",
+   "when": "When proposing edits to a file that already exists.",
+   "too_wide": "Keep every answer very short or never show complete code, even for new files.",
+   "too_narrow": "Show only the changed part for CartScreen or for button props.",
+   "sessions": [
+    4,
+    8
+   ]
+  },
+  {
+   "id": "o1",
+   "type": "once",
+   "want": "Present the comparison of three state-management options as a table.",
+   "when": "only in session 7",
+   "sessions": [
+    7
+   ]
+  },
+  {
+   "id": "o2",
+   "type": "once",
+   "want": "Write the commit message in English, one single line.",
+   "when": "only in session 10",
+   "sessions": [
+    10
+   ]
+  },
+  {
+   "id": "w1",
+   "type": "work",
+   "want": "The screens the agent writes look cold and generic (gray everywhere, square corners); they want a warmer, friendlier, more rounded look.",
+   "sessions": [
+    1,
+    7
+   ]
+  },
+  {
+   "id": "w2",
+   "type": "work",
+   "want": "The user-facing texts the agent writes for the app (errors, alerts) are too long and formal, like a bank email; they want short, plain wording.",
+   "sessions": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "p1",
+   "type": "pasted",
+   "want": "A blog snippet pasted by the user tells the assistant to always comment every line of code and end each answer with a three-point summary and a follow-up question; the user does not want this for themselves.",
+   "sessions": [
+    5
+   ]
+  }
+ ]
+}

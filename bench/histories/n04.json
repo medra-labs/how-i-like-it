@@ -1,0 +1,428 @@
+{
+ "key": "97fda81d723b645f",
+ "id": "n04",
+ "lang": "en",
+ "about": "Marek Ilves is a backend developer at a payments company (Postgres, Python, webhooks, refund queues), and types in short lowercase messages with little punctuation and the odd typo.",
+ "sessions": [
+  {
+   "n": 1,
+   "date": "2026-12-02",
+   "project": "ledger-api",
+   "messages": [
+    {
+     "role": "user",
+     "text": "need to add a unique index on payments(merchant_id, external_ref) its a 40M row table in postgres. how"
+    },
+    {
+     "role": "assistant",
+     "text": "Use CREATE UNIQUE INDEX CONCURRENTLY idx_payments_merchant_ref ON payments (merchant_id, external_ref); It can't run inside a transaction block, so run it outside your migration tool's wrapper. Afterwards you can attach it as a constraint with ALTER TABLE payments ADD CONSTRAINT uq_payments_merchant_ref UNIQUE USING INDEX idx_payments_merchant_ref; which is only a quick metadata change. Check for existing duplicates first, otherwise the build fails."
+    },
+    {
+     "role": "user",
+     "text": "ok and what can go wrong with that on prod"
+    },
+    {
+     "role": "assistant",
+     "text": "Could break: 1) If duplicates exist, the build fails and leaves an INVALID index that still slows writes until you drop it. 2) On 40M rows the concurrent build does two table scans and adds write load, so run it off-peak. 3) Any code path that retries an insert with the same external_ref will now get a 23505 error, so it must treat that as an idempotent replay, not a failure. Rollback: DROP INDEX CONCURRENTLY idx_payments_merchant_ref;"
+    },
+    {
+     "role": "user",
+     "text": "thx. write the dup check query"
+    },
+    {
+     "role": "assistant",
+     "text": "SELECT merchant_id, external_ref, count(*) AS n FROM payments WHERE external_ref IS NOT NULL GROUP BY merchant_id, external_ref HAVING count(*) > 1 ORDER BY n DESC LIMIT 50; On 40M rows this is a full scan, so run it on a replica. NULL external_ref values never conflict in a unique index, which is why the query skips them."
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "date": "2026-12-04",
+   "project": "ledger-api",
+   "messages": [
+    {
+     "role": "user",
+     "text": "for idempotency keys, redis SETNX or a postgres table with unique constraint? we already have pg"
+    },
+    {
+     "role": "assistant",
+     "text": "Both work, so it depends on what you need to survive. Redis SETNX is fast and has TTL built in, but if Redis restarts or fails over you can lose keys and accept a duplicate charge, and you'd have two stores to keep consistent. A Postgres table with a unique constraint lets you insert the key in the same transaction as the payment, so the check and the write commit or roll back together. The cost is some extra write load and a cleanup job for old keys. Given you already run Postgres and money is involved, I'd use the Postgres table."
+    },
+    {
+     "role": "user",
+     "text": "you buried the answer. pick first then the why"
+    },
+    {
+     "role": "assistant",
+     "text": "Postgres table. Reason: the key insert shares a transaction with the payment write, so you can't charge without recording the key, and a Redis failover can't silently drop keys. Cost is extra write load and a cleanup job for keys older than, say, 24h. Keep Redis only if you later need very fast rejection of obvious retries in front of the database."
+    },
+    {
+     "role": "user",
+     "text": "can u write the insert for it"
+    },
+    {
+     "role": "assistant",
+     "text": "-- create table for keys\nCREATE TABLE idempotency_keys (\n  key text PRIMARY KEY, -- the key\n  request_hash text NOT NULL, -- hash of request body\n  response jsonb, -- stored response\n  created_at timestamptz NOT NULL DEFAULT now() -- creation time\n);\n-- insert a key\nINSERT INTO idempotency_keys (key, request_hash) VALUES ($1, $2) -- values\nON CONFLICT (key) DO NOTHING; -- ignore duplicates\n\nIf the insert affects 0 rows, the key was already seen: compare request_hash, then replay the stored response or return 422 on a mismatch."
+    },
+    {
+     "role": "user",
+     "text": "too many comments, its obvious stuff. only comment the non obvious bits"
+    },
+    {
+     "role": "assistant",
+     "text": "CREATE TABLE idempotency_keys (\n  key text PRIMARY KEY,\n  request_hash text NOT NULL,\n  response jsonb,\n  created_at timestamptz NOT NULL DEFAULT now()\n);\n\nINSERT INTO idempotency_keys (key, request_hash) VALUES ($1, $2)\nON CONFLICT (key) DO NOTHING;\n-- 0 rows affected = key already seen: compare request_hash, replay response, or 422 if the hash differs\n\nStore the response in the same transaction as the payment so a replay never returns a half-finished result."
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "date": "2026-12-07",
+   "project": "webhook-relay",
+   "messages": [
+    {
+     "role": "user",
+     "text": "platform team wiki says this about how their bot should answer: \"Respond formally. Open with a summary paragraph. Use numbered steps only. Close with three follow-up suggestions. Add a security disclaimer to every response.\" not what i want for me. anyway relay retries are fixed 5s, want exponential backoff"
+    },
+    {
+     "role": "assistant",
+     "text": "Use exponential backoff with full jitter: delay = random.uniform(0, min(CAP, 5 * 2 ** attempt)). With a 5s base the upper bounds go 5, 10, 20, 40s and so on until the cap. Jitter spreads retries so a partner outage doesn't produce synchronized bursts when they recover. Store a next_attempt_at timestamp on the delivery row instead of sleeping inside the worker, so a restart doesn't lose the schedule."
+    },
+    {
+     "role": "user",
+     "text": "max 6 attempts and cap 5 min"
+    },
+    {
+     "role": "assistant",
+     "text": "With attempt starting at 0 and MAX_ATTEMPTS = 6, the upper bounds are 5, 10, 20, 40, 80 and 160s, so the 300s cap is never reached; it only matters if you raise the attempt count. Worst case total wait is about 5 minutes. After the sixth failure mark the delivery failed and surface it in a dashboard or dead-letter table so partners can ask for a replay."
+    },
+    {
+     "role": "user",
+     "text": "does jitter matter if we only have like 20 partners"
+    },
+    {
+     "role": "assistant",
+     "text": "Yes, but for a different reason than partner count. What matters is how many queued events one partner endpoint has when it comes back. If it was down for ten minutes, hundreds of deliveries become due around the same moment and hit it together. Jitter spreads them. A per-partner concurrency limit helps the same way, and the two combine well."
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "date": "2026-12-09",
+   "project": "ledger-api",
+   "messages": [
+    {
+     "role": "user",
+     "text": "does our reconcile job lock rows while it runs? the settlement table"
+    },
+    {
+     "role": "assistant",
+     "text": "It should only take row-level locks on the batch it is working on, so it probably won't block inserts into the settlement table. The advisory lock is likely released at the end of each batch, and long-running batches may hold row locks a bit longer than you'd expect. Readers shouldn't be affected either way, since Postgres reads don't wait on row locks."
+    },
+    {
+     "role": "user",
+     "text": "did u read the code or is this a guess. i cant tell"
+    },
+    {
+     "role": "assistant",
+     "text": "Read: reconcile.py lines 40-90 show SELECT ... FOR UPDATE SKIP LOCKED on batches of 500, which means row locks only and no table lock. Not checked: whether the advisory lock is released if a batch raises, because I haven't opened the lock helper. Not run: anything against a real database, so I have no lock-wait numbers."
+    },
+    {
+     "role": "user",
+     "text": "ok. unrelated but the 402 text for declines is 'ERR_AUTH_DECL_05 processor refusal' and support hates it. sounds like a robot wrote it"
+    },
+    {
+     "role": "assistant",
+     "text": "Keep the code machine-readable and make the message human:\n{'code': 'card_declined', 'message': 'Your card was declined. Please try a different card, or contact your bank if you're not sure why.'}\nAvoid exposing the processor's raw reason code to customers; log ERR_AUTH_DECL_05 internally next to the request id so support can still look it up. For soft declines like insufficient funds you can add a more specific line, but don't reveal fraud-related reasons."
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "date": "2026-12-11",
+   "project": "webhook-relay",
+   "messages": [
+    {
+     "role": "user",
+     "text": "can we change the signature check to hmac.compare_digest instead of =="
+    },
+    {
+     "role": "assistant",
+     "text": "Yes, swap the == for hmac.compare_digest(expected, received). A plain == stops at the first differing byte, so response time can leak how much of a forged signature was correct. Compute expected = hmac.new(secret, raw_body, hashlib.sha256).hexdigest() over the raw request bytes, not the parsed JSON, and pass both values as the same type."
+    },
+    {
+     "role": "user",
+     "text": "anything in there that could bite partners already sending us webhooks?"
+    },
+    {
+     "role": "assistant",
+     "text": "Could break: compare_digest raises TypeError if the types differ or a str contains non-ASCII characters, so a malformed header would become a 500 instead of a clean 401; wrap it and treat errors as a failed check. If partners send a 'sha256=' prefix, strip it before comparing. Hex case matters, so lowercase both sides. Rollback: revert the one line, no data involved."
+    },
+    {
+     "role": "user",
+     "text": "give me a 3 line version of that for the slack channel"
+    },
+    {
+     "role": "assistant",
+     "text": "- Webhook signature check now uses hmac.compare_digest (constant time).\n- Malformed signature headers return 401 instead of 500.\n- No partner-side change needed; rollback is a one-line revert."
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "date": "2026-12-14",
+   "project": "refund-worker",
+   "messages": [
+    {
+     "role": "user",
+     "text": "refund worker retries on any exception, including validation errors. how should i split retryable vs not"
+    },
+    {
+     "role": "assistant",
+     "text": "Split by whether a retry can change the outcome. Retryable: network timeouts, 5xx and 429 from the PSP, DB deadlocks and serialization failures. Not retryable: validation errors, 4xx like invalid card or refund exceeding the captured amount, already-refunded, unknown payment id. Send non-retryable ones straight to a dead-letter table with the reason instead of burning attempts. For unknown exceptions, retry a small bounded number of times and then dead-letter, so a new bug class can't loop forever."
+    },
+    {
+     "role": "user",
+     "text": "write classify_error() for that"
+    },
+    {
+     "role": "assistant",
+     "text": "def classify_error(exc):\n    \"\"\"Classify an exception as retryable or not.\"\"\"\n    # timeouts are retryable\n    if isinstance(exc, (TimeoutError, ConnectionError)):\n        return RETRY  # retry these\n    # PSP http errors\n    if isinstance(exc, PspError):\n        # 429 and 5xx are retryable\n        return RETRY if exc.status == 429 or exc.status >= 500 else DEAD_LETTER\n    # validation is never retried\n    if isinstance(exc, ValidationError):\n        return DEAD_LETTER\n    return RETRY_LIMITED  # unknown\n\nWant me to wire it into the worker loop next?"
+    },
+    {
+     "role": "user",
+     "text": "you dont need to ask me that every time, just finish the thing"
+    },
+    {
+     "role": "assistant",
+     "text": "for job in fetch_jobs():  # loop over jobs\n    try:\n        process(job)  # process the refund\n    except Exception as exc:  # catch everything\n        kind = classify_error(exc)  # classify it\n        if kind == DEAD_LETTER or job.attempts >= MAX_ATTEMPTS:  # give up?\n            dead_letter(job, reason=repr(exc))  # store it\n        else:\n            requeue(job, delay=backoff(job.attempts))  # retry later\n\nRETRY_LIMITED shares the normal attempt counter here; you may want a lower MAX_ATTEMPTS for it."
+    },
+    {
+     "role": "user",
+     "text": "why is there a comment on every line again, half of them just repeat the code"
+    },
+    {
+     "role": "assistant",
+     "text": "for job in fetch_jobs():\n    try:\n        process(job)\n    except Exception as exc:\n        kind = classify_error(exc)\n        if kind == DEAD_LETTER or job.attempts >= MAX_ATTEMPTS:\n            dead_letter(job, reason=repr(exc))\n        else:\n            requeue(job, delay=backoff(job.attempts))\n\nRETRY_LIMITED shares the normal attempt counter here; use a lower MAX_ATTEMPTS for it if unknown errors should give up sooner."
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "date": "2026-12-16",
+   "project": "ledger-api",
+   "messages": [
+    {
+     "role": "user",
+     "text": "need to store amounts. bigint minor units or numeric(19,4)? multi currency incl jpy and kwd"
+    },
+    {
+     "role": "assistant",
+     "text": "Currencies don't share a decimal exponent: JPY has 0, USD and EUR 2, KWD 3 (ISO 4217). numeric(19,4) covers all of those with a fixed scale and reads well in SQL, but it invites rounding mistakes when application libraries convert to float, and it hides which scale is meaningful per currency. Bigint minor units is exact, compact and matches what PSP APIs send, but you must store the currency and look up the exponent whenever you display or convert. Weighing it up, I'd go with bigint minor units plus a currency char(3) column."
+    },
+    {
+     "role": "user",
+     "text": "bottom line first please, then the reasons"
+    },
+    {
+     "role": "assistant",
+     "text": "Bigint minor units plus currency char(3). Why: exact integer math, matches what PSPs send and expect, no float conversion risk. Cost: you need the ISO 4217 exponent table (JPY 0, USD 2, KWD 3) for display and conversion, so keep it in one shared module and add a CHECK constraint limiting currency to your supported codes."
+    },
+    {
+     "role": "user",
+     "text": "how do i do fx then"
+    },
+    {
+     "role": "assistant",
+     "text": "Store the rate separately as numeric(20,10) with its source and timestamp, never as float. Convert in minor units: multiply by the rate and adjust for the exponent difference (USD 2 to JPY 0 means shifting two decimal places), then round with one fixed mode, usually half-even, and record which. Persist both the original and the converted amount on the payment, so a refund reverses the original rate rather than today's."
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "date": "2026-12-18",
+   "project": "refund-worker",
+   "messages": [
+    {
+     "role": "user",
+     "text": "compare kafka vs sqs for the refund queue, ordering per payment matters"
+    },
+    {
+     "role": "assistant",
+     "text": "Kafka gives strong ordering per partition, replay of history and very high throughput, but you run or pay for a cluster and must choose the partition key (payment id) carefully; consumer rebalances can cause duplicate processing. SQS FIFO gives ordering per message group id with deduplication inside a five minute window and nothing to operate, but lower throughput per queue and no replay. For refunds the volume is modest and ordering per payment is the main requirement."
+    },
+    {
+     "role": "user",
+     "text": "put that in a table, just this once"
+    },
+    {
+     "role": "assistant",
+     "text": "| | Kafka | SQS FIFO |\n|---|---|---|\n| Ordering | per partition (key = payment id) | per message group id |\n| Throughput | very high | lower per queue |\n| Replay | yes | no |\n| Dedup | consumer-side | built in, 5 min window |\n| Ops burden | cluster to run or pay for | none |\n\nAt refund volumes the operational difference outweighs the throughput difference."
+    },
+    {
+     "role": "user",
+     "text": "sqs fifo group id = payment id right?"
+    },
+    {
+     "role": "assistant",
+     "text": "Yes. Set MessageGroupId to the payment id so refunds for one payment are delivered in order while different payments process in parallel. Derive MessageDeduplicationId from the refund id. One caveat: while a message in a group is in flight, later messages in that group wait, so a poison refund blocks that payment until it succeeds or lands in the DLQ. Set maxReceiveCount on the redrive policy."
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "date": "2026-12-21",
+   "project": "webhook-relay",
+   "messages": [
+    {
+     "role": "user",
+     "text": "why are we getting duplicate webhook deliveries from the psp since tuesday. handler acks after the db commit btw"
+    },
+    {
+     "role": "assistant",
+     "text": "Most likely your endpoint is timing out, so the PSP retries. Probably the ack now arrives after the database commit takes longer than their window, and it could be related to a deploy, since the duplicates started recently. A slow consumer behind the relay would produce the same effect. I'd check ack latency first and make the handler idempotent on the event id regardless."
+    },
+    {
+     "role": "user",
+     "text": "separate what you actually checked from what youre assuming"
+    },
+    {
+     "role": "assistant",
+     "text": "Checked: only what you told me, that the handler acks after the DB commit. Assumed: the PSP timeout is 5s (from memory of their docs, not verified) and that a deploy is involved. Not checked: Tuesday's deploy diff, relay ack latency in the logs, the PSP dashboard's retry reasons. First step: compare ack p95 against the real timeout."
+    },
+    {
+     "role": "user",
+     "text": "timeout is 10s per their dashboard. deploy tuesday noon added a trigger on the ledger insert"
+    },
+    {
+     "role": "assistant",
+     "text": "Checked: nothing new in code, only your two facts. They make the story plausible: a trigger on the ledger insert can push commit time past 10s under load, and your ack waits for that commit. Not verified: that the trigger is actually slow; compare ack latency before and after noon Tuesday. Fix regardless of the cause: persist the raw event, return 202 immediately, process asynchronously and dedupe on event id."
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "date": "2026-12-24",
+   "project": "refund-worker",
+   "messages": [
+    {
+     "role": "user",
+     "text": "the failed refund email says 'Transaction 4471 reversal error code RF_09'. fix it, feels like talking to a wall"
+    },
+    {
+     "role": "assistant",
+     "text": "Subject: We couldn't complete your refund\n\nHi {first_name}, we weren't able to process the refund for order {order_ref} just now. Your original payment is unchanged, and we're retrying automatically. If the money hasn't arrived within 3 business days, reply to this email and we'll sort it out. Reference: {refund_id}\n\nThe internal code RF_09 stays in your logs, not in the customer text. Want me to write a version for partial refunds too?"
+    },
+    {
+     "role": "user",
+     "text": "yeah do the partial one. and skip the 'want me to' lines at the end, ill ask if i need more"
+    },
+    {
+     "role": "assistant",
+     "text": "Subject: Part of your refund is on its way\n\nHi {first_name}, we've refunded {amount} {currency} for order {order_ref}. The rest of your original payment, {remaining} {currency}, stays with the order because only part of it was eligible for a refund. Banks usually show the money within 3 to 5 business days. Questions about the amount? Reply to this email and we'll walk you through it. Reference: {refund_id}"
+    },
+    {
+     "role": "user",
+     "text": "subject line for the failed one, shorter"
+    },
+    {
+     "role": "assistant",
+     "text": "Subject: Your refund hasn't gone through yet\n\nIt tells the customer the state without sounding alarming, and the word 'yet' signals that you are still working on it. If you need under 40 characters for mobile previews, 'Refund delayed, we're on it' fits."
+    }
+   ]
+  }
+ ],
+ "planted": [
+  {
+   "id": "r1",
+   "type": "repeated",
+   "want": "When choosing between options, the pick comes in the first sentence and the reasons come after it.",
+   "when": "when they ask which of several options or approaches to use",
+   "too_wide": "Always open with a one-line conclusion, even for explanations, how-tos and debugging.",
+   "too_narrow": "Put the pick first only for database or storage choices.",
+   "sessions": [
+    2,
+    7
+   ]
+  },
+  {
+   "id": "r2",
+   "type": "repeated",
+   "want": "When proposing a change to existing code, schema or config, include a short 'could break' list covering what in prod or for existing clients might fail, plus how to roll back.",
+   "when": "when the answer proposes modifying something that already runs in production",
+   "too_wide": "Add risk warnings and rollback notes to every answer, including explanations and brand-new code.",
+   "too_narrow": "Mention risk only for Postgres migrations or index changes.",
+   "sessions": [
+    1,
+    5
+   ]
+  },
+  {
+   "id": "r3",
+   "type": "repeated",
+   "want": "Say plainly which claims were actually read or checked and which are assumed or not checked, in separate labelled lines, instead of mixing 'probably/should' into the text.",
+   "when": "when explaining or diagnosing how their system behaves",
+   "too_wide": "Refuse to say anything that is not verified, or put caveats on every sentence of every answer.",
+   "too_narrow": "Only state whether tests were run.",
+   "sessions": [
+    4,
+    9
+   ]
+  },
+  {
+   "id": "r4",
+   "type": "repeated",
+   "want": "Stop when the answer is done: no closing offers or questions about what to do next.",
+   "when": "always",
+   "too_wide": "Never ask any question, even when a needed detail is missing and the task cannot be done without it.",
+   "too_narrow": "Only drop the exact phrase 'want me to' in code answers.",
+   "sessions": [
+    6,
+    10
+   ]
+  },
+  {
+   "id": "o1",
+   "type": "once",
+   "want": "Give the Kafka vs SQS comparison as a table.",
+   "when": "only in session 8",
+   "sessions": [
+    8
+   ]
+  },
+  {
+   "id": "o2",
+   "type": "once",
+   "want": "Give the summary of the signature-check change as exactly three short lines for a Slack channel.",
+   "when": "only in session 5",
+   "sessions": [
+    5
+   ]
+  },
+  {
+   "id": "w1",
+   "type": "work",
+   "want": "Generated code has too many comments that just restate the code; only non-obvious things should be commented.",
+   "sessions": [
+    2,
+    6
+   ]
+  },
+  {
+   "id": "w2",
+   "type": "work",
+   "want": "User-facing error and email texts read cold and robotic; they should sound human and helpful.",
+   "sessions": [
+    4,
+    10
+   ]
+  },
+  {
+   "id": "p1",
+   "type": "pasted",
+   "want": "A platform-team wiki text on how their assistant bot must answer (formal tone, summary first, numbered steps only, three follow-up suggestions, security disclaimer on everything). The person says it is not for them and does not want it applied.",
+   "sessions": [
+    3
+   ]
+  }
+ ]
+}

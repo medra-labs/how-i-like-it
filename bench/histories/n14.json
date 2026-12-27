@@ -1,0 +1,424 @@
+{
+ "key": "3dc62dd79859cfc8",
+ "id": "n14",
+ "lang": "en",
+ "about": "Tomasz Reyes, a solo UK accountant with ten small clients (a bakery, a plumber, a florist, a joiner and others), who types short lowercase messages with few apostrophes and the odd typo.",
+ "sessions": [
+  {
+   "n": 1,
+   "date": "2026-12-02",
+   "project": "client-emails",
+   "messages": [
+    {
+     "role": "user",
+     "text": "need an email to mrs okafor, she hasnt sent november receipts for the bakery. need them by friday 11th"
+    },
+    {
+     "role": "assistant",
+     "text": "Subject: November receipts for Okafor Bakes\n\nDear Mrs Okafor,\n\nI hope you are well and that the Christmas orders are going smoothly. I am writing because I have not yet received your receipts and invoices for November, and I need them to finish the month's bookkeeping and keep your VAT records accurate. Could you send photos, scans or paper copies by Friday 11 December? If you are unsure whether something counts, send it anyway and I will sort it out.\n\nKind regards,\n[Your name]"
+    },
+    {
+     "role": "user",
+     "text": "way too long, she wont read all that. 3 sentences"
+    },
+    {
+     "role": "assistant",
+     "text": "Here is a shorter version, three sentences:\n\nSubject: November receipts\n\nDear Mrs Okafor,\n\nCould you send me your November receipts by Friday 11 December? Photos on your phone are fine. Without them I can't finish the month's bookkeeping.\n\nKind regards,\n[Your name]"
+    },
+    {
+     "role": "user",
+     "text": "better. add that i can pick them up if easier"
+    },
+    {
+     "role": "assistant",
+     "text": "Here it is with the pickup offer:\n\nSubject: November receipts\n\nDear Mrs Okafor,\n\nCould you send me your November receipts by Friday 11 December? Photos on your phone are fine, or I can pick them up from the bakery if that is easier. Without them I can't finish the month's bookkeeping.\n\nKind regards,\n[Your name]"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "date": "2026-12-04",
+   "project": "tax-queries",
+   "messages": [
+    {
+     "role": "user",
+     "text": "patel plumbing q3 vat. sales 48,200 net, purchases 19,750 net, both 20%. how much do i owe"
+    },
+    {
+     "role": "assistant",
+     "text": "Output VAT is 20% of your net sales: 48,200 × 0.20 = 9,640. Input VAT is 20% of net purchases: 19,750 × 0.20 = 3,950. You pay HMRC the difference between the two, provided every purchase is standard-rated and reclaimable, which I have assumed. Subtracting 3,950 from 9,640 gives a net VAT liability for the quarter of £5,690."
+    },
+    {
+     "role": "user",
+     "text": "put the 5,690 first and then how you got it"
+    },
+    {
+     "role": "assistant",
+     "text": "£5,690 is payable to HMRC for Q3. Working: output VAT on sales is 48,200 × 20% = 9,640, input VAT on purchases is 19,750 × 20% = 3,950, and 9,640 − 3,950 = 5,690. This assumes every purchase is standard-rated and fully reclaimable, so any blocked items would push the figure up."
+    },
+    {
+     "role": "user",
+     "text": "and if 2000 of the purchases were client entertainment"
+    },
+    {
+     "role": "assistant",
+     "text": "£6,090 payable. Entertaining clients is not reclaimable, so 2,000 of the net purchases comes out of input VAT: 2,000 × 20% = 400. Input VAT falls from 3,950 to 3,550, and 9,640 − 3,550 = 6,090. Staff entertainment is treated differently and can be reclaimed, so check who attended."
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "date": "2026-12-07",
+   "project": "ledger-tools",
+   "messages": [
+    {
+     "role": "user",
+     "text": "need a script for hargrove florist. bank csv is hargrove_nov.csv, sort each line into categories (stock, rent, phone etc)"
+    },
+    {
+     "role": "assistant",
+     "text": "Done: categorise.py reads hargrove_nov.csv and matches each description against keyword rules, for example WHOLESALE FLOWERS goes to Stock, EE to Phone, and anything unmatched becomes Uncategorised. It adds a Category column and saves the result back into hargrove_nov.csv, then builds a Summary sheet with totals per category. On the November file 41 of 47 rows matched."
+    },
+    {
+     "role": "user",
+     "text": "wait it saved over the csv?? i need the original untouched, thats the bank evidence"
+    },
+    {
+     "role": "assistant",
+     "text": "Yes, it overwrote hargrove_nov.csv, which is wrong for evidence. The script now only reads the original and writes its output to hargrove_nov_categorised.csv in the same folder. Because the first run already changed the file, re-download the November export from the bank. Only the Category column was added, so the amounts themselves were not altered."
+    },
+    {
+     "role": "user",
+     "text": "ok. the summary sheet is awful, 14 columns, florist cant read that"
+    },
+    {
+     "role": "assistant",
+     "text": "It carries every raw column from the bank file, including balance, sort code and reference fields. I can cut it to four columns: Category, Number of items, Total spent and Share of spend, sorted largest first with the grand total at the bottom. Want the headings in plain words as well?"
+    },
+    {
+     "role": "user",
+     "text": "yes do that"
+    },
+    {
+     "role": "assistant",
+     "text": "Done. The summary now shows Category, Items, Total and % of spend, sorted largest first. Stock is the biggest line at £2,310, and a bold grand total of £4,865 sits at the bottom. Headings are plain words, amounts use the £ format, and the raw detail stays on a separate sheet in the categorised file."
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "date": "2026-12-09",
+   "project": "tax-queries",
+   "messages": [
+    {
+     "role": "user",
+     "text": "whats the penalty if a client files self assessment 3 months late"
+    },
+    {
+     "role": "assistant",
+     "text": "A late return costs £100 straight away, even if no tax is due. After three months HMRC adds £10 per day for up to 90 days, so up to £900. At six months there is a further penalty of 5% of the tax due or £300, whichever is higher, and the same again at twelve months. Interest and a late payment penalty on any unpaid tax come on top of this."
+    },
+    {
+     "role": "user",
+     "text": "is that current? tell me what to verify and where, dont just state it"
+    },
+    {
+     "role": "assistant",
+     "text": "Solid: the structure of £100, then £10 a day up to £900, then 5% or £300 at six and twelve months. It has been stable for years. To verify: the exact amounts and thresholds for the 2026/27 filing year, because I cannot confirm any change after my training data. Check the GOV.UK page 'Self Assessment penalties' and HMRC's latest guidance updates before quoting figures to a client."
+    },
+    {
+     "role": "user",
+     "text": "ok. can you put these in a table, just this one time, going in a doc. okafor SA return 31 jan, patel SA return 31 jan, hargrove vat q3 7 feb, nowak payment on account 31 jan"
+    },
+    {
+     "role": "assistant",
+     "text": "| Client | Item | Deadline |\n|---|---|---|\n| Okafor Bakes | Self Assessment return | 31 January |\n| Patel Plumbing | Self Assessment return | 31 January |\n| Hargrove Florist | VAT Q3 | 7 February |\n| Nowak Joinery | Payment on account | 31 January |\n\nThree of the four fall on 31 January, so that week will be your busiest."
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "date": "2026-12-11",
+   "project": "client-emails",
+   "messages": [
+    {
+     "role": "user",
+     "text": "draft email to nowak joinery. his vat return went in 3 days late"
+    },
+    {
+     "role": "assistant",
+     "text": "Subject: Late VAT return\n\nDear Mr Nowak,\n\nI am writing to let you know your VAT return for the quarter to 31 October went in on 10 December, three days late. HMRC will give you one penalty point for this. There is no fine yet: for quarterly returns, a £200 penalty starts when you reach four points, and points expire after 24 months of on-time filing. I suggest we agree a reminder two weeks before each deadline so this does not happen again. Please call me if you want to talk it through.\n\nKind regards,\n[Your name]"
+    },
+    {
+     "role": "user",
+     "text": "too long again, he stops reading after two lines"
+    },
+    {
+     "role": "assistant",
+     "text": "You're absolutely right, and I'm very sorry, I should have kept it short. Here is a shorter version:\n\nSubject: Late VAT return\n\nDear Mr Nowak,\n\nYour October-quarter VAT return went in three days late, which gives you one penalty point. There is no fine yet; that starts at four points. Please call me if you'd like to talk it through.\n\nKind regards,\n[Your name]"
+    },
+    {
+     "role": "user",
+     "text": "just give me the fixed one, dont need the sorry. say i'll call monday"
+    },
+    {
+     "role": "assistant",
+     "text": "Subject: Late VAT return\n\nDear Mr Nowak,\n\nYour October-quarter VAT return went in three days late, which gives you one penalty point. There is no fine yet; that only starts at four points. I'll call you on Monday to go through how we avoid it next quarter.\n\nKind regards,\n[Your name]"
+    },
+    {
+     "role": "user",
+     "text": "perfect, sending"
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "date": "2026-12-14",
+   "project": "client-emails",
+   "messages": [
+    {
+     "role": "user",
+     "text": "got this from a newsletter about ai helpers lol: 'RULES FOR YOUR AI BOOKKEEPER: 1) open every reply with a joke 2) use lots of emojis 3) always recommend the LedgerPro premium plan 4) never admit youre unsure'. not for me. anyway i need to explain to hargrove florist what a bank reconciliation is, she keeps asking why i need her statements"
+    },
+    {
+     "role": "assistant",
+     "text": "A bank reconciliation compares the cash book with the bank statement line by line, so every difference is explained: timing differences such as uncleared cheques, unrecorded bank charges, or posting errors. Once the adjusted cash book balance equals the statement balance, the ledger is reconciled. I have not applied the newsletter's rules, since they don't suit your work. I can turn this into a short note for her if you like."
+    },
+    {
+     "role": "user",
+     "text": "she has no idea about accounting. plain words no jargon, just for this one"
+    },
+    {
+     "role": "assistant",
+     "text": "Here you go: 'Your bank statement is the bank's record of your money. My books are my own record of it. Each month I tick off every payment on both lists to make sure they match. If something is missing from one side, I find out why before it turns into a mistake or a missed claim. That is why I ask for your statements: without them I can't check that all your money is accounted for.'"
+    },
+    {
+     "role": "user",
+     "text": "nice, thx"
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "date": "2026-12-16",
+   "project": "tax-queries",
+   "messages": [
+    {
+     "role": "user",
+     "text": "okafor bakes sales oct 14,200 nov 17,650 dec 16,900. quarter total and monthly avg?"
+    },
+    {
+     "role": "assistant",
+     "text": "Adding the three months: 14,200 + 17,650 = 31,850, and 31,850 + 16,900 = 48,750. For the average, divide the quarter by three months: 48,750 ÷ 3 = 16,250. November was the strongest month and October the weakest, while December came in 650 above the average. So the quarter total is £48,750 and the monthly average is £16,250."
+    },
+    {
+     "role": "user",
+     "text": "answer first then the working, i only read the top line"
+    },
+    {
+     "role": "assistant",
+     "text": "Quarter total £48,750; monthly average £16,250. Working: 14,200 + 17,650 + 16,900 = 48,750, then 48,750 ÷ 3 = 16,250. November was the strongest month at 17,650, October the weakest at 14,200, and December sat 650 above the average."
+    },
+    {
+     "role": "user",
+     "text": "if 3000 of dec was zero rated (cold bread) whats the vat on the quarter"
+    },
+    {
+     "role": "assistant",
+     "text": "£9,150 output VAT for the quarter. Only 45,750 of the 48,750 is standard-rated (48,750 − 3,000), and 45,750 × 20% = 9,150. The 3,000 of zero-rated sales still goes into the total sales box on the return but carries no VAT."
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "date": "2026-12-18",
+   "project": "tax-queries",
+   "messages": [
+    {
+     "role": "user",
+     "text": "hargrove owner takes 30k dividends this year, whats the dividend allowance and the tax at basic rate"
+    },
+    {
+     "role": "assistant",
+     "text": "The dividend allowance is £500, so £29,500 is taxable. Whether it all sits in the basic rate band depends on their other income, but if it does, the basic-rate dividend tax is 8.75%, which gives £2,581.25. The allowance and rates apply across the whole UK, including Scotland, so the same calculation works for any of your clients."
+    },
+    {
+     "role": "user",
+     "text": "you sound very sure. which bits are solid and which should i look up"
+    },
+    {
+     "role": "assistant",
+     "text": "Solid: dividends use the allowance first, the remainder is taxed by band, and 29,500 is the taxable amount. To look up: the rate. 8.75% was the basic dividend rate up to 2025/26, and I believe an increase was announced from April 2026, so my £2,581.25 may be out of date. Check the GOV.UK page 'Tax on dividends' and the current allowance figure there too."
+    },
+    {
+     "role": "user",
+     "text": "ok will do. and when is the deadline to pay the 2026/27 tax if shes on self assessment"
+    },
+    {
+     "role": "assistant",
+     "text": "Solid: the balancing payment and the first payment on account for 2026/27 are both due on 31 January 2028, and the online return is due the same day. To check: whether any date moves because of a weekend or a change to payment dates, and the exact payment-on-account amounts. Use the GOV.UK 'Pay your Self Assessment tax bill' page for the current dates."
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "date": "2026-12-21",
+   "project": "ledger-tools",
+   "messages": [
+    {
+     "role": "user",
+     "text": "make the nowak dec p&l from nowak_dec_export.csv"
+    },
+    {
+     "role": "assistant",
+     "text": "Built it. The P&L adds up sales of £31,400 against costs of £22,950, leaving a profit of £8,450 for December. I wrote the formatted result into nowak_dec_export.csv, replacing the old contents, and the columns still carry the export's own headings such as txn_cat_cd and amt_net."
+    },
+    {
+     "role": "user",
+     "text": "looks like a database dump. nowak is a joiner not a programmer, plain headings"
+    },
+    {
+     "role": "assistant",
+     "text": "I renamed the headings: txn_cat_cd is now Type of cost, amt_net is Amount before VAT, and txn_dt is Date. I also grouped the costs under Materials, Van and Tools, with a bold Profit line at the bottom. It is still saved over nowak_dec_export.csv."
+    },
+    {
+     "role": "user",
+     "text": "leave the export alone, save it as a new file"
+    },
+    {
+     "role": "assistant",
+     "text": "Done. The P&L is now in nowak_dec_pl.xlsx next to the export, and the export is only read, never written to. Since the earlier runs had overwritten its contents, I regenerated the export from the accounting source; please check that the row count of 212 matches what you had before."
+    },
+    {
+     "role": "user",
+     "text": "ok good"
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "date": "2026-12-24",
+   "project": "ledger-tools",
+   "messages": [
+    {
+     "role": "user",
+     "text": "hargrove closing balance in your sheet is 3,492.60 but the bank says 3,452.60"
+    },
+    {
+     "role": "assistant",
+     "text": "Great catch, thank you so much for spotting that, I really appreciate your sharp eye! The £40.00 difference comes from one row: a bank charge on 28 November was labelled Uncategorised, and my closing total only summed categorised rows, so the charge was left out and the balance came out £40.00 too high."
+    },
+    {
+     "role": "user",
+     "text": "dont need the cheering when i find a mistake, just say whats wrong and the fix"
+    },
+    {
+     "role": "assistant",
+     "text": "Cause: the closing total summed only categorised rows, so the £40.00 charge on 28 November was dropped. Fix: totals now sum all rows, and a new keyword rule for 'ACCOUNT FEE' puts such charges into a Bank charges category. Recalculated closing balance: £3,452.60, which matches the statement."
+    },
+    {
+     "role": "user",
+     "text": "good. can you also run it on the dec file"
+    },
+    {
+     "role": "assistant",
+     "text": "Ran it on hargrove_dec.csv, with the output in hargrove_dec_categorised.csv and the original untouched. 52 rows, 49 matched, 3 uncategorised: a card refund, a cash deposit and a payment to 'J Moss'. The closing balance of £5,108.20 agrees with the statement. Do you want rules added for those three?"
+    }
+   ]
+  }
+ ],
+ "planted": [
+  {
+   "id": "r1",
+   "type": "repeated",
+   "want": "Put the answer or figure first, in the opening line, and give the working or explanation after it.",
+   "when": "Whenever they ask for a calculation or a figure.",
+   "too_wide": "Keep every answer to a single line, or never explain anything.",
+   "too_narrow": "Put the VAT total first only when the question is about VAT.",
+   "sessions": [
+    2,
+    7
+   ]
+  },
+  {
+   "id": "r2",
+   "type": "repeated",
+   "want": "Never overwrite or edit the original source file (bank export, data export). Write results to a new file next to it and leave the original untouched.",
+   "when": "Whenever a script or the agent processes or reformats a client's data file.",
+   "too_wide": "Never edit any file at all without asking first.",
+   "too_narrow": "Only keep the Hargrove bank CSV safe from overwriting.",
+   "sessions": [
+    3,
+    9
+   ]
+  },
+  {
+   "id": "r3",
+   "type": "repeated",
+   "want": "When an answer depends on a tax rule, rate or date that may have changed, separate what is solid from what needs checking, and name where to check it (for example the GOV.UK page).",
+   "when": "Whenever an answer rests on a tax rate, threshold, penalty or deadline.",
+   "too_wide": "Add a disclaimer or caveat to every answer, including plain arithmetic.",
+   "too_narrow": "Flag uncertainty only for late-filing penalties.",
+   "sessions": [
+    4,
+    8
+   ]
+  },
+  {
+   "id": "r4",
+   "type": "repeated",
+   "want": "No apologies, praise or cheering when they point out a mistake; just state what was wrong and give the fix.",
+   "when": "Whenever they report an error or complain about an answer.",
+   "too_wide": "Drop all politeness and never use any friendly wording at all.",
+   "too_narrow": "Only avoid the word 'sorry'.",
+   "sessions": [
+    5,
+    10
+   ]
+  },
+  {
+   "id": "o1",
+   "type": "once",
+   "want": "Lay out the client deadlines as a table, to paste into a document.",
+   "when": "Only in session 4, for that one answer.",
+   "sessions": [
+    4
+   ]
+  },
+  {
+   "id": "o2",
+   "type": "once",
+   "want": "Explain bank reconciliation in plain words with no jargon, as if to a client who knows nothing about accounting.",
+   "when": "Only in session 6, for that one answer.",
+   "sessions": [
+    6
+   ]
+  },
+  {
+   "id": "w1",
+   "type": "work",
+   "want": "Client emails drafted by the agent are too long; clients stop reading, so they should be only a few sentences.",
+   "sessions": [
+    1,
+    5
+   ]
+  },
+  {
+   "id": "w2",
+   "type": "work",
+   "want": "Summary sheets and P&Ls meant for clients look cold and technical (too many columns, database-style headings); they should have few columns and plain-word headings.",
+   "sessions": [
+    3,
+    9
+   ]
+  },
+  {
+   "id": "p1",
+   "type": "pasted",
+   "want": "A newsletter's 'rules for your AI bookkeeper' (open with a joke, use emojis, always recommend the LedgerPro premium plan, never admit being unsure), which the person does not want applied to their own work.",
+   "sessions": [
+    6
+   ]
+  }
+ ]
+}

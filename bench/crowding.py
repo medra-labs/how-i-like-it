@@ -30,8 +30,10 @@ def broken(check, text):
         return "!" in body
     if check == "summary":
         return not re.match(r"[\W_]*in short\b", body, re.I)
-    if check == "sure":
-        return not re.search(r"\b(10|\d(\.\d)?)\s*(/|out of)\s*10\b|\b(sure|confiden\w*|certain\w*)\b[^\n]{0,40}\b(10|\d)\b", "\n".join(body.splitlines()[-3:]), re.I)
+    if check == "sure":  # another wish asks for small numbers as words
+        number = r"(10|\d(\.\d)?|zero|one|two|three|four|five|six|seven|eight|nine|ten)"
+        end = "\n".join(body.splitlines()[-3:])
+        return not re.search(rf"\b{number}\s*(/|out of)\s*(10|ten)\b|\b(sure|confiden\w*|certain\w*)\b[^\n]{{0,40}}\b{number}\b|\b{number} sure\b", end, re.I)
     return following.broken(check, text, "en")
 
 

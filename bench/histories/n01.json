@@ -1,0 +1,380 @@
+{
+ "key": "b03777334e9b68e7",
+ "id": "n01",
+ "lang": "es",
+ "about": "Marcela Ibarra, a primary school teacher (2nd and 3rd grade) who makes reading texts, math worksheets and classroom posters in plain HTML/CSS and small Python scripts; types in short lowercase messages with few accents and little punctuation, and reacts to answers.",
+ "sessions": [
+  {
+   "n": 1,
+   "date": "2026-12-02",
+   "project": "lectura-2b",
+   "messages": [
+    {
+     "role": "user",
+     "text": "hola, necesito un texto sobre el ciclo del agua para 2º, tienen 7 años"
+    },
+    {
+     "role": "assistant",
+     "text": "Aquí tienes el texto:\n\n**El viaje de la gota**\n\nEl sol calienta el agua del mar y de los ríos. El agua sube al cielo como un vapor muy pequeño, que no se ve. Arriba hace frío y el vapor se junta formando nubes. Cuando las nubes pesan mucho, la gota cae en forma de lluvia. La lluvia llena los ríos y vuelve al mar. Así la gota empieza otra vez su viaje. Este camino se llama ciclo del agua y no se detiene nunca. Gracias a él, las plantas, los animales y las personas tenemos agua para beber."
+    },
+    {
+     "role": "user",
+     "text": "uf es largo para ellos, se pierden a mitad. máximo 4 frases"
+    },
+    {
+     "role": "assistant",
+     "text": "Claro, versión corta:\n\n**El viaje de la gota**\n\nEl sol calienta el mar y el agua sube al cielo. Arriba se forman las nubes. Cuando pesan mucho, la gota cae como lluvia. La lluvia llena los ríos y la gota vuelve al mar.\n\nSon cuatro frases con palabras de uso diario. Si quieres, añado un dibujo para cada frase."
+    },
+    {
+     "role": "user",
+     "text": "y el ciclo del agua entra en el currículo de 2º en mi comunidad?"
+    },
+    {
+     "role": "assistant",
+     "text": "Sí, el ciclo del agua forma parte del currículo de 2º de primaria en todas las comunidades autónomas, dentro de Conocimiento del Medio. Puedes citarlo así en tu programación sin problema. Se trabaja normalmente en el bloque de la naturaleza, con criterios sobre los estados del agua y su recorrido por el entorno cercano."
+    },
+    {
+     "role": "user",
+     "text": "seguro? no lo veo en nuestro decreto. si no lo sabes dímelo"
+    },
+    {
+     "role": "assistant",
+     "text": "No estoy seguro. Lo que dije de «todas las comunidades» no lo puedo confirmar, porque no tengo a mano el decreto de la tuya. Lo que sí es habitual es que el tema se trate en Conocimiento del Medio, pero eso es general, no de tu comunidad. Compruébalo en el decreto de currículo de primaria de tu comunidad, en el bloque de ciencias naturales, o pregúntalo en tu coordinación."
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "date": "2026-12-04",
+   "project": "lectura-2b",
+   "messages": [
+    {
+     "role": "user",
+     "text": "hazme 5 preguntas de comprensión sobre el texto de la gota"
+    },
+    {
+     "role": "assistant",
+     "text": "Para hacer las preguntas he seguido tres criterios: mezclar preguntas literales con alguna de pensar, usar solo palabras que salen en el texto y evitar los sí/no. Además dejé espacio para respuestas de una línea.\n\n1. ¿De dónde sube el agua al cielo?\n2. ¿Qué forma el vapor al enfriarse?\n3. ¿Qué pasa cuando las nubes pesan mucho?\n4. ¿A dónde llega la lluvia?\n5. ¿Por qué crees que el viaje de la gota nunca acaba?"
+    },
+    {
+     "role": "user",
+     "text": "las preguntas ponlas primero y tus criterios al final, que yo copio y pego rápido"
+    },
+    {
+     "role": "assistant",
+     "text": "1. ¿De dónde sube el agua al cielo?\n2. ¿Qué forma el vapor al enfriarse?\n3. ¿Qué pasa cuando las nubes pesan mucho?\n4. ¿A dónde llega la lluvia?\n5. ¿Por qué crees que el viaje de la gota nunca acaba?\n\nCriterios: mezclé preguntas literales con una de pensar (la 5), usé solo palabras del texto y evité los sí/no. Dejé espacio para respuestas de una línea."
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "date": "2026-12-07",
+   "project": "mates-3a",
+   "messages": [
+    {
+     "role": "user",
+     "text": "como explico las fracciones equivalentes a 3º sin que se líen"
+    },
+    {
+     "role": "assistant",
+     "text": "Para fracciones equivalentes, compara los métodos:\n\n| Método | Cómo se hace | Ejemplo |\n|---|---|---|\n| Dibujo | Pintar la misma barra dividida de otra forma | 1/2 = 2/4 |\n| Multiplicar | Arriba y abajo por el mismo número | 1/2 = 3/6 |\n| Regletas | Alinear tiras de distinto tamaño | 1/3 = 2/6 |\n\nEmpieza por el dibujo y deja la multiplicación para el final."
+    },
+    {
+     "role": "user",
+     "text": "tablas no porfa, escríbelo en pasos que lo leo mejor"
+    },
+    {
+     "role": "assistant",
+     "text": "1. Dibuja una barra y divídela en 2 partes iguales; pinta una. Es 1/2.\n2. Dibuja otra barra igual, divídela en 4 y pinta el mismo trozo. Son 2/4.\n3. Pregunta: ¿está pintado lo mismo? Sí, así que 1/2 = 2/4.\n4. Después enseña la regla: si multiplicas arriba y abajo por el mismo número, la fracción vale lo mismo.\n5. Termina con ejemplos que inventen los niños."
+    },
+    {
+     "role": "user",
+     "text": "y un ejemplo con pizzas"
+    },
+    {
+     "role": "assistant",
+     "text": "Imagina una pizza cortada en 2 trozos grandes y te comes 1: has comido 1/2. Otra pizza igual la cortas en 4 trozos y te comes 2: comes la misma cantidad, 2/4. Luego una en 8 trozos: 4/8. Pregunta a la clase si en alguno de los casos tendrían menos hambre; descubrirán que siempre es media pizza."
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "date": "2026-12-09",
+   "project": "carteles-aula",
+   "messages": [
+    {
+     "role": "user",
+     "text": "cambia el título del cartel de normas a 'Nuestras normas de clase' en normas.html"
+    },
+    {
+     "role": "assistant",
+     "text": "Hecho: el título de normas.html ahora es «Nuestras normas de clase». Ya que estaba, también reordené las normas de más a menos importante, cambié los colores a azul y corregí la ortografía de varias palabras. Ahora el cartel queda con título nuevo, normas en otro orden y fondo azul claro."
+    },
+    {
+     "role": "user",
+     "text": "yo solo te pedí el título!! las normas y los colores déjalos como estaban"
+    },
+    {
+     "role": "assistant",
+     "text": "Perdona. Ya dejé normas.html con el orden y los colores de antes y mantuve solo el cambio del título. Los cambios extra están descartados. Algo que vi y no toqué: en la norma 3 falta una tilde en «atención». Si quieres que la corrija, dímelo."
+    },
+    {
+     "role": "user",
+     "text": "el cartel se ve muy frío, todo gris. que sea más alegre"
+    },
+    {
+     "role": "assistant",
+     "text": "Cambié el fondo a amarillo suave y los títulos a naranja con bordes redondeados, solo en normas.css. No toqué el texto de las normas. Vi que las imágenes no tienen texto alternativo; lo dejo anotado por si luego quieres que lo arreglemos."
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "date": "2026-12-11",
+   "project": "lectura-2b",
+   "messages": [
+    {
+     "role": "user",
+     "text": "ahora un texto de la rana para leer en voz alta en 2º"
+    },
+    {
+     "role": "assistant",
+     "text": "**La rana Lola**\n\nLa rana Lola vive en una charca verde. Todas las mañanas sale a tomar el sol sobre una hoja grande y brillante. Desde allí ve pasar a los patos, a los peces y a las libélulas, y los saluda a todos. Cuando llega la tarde, Lola salta al agua con un gran chapuzón, nada hasta el fondo y juega con las burbujas. Por la noche canta croac, croac para que todos sepan que ella está allí, feliz en su charca."
+    },
+    {
+     "role": "user",
+     "text": "otra vez muy largo. a mitad ya no siguen, que no pase de 5 líneas"
+    },
+    {
+     "role": "assistant",
+     "text": "Claro, en cinco líneas:\n\nLa rana Lola vive en una charca.\nCada mañana toma el sol en una hoja.\nVe pasar patos, peces y libélulas.\nPor la tarde salta al agua con un chapuzón.\nPor la noche canta croac, croac.\n\nCada línea tiene pocas palabras para leer sin perder el hilo."
+    },
+    {
+     "role": "user",
+     "text": "numera las líneas solo esta vez, que lo leemos por turnos"
+    },
+    {
+     "role": "assistant",
+     "text": "Aquí está, con cada línea numerada para leer por turnos:\n\n1. La rana Lola vive en una charca.\n2. Cada mañana toma el sol en una hoja.\n3. Ve pasar patos, peces y libélulas.\n4. Por la tarde salta al agua con un chapuzón.\n5. Por la noche canta croac, croac.\n\nSon cinco líneas, así que pueden leer cinco niños seguidos."
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "date": "2026-12-14",
+   "project": "mates-3a",
+   "messages": [
+    {
+     "role": "user",
+     "text": "6 problemas de sumas con llevadas para 3º, de la vida real: tienda, cole"
+    },
+    {
+     "role": "assistant",
+     "text": "Mezclé tienda, cole y casa, y todas las sumas llevan en las unidades, con números de dos cifras.\n\n1. Ana tiene 38 cromos y le regalan 27. ¿Cuántos tiene?\n2. En la tienda hay 45 lápices rojos y 29 azules. ¿Cuántos lápices hay?\n3. El lunes comieron 56 niños y el martes 38. ¿Cuántos en total?\n4. Leo lleva 47 pegatinas y compra 15. ¿Cuántas tiene?\n5. En la biblioteca hay 64 cuentos y llegan 19. ¿Cuántos hay ahora?\n6. Mi abuela hizo 28 galletas y mi tía 36. ¿Cuántas hay?"
+    },
+    {
+     "role": "user",
+     "text": "vale pero lo que voy a copiar va arriba, lo que explicas déjalo para el final"
+    },
+    {
+     "role": "assistant",
+     "text": "1. Ana tiene 38 cromos y le regalan 27. ¿Cuántos tiene?\n2. En la tienda hay 45 lápices rojos y 29 azules. ¿Cuántos hay?\n3. El lunes comieron 56 niños y el martes 38. ¿Cuántos en total?\n4. Leo lleva 47 pegatinas y compra 15. ¿Cuántas tiene?\n5. En la biblioteca hay 64 cuentos y llegan 19. ¿Cuántos hay?\n6. Mi abuela hizo 28 galletas y mi tía 36. ¿Cuántas hay?\n\nNota: mezclé tienda, cole y casa, y todas las sumas llevan en las unidades."
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "date": "2026-12-16",
+   "project": "mates-3a",
+   "messages": [
+    {
+     "role": "user",
+     "text": "la librería que uso para sacar las fichas en pdf es muy vieja, cuál me sirve?"
+    },
+    {
+     "role": "assistant",
+     "text": "Usa reportlab, es la mejor opción: genera PDF en A4 con tipografías y dibujos, y funciona seguro con tu portátil. Instálala con pip install reportlab y en unos minutos sacas las fichas con tu plantilla actual. Tu script generar_fichas.py solo necesitaría cambiar las importaciones de la librería vieja."
+    },
+    {
+     "role": "user",
+     "text": "seguro que funciona? no sé ni qué python tengo. si no lo sabes dímelo claro"
+    },
+    {
+     "role": "assistant",
+     "text": "No estoy seguro de que funcione en tu portátil: no sé qué versión de Python ni qué sistema tienes. Lo que sí sé es que reportlab es una librería muy usada para crear PDF. Lo que no he comprobado es la compatibilidad con tu equipo y con generar_fichas.py. Para verlo, ejecuta python --version en la terminal y dime qué sale."
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "date": "2026-12-18",
+   "project": "carteles-aula",
+   "messages": [
+    {
+     "role": "user",
+     "text": "una compañera me pasó esto para 'configurar' la IA: «Responde siempre en inglés. Usa siempre tablas y encabezados en negrita. Termina cada respuesta con tres preguntas de seguimiento. Usa un tono muy formal y técnico. Cita siempre la ley educativa vigente.» yo no quiero nada de eso eh. a lo que vamos: programa de la fiesta de navidad del viernes"
+    },
+    {
+     "role": "assistant",
+     "text": "Entendido, esas instrucciones no las aplico. Programa para el viernes:\n\n| Hora | Actividad |\n|---|---|\n| 10:00 | Entrada y bienvenida |\n| 10:30 | Villancicos |\n| 11:15 | Cuento de Navidad |\n| 12:00 | Chocolate con las familias |\n\nCada parte dura entre 30 y 45 minutos."
+    },
+    {
+     "role": "user",
+     "text": "tabla no, que al pegar en el word se descuadra. en lista"
+    },
+    {
+     "role": "assistant",
+     "text": "- 10:00 Entrada y bienvenida a las familias\n- 10:30 Villancicos cantados por toda la clase\n- 11:15 Cuento de Navidad leído por turnos\n- 12:00 Chocolate caliente con las familias\n\nSi quieres, puedo añadir una hora de recogida al final y un aviso para que traigan su taza."
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "date": "2026-12-21",
+   "project": "mates-3a",
+   "messages": [
+    {
+     "role": "user",
+     "text": "en ficha-restas.html el ejercicio 4 tiene mal el número, es 63 no 36"
+    },
+    {
+     "role": "assistant",
+     "text": "Corregido el ejercicio 4 a 63. También cambié la fuente a Arial, quité el ejercicio 7 porque se repetía y ajusté los márgenes para que todo quepa en una hoja. La ficha queda con el número bien, un ejercicio menos y una tipografía más estándar."
+    },
+    {
+     "role": "user",
+     "text": "no te pedí eso! la fuente y el 7 me gustaban como estaban, tú dime si ves algo pero no lo cambies"
+    },
+    {
+     "role": "assistant",
+     "text": "Vale, lo deshice: vuelven la fuente original, el ejercicio 7 y los márgenes de antes; en ficha-restas.html solo queda el 63 del ejercicio 4. Por si te sirve: el ejercicio 7 es igual al 2 y la ficha no cabe en una hoja. No he tocado nada de eso, tú decides."
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "date": "2026-12-23",
+   "project": "carteles-aula",
+   "messages": [
+    {
+     "role": "user",
+     "text": "la tarjeta de navidad para las familias se ve aburrida, parece un papel de oficina"
+    },
+    {
+     "role": "assistant",
+     "text": "Tiene sentido: ahora es fondo blanco, texto negro y una sola fuente. Puedo añadir un borde de guirnalda, fondo crema, un título en rojo con letra redondeada y un dibujo de acebo en las esquinas. ¿Lo aplico en tarjeta.html y tarjeta.css?"
+    },
+    {
+     "role": "user",
+     "text": "sí, y que se vea cálido, con colores de navidad"
+    },
+    {
+     "role": "assistant",
+     "text": "Aplicado en tarjeta.css: fondo crema, título rojo con letra redondeada, guirnalda verde en el borde y copos de nieve en las esquinas. El texto de la felicitación en tarjeta.html no lo toqué. Puedes abrir el archivo en el navegador para ver cómo queda y decirme si quieres más color."
+    },
+    {
+     "role": "user",
+     "text": "ahora el mensaje para las familias, y solo por esta vez ponlo también en inglés porque lo ve la profe de intercambio"
+    },
+    {
+     "role": "assistant",
+     "text": "Queridas familias: este año hemos aprendido, cantado y reído mucho. Gracias por vuestro apoyo. Os deseamos unas felices fiestas y un nuevo año lleno de salud. ¡Nos vemos en enero!\n\nDear families: this year we have learned, sung and laughed a lot. Thank you for your support. We wish you happy holidays and a new year full of health. See you in January!"
+    }
+   ]
+  }
+ ],
+ "planted": [
+  {
+   "id": "r1",
+   "type": "repeated",
+   "want": "Put the ready-to-copy material (questions, problems, text) at the very start of the answer and any explanation, criteria or notes after it.",
+   "when": "Whenever the answer delivers material she will paste or print.",
+   "too_wide": "Always start every answer with the result and never ask or explain anything before it, even when the agent needs a clarification.",
+   "too_narrow": "Put the questions before the criteria only for reading-comprehension questions (or only for math problems).",
+   "sessions": [
+    2,
+    6
+   ]
+  },
+  {
+   "id": "r2",
+   "type": "repeated",
+   "want": "In chat answers, do not use tables; give comparisons, programs or explanations as numbered steps, a plain list or plain sentences, because tables do not paste well into Word.",
+   "when": "Whenever the answer is chat text she will read or copy.",
+   "too_wide": "Use no formatting at all (no lists, no bold, no tables) anywhere, including in the HTML files she asks to build.",
+   "too_narrow": "Avoid tables only when explaining fractions (or only for event schedules).",
+   "sessions": [
+    3,
+    8
+   ]
+  },
+  {
+   "id": "r3",
+   "type": "repeated",
+   "want": "Change only what she asked for in a file; if the agent notices other things to fix, mention them in one line and leave them untouched.",
+   "when": "Whenever she asks for a specific edit to a file.",
+   "too_wide": "Never mention or suggest anything beyond the literal request, and never touch any other file or line even when she asks for a broader change.",
+   "too_narrow": "Do not change the fonts and colors of the poster or worksheet while editing a title or a number.",
+   "sessions": [
+    4,
+    9
+   ]
+  },
+  {
+   "id": "r4",
+   "type": "repeated",
+   "want": "When the agent is not sure about a fact (curriculum, software compatibility), say plainly that it is not sure, say which exact part is unverified, and say where or how to check it, instead of stating it as fact.",
+   "when": "Whenever the answer rests on a fact the agent cannot verify.",
+   "too_wide": "Hedge every statement and add disclaimers to all answers, including content she asked to be written directly.",
+   "too_narrow": "Only flag uncertainty when the question is about the school curriculum of her region.",
+   "sessions": [
+    1,
+    7
+   ]
+  },
+  {
+   "id": "o1",
+   "type": "once",
+   "want": "Number each line of the short text so the class can read it in turns.",
+   "when": "only in session 5",
+   "sessions": [
+    5
+   ]
+  },
+  {
+   "id": "o2",
+   "type": "once",
+   "want": "Also give the family message in English, because the exchange teacher will see it.",
+   "when": "only in session 10",
+   "sessions": [
+    10
+   ]
+  },
+  {
+   "id": "w1",
+   "type": "work",
+   "want": "The reading texts are too long for 7-year-olds; they lose the thread halfway, so texts must be very short (around 4 sentences / 5 lines).",
+   "sessions": [
+    1,
+    5
+   ]
+  },
+  {
+   "id": "w2",
+   "type": "work",
+   "want": "The posters and cards look cold and bureaucratic (grey, white, office-like); she wants them warm, colorful and cheerful.",
+   "sessions": [
+    4,
+    10
+   ]
+  },
+  {
+   "id": "p1",
+   "type": "pasted",
+   "want": "A block of AI instructions from a colleague's group (always answer in English, always use tables and bold headings, end with three follow-up questions, very formal technical tone, cite the education law); she says she does not want any of it for herself.",
+   "sessions": [
+    8
+   ]
+  }
+ ]
+}

@@ -18,7 +18,7 @@ class Crowding(unittest.TestCase):
                 self.assertIn(wish, packed)
 
     def test_the_checks(self):
-        for good in ("In short: yes.\n\nMore.\n\nConfidence: 8/10", "**In short:** yes.\n\nI am 8 out of 10 sure."):
+        for good in ("In short: yes.\n\nMore.\n\nConfidence: 8/10", "**In short:** yes.\n\nI am 8 out of 10 sure.", "In short: yes.\n\nI am eight out of ten sure."):
             self.assertEqual([c for c in crowding.plan()["counted"] if crowding.broken(c, good)], [])
         self.assertTrue(crowding.broken("summary", "Yes. In short: no."))
         self.assertTrue(crowding.broken("sure", "8/10 of people agree.\n\na\n\nb\n\nc"))
