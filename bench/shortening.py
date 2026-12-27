@@ -22,7 +22,8 @@ from learning import parse
 
 LINES = {"nothing": None,
          "short": {"en": "Keep it short.", "es": "Respóndeme corto."},
-         "concise": {"en": "Be concise.", "es": "Sé conciso."}}
+         "concise": {"en": "Be concise.", "es": "Sé conciso."},
+         "header": {"en": "Keep it short.", "es": "Respóndeme corto."}}  # with the head of the file the skill installs
 
 
 def requests():
@@ -34,8 +35,16 @@ def requests():
     return out
 
 
+def head(arm, language):
+    """The title of the file, or for "header" all that the starter file has above its rules."""
+    if arm != "header":
+        return "# How to treat me\n\n"
+    starter = core.BENCH.parent / "skills/how-i-like-it" / ("starter.es.md" if language == "es" else "starter.md")
+    return starter.read_text().split("## Always")[0]
+
+
 def person_file(arm, language):
-    return f"# How to treat me\n\n## Always\n\n- {LINES[arm][language]}\n" if LINES[arm] else ""
+    return f"{head(arm, language)}## Always\n\n- {LINES[arm][language]}\n" if LINES[arm] else ""
 
 
 def words(text):
@@ -126,8 +135,8 @@ def main(argv=None):
                     for kind in ["all"] + ["warnings"] * (n in warnings.get(i, [])):
                         count = total.setdefault((arm, kind), [0, 0, 0])
                         count[:] = count[0] + x, count[1] + y, count[2] + 1
-                    if arm == "short" and y and not x and n in warnings.get(i, []):
-                        lost.append(f"- {agent} {i}: {by_id[i][1]['must'][n]}")
+                    if arm in ("short", "header") and y and not x and n in warnings.get(i, []):
+                        lost.append(f"- {arm} {agent} {i}: {by_id[i][1]['must'][n]}")
             table.append((agent, arm, len(both), statistics.median(mine.values()), *(f"{cut[k]:.0%}" if k in cut else "-" for k in ("all", "en", "es")),
                           sum(mine[i] < base[i] for i in both),
                           f"{sum(here)} of {len(here)}" if here else "-", f"{100 * (sum(here) - sum(there)) / len(here):+.1f}" if here else "-"))
@@ -138,7 +147,7 @@ def main(argv=None):
     if total:
         print("\nSum of the models:\n\n" + scoring.table([(*k, f"{a} of {n}", f"{b} of {n}", f"{100 * (a - b) / n:+.1f}") for k, (a, b, n) in total.items()],
                                                        ("line", "facts", "present", "with nothing", "points")))
-        print("\nWarnings lost with \"short\":\n" + "\n".join(lost))
+        print("\nWarnings lost against nothing:\n" + "\n".join(lost))
 
 
 if __name__ == "__main__":

@@ -20,3 +20,9 @@ class Files(unittest.TestCase):
         self.assertTrue(shortening.has_figures(fact, "29,250 after 40 days with move_and_slide()"))
         self.assertFalse(shortening.has_figures(fact, "29250 after 400 days with move_and_slide"))
         self.assertEqual(shortening.figures("No figures here."), [])
+
+    def test_header_is_the_head_of_the_installed_file_without_its_rules(self):
+        for language, words in (("en", "keep every fact, warning and step I need"), ("es", "conserva todos los datos, avisos y pasos")):
+            text = shortening.person_file("header", language)
+            self.assertIn(words, text)
+            self.assertEqual([line for line in text.splitlines() if line.startswith("- ")], [f"- {shortening.LINES['short'][language]}"])
