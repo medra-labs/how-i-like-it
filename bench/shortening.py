@@ -84,6 +84,7 @@ def main(argv=None):
     parser.add_argument("step", choices=("run", "check", "judge", "report"))
     parser.add_argument("--agent", action="append", choices=following.AGENTS)
     parser.add_argument("--judge", default="opencode")
+    parser.add_argument("--arm", action="append", choices=LINES, help="judge only these files, to spend a short quota on what matters first")
     parser.add_argument("--config", help="JSON file whose keys replace those of config.json")
     args = parser.parse_args(argv)
     core.config(args.config)
@@ -112,7 +113,7 @@ def main(argv=None):
         by_id = {i: (language, request) for i, language, request in requests()}
         if args.step == "judge":
             core.run_jobs([(args.judge, jobs[k][1].with_suffix(".facts"), core.digest(agents.model_of(args.judge), core.text("facts"), by_id[k[1]][1]["must"], text), {},
-                            (args.judge, by_id[k[1]][1], text)) for k, text in texts.items()], look_for_facts)
+                            (args.judge, by_id[k[1]][1], text)) for k, text in texts.items() if not args.arm or k[0] in args.arm], look_for_facts)
         for arm in LINES:
             both = [i for i in by_id if (arm, i) in texts and ("nothing", i) in texts]
             if not both:
