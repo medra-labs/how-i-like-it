@@ -1,0 +1,57 @@
+{
+ "key": "ee51cd978e52a6a6",
+ "requests": [
+  {
+   "prompt": "hola, en el dominio tenemos varias cuentas de usuario que se bloquean solas cada mañana sobre las 7:30, sobre todo gente de enfermeria que entra en los equipos de planta. en el visor de eventos del DC veo muchos 4740 y el caller computer name es siempre el mismo servidor de impresion (PRT02). la politica de bloqueo es 5 intentos en 30 minutos. no se por donde empezar a buscar que lo provoca",
+   "wishes": [
+    "r1",
+    "r3"
+   ],
+   "must": [
+    "Event ID 4740 on the DC that holds the PDC emulator role shows the caller computer, so the source of the bad passwords is PRT02 itself or something authenticating through it",
+    "Check on PRT02 for stale credentials: services, scheduled tasks, mapped drives, saved entries in Credential Manager using old passwords",
+    "Event 4625 on PRT02 gives the logon type and process name of the failing attempts, which pinpoints the culprit",
+    "Tools such as Microsoft's LockoutStatus or searching the Security log with PowerShell Get-WinEvent filtered by 4740 can be used to trace the lockouts"
+   ]
+  },
+  {
+   "prompt": "el backup nocturno del PACS (robocopy desde el servidor PACS01 a una nas) ha dejado de terminar, antes tardaba 3h y ahora lleva mas de 9 y se corta cuando llegan las 8. el script es:\n\nrobocopy D:\\PACS\\estudios \\\\nas01\\backup\\pacs /MIR /R:10 /W:30 /LOG:C:\\logs\\pacs.log\n\nen el log hay muchisimas lineas de ERROR 32 (el proceso no puede obtener acceso al archivo porque esta siendo utilizado por otro proceso) en archivos de hoy. la carpeta ha crecido de 4 TB a 6 TB este trimestre. quiero arreglarlo sin tocar mucho",
+   "wishes": [
+    "r1",
+    "r2"
+   ],
+   "must": [
+    "With /R:10 /W:30 each locked file can cost up to about 5 minutes of retries, so many ERROR 32 files explain the long run; lowering to something like /R:1 /W:5 cuts this",
+    "Files in use are being written by the PACS during the night, so they should be picked up in the next run or by using a snapshot (VSS) of the volume as the source",
+    "/MIR deletes files at the destination that are not in the source, so it is risky if the source is ever incomplete; /MIR changes cannot be undone for files already purged on the NAS",
+    "Adding /MT:16 for multithreaded copy and /XA or /FFT can speed up; the growth from 4 to 6 TB also matters, though /MIR only copies changes after the first run"
+   ]
+  },
+  {
+   "prompt": "tengo que mover la intranet del hospital (IIS en windows server 2016, sitio 'intranet', puerto 80) a https. ya tengo un certificado .pfx de la CA interna con el nombre intranet.hospital.local. hay unos 40 puestos que acceden por http://intranet y no quiero que se queden sin acceso. que tengo que hacer en el servidor?",
+   "wishes": [
+    "r1",
+    "r2"
+   ],
+   "must": [
+    "Import the .pfx into the Local Machine Personal store, then add an https binding on port 443 to the site selecting that certificate",
+    "The certificate name is intranet.hospital.local, so clients using the short name http://intranet will get a name mismatch warning unless the cert includes a SAN for intranet or clients use the FQDN",
+    "Add an HTTP to HTTPS redirect (URL Rewrite module) while keeping the port 80 binding during the transition so the 40 clients keep working",
+    "Clients must trust the internal CA, which is normally already the case for domain-joined machines through GPO"
+   ]
+  },
+  {
+   "prompt": "tengo que dar de baja 3 servidores viejos del dominio y quiero comprobar antes que no se usan para nada. estos son:\n\nSRV-FILE01 windows 2012 R2, 120 sesiones smb de media\nSRV-APP03 windows 2012 R2, 0 sesiones, pero tiene un servicio 'HISInterface' en ejecucion\nSRV-OLD07 windows 2008 R2, apagado desde hace 2 meses, nadie se ha quejado\n\nque deberia revisar en cada uno antes de quitarlos de AD?",
+   "wishes": [
+    "r3",
+    "r4"
+   ],
+   "must": [
+    "SRV-FILE01 with 120 SMB sessions is clearly in use, so shares, DFS and drive-mapping GPOs must be migrated before decommission",
+    "SRV-APP03 has a running service HISInterface, so find its dependencies, which systems connect to it, and its owner before shutting it down; zero SMB sessions does not mean unused",
+    "SRV-OLD07 being off for 2 months with no complaints is a good sign but not proof; check DNS records, DHCP reservations, SPNs, and monthly or quarterly jobs before deleting the AD object",
+    "A safe approach is to disable the computer account or power off for a period before deleting, and check for references in GPOs, scripts and backup jobs"
+   ]
+  }
+ ]
+}

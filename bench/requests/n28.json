@@ -1,0 +1,59 @@
+{
+ "key": "871e60f9828830c9",
+ "requests": [
+  {
+   "prompt": "hi, i have a blender script that is meant to select all objects whose name starts with \"rock\" and move them up 2 units on z. it runs without error but nothing moves. here it is:\n\nimport bpy\n\nrocks = []\nfor obj in bpy.data.objects:\n    if obj.name.startswith(\"Rock\"):\n        rocks.append(obj)\n\nfor r in rocks:\n    r.location.z == r.location.z + 2\n\nmy objects are named rock_01, rock_02, rock_03 etc. whats wrong?",
+   "wishes": [
+    "r1",
+    "r3"
+   ],
+   "must": [
+    "startswith is case sensitive, so \"Rock\" never matches names like rock_01; use \"rock\" (or obj.name.lower().startswith(\"rock\"))",
+    "The line `r.location.z == r.location.z + 2` uses a comparison operator (==) and does nothing; it must be an assignment with = (or +=)",
+    "The list name `rocks`, the loop variables `obj` and `r` and the overall two-loop structure can stay as they are; only the two lines need to change"
+   ]
+  },
+  {
+   "prompt": "im making a unity c# script for a door that opens when the player walks into a trigger. i want to use OnTriggerEnter but nothing happens when my character walks in. the character is a capsule with a CharacterController and the door has a box collider with is trigger ticked. i think its on unity 6 if that matters. how do i set it up so it works and what do i write",
+   "wishes": [
+    "r1",
+    "r2",
+    "r4"
+   ],
+   "must": [
+    "OnTriggerEnter must have the exact signature `void OnTriggerEnter(Collider other)` and the script must sit on the object that has the trigger collider",
+    "A trigger event needs at least one of the two objects to have a Rigidbody; a CharacterController alone usually does trigger events with triggers, but adding a kinematic Rigidbody to the door is a safe fix",
+    "Identify the player with a tag check such as `other.CompareTag(\"Player\")` and the player object must actually be tagged Player",
+    "Exact physics behaviour in Unity 6 can be checked in the official docs for OnTriggerEnter or by adding Debug.Log inside the method to see if it fires"
+   ]
+  },
+  {
+   "prompt": "got a blender python script to batch rename my meshes for export, i pasted it below. it crashes with an error on the 3rd line of the loop\n\nimport bpy\n\ncount = 1\nfor obj in bpy.context.selected_objects:\n    new_name = \"SM_Prop_\" + count\n    obj.name = new_name\n    count += 1\n\nerror is: TypeError: can only concatenate str (not \"int\") to str\n\nalso i want the numbers to look like 01 02 03 not 1 2 3",
+   "wishes": [
+    "r1",
+    "r3",
+    "r4"
+   ],
+   "must": [
+    "The error happens because count is an int and cannot be added to a string with +; convert with str(count) or use an f-string",
+    "Zero padding can be done with f\"SM_Prop_{count:02d}\" or str(count).zfill(2)",
+    "Variable names count, new_name and obj and the loop stay the same; only the new_name line changes",
+    "Blender appends .001 to a name if another object already has that name, so existing objects with the same names can cause suffixes"
+   ]
+  },
+  {
+   "prompt": "is there a way in blender python to make a material and hook up an image texture to base color from a script? i have like 40 textures in one folder and want a material for each. im on blender 4.2 i think. the files are named like brick_albedo.png, moss_albedo.png etc",
+   "wishes": [
+    "r1",
+    "r2",
+    "r4"
+   ],
+   "must": [
+    "Create a material with bpy.data.materials.new(name) and set material.use_nodes = True to get the Principled BSDF node",
+    "Add a ShaderNodeTexImage node, set its image via bpy.data.images.load(filepath), and link its Color output to the Principled BSDF Base Color input with material.node_tree.links.new",
+    "Loop over files in the folder with os.listdir or pathlib, filtering names ending with _albedo.png and deriving the material name from the prefix",
+    "Whether use_nodes is still needed or deprecated in newer Blender versions is not certain and can be checked in the Python API docs for the installed version or by testing whether the Principled BSDF node exists already"
+   ]
+  }
+ ]
+}

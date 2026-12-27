@@ -1,0 +1,59 @@
+{
+ "key": "853b0c6cc6aef078",
+ "requests": [
+  {
+   "prompt": "oye porfa necesito saber cuantas tarimas ocupo pa un pedido de 1850 cajas. cada tarima lleva 5 cajas por capa y 8 capas. el camion es de 14 tarimas, cuantos camiones necesito",
+   "wishes": [
+    "r1",
+    "r2"
+   ],
+   "must": [
+    "Each pallet (tarima) holds 5 cajas x 8 capas = 40 cajas",
+    "1850 cajas / 40 cajas per tarima = 46.25, so 47 tarimas are needed (rounded up, the last one partial)",
+    "47 tarimas / 14 tarimas per camion = 3.36, so 4 camiones are needed",
+    "The last tarima is partial (10 cajas) and the 4th camion is not full (5 tarimas)"
+   ]
+  },
+  {
+   "prompt": "tengo 3 andenes pa descargar y llegan 6 camiones en la mañana. descargar un camion toma como 45 min con una cuadrilla, y tengo 2 cuadrillas nada mas. como los acomodo pa terminar lo mas temprano posible",
+   "wishes": [
+    "r1",
+    "r3",
+    "r4"
+   ],
+   "must": [
+    "With only 2 cuadrillas, at most 2 camiones can be unloaded at the same time even though there are 3 andenes, so crews are the bottleneck",
+    "6 camiones x 45 min = 270 min of work, split across 2 cuadrillas = 135 min (2 h 15 min) after the first start",
+    "Each cuadrilla unloads 3 camiones back to back; the third andén is not needed for speed",
+    "Arrival times of the camiones and crew change/transfer time between andenes are not given, so the estimate assumes all trucks are present at the start and no transfer time"
+   ]
+  },
+  {
+   "prompt": "stock de seguridad pa un sku. la demanda diaria promedio es de 120 cajas, el proveedor tarda 6 dias en entregar y quiero cubrir una variacion de mas o menos 25 cajas al dia. cuanto punto de reorden me queda",
+   "wishes": [
+    "r1",
+    "r2",
+    "r4"
+   ],
+   "must": [
+    "Demand during lead time = 120 cajas/dia x 6 dias = 720 cajas",
+    "Safety stock needs a method: with simple max-variation approach, 25 cajas/dia x 6 dias = 150 cajas, giving reorder point 870 cajas",
+    "Alternatively, a statistical method uses z x sigma x sqrt(lead time), but it needs a service level and treating 25 cajas as a standard deviation, which the user did not specify",
+    "Reorder point = demand during lead time + safety stock"
+   ]
+  },
+  {
+   "prompt": "tengo una bodega con 600 posiciones de tarima y hoy hay 468 ocupadas. la proxima semana entran 150 tarimas y salen 90 tarimas. me va a alcanzar el espacio o me paso",
+   "wishes": [
+    "r1",
+    "r2"
+   ],
+   "must": [
+    "Free positions today: 600 - 468 = 132 posiciones",
+    "Net change next week: +150 - 90 = +60 tarimas, giving 528 posiciones occupied, which is 88% of 600",
+    "It fits at the end of the week, with 72 posiciones free",
+    "If all 150 tarimas arrive before the 90 leave, the peak is 468 + 150 = 618 tarimas, exceeding 600 by 18 posiciones"
+   ]
+  }
+ ]
+}

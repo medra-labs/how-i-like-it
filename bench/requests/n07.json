@@ -1,0 +1,58 @@
+{
+ "key": "b90953a791d9394f",
+ "requests": [
+  {
+   "prompt": "oye tengo 3 delanteros y sus numeros de la temporada. Ruiz: 14 goles, 11.2 xG, 1850 min. Paredes: 9 goles, 10.8 xG, 1420 min. Sosa: 12 goles, 8.9 xG, 2100 min. quiero renovarle a uno solo y el presupuesto es corto. cual me conviene mas segun esto? ojo q no se si la muestra alcanza para sacar conclusiones",
+   "wishes": [
+    "r1",
+    "r2",
+    "r3"
+   ],
+   "must": [
+    "Goals minus xG: Ruiz +2.8, Paredes -1.8, Sosa +3.1",
+    "Goals per 90 are about 0.68 for Ruiz, 0.57 for Paredes and 0.51 for Sosa; xG per 90 are about 0.55, 0.68 and 0.38",
+    "Overperforming xG by this much over one season is often partly finishing luck and tends to regress, so Sosa's and Ruiz's finishing surplus is not reliable",
+    "Paredes creates the best chances per 90 but underperformed; the sample is small (under about 2000 minutes), so a check such as shot-level data or multi-season xG is needed to confirm"
+   ]
+  },
+  {
+   "prompt": "estoy calculando la carga aguda:cronica en pandas con los datos del gps. mi codigo:\n\ndf = df.sort_values(['jugador','fecha'])\ndf['aguda'] = df.groupby('jugador')['carga'].rolling(7).mean().reset_index(0, drop=True)\ndf['cronica'] = df.groupby('jugador')['carga'].rolling(28).mean().reset_index(0, drop=True)\ndf['acwr'] = df['aguda']/df['cronica']\n\nel jugador Lema sale con acwr de 2.4 en la ultima semana y el umbral q usamos es 1.5. esta bien el codigo? y es normal q los primeros 27 dias de cada jugador salgan NaN?",
+   "wishes": [
+    "r1",
+    "r3"
+   ],
+   "must": [
+    "The groupby().rolling().reset_index(0, drop=True) pattern aligns correctly only if df is sorted and the index is unique; after sorting by jugador and fecha it works, but the index must be checked for duplicates",
+    "Rolling(28) gives NaN for the first 27 rows per player by default; use min_periods to change that, but the chronic value is then less reliable",
+    "Rolling by rows rather than days is wrong if there are missing dates (rest days without a row); use reindex to a daily calendar or rolling('28D') with a datetime index",
+    "Lema at 2.4 is above 1.5 so he is over the threshold, but check that he has no gaps in his dates and that his chronic load is not artificially low from few days"
+   ]
+  },
+  {
+   "prompt": "pa el modelo de xG hice una regresion logistica con distancia, angulo y si fue de cabeza. me dio un AUC de 0.74 en train y 0.71 en test, con 3200 tiros. y un random forest me da 0.78 train y 0.70 test. con cual me quedo? despues ademas quiero calibrar las probabilidades, como lo hago en sklearn?",
+   "wishes": [
+    "r1",
+    "r3"
+   ],
+   "must": [
+    "Logistic regression is the better pick: test AUC 0.71 vs 0.70 is essentially the same, and the random forest shows a larger train-test gap (0.78 vs 0.70), which suggests overfitting, while the logistic model is simpler and more interpretable",
+    "Calibration in sklearn uses CalibratedClassifierCV(estimator, method='isotonic' or 'sigmoid', cv=5) and can be checked with calibration_curve or the Brier score",
+    "With about 3200 shots (few goals), sigmoid is safer than isotonic, which can overfit on small samples",
+    "The split used is unverified: check that it is by match or season, not random by shot, and check goal rate in train and test with e.g. y_train.mean() and y_test.mean()"
+   ]
+  },
+  {
+   "prompt": "tengo este script de scouting en scouting.py y me tira error:\n\nimport pandas as pd\nimport os\ndf = pd.read_csv('jugadores.csv')\ndf['min90'] = df['minutos'] / 90\ndf['gol90'] = df['goles'] / df['min90']\nfiltro = df[df['min90'] > 10]\nprint(filtro.sort_values('gol90', ascending=False).head(5)[['nombre','gol90']])\n\nel error: KeyError: 'minutos'. arregla el scouting.py por favor. el csv lo exporto de wyscout",
+   "wishes": [
+    "r3",
+    "r4"
+   ],
+   "must": [
+    "KeyError means the column named 'minutos' does not exist in the CSV; Wyscout exports often use different names such as 'Minutes played' or English headers, so the real names are unconfirmed",
+    "Check the headers with print(df.columns.tolist()) or head -1 jugadores.csv, and also check for stray whitespace or a different separator such as sep=';'",
+    "The fix is to rename the column used in the script (or use df.rename) to match the real header, only in scouting.py",
+    "The 'import os' is unused"
+   ]
+  }
+ ]
+}

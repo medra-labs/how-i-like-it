@@ -1,0 +1,57 @@
+{
+ "key": "758eef47376cb432",
+ "requests": [
+  {
+   "prompt": "hola, necesito 6 problemas de resta con reservas para segundo grado, con numeros hasta 100, de cosas del salon o de la tienda. y creo que eso se ve en segundo segun el programa de la sep pero no estoy segura, me ayudas con eso tambien",
+   "wishes": [
+    "r1",
+    "r4"
+   ],
+   "must": [
+    "Each problem is a word problem whose subtraction needs borrowing (the units digit of the minuend is smaller than that of the subtrahend), with numbers within 100",
+    "The results of the problems are correct, and the answers are given or can be checked",
+    "It says plainly that it is not sure whether borrowing subtraction is in the second grade SEP program",
+    "It says where to check: the official SEP study plan or program for second grade, or the textbook"
+   ]
+  },
+  {
+   "prompt": "tengo este script para hacer hojas de sumas\n\nimport random\nimport os\nfrom fpdf import FPDF\n\npdf = FPDF()\npdf.add_page()\npdf.set_font(\"Arial\", size=14)\nfor i in range(10):\n    a = random.randint(10,99)\n    b = random.randint(10,99)\n    pdf.cell(0, 10, txt=f\"{a} + {b} = \", ln=1)\npdf.output(\"suma.pdf\")\n\nquiero que los numeros salgan solo entre 10 y 50. ademas instale python 3.13 en mi compu nueva y no se si esa libreria funciona ahi",
+   "wishes": [
+    "r3",
+    "r4"
+   ],
+   "must": [
+    "The change is to the two randint calls: use random.randint(10,50) for a and for b",
+    "The sums stay at most 100 with that range",
+    "It says it is not sure whether the fpdf library works with Python 3.13",
+    "It says how to check: look at the fpdf2 / PyPI page for supported Python versions or run the script and see if it installs and runs"
+   ]
+  },
+  {
+   "prompt": "hice un cartel de normas del salon en html\n\n<html>\n<head>\n<style>\nh1 { color: blue; font-size: 24px; }\nli { font-size: 20px; }\n</style>\n</head>\n<body>\n<h1>Normas del salon</h1>\n<ul><li>Levantar la mano</li><li>Cuidar los libros</li></ul>\n<img src=\"estrella.png\">\n</body>\n</html>\n\nquiero que el titulo se vea mas grande, como de 48px. y luego lo quiero imprimir en tamano carta desde chrome sin que se corte nada, como le hago",
+   "wishes": [
+    "r3",
+    "r2"
+   ],
+   "must": [
+    "The only code change is h1 font-size from 24px to 48px",
+    "Printing from Chrome: open print with Ctrl+P, choose paper size Letter (Carta), check the preview and margins or scale, and print or save as PDF",
+    "Enabling background graphics in the print options if there are colored backgrounds",
+    "Other things such as the missing alt on the img or the missing lang attribute are not part of the requested change"
+   ]
+  },
+  {
+   "prompt": "me armas un plan de lectura para 3ro de 4 dias, lunes a jueves, sobre animales del mar? necesito dos textos cortos para leer en clase con 3 preguntas de comprension cada uno, y que el plan diga que hacemos cada dia",
+   "wishes": [
+    "r1",
+    "r2"
+   ],
+   "must": [
+    "Two short texts about sea animals at a level suitable for third grade, with simple sentences",
+    "Three comprehension questions per text, such as literal and inferential ones",
+    "A plan with an activity for each day from Monday to Thursday that uses the two texts",
+    "The plan is feasible for a class session of about a normal reading period"
+   ]
+  }
+ ]
+}

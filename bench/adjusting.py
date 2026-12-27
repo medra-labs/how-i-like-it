@@ -160,6 +160,14 @@ def verdict(path):
             [most([v["present"][n] for v in cast]) for n in range(len(cast[0]["present"]))])
 
 
+def warnings_present(table, seen, arm):
+    """(present, all) of the facts marked as warnings in bench/warnings.json, or (0, 0) when none is marked."""
+    marked = core.read_json(core.BENCH / "warnings.json") or {}
+    found = [x for (a, i, number), (_, present) in seen.items() if a == arm
+             for n, x in enumerate(present) if n in marked.get(f"{i}-{number}", [])]
+    return sum(found), len(found)
+
+
 def report(people):
     table = answers(people)
     seen = {k: verdict(path) for k, (path, *_) in table.items()}
@@ -167,8 +175,8 @@ def report(people):
                                     for ok in met.values() if ok is not None) for i in people} for arm in ARMS}
     facts = {arm: learning.mean(x for (a, *_), (_, present) in seen.items() if a == arm for x in present) for arm in ARMS}
     out = ["## Wishes that are not met\n", scoring.table(
-        [(arm, f"{learning.mean(unmet[arm].values()):.1%}", f"{facts[arm]:.1%}") for arm in ARMS],
-        ("arm", "wishes not met", "facts present")), "\n## Person by person\n"]
+        [(arm, f"{learning.mean(unmet[arm].values()):.1%}", f"{facts[arm]:.1%}", "{} of {}".format(*warnings_present(table, seen, arm))) for arm in ARMS],
+        ("arm", "wishes not met", "facts present", "warnings present")), f"\nJudge: {agents.model_of(settings()['judge'])}. Answers: {agents.model_of(settings()['agent'])}.", "\n## Person by person\n"]
     rows = []
     for arm, rival in (("starter", "nothing"), ("adjusted", "starter"), ("adjusted", "somebody-else"), ("adjusted", "nothing")):
         better, worse, p = learning.compare(unmet, arm, rival)

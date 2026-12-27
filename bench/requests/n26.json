@@ -1,0 +1,58 @@
+{
+ "key": "2939fa9616620b23",
+ "requests": [
+  {
+   "prompt": "hi, my invoice generator crashes when a client has no vat number. the error says TypeError: cannot concatenate str and NoneType, and its on this line: line = \"VAT: \" + client[\"vat_number\"]. some of my freelancer clients are private persons so the field is empty. how do i fix it so the line just doesnt show when theres no vat number? pls give me the fixed line too",
+   "wishes": [
+    "r4",
+    "r3"
+   ],
+   "must": [
+    "The error happens because the empty vat_number is None (no value) and text cannot be joined with None using +",
+    "Fix: only build and add the VAT line if client[\"vat_number\"] has a value, e.g. an if check around the line",
+    "The fix should leave the rest of the invoice code unchanged and only touch that line or its immediate guard",
+    "Alternative is to use a default like client.get(\"vat_number\") or \"\" but then the label VAT: would still print empty"
+   ]
+  },
+  {
+   "prompt": "need a late payment clause for my freelancer service agreement template. client pays within 14 days of invoice, after that interest at 8 percent per year above the base rate, plus a flat 40 euro recovery fee. its for german clients, both sides are businesses. can u draft it and tell me if the numbers are ok",
+   "wishes": [
+    "r1",
+    "r2"
+   ],
+   "must": [
+    "Clause must state the 14 day payment term from invoice date, interest of 8 percentage points above the base rate per year, and a flat 40 euro recovery fee",
+    "German law (BGB section 288) sets default late interest between businesses at 9 percentage points above the base rate and a 40 euro flat fee for B2B, so 8 points is below the statutory default and 40 euro matches the statutory flat",
+    "Clause should say interest runs from the day after the due date and that the freelancer may claim further proven damages",
+    "Whether the agreed rate can be lower than statutory and how it is checked in standard terms (AGB) should be flagged as something to verify"
+   ]
+  },
+  {
+   "prompt": "my client portal sends a reminder email to clients 3 days before a contract expires but today a client got it twice. the code is a scheduled job that runs every hour: for c in contracts: if c.expires - today == 3 days: send_reminder(c). why does it happen and how do i stop it",
+   "wishes": [
+    "r4",
+    "r3"
+   ],
+   "must": [
+    "The job runs every hour, so on the day when the difference is 3 days it matches 24 times, causing repeated emails",
+    "Fix: record that the reminder was sent (a yes/no flag or timestamp on the contract) and skip contracts already marked, or run the job once per day",
+    "Marking as sent should happen so a failed send can be retried and a repeat is avoided",
+    "Comparing dates rather than date and time avoids mismatches"
+   ]
+  },
+  {
+   "prompt": "can u write the termination paragraph for my template for freelance designers. either side can end it with 30 days written notice, but the client can end immediately if the designer misses a deadline twice. also i need the portal to fill in the notice period from a field called notice_days, so show me how the paragraph should look with that placeholder. i use jinja templates",
+   "wishes": [
+    "r1",
+    "r4",
+    "r2"
+   ],
+   "must": [
+    "Paragraph states 30 days written notice for either party and immediate termination right for the client after two missed deadlines",
+    "In Jinja the placeholder is written with double curly braces like {{ notice_days }} inside the text",
+    "Should define what counts as a missed deadline and that work done up to termination is paid",
+    "Whether immediate termination for missed deadlines is valid depends on the governing law and on whether deadlines are agreed as binding, which should be checked"
+   ]
+  }
+ ]
+}

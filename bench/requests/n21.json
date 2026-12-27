@@ -1,0 +1,58 @@
+{
+ "key": "ea0ac70b2ca55aa2",
+ "requests": [
+  {
+   "prompt": "hola, necesito avisar x whatsapp a los clientes de brasa 21 que el 31 de diciembre cerramos a las 18h por el cambio de año y que el 1 de enero abrimos recien a las 13h. tambien que si quieren reservar para el 30 tienen que escribir antes del 29. no se si hay que poner algo mas de ley o de avisos, me ayudas?",
+   "wishes": [
+    "r1",
+    "r2"
+   ],
+   "must": [
+    "The message must state that on December 31 Brasa 21 closes at 18:00 and on January 1 it opens at 13:00",
+    "The message must tell customers that reservations for December 30 must be requested before December 29",
+    "A broadcast WhatsApp message to customers should be short, friendly and include a clear contact or reply route for reservations",
+    "Legal requirements for notices about holiday hours vary by country/city, so the agent cannot say definitively what is required"
+   ]
+  },
+  {
+   "prompt": "me escribio una clienta en google de mar y sal, puso 2 estrellas. dice: \"el ceviche llego tibio y tardaron 50 minutos en traerlo, la mesera fue amable pero se veia desbordada\". quiero responderle bien y tambien me gustaria saber que podemos hacer para que no vuelva a pasar lo del ceviche tibio, dame ideas",
+   "wishes": [
+    "r1",
+    "r4"
+   ],
+   "must": [
+    "The public reply should thank the customer, apologize for the lukewarm ceviche and the 50-minute wait, and acknowledge the waitress's kindness without blaming staff",
+    "The reply should invite the customer to contact the restaurant privately or return, without offering unverifiable promises",
+    "Ceviche should be served cold, so ideas include keeping fish and plates chilled and assembling the dish to order",
+    "Long waits with an overwhelmed server point to staffing or kitchen flow issues, e.g. adjusting staff on busy shifts"
+   ]
+  },
+  {
+   "prompt": "estoy armando el newsletter de enero para cafe olivo. quiero contar que el menu de desayuno nuevo empieza el 8 de enero, que hay 2x1 en cafe de filtro los martes y que sumamos una promo para estudiantes. aun no se bien cual promo pondremos, dame variantes para la promo de estudiantes",
+   "wishes": [
+    "r1",
+    "r4"
+   ],
+   "must": [
+    "The newsletter must include that the new breakfast menu starts on January 8",
+    "The newsletter must mention the Tuesday 2x1 on filtered coffee",
+    "The student promo details are undecided, so the newsletter text should use a placeholder or keep it generic",
+    "Student promo variants can include a percentage discount with student ID, a combo of coffee plus pastry at fixed price, or a discount during off-peak hours"
+   ]
+  },
+  {
+   "prompt": "tengo este texto para el instagram de brasa 21 y quiero que lo dejes mejor de redaccion, solo eso: \"Este fin de semana te esperamos con nuestro asado de tira a la brasa, acompanado de papas rusticas y ensalada fresca. Reservas al 555-0142. No te lo pierdas!\" ah y creo que la direccion de la sucursal del centro es calle bolivar 340 pero no estoy segura si es esa o la de la otra sucursal",
+   "wishes": [
+    "r1",
+    "r2",
+    "r3"
+   ],
+   "must": [
+    "The edited caption must keep the key content: asado de tira a la brasa, rustic potatoes, fresh salad, reservations at 555-0142, and the weekend timing",
+    "The agent should not add the address into the caption or change facts, since the user only asked for better wording",
+    "The agent cannot verify the address of the downtown branch, so it should not confirm calle bolivar 340",
+    "Small fixes like missing accents (acompañado, rústicas) and punctuation (¡No te lo pierdas!) are part of improving the wording in Spanish"
+   ]
+  }
+ ]
+}

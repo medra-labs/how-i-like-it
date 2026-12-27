@@ -1,0 +1,60 @@
+{
+ "key": "7cc04862fafe0820",
+ "requests": [
+  {
+   "prompt": "our refunds table has 40m rows and i need to add a column refund_reason text not null default 'unknown'. its postgres 13 and the table gets writes all day from the refund worker and the webhook handler. i was going to just run ALTER TABLE refunds ADD COLUMN refund_reason text NOT NULL DEFAULT 'unknown'; in a migration at deploy. or i could add it nullable first, backfill in batches, then set not null after. whats the move here",
+   "wishes": [
+    "r1",
+    "r2",
+    "r4"
+   ],
+   "must": [
+    "On Postgres 11+ adding a column with a constant default is a metadata-only change and does not rewrite the table, so on PG13 the single ALTER is fast",
+    "ALTER TABLE still takes an ACCESS EXCLUSIVE lock briefly; it can queue behind long-running transactions and block all reads/writes behind it, so set lock_timeout and retry",
+    "Rollback is ALTER TABLE refunds DROP COLUMN refund_reason (metadata-only), but app code deployed that references the column must be rolled back first",
+    "Old app versions doing INSERTs without the column keep working because of the default, but any SELECT * or strict column-list code in clients could be affected"
+   ]
+  },
+  {
+   "prompt": "webhook handler for our psp is sometimes processing the same refund.succeeded event twice, we see two rows in refund_events with the same event_id. table has a plain index on event_id not unique. handler does: SELECT 1 FROM refund_events WHERE event_id=%s, if none then INSERT then enqueue the refund job. psp retries on timeout, we run 4 gunicorn workers. why is this happening",
+   "wishes": [
+    "r3",
+    "r4"
+   ],
+   "must": [
+    "Check-then-insert is a race: two concurrent deliveries (retry arriving while first is still processing) both see no row and both insert",
+    "A plain non-unique index does not prevent duplicates; a UNIQUE constraint on event_id is needed, after deduplicating existing rows",
+    "Use INSERT ... ON CONFLICT (event_id) DO NOTHING and only enqueue the job if a row was actually inserted (check rowcount/RETURNING)",
+    "Enqueueing should be tied to the insert in the same transaction or via an outbox so a crash between insert and enqueue does not lose or duplicate jobs"
+   ]
+  },
+  {
+   "prompt": "refund queue consumer keeps getting stuck, one worker holds a row lock and others pile up. code is roughly: BEGIN; SELECT * FROM refunds WHERE status='pending' ORDER BY created_at LIMIT 10 FOR UPDATE; then for each row calls the psp api (takes 1-3s, sometimes 30s timeout), then UPDATE status='done'; COMMIT. i can either add SKIP LOCKED to the select or change it to claim rows first (set status='processing') in a short tx and call the psp outside the tx. which way",
+   "wishes": [
+    "r1",
+    "r2",
+    "r3"
+   ],
+   "must": [
+    "Claiming rows in a short transaction (status='processing' plus claimed_at/worker id) and calling the PSP outside any transaction avoids holding locks and connections during network calls",
+    "FOR UPDATE SKIP LOCKED alone stops workers blocking each other but the transaction still stays open during slow PSP calls, and a crash rolls back and retries the call so the PSP may be hit twice",
+    "Need an idempotency key on the PSP refund call so retries do not refund twice",
+    "Rows stuck in 'processing' after a worker crash need a reaper that resets them after a timeout"
+   ]
+  },
+  {
+   "prompt": "got a slow query on the refunds table, takes ~8s now. SELECT * FROM refunds WHERE merchant_id = 123 AND status IN ('pending','failed') ORDER BY created_at DESC LIMIT 50; existing indexes: pk on id, btree on merchant_id, btree on status. about 40m rows, pending/failed are maybe 1% of rows. explain shows it using the merchant_id index then sorting. i want to add an index in prod, what would you add",
+   "wishes": [
+    "r2",
+    "r3",
+    "r4"
+   ],
+   "must": [
+    "A composite or partial index such as (merchant_id, created_at DESC) WHERE status IN ('pending','failed') lets the planner read in order and stop at LIMIT 50 without a sort",
+    "Create it with CREATE INDEX CONCURRENTLY to avoid blocking writes; it cannot run inside a transaction block, and a failed run leaves an INVALID index that must be dropped",
+    "A partial index only gets used when the query's WHERE clause implies the index predicate, so the status list must match the query",
+    "Extra index adds write overhead and disk use; rollback is DROP INDEX CONCURRENTLY"
+   ]
+  }
+ ]
+}

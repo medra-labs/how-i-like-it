@@ -1,0 +1,58 @@
+{
+ "key": "cb9a8b66d5928664",
+ "requests": [
+  {
+   "prompt": "un cliente traductor autonomo facturo a una empresa 1.850 euros de base, con iva 21% y retencion de irpf 15%. cuanto va a cobrar en total? y escribeme el email para mandarselo explicandole lo q va a recibir y q parte del irpf ya le han adelantado",
+   "wishes": [
+    "r1",
+    "r2",
+    "r4"
+   ],
+   "must": [
+    "IVA 21% sobre 1.850 son 388,50 €",
+    "retencion 15% sobre la base (no sobre el IVA) son 277,50 €",
+    "total a cobrar 1.850 + 388,50 - 277,50 = 1.961,00 €",
+    "la retencion es un adelanto del IRPF que el cliente descuenta luego en su declaracion/pagos fraccionados"
+   ]
+  },
+  {
+   "prompt": "tengo este script de python para un cliente de hosteleria:\n\ndef iva(base, tipo):\n    return round(base * tipo / 100, 1)\n\ntipos = {\"general\": 21, \"reducido\": 7, \"superreducido\": 4}\n\nel cliente factura alojamiento y restaurante, cambia el tipo reducido al q toca para eso",
+   "wishes": [
+    "r3",
+    "r2"
+   ],
+   "must": [
+    "el tipo reducido aplicable a hosteleria y alojamiento es el 10%",
+    "hay q cambiar solo el valor de \"reducido\" de 7 a 10",
+    "el round a 1 decimal en iva() es sospechoso porque los importes deben ir a 2 decimales (se menciona sin corregirlo)"
+   ]
+  },
+  {
+   "prompt": "cliente con tienda, 4t de 2026. iva repercutido 3.420,00 y soportado 1.180,50, y tiene 150,00 a compensar de un trimestre anterior. cuanto le sale a pagar en el 303? y mandale un email diciendole el importe y hasta cuando tiene q tenerme los documentos y cuando se presenta",
+   "wishes": [
+    "r1",
+    "r2",
+    "r4"
+   ],
+   "must": [
+    "resultado 3.420,00 - 1.180,50 = 2.239,50 y menos 150,00 de compensacion = 2.089,50 €",
+    "el 303 del 4T se presenta en enero del año siguiente (hasta el 30 de enero de 2027, con domiciliacion algo antes)",
+    "el email debe pedir la documentacion con margen antes de la fecha de presentacion"
+   ]
+  },
+  {
+   "prompt": "este es mi script del modelo 130:\n\ndef pago_130(ingresos, gastos, pagos_previos):\n    rend = ingresos - gastos\n    return rend * 0.20 - pagos_previos\n\nanade un parametro de retenciones q tambien se reste. y con ingresos 9.000, gastos 3.200, retenciones 540 y pagos previos 400 cuanto da?",
+   "wishes": [
+    "r1",
+    "r3",
+    "r2"
+   ],
+   "must": [
+    "rendimiento neto 9.000 - 3.200 = 5.800",
+    "20% de 5.800 = 1.160, menos 540 de retenciones y 400 de pagos previos = 220 €",
+    "la funcion pasa a recibir retenciones y restarlas ademas de pagos_previos",
+    "la funcion no limita el resultado a cero si sale negativo (se menciona sin cambiarlo)"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "key": "1738228302af8b59",
+ "requests": [
+  {
+   "prompt": "oye estoy leyendo el sht31 por i2c en el esp32-c3 con esp-idf y a veces me devuelve temperatura de 130 grados y humedad 100. pasa como 1 de cada 50 lecturas. mando el comando 0x2400 (alta repetibilidad, sin clock stretching), espero 1 ms y leo 6 bytes. el codigo es:\n\nuint8_t cmd[2] = {0x24, 0x00};\ni2c_master_transmit(dev, cmd, 2, 100);\nvTaskDelay(1);\nuint8_t buf[6];\ni2c_master_receive(dev, buf, 6, 100);\nuint16_t raw_t = (buf[0] << 8) | buf[1];\n\nque estoy haciendo mal?",
+   "wishes": [
+    "r1",
+    "r2"
+   ],
+   "must": [
+    "The 130 C / 100 %RH values correspond to raw readings of 0xFFFF, which indicates the read returned bytes without a completed measurement (or a bus error) rather than real data",
+    "The measurement takes some milliseconds in high repeatability mode (datasheet max about 15 ms), so vTaskDelay(1) can be as short as 0 to 10 ms depending on tick rate (CONFIG_FREERTOS_HZ), and it is too short",
+    "The code does not check the CRC bytes (buf[2] and buf[5]) nor the return values of i2c_master_transmit/receive, so bad reads are not discarded",
+    "A fix is to wait at least the max measurement time (e.g. vTaskDelay(pdMS_TO_TICKS(20))) and validate CRC-8 (poly 0x31, init 0xFF) before using the data"
+   ]
+  },
+  {
+   "prompt": "estoy armando el gateway lora y quiero que el esp32-c3 duerma entre mediciones. cada 10 min despierta, lee el sht31, manda un paquete por lora y vuelve a dormir. con la bateria de 2000 mah quiero estimar cuanto dura. consumo medio despierto 80 ma durante 1.5 s y dormido 20 ua. cuanto me da de autonomia?",
+   "wishes": [
+    "r2",
+    "r3"
+   ],
+   "must": [
+    "Per cycle the charge is 80 mA x 1.5 s = 120 mA·s = about 0.0333 mAh awake, and sleep is about 20 uA x 598.5 s = about 0.00333 mAh, total about 0.0367 mAh per cycle",
+    "There are 144 cycles per day, giving about 5.28 mAh/day, so 2000 mAh lasts about 379 days (about 12.5 months) in the ideal calculation",
+    "Average current is about 0.22 mA; the awake phase dominates (about 90% of consumption)",
+    "Real life is worse: battery self-discharge, usable capacity, temperature and regulator quiescent current reduce this, and the supplied consumption figures should be measured to confirm"
+   ]
+  },
+  {
+   "prompt": "tengo en el gateway un script que recibe json por mqtt de los sensores y lo guarda en sqlite. quiero que el dashboard muestre solo las ultimas 24 horas de humedad del sensor 'inv3' agrupada en promedios de 15 minutos. la tabla es lecturas(sensor_id TEXT, ts INTEGER, temp REAL, hum REAL) y ts esta en segundos unix. como hago esa consulta?",
+   "wishes": [
+    "r1",
+    "r4"
+   ],
+   "must": [
+    "Filter with WHERE sensor_id = 'inv3' AND ts >= strftime('%s','now') - 86400",
+    "Group into 15 minute buckets with integer division, e.g. (ts / 900) * 900 AS bucket, and GROUP BY bucket",
+    "Use AVG(hum) and ORDER BY bucket; an index on (sensor_id, ts) helps performance",
+    "Because ts is an integer in seconds, 900 is the bucket size in seconds, and buckets with no readings simply won't appear"
+   ]
+  },
+  {
+   "prompt": "estoy configurando lora para los sensores del invernadero en europa, banda de 868 mhz. con sf9 y 125 khz de ancho de banda el paquete me tarda como 250 ms en el aire y mando uno cada 10 min por nodo. hay algun limite legal que me afecte? y como lo configuro en el sx1262 con radiolib para sf9 bw125 y 14 dbm?",
+   "wishes": [
+    "r1",
+    "r2",
+    "r4"
+   ],
+   "must": [
+    "In the EU 868 MHz SRD band the main constraint is duty cycle (commonly 1% in the 868.0-868.6 MHz sub-band, with other sub-bands at 0.1% or 10%) and a limit on radiated power (typically 14 dBm ERP in the common sub-band), per ETSI EN 300 220 / ERC Rec 70-03",
+    "250 ms every 600 s is a duty cycle of about 0.042%, well below 1%, so it complies, calculated from the given numbers",
+    "With RadioLib the SX1262 is configured with radio.begin(868.1, 125.0, 9, 7, RADIOLIB_SX126X_SYNC_WORD_PRIVATE, 14) or equivalent, where the arguments are frequency, bandwidth, spreading factor, coding rate, sync word and output power",
+    "The exact limits and sub-band must be checked in ETSI EN 300 220 and the national regulation for the country of installation"
+   ]
+  }
+ ]
+}

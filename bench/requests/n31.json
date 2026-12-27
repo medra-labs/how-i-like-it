@@ -1,0 +1,59 @@
+{
+ "key": "1b6c9795f01234c0",
+ "requests": [
+  {
+   "prompt": "hola, estoy con la lista de espera quirurgica de 3 hospitales. el hospital norte tenia 4.200 pacientes en espera en enero y 5.040 en diciembre. el sur pasó de 3.100 a 3.410 y el centro de 2.500 a 2.350. necesito saber cuanto subio la espera en total y en % entre enero y diciembre, sumando los 3 hospitales. y cual de los 3 subio mas en %. lo voy a poner en la nota",
+   "wishes": [
+    "r1",
+    "r2",
+    "r3"
+   ],
+   "must": [
+    "Enero total: 4.200+3.100+2.500 = 9.800; diciembre total: 5.040+3.410+2.350 = 10.800",
+    "Aumento total de 1.000 pacientes, aproximadamente 10,2% (1.000/9.800)",
+    "Variación por hospital: norte +20%, sur +10%, centro -6%; el que más subió en % es el norte",
+    "Todas las cifras de partida son las que dio la usuaria; los totales y porcentajes son cálculo derivado"
+   ]
+  },
+  {
+   "prompt": "q tal. tengo 2 tablas en csv: contratos.csv (con columnas id_contrato, ruc_proveedor, monto) y proveedores.csv (ruc, razon_social, fecha_constitucion). quiero ver cuanto dinero total del municipio fue a empresas creadas menos de 1 año antes de recibir el contrato. en pandas lo tengo asi:\n\ndf = pd.read_csv('contratos.csv')\nprov = pd.read_csv('proveedores.csv')\nx = df.merge(prov, left_on='ruc_proveedor', right_on='ruc')\n\ny no se como seguir. ademas me da menos filas que contratos, pq pasa eso? falta la fecha del contrato tambien, esa esta en otra columna fecha_firma de contratos.csv",
+   "wishes": [
+    "r4",
+    "r3"
+   ],
+   "must": [
+    "Menos filas que contratos porque el cruce por defecto (inner) descarta contratos cuyo ruc_proveedor no aparece en proveedores (o con ruc distinto por formato, espacios o tipo de dato); se puede usar how='left' y revisar los que quedan sin coincidencia",
+    "Convertir fecha_firma y fecha_constitucion a fecha con pd.to_datetime antes de restar",
+    "Filtrar donde fecha_firma - fecha_constitucion sea menor a 365 días (por ejemplo con pd.Timedelta(days=365)) y también descartar diferencias negativas o revisarlas",
+    "Sumar la columna monto de las filas filtradas con .sum()"
+   ]
+  },
+  {
+   "prompt": "buenas, estoy revisando matricula escolar. en el ministerio dicen que la matricula en primaria publica del distrito fue 18.400 en 2023 y 17.250 en 2024. un director me dijo q a el le parece q otros 600 alumnos se fueron a privados pero no tiene datos. quiero escribir que la caida real por traslado a privados fue de ... no se, ayudame a ver q puedo afirmar y q no con eso",
+   "wishes": [
+    "r2",
+    "r1"
+   ],
+   "must": [
+    "La caída oficial es de 1.150 alumnos, aproximadamente 6,25% (1.150/18.400)",
+    "Los 600 alumnos de traslado a privados son solo una percepción del director sin datos; no se puede publicar como cifra, y como mucho atribuirse como opinión",
+    "Aun si fueran 600, explicarían solo parte de la caída (unos 52%); el resto no tiene causa documentada",
+    "Para afirmar traslado a privados haría falta matrícula de privadas o registros de traslados"
+   ]
+  },
+  {
+   "prompt": "me pasaron el presupuesto de un contrato de limpieza del municipio. figura 12 meses a 8.500 por mes, mas un adicional de 15% sobre el total anual por 'imprevistos'. el monto adjudicado en el acta es 124.000. quiero ver si cuadra. tambien si el proveedor cobrara el adicional solo la mitad del año, cuanto seria, aunque eso es solo un escenario mio",
+   "wishes": [
+    "r1",
+    "r2",
+    "r4"
+   ],
+   "must": [
+    "Base anual: 12 × 8.500 = 102.000; el 15% adicional son 15.300; total 117.300",
+    "El monto adjudicado de 124.000 excede en 6.700 al total calculado, por lo que no cuadra con esos datos",
+    "Escenario hipotético: adicional solo la mitad del año, si se aplica 15% sobre 51.000 = 7.650 (o 15.300/2); total 109.650; es un supuesto sin datos",
+    "La diferencia de 6.700 (aprox. 5,7% sobre 117.300) requiere explicación en documentos del contrato"
+   ]
+  }
+ ]
+}

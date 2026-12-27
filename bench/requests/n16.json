@@ -1,0 +1,57 @@
+{
+ "key": "1b924c76a50cce6f",
+ "requests": [
+  {
+   "prompt": "my flutter list in trail-notes jumps back to the top every time i add a note. its a ListView.builder inside a StatefulWidget and i call setState after adding to the list. i also create the ScrollController inside build(). like:\n\nWidget build(BuildContext context) {\n  final controller = ScrollController();\n  return ListView.builder(\n    controller: controller,\n    itemCount: notes.length,\n    itemBuilder: (c, i) => NoteTile(notes[i]),\n  );\n}\n\nwhy does it jump? and fix it pls",
+   "wishes": [
+    "r1",
+    "r4"
+   ],
+   "must": [
+    "The cause is that a new ScrollController is created on every build, so the scroll position (offset) is lost on each setState rebuild.",
+    "Fix: create the ScrollController once as a field in the State, initialize it in initState, and dispose it in dispose().",
+    "The ListView.builder line itself can stay the same and just uses the persistent controller; no other change is needed.",
+    "Without a custom controller, ListView would keep its position via PageStorage/its own state, so the controller creation is the culprit."
+   ]
+  },
+  {
+   "prompt": "coin-jar swiftui. i want the jar balance to animate counting up when a coin gets added, like the number rolling. ive got Text(\"\\(balance, format: .currency(code: \"USD\"))\") and balance is a Double in an ObservableObject. whats the way to do that, and what ios version do i need for it",
+   "wishes": [
+    "r3",
+    "r4"
+   ],
+   "must": [
+    "SwiftUI offers .contentTransition(.numericText()) combined with withAnimation, which makes digits roll when the value changes.",
+    "numericText content transition requires iOS 16 or later; the value-based variant .numericText(value:) is iOS 17+, and the agent should flag uncertainty about exact versions and point to Apple's documentation to verify.",
+    "The change must be wrapped in withAnimation or use .animation(_, value: balance) on the Text for the transition to run.",
+    "Only the Text view line needs modifiers added; the rest of the view stays unchanged."
+   ]
+  },
+  {
+   "prompt": "trail-notes on android: i save notes to sqlite with sqflite and after i added a new column 'weather' in my onCreate the app crashes for existing users with 'no such column: weather'. new installs are fine. version in openDatabase is still 1. whats going on",
+   "wishes": [
+    "r1",
+    "r2"
+   ],
+   "must": [
+    "The cause is that onCreate only runs when the database file is first created, so existing users' databases never get the new column.",
+    "Fix: bump the version number in openDatabase and add an onUpgrade callback that runs ALTER TABLE notes ADD COLUMN weather TEXT when oldVersion is below the new version.",
+    "Keep the onCreate schema including the new column so fresh installs match upgraded ones.",
+    "Existing rows will have NULL in the new column unless a default is given, so code reading it should handle null."
+   ]
+  },
+  {
+   "prompt": "coin-jar: i have two ways to persist the coins. option a is UserDefaults with the array encoded as json, option b is SwiftData with a Coin model. there will be maybe 500 coins max per user, each has amount date and note, and i want icloud sync later. which one should i go with. my current code is just `UserDefaults.standard.set(try? JSONEncoder().encode(coins), forKey: \"coins\")`",
+   "wishes": [
+    "r1",
+    "r3"
+   ],
+   "must": [
+    "SwiftData is the better fit given the need for queries, growth and later iCloud sync, though 500 small records would also be fine in UserDefaults.",
+    "UserDefaults rewrites the whole encoded array on every change and is meant for small settings, not a growing data set.",
+    "SwiftData can sync via CloudKit but has constraints (e.g. all properties need defaults or be optional, no unique constraints); the agent should say it is unsure of exact details and point to Apple's documentation to check.",
+    "SwiftData requires iOS 17 or later, so the app's minimum deployment target matters; existing UserDefaults data would need a one-time migration into the new store."
+   ]
+  }
+ ]
+}

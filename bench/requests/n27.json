@@ -1,0 +1,62 @@
+{
+ "key": "9a22b7560d58215d",
+ "requests": [
+  {
+   "prompt": "oye tengo este script en blender para renombrar los objetos seleccionados y no me funciona, me sale error:\n\nimport bpy\n\nnombre = \"prop_caja\"\nfor i, obj in enumerate(bpy.context.selected_objects):\n    obj.name = nombre + i\n\nel error es TypeError: can only concatenate str (not \"int\") to str. quiero q queden prop_caja_01, prop_caja_02 etc. arregla solo eso jaja",
+   "wishes": [
+    "r1",
+    "r2",
+    "r4"
+   ],
+   "must": [
+    "The error happens because i is an int and nombre is a str, so they can't be added with +; it must be converted or formatted",
+    "A fix such as nombre + '_' + str(i+1).zfill(2) or an f-string f\"{nombre}_{i+1:02d}\" gives prop_caja_01, prop_caja_02",
+    "enumerate starts at 0, so use i+1 or enumerate(..., start=1) to begin at 01",
+    "Variable names nombre, i and obj stay as they are"
+   ]
+  },
+  {
+   "prompt": "estoy aprendiendo python y quiero recorrer una carpeta con muchas texturas png y convertirlas todas a 1024x1024 con pillow. tengo esto:\n\nfrom PIL import Image\n\nruta = \"C:/texturas/rock.png\"\nimg = Image.open(ruta)\nimg = img.resize((1024, 1024))\nimg.save(\"C:/texturas/rock_1k.png\")\n\ncomo lo hago para q lo haga con todos los png de la carpeta? y por q hay q usar un for, no entiendo bien la idea jaja",
+   "wishes": [
+    "r1",
+    "r2",
+    "r3",
+    "r4"
+   ],
+   "must": [
+    "Use os.listdir or glob/pathlib to list the .png files in the folder and loop over them with a for",
+    "Build each file path by joining the folder and the file name (os.path.join or similar) and save with a new name such as adding _1k so originals are not overwritten",
+    "Filter by .png extension (lower-case compare) so other files are skipped",
+    "resize forces 1024x1024 and can stretch non-square images; Image.resize returns a new image"
+   ]
+  },
+  {
+   "prompt": "en blender quiero mover cada objeto de la escena 2 unidades en z con python pero solo los q son mesh, y luego insertar un keyframe en el frame 1 y otro en el 24 para q suba como animacion. no se bien q funciones usar, me ayudas?",
+   "wishes": [
+    "r1",
+    "r3",
+    "r4"
+   ],
+   "must": [
+    "Loop over bpy.context.scene.objects (or selected_objects) and check obj.type == 'MESH'",
+    "Set obj.location.z (or += 2) and call obj.keyframe_insert(data_path=\"location\", frame=N)",
+    "To animate rise: insert a keyframe at frame 1 with the original position, then change z by 2 and insert at frame 24",
+    "Keyframes store the value at that moment, so the order of set-location then keyframe_insert matters"
+   ]
+  },
+  {
+   "prompt": "tengo este codigo q junta 3 mapas (rojo ao, verde roughness, azul metallic) en una sola textura con pillow, pero me sale la imagen toda rara de color:\n\nao = Image.open(\"ao.png\")\nrough = Image.open(\"rough.png\")\nmetal = Image.open(\"metal.png\")\nimg = Image.merge(\"RGB\", (ao, rough, metal))\nimg.save(\"orm.png\")\n\nlos pngs los exporte desde substance y creo q son RGB, no grises. como lo arreglo sin cambiar lo demas?",
+   "wishes": [
+    "r2",
+    "r3",
+    "r4"
+   ],
+   "must": [
+    "Image.merge expects single-channel (mode 'L') images; passing RGB images fails or gives wrong results",
+    "Convert each map to grayscale with .convert('L') before merging (or take one channel via .split()[0])",
+    "Keep the names ao, rough, metal and img and the merge order R=ao, G=rough, B=metal",
+    "All three images must be the same size for merge to work"
+   ]
+  }
+ ]
+}

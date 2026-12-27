@@ -1,0 +1,58 @@
+{
+ "key": "2d76b6e3e248d576",
+ "requests": [
+  {
+   "prompt": "buenas, tengo un servicio spring q llama al adquirente por rest y a veces me tira timeout y el cliente reintenta el pago. el codigo es asi:\n\n@Transactional\npublic PagoResponse cobrar(PagoRequest req) {\n    Pago p = repo.save(new Pago(req, Estado.PENDIENTE));\n    AcquirerResponse r = acquirerClient.authorize(req);\n    p.setEstado(r.isApproved() ? Estado.APROBADO : Estado.RECHAZADO);\n    return mapper.toResponse(p);\n}\n\nel RestTemplate tiene readTimeout de 3s. me estan quedando cobros duplicados en el adquirente cuando hay timeout y el cliente reintenta. q esta pasando y como lo arreglo?",
+   "wishes": [
+    "r1",
+    "r2",
+    "r4"
+   ],
+   "must": [
+    "The timeout on the client side does not mean the acquirer failed: the authorization may have been processed, so a retry creates a second charge",
+    "Fix: generate and persist an idempotency key per payment (e.g. from the client request) and send it to the acquirer and check it before creating a new Pago",
+    "On timeout the payment should stay in an unknown/pending state and be resolved by querying the acquirer status or reversal, not marked as rejected or blindly retried",
+    "Holding a DB transaction open during the remote HTTP call is a problem; the save of PENDIENTE should be committed before calling the acquirer"
+   ]
+  },
+  {
+   "prompt": "tengo este query en un repo jpa y tarda como 4 segundos con 12 millones de filas en la tabla transacciones (postgres):\n\n@Query(\"select t from Transaccion t where t.comercioId = :id and t.fecha >= :desde order by t.fecha desc\")\nList<Transaccion> buscar(Long id, LocalDateTime desde);\n\nhoy tengo un indice solo en fecha. q haria para q baje?",
+   "wishes": [
+    "r1",
+    "r2"
+   ],
+   "must": [
+    "Create a composite index on (comercio_id, fecha) ideally with fecha DESC, so the filter by comercio and the ordering are served by the index",
+    "The existing index only on fecha is poorly suited because the filter on comercio_id is not selective through it; the planner scans many rows",
+    "Verify with EXPLAIN (ANALYZE, BUFFERS) before and after the change",
+    "On a big production table create the index with CREATE INDEX CONCURRENTLY to avoid locking writes"
+   ]
+  },
+  {
+   "prompt": "me llego un 05 del adquirente en un par de pagos con tarjeta de debito pero el mismo comercio aprueba otros sin drama. no tengo acceso a la doc del adquirente ahora. en los logs veo q los rechazados tienen el campo installments=1 y los aprobados installments=null. q puede ser y q reviso?",
+   "wishes": [
+    "r1",
+    "r4"
+   ],
+   "must": [
+    "Response code 05 is the generic issuer decline (do not honor), so it comes from the issuer rather than being a format error in the request",
+    "The difference in the installments field between rejected and approved requests is a lead worth checking: debit usually should not send installments or should send a specific value",
+    "Compare full request payloads of approved vs rejected transactions to find other differences beyond installments",
+    "Confirm the exact meaning and expected fields with the acquirer's documentation or support, since this cannot be established from the logs alone"
+   ]
+  },
+  {
+   "prompt": "estoy migrando un endpoint de spring boot 2.7 a 3.2 y me explota al arrancar con:\n\njava.lang.ClassNotFoundException: javax.persistence.Entity\n\nmi entidad tiene `import javax.persistence.*;` y uso hibernate. tambien tengo `import javax.validation.constraints.NotNull;` en los dtos. q cambio?",
+   "wishes": [
+    "r1",
+    "r2"
+   ],
+   "must": [
+    "Spring Boot 3 moves to Jakarta EE 9+, so javax.persistence becomes jakarta.persistence",
+    "javax.validation.constraints becomes jakarta.validation.constraints",
+    "Spring Boot 3 requires Java 17 or higher",
+    "Third-party dependencies that still use javax must be upgraded to jakarta-compatible versions"
+   ]
+  }
+ ]
+}

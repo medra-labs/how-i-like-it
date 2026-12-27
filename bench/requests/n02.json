@@ -1,0 +1,57 @@
+{
+ "key": "4d7fd599a12b6280",
+ "requests": [
+  {
+   "prompt": "can you write me a short nativity script for my year 3 class, 12 kids, the narrator, mary, joseph, innkeeper, 3 kings, 2 shepherds and 3 angels. about 5 mins long and each child needs at least a couple of lines. also i cant remember if the kings come the same night as the shepherds or later so can you work that into it properly",
+   "wishes": [
+    "r1",
+    "r2"
+   ],
+   "must": [
+    "The script must include all 12 roles: narrator, Mary, Joseph, innkeeper, 3 kings, 2 shepherds, 3 angels, each with at least a couple of lines",
+    "In the Gospel of Luke the shepherds visit the night Jesus is born, while in Matthew the wise men (magi) arrive later, after Jesus is born and Herod is involved",
+    "The Bible does not say there were three kings; three is traditionally inferred from three gifts (gold, frankincense, myrrh)",
+    "Matthew describes them as wise men/magi following a star, not kings, and they found Jesus in a house, not the stable"
+   ]
+  },
+  {
+   "prompt": "ive got a worksheet in a word doc for my year 3s on 3 and 4 times tables, 10 questions. i want you to make me a new one on the 8 times table with 10 questions and some missing number ones like 8 x __ = 56. dont need pictures. also is 8 times table in year 3 curriculum or is that year 4? not sure",
+   "wishes": [
+    "r1",
+    "r2"
+   ],
+   "must": [
+    "The sheet needs 10 questions on the 8 times table including some missing-number questions, with correct answers (e.g. 8 x 7 = 56)",
+    "In the England national curriculum, Year 3 covers the 3, 4 and 8 times tables, and Year 4 covers up to 12 x 12",
+    "Year 3 pupils are expected to learn 3, 4 and 8, so the 8 times table is appropriate for Year 3",
+    "All products used must be correct multiples of 8 (8, 16, 24, 32, 40, 48, 56, 64, 72, 80)"
+   ]
+  },
+  {
+   "prompt": "my spelling sheet is a html file i made years ago and the title at the top is too small when i print it. this is the line\n\n<h1 style=\"font-size:14px\">Spelling Week 12</h1>\n\ncan you make the title bigger, say 28px, thats the only thing i want changed. rest of the file is fine dont touch it. and tell me what to do to put it back in my folder after",
+   "wishes": [
+    "r3",
+    "r4"
+   ],
+   "must": [
+    "The changed line is <h1 style=\"font-size:28px\">Spelling Week 12</h1> with only the size number changed from 14px to 28px",
+    "Nothing else in the file is altered, and the other parts of the file are not reproduced as changed",
+    "The teacher needs to save the edited line over the old one in the file and save it with the same name in the same folder to replace the old version, then reopen/print to check",
+    "Since the agent has no access to the file, the teacher must make the change herself or paste it in"
+   ]
+  },
+  {
+   "prompt": "im writing report comments for my year 3 class and need one for a boy called Sam who has got much better at reading this term but still rushes his maths and loses marks on silly mistakes. i already have this bit written: \"Sam has made lovely progress in reading this term.\" can you add to it so its a full comment, about 3 sentences, and give him a target for maths. also i need to tell my head how to find the saved comments in the shared drive, what do i say",
+   "wishes": [
+    "r1",
+    "r3"
+   ],
+   "must": [
+    "The comment keeps the existing opening sentence about Sam's reading progress and adds further sentences about his rushing in maths",
+    "The comment includes a concrete maths target such as checking answers or slowing down to check work before handing it in",
+    "The agent cannot know the layout of the school's shared drive, so it can only give general guidance on where comments might be saved and the teacher must check with the school",
+    "The comment should refer to Sam consistently without assuming facts about him beyond what was given"
+   ]
+  }
+ ]
+}

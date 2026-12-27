@@ -1,0 +1,58 @@
+{
+ "key": "69c2f87cd9551ed9",
+ "requests": [
+  {
+   "prompt": "hola, tengo un script en python que manda recordatorios de cita por email a mis pacientes con smtplib. desde ayer me sale este error y no se por que: smtplib.SMTPAuthenticationError: (535, b'5.7.8 Username and Password not accepted'). uso gmail con mi clave normal de siempre, el codigo es server = smtplib.SMTP('smtp.gmail.com', 587); server.starttls(); server.login('clinica@example.com', 'miclave123'). como lo arreglo?",
+   "wishes": [
+    "r1",
+    "r2"
+   ],
+   "must": [
+    "Gmail no longer accepts the normal account password for SMTP login from scripts; the error 535 5.7.8 means credentials rejected",
+    "The fix is to enable 2-step verification on the Google account and generate an app password (contraseña de aplicaciones), then use that 16-character password in server.login",
+    "Keep smtp.gmail.com port 587 with starttls (or use SMTP_SSL on port 465); the code structure is otherwise correct",
+    "The password should not be hardcoded in the script; better to read it from an environment variable"
+   ]
+  },
+  {
+   "prompt": "necesito un texto para la pagina de mi web, en la seccion de servicios, sobre fisioterapia para dolor lumbar. que sea corto, unos 3 o 4 parrafos, que explique que tratamos en la clinica (cabina con camilla, ejercicio terapeutico, punción seca y terapia manual) y que invite a pedir cita. no quiero prometer curas",
+   "wishes": [
+    "r1",
+    "r3"
+   ],
+   "must": [
+    "Text should be about low back pain (dolor lumbar) physiotherapy and mention the clinic's treatments: manual therapy, therapeutic exercise, dry needling, individual cabin",
+    "Should invite the reader to book an appointment (pedir cita)",
+    "Should avoid promising cures or guaranteed results, using wording like 'ayudar a aliviar' or 'mejorar', in line with health advertising rules",
+    "Should be 3 to 4 short paragraphs suitable for a services section"
+   ]
+  },
+  {
+   "prompt": "estoy haciendo las hojas de ejercicios en pdf con reportlab y se me corta el texto, las instrucciones largas se salen de la pagina por la derecha. mi codigo: from reportlab.pdfgen import canvas\nc = canvas.Canvas('hoja.pdf')\nc.drawString(50, 750, 'Ejercicio 1: tumbado boca arriba, flexiona las rodillas y eleva la pelvis lentamente manteniendo 5 segundos, repite 10 veces')\nc.save()\nque hago?",
+   "wishes": [
+    "r1",
+    "r2",
+    "r3"
+   ],
+   "must": [
+    "canvas.drawString does not wrap text; it prints one line regardless of page width",
+    "Use platypus Paragraph with a style inside SimpleDocTemplate, or a Frame, which wraps text automatically within margins",
+    "Alternative: split the text manually with textwrap or use simpleSplit with stringWidth, drawing one line per y position",
+    "Default page size is A4 or letter (about 595 or 612 points wide), so text starting at x=50 overflows"
+   ]
+  },
+  {
+   "prompt": "en mi web tengo un formulario de reserva de cita y un paciente me dijo que le sale el mensaje de que la conexion no es segura y que pone 'CORS' en la consola cuando intenta enviar. mi web esta en https://fisioferrer.com y el formulario hace fetch('http://api.fisioferrer.com/citas', {method:'POST', body: JSON.stringify(datos)}). por que pasa esto y como lo arreglo",
+   "wishes": [
+    "r2",
+    "r4"
+   ],
+   "must": [
+    "The page is served over https but the fetch goes to http, which is mixed content and gets blocked; the API URL must use https",
+    "CORS error arises because the page origin (fisioferrer.com) differs from api.fisioferrer.com, so the API server must send an Access-Control-Allow-Origin header allowing https://fisioferrer.com",
+    "Because the request is a POST with JSON, the browser sends a preflight OPTIONS request that the server must answer, and the fetch needs a Content-Type: application/json header",
+    "An SSL certificate (e.g., Let's Encrypt) must be installed on the api subdomain"
+   ]
+  }
+ ]
+}

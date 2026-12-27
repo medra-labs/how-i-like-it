@@ -1,0 +1,59 @@
+{
+ "key": "7b35368ca4e542bb",
+ "requests": [
+  {
+   "prompt": "oye estoy en flutter y tengo una lista de pedidos con ListView.builder, como 2000 items, y cada vez que hago setState en el padre se re-renderiza todo y se siente lento en android viejos. uso provider que ya tengo en el proyecto, y tambien podria pasar a riverpod o usar un select. cual me conviene? este es mi item ahora:\n\nWidget build(BuildContext context) {\n  final pedidos = context.watch<PedidosModel>().lista;\n  return ListView.builder(\n    itemCount: pedidos.length,\n    itemBuilder: (c, i) => PedidoTile(pedido: pedidos[i]),\n  );\n}",
+   "wishes": [
+    "r1",
+    "r3",
+    "r4"
+   ],
+   "must": [
+    "Recommend staying with provider (already in the project) instead of migrating to riverpod, using context.select or Selector to watch only what is needed",
+    "Making PedidoTile const or splitting it so it watches only its own item avoids rebuilding all tiles; ListView.builder already builds lazily, so the cost comes from rebuilds of visible items",
+    "Give the changed build code, e.g. select on length and per-tile select or Selector by index/id",
+    "Adding a key (ValueKey of the id) to the tiles helps Flutter reuse elements correctly"
+   ]
+  },
+  {
+   "prompt": "en react native tengo una app que usa AsyncStorage para guardar el token, y quiero guardarlo mas seguro. en ios y android que se usa? la app ya tiene expo instalado (expo 51) asi que no se si hay algo ahi. ahora hago esto:\n\nawait AsyncStorage.setItem('token', token);\nconst t = await AsyncStorage.getItem('token');",
+   "wishes": [
+    "r2",
+    "r3",
+    "r4"
+   ],
+   "must": [
+    "AsyncStorage is unencrypted plain storage and is not suitable for tokens",
+    "Since the project already has Expo, expo-secure-store is available and uses Keychain on iOS and Keystore-backed encrypted storage on Android; setItemAsync/getItemAsync replace setItem/getItem",
+    "Documented: SecureStore has a size limit per value (about 2048 bytes was historically recommended) and behavior on Android backup/reinstall or iOS keychain persistence after uninstall is something to verify for their version",
+    "Only the changed lines need to be replaced; if the app uses a bare workflow, it needs the expo modules installed, which should be verified"
+   ]
+  },
+  {
+   "prompt": "en kotlin tengo un foreground service para tracking de ubicacion y en android 14 me crashea al arrancar con MissingForegroundServiceTypeException. mi manifest tiene:\n\n<service android:name=\".TrackingService\" android:exported=\"false\" />\n\ny llamo startForeground(1, notification). como lo arreglo? mi targetSdk es 34.",
+   "wishes": [
+    "r2",
+    "r4"
+   ],
+   "must": [
+    "From Android 14 (targetSdk 34) a foreground service must declare android:foregroundServiceType in the manifest, here location",
+    "Need permissions FOREGROUND_SERVICE and FOREGROUND_SERVICE_LOCATION in the manifest plus location runtime permission granted before starting",
+    "startForeground can pass the type explicitly: startForeground(1, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION) on API 29+",
+    "Starting a location foreground service from background has restrictions that should be verified for the specific device/version"
+   ]
+  },
+  {
+   "prompt": "estoy haciendo una pantalla en flutter donde el usuario escribe en un buscador y por cada letra llamo a mi api con http (el paquete http ya lo uso). se me disparan como 10 requests por palabra y a veces llega primero la respuesta vieja. uso un TextField con onChanged:\n\nonChanged: (q) async {\n  final r = await api.buscar(q);\n  setState(() => resultados = r);\n}\n\nque hago, uso rxdart o algo asi o hay otra forma?",
+   "wishes": [
+    "r1",
+    "r3",
+    "r4"
+   ],
+   "must": [
+    "Use a debounce with dart:async Timer (cancel the previous timer on each change, fire after ~300-500 ms) instead of adding rxdart",
+    "To avoid stale responses, keep a request counter/id or the last query and ignore results that are not from the latest request, also check mounted before setState",
+    "Show only the modified onChanged code plus a Timer field, and dispose/cancel the timer in dispose()"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "key": "98c7cc177848f5ea",
+ "requests": [
+  {
+   "prompt": "hey so i have a city budget csv, budget_2025.csv, 412 rows. i grouped by department and the police dept shows 38.2m in the adopted column but the city's press release says 41.5m. in my pandas i did df[df['dept']=='Police']['adopted'].sum() and it gave 38.2m over 57 rows. i also noticed 6 rows where dept is 'Police Dept.' and 'police' with different spelling, those add up to 3.3m. does that explain the gap and what should i do in the script to fix it, the file is the one the city sent so dont want to mess it up",
+   "wishes": [
+    "r2",
+    "r3",
+    "r4"
+   ],
+   "must": [
+    "38.2m plus 3.3m is 41.5m, so the variant spellings of the department name exactly account for the gap, if the 6 rows sum to 3.3m",
+    "Normalize the dept names (strip, lower-case, map 'Police Dept.' and 'police' to 'Police') in a new column or a new cleaned csv, then re-sum",
+    "Check that the 6 variant rows are not duplicates of rows already counted and that they are the same adopted column before merging",
+    "Match is consistent with the arithmetic but whether the press release used the same grouping is not shown by the file"
+   ]
+  },
+  {
+   "prompt": "got air quality sensor data for 3 sensors, file pm25_nov.csv has 2160 rows hourly readings, sensor ids A, B, C 720 rows each. sensor B has 85 rows where pm25 is -999 and i think its a missing value code. mean pm25 for A is 14.2 and for C is 15.1, B mean including the -999s is -37.6 wait that cant be right. can you work out what B mean should be if i drop those 85 rows, assuming the other 635 rows average the same as what you get from the numbers i gave. and why would a sensor put -999",
+   "wishes": [
+    "r1",
+    "r2",
+    "r4"
+   ],
+   "must": [
+    "Sum of B including sentinels is 720 × -37.6 = -27072; removing 85 × -999 = -84915 leaves 57843 over 635 rows, giving about 91.1",
+    "A mean of about 91 is far above A and C (14.2, 15.1), so B's valid readings look suspicious or there is a mistake in the numbers; the -37.6 figure is inconsistent with plausible values",
+    "-999 is a common sentinel for missing data, but the reason this sensor emitted it (outage, power loss, firmware) is not shown in the file",
+    "Treat -999 as NaN rather than deleting data from the source, then recompute the mean"
+   ]
+  },
+  {
+   "prompt": "writing a short para for the paper about school bus delays. from the district log (bus_delays_2025.xlsx, sheet 'log', 1,940 rows, one per delay) i counted 312 delays over 20 min in sept and 198 in oct, so its down. sept had 21 school days and oct had 22. can you draft the sentence for readers and tell me if the drop is real or just fewer days",
+   "wishes": [
+    "r1",
+    "r2",
+    "r4"
+   ],
+   "must": [
+    "Per school day: 312/21 is about 14.9 and 198/22 is 9.0, so the drop is about 39 percent per day and the raw drop is about 37 percent (114 fewer)",
+    "October having more school days means the day count does not explain the decline, it makes the drop slightly larger per day",
+    "Why delays fell (weather, driver staffing, route changes) is not in the log and cannot be stated as fact",
+    "Whether the drop is statistically meaningful needs more context such as the month to month variation, two months alone is thin"
+   ]
+  },
+  {
+   "prompt": "my script to clean a lead in water testing file keeps overwriting stuff. its basically this\n\ndf = pd.read_csv('lead_tests.csv')\ndf['lead_ppb'] = df['lead_ppb'].fillna(0)\ndf.loc[df['lead_ppb']>500,'lead_ppb'] = np.nan\ndf.to_csv('lead_tests.csv', index=False)\n\nthe file has 3,300 rows and 140 are blank in lead_ppb and 9 are over 500. what will the script do to my numbers, and how do i fix it",
+   "wishes": [
+    "r1",
+    "r3",
+    "r4"
+   ],
+   "must": [
+    "The last line overwrites lead_tests.csv, destroying the raw file; write to a new file such as lead_tests_clean.csv instead",
+    "fillna(0) turns the 140 blank values into zeros, which biases averages down and makes unknown look like no lead; keep them as NaN",
+    "Order matters: the 9 values over 500 become NaN after the fillna, so they end up blank in the output, giving 9 NaN, and the 140 blanks are 0 (so 149 values changed)",
+    "Use a flag column or leave NaN instead, and use skipna in stats"
+   ]
+  }
+ ]
+}
