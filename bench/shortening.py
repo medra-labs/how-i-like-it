@@ -5,7 +5,8 @@
   shortening.py judge                  a model from another family looks for the facts, without knowing the file
   shortening.py report                 words, counted here, and facts
 
-The bar is in docs/research/10-keep-it-short.md. The requests are those of bench/requests/s*.json.
+Facts that are warnings (bench/warnings.json, numbers of the fact in each request) are also counted apart, and "report" lists
+the ones that were there with nothing and are lost with "short". The bar is in docs/research/10-keep-it-short.md. The requests are those of bench/requests/s*.json.
 """
 
 import argparse
@@ -55,7 +56,8 @@ def main(argv=None):
     parser.add_argument("--config", help="JSON file whose keys replace those of config.json")
     args = parser.parse_args(argv)
     core.config(args.config)
-    table = []
+    warnings = core.read_json(core.BENCH / "warnings.json")
+    table, total, lost = [], {}, []
     for agent in args.agent or ["haiku", "sonnet"]:
         program = following.AGENTS[agent][0]
         if args.step == "judge" and agents.family_of(program) == agents.family_of(args.judge):
@@ -80,10 +82,22 @@ def main(argv=None):
                    for lang in ("all", "en", "es") if (ids := [i for i in both if lang in ("all", by_id[i][0])])}
             graded = [i for i in both if jobs[arm, i][1].with_suffix(".facts").exists() and jobs["nothing", i][1].with_suffix(".facts").exists()]
             here, there = ([x for i in graded for x in core.read_json(jobs[a, i][1].with_suffix(".facts"))["present"]] for a in (arm, "nothing"))
+            for i in graded:
+                now, before = (core.read_json(jobs[a, i][1].with_suffix(".facts"))["present"] for a in (arm, "nothing"))
+                for n, (x, y) in enumerate(zip(now, before)):
+                    for kind in ["all"] + ["warnings"] * (n in warnings.get(i, [])):
+                        count = total.setdefault((arm, kind), [0, 0, 0])
+                        count[:] = count[0] + x, count[1] + y, count[2] + 1
+                    if arm == "short" and y and not x and n in warnings.get(i, []):
+                        lost.append(f"- {agent} {i}: {by_id[i][1]['must'][n]}")
             table.append((agent, arm, len(both), statistics.median(mine.values()), *(f"{cut[k]:.0%}" if k in cut else "-" for k in ("all", "en", "es")),
                           sum(mine[i] < base[i] for i in both),
                           f"{sum(here)} of {len(here)}" if here else "-", f"{100 * (sum(here) - sum(there)) / len(here):+.1f}" if here else "-"))
     print(scoring.table(table, ("model", "line", "answers", "words, median", "cut", "cut, English", "cut, Spanish", "shorter than nothing", "facts", "points")))
+    if total:
+        print("\nSum of the models:\n\n" + scoring.table([(*k, f"{a} of {n}", f"{b} of {n}", f"{100 * (a - b) / n:+.1f}") for k, (a, b, n) in total.items()],
+                                                       ("line", "facts", "present", "with nothing", "points")))
+        print("\nWarnings lost with \"short\":\n" + "\n".join(lost))
 
 
 if __name__ == "__main__":
