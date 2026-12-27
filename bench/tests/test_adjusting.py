@@ -23,7 +23,7 @@ class Adjusting(unittest.TestCase):
             with self.assertRaises(ValueError):
                 adjusting.apply(FILE, changes)
         with self.assertRaises(ValueError):
-            adjusting.apply(FILE + "- x\n" * 8, [change("", f"- {n}") for n in range(3)])
+            adjusting.apply(FILE + "- x\n" * 16, [change("", f"- {n}") for n in range(3)])
 
     def test_most_votes_win_and_no_occasion_does_not_count(self):
         self.assertIs(adjusting.most([True, False, True]), True)

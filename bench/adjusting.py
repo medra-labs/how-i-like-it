@@ -82,8 +82,8 @@ def apply(text, changes):
             text = f"{head}{change['section']}\n{body.rstrip()}\n{new}\n" + "".join("\n" + r for r in rest)
         else:
             text = f"{text.rstrip()}\n\n{change['section']}\n\n{new}\n"
-    if len(rule_lines(text)) > 12:
-        raise ValueError("more than 12 rules")
+    if len(rule_lines(text)) > 20:  # the limit of the skill
+        raise ValueError("more than 20 rules")
     return text
 
 
