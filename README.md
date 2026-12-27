@@ -15,11 +15,9 @@
 
 **A skill that makes AI answer clearly, and the way you like.** · [Español](README.es.md)
 
-AI often gives long answers, full of odd words, with what matters at the end. How I Like It is added to your agent, such as Claude Code or Codex, and tells it how to answer you: what matters first, in plain words and with the steps in order. It also adapts to you, from what you have asked for in past conversations and from what you correct.
+It comes with a few rules that make answers easy to read. The first time, if you let it, it goes over your past conversations and adapts to you. After that it can keep learning when you correct it, or you can turn that off. And you can use it in all your agents.
 
-1. **From the first day:** a few rules so that answers are easy to read. You can change or delete any of them.
-2. **The first time you use it:** it offers to go over your past conversations and adapt to what you keep asking for. It asks before it reads anything, and today it works only in Claude Code and Codex.
-3. **From then on, if you want:** it learns when you correct it. You can turn that off and keep everything else.
+Going over past conversations works only in Claude Code and Codex for now.
 
 <p align="center">
   <picture>

@@ -15,11 +15,9 @@
 
 **Una skill para que la IA te conteste claro y como a ti te gusta.** · [English](README.md)
 
-Muchas veces la IA contesta largo, con palabras raras y con lo importante al final. How I Like It se añade a tu agente, como Claude Code o Codex, y le dice cómo contestarte: lo importante primero, en palabras normales y con los pasos en orden. Además se adapta a ti, con lo que ya le has pedido en otras conversaciones y con lo que le corriges.
+Viene con unas pocas reglas para que las respuestas se lean fácil. La primera vez, si le dejas, repasa tus conversaciones anteriores y se adapta a ti. Después puede seguir aprendiendo de lo que le corriges, o lo apagas. Y puedes usarla en todos tus agentes.
 
-1. **Desde el primer día:** unas pocas reglas para que las respuestas se lean fácil. Puedes cambiar o borrar cualquiera.
-2. **La primera vez que la usas:** te ofrece repasar tus conversaciones anteriores y adaptarse a lo que sueles pedir. Pregunta antes de leer nada, y hoy solo funciona en Claude Code y Codex.
-3. **A partir de ahí, si quieres:** aprende cuando la corriges. Puedes apagarlo y quedarte con todo lo demás.
+El repaso de conversaciones, por ahora, solo funciona en Claude Code y Codex.
 
 <p align="center">
   <picture>
