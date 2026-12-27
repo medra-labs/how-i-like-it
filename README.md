@@ -15,7 +15,9 @@
 
 **A skill for coding agents: AI answers that are easy to read, and it learns how you like them.** · [Español](README.es.md)
 
-Ask it “what do I keep correcting?” and it goes back through your past conversations and proposes rules from what you asked more than once. Only when you ask, only after you let it read them, and today only in Claude Code and Codex.
+1. **From the first day:** a few rules so that answers are easy to read. You can change or delete any of them.
+2. **The first time you use it:** it offers to go over your past conversations and adapt to what you keep asking for. It asks before it reads anything, and today it works only in Claude Code and Codex.
+3. **From then on, if you want:** it learns when you correct it. You can turn that off and keep everything else.
 
 <p align="center">
   <picture>
@@ -37,7 +39,13 @@ cd how-i-like-it
 node install.mjs
 ```
 
-To take it out and keep your file: `node install.mjs uninstall`.
+Then open your agent and ask it anything, or say “go over my past conversations and adapt to how I like my answers”.
+
+| To | Do this |
+|---|---|
+| Stop it from learning as you talk | Say “stop learning”, or run `node install.mjs learning off` |
+| Let it learn again | Say “learn from me again”, or run `node install.mjs learning on` |
+| Take it out and keep your file | `node install.mjs uninstall` |
 
 ## What is known
 

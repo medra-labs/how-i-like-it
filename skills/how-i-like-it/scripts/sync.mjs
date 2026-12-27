@@ -13,7 +13,11 @@ const START = `<!-- ${NAME}:start (copied from me.md, edit that file instead) --
 const END = `<!-- ${NAME}:end -->`;
 const NOTICED = "## Noticed";
 /** Sections that stay in the person's file: reactions, facts about them, and rules of one app. */
-const NOT_COPIED = /^## (Noticed|About me|In .+)$/;
+const NOT_COPIED = /^## (Noticed|About me|In .+|Learning \(off\))$/;
+const LEARNING = /^## Learning[ \t]*(?=\r?$)/m;
+const LEARNING_OFF = /^## Learning \(off\)[ \t]*(?=\r?$)/m;
+/** The offer to look back at past conversations. It is in the file until an agent makes it. */
+const FIRST_TIME = /^## First time[ \t]*\r?$[^]*?(?=^##? |$(?![^]))/m;
 
 const read = (file) => (fs.existsSync(file) ? fs.readFileSync(file, "utf8") : null);
 
@@ -41,11 +45,11 @@ export function rules(text) {
 /** How many rules and how long, before the person is told. HOW_I_LIKE_IT_RULES and HOW_I_LIKE_IT_LENGTH change them. */
 const LIMITS = { rules: 20, length: 300 };
 
-/** What makes the file too much to follow, in lines for the person. Changes nothing. The line that turns learning on is not a rule. */
+/** What makes the file too much to follow, in lines for the person. Changes nothing. The lines of Learning and First time are not rules. */
 export function tooMuch(text, env = process.env) {
   const most = Number(env.HOW_I_LIKE_IT_RULES) || LIMITS.rules;
   const longest = Number(env.HOW_I_LIKE_IT_LENGTH) || LIMITS.length;
-  const list = (body) => rules(body.replace(/^## Learning\s*$[^]*?(?=^##? |$(?![^]))/m, "")).split("\n").filter((line) => line.startsWith("- "));
+  const list = (body) => rules(body.replace(FIRST_TIME, "").replace(/^## Learning\s*$[^]*?(?=^##? |$(?![^]))/m, "")).split("\n").filter((line) => line.startsWith("- "));
   const mine = list(text);
   const out = [];
   if (mine.length > most) {
@@ -117,6 +121,15 @@ export function withNote(text, note, date = new Date().toLocaleDateString("sv"))
   return `${lines.join("\n")}\n`;
 }
 
+/** Turns learning on or off by its heading, so the words under it are never lost. */
+export function withLearning(text, on, env = process.env) {
+  if (!on) return text.replace(LEARNING, "## Learning (off)");
+  if (LEARNING.test(text)) return text;
+  if (LEARNING_OFF.test(text)) return text.replace(LEARNING_OFF, "## Learning");
+  const section = starter(env).match(/^## Learning[^]*?(?=^##? |$(?![^]))/m)[0].trim();
+  return `${text.trimEnd()}\n\n${section}\n`;
+}
+
 function noticed(text) {
   const [, after = ""] = text.split(`\n${NOTICED}\n`);
   return after.split(/^##? /m)[0].trim();
@@ -153,18 +166,27 @@ function update(agent, command, body, env) {
 }
 
 export function main(command = "sync", env = process.env, log = console.log, note = "") {
-  if (!["sync", "status", "remove", "note"].includes(command) || (command === "note" && !note.trim())) {
-    log('Usage: sync.mjs [sync | status | remove | note "what they wanted"]');
+  const wrong = (command === "note" && !note.trim()) || (command === "learning" && !["on", "off"].includes(note));
+  if (wrong || !["sync", "status", "remove", "note", "learning", "offered"].includes(command)) {
+    log('Usage: sync.mjs [sync | status | remove | learning on | learning off | offered | note "what they wanted"]');
     return 2;
   }
   const mine = personFile(env);
-  if (["sync", "note"].includes(command) && !fs.existsSync(mine)) save(mine, starter(env));
+  if (["sync", "note", "learning"].includes(command) && !fs.existsSync(mine)) save(mine, starter(env));
   if (command === "note") {
+    if (!LEARNING.test(read(mine))) {
+      log("Learning is off, so nothing was noted. Do not mention it.");
+      return 0;
+    }
     save(mine, withNote(read(mine), note));
     log(`Noticed so far:\n${noticed(read(mine))}`);
     return 0;
   }
+  if (command === "learning") save(mine, withLearning(read(mine), note === "on", env));
+  if (command === "offered" && fs.existsSync(mine)) save(mine, read(mine).replace(FIRST_TIME, ""));
+  if (["learning", "offered"].includes(command)) command = "sync";
   const text = read(mine);
+  if (text === null && command === "sync") return 0;
   let failed = 0;
   let ready = 0;
   for (const agent of installedAgents(env)) {
@@ -180,6 +202,7 @@ export function main(command = "sync", env = process.env, log = console.log, not
   if (command === "remove") return failed;
   if (ready === 0) log("  No agent has your rules yet.");
   log(`\nYour file: ${mine}${text === null ? " (not created yet)" : ""}`);
+  if (text) log(`Learning as you talk: ${LEARNING.test(text) ? "on" : "off"}`);
   if (text && keptBack(text).length) log(`Kept out of the agents: ${keptBack(text).join(", ")}`);
   if (text) tooMuch(text, env).forEach((line) => log(line));
   return failed;

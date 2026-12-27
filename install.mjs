@@ -31,8 +31,9 @@ function removeEmpty(folder, levels) {
 
 export function main(args = [], env = process.env, log = console.log) {
   const [command = "install", ...flags] = args;
+  if (command === "learning") return sync("learning", env, log, flags.join(" "));
   if (!["install", "uninstall"].includes(command) || flags.some((flag) => flag !== "--all")) {
-    log(`Usage: ${NAME} [install | uninstall [--all]]\n  --all  delete your own file too`);
+    log(`Usage: ${NAME} [install | learning on | learning off | uninstall [--all]]\n  --all  delete your own file too`);
     return 2;
   }
   const foreign = places(env).find((folder) => exists(folder) && !isOurs(folder));
@@ -46,6 +47,10 @@ export function main(args = [], env = process.env, log = console.log) {
       fs.cpSync(path.join(SKILLS, NAME), folder, { recursive: true });
     }
     const failed = sync("sync", env, log);
+    log("\nMake it yours: open Claude Code or Codex and say");
+    log('  "Go over my past conversations and adapt to how I like my answers."');
+    log("It asks before it reads anything.");
+    log("\nIt also learns when you correct it. To turn that off: node install.mjs learning off");
     log("\nTry it: open a new session, ask something, and then say how you would rather have it. For example:");
     log('  "From now on, end every explanation with a short question to check I got it."');
     return failed;

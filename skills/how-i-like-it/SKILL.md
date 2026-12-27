@@ -14,6 +14,8 @@ Run the script with Node 18 or later, from the folder of this skill:
 | `node scripts/sync.mjs` | Creates `me.md` from the starter rules if it is missing, then updates every installed agent |
 | `node scripts/sync.mjs note "..."` | Adds a dated line to `## Noticed` and prints that section |
 | `node scripts/sync.mjs status` | Shows the file and which agents have it. Changes nothing |
+| `node scripts/sync.mjs learning off` | Stops learning as they talk. The rules stay. `learning on` brings it back |
+| `node scripts/sync.mjs offered` | Takes out the offer of the first time, so that it is made only once |
 | `node scripts/sync.mjs remove` | Takes the rules out of every agent. Keeps `me.md` |
 
 ## Set up
@@ -21,8 +23,23 @@ Run the script with Node 18 or later, from the folder of this skill:
 1. Run `status` and tell the person which agents would get the rules.
 2. When they agree, run the script with no command.
 3. Say which agents have it and where `me.md` is. New sessions follow it.
+4. Make the offer of the first time, below, if it is still in the file.
+
+## First time
+
+The file starts with a few rules for anybody. Going over past conversations makes them fit this person. Offer it once, and only while `me.md` has a `## First time` section:
+
+1. Run `node scripts/sync.mjs offered` first. No agent will offer it again, whatever they answer.
+2. Reply to what they asked. End with one line in their language: `Shall I go over your past conversations and adapt to how you like your answers? I will tell you what I would read before I read it.`
+3. If they say yes, follow [look-back.md](look-back.md). If they say no or nothing, leave it. They can ask for it any day.
+
+## Turn learning on or off
+
+Learning as they talk is optional. When they say "stop learning" or "learn from me again", run `learning off` or `learning on` and tell them in one line. Off means that you never note, propose or save anything on your own, not even after "from now on": follow it in this conversation and that is all. The rules they have still work. Change the file only when they ask you to change it, and look back only when they ask for it or accept the offer of the first time.
 
 ## Learn
+
+If `me.md` has no `## Learning` section, or it says `## Learning (off)`, learning is off: skip this part.
 
 First decide what the message is about. If your last message held a text, a page, a design or code that they asked for, "shorter" or "I don't like it" is about that. Fix it and learn nothing, not even a note. Learn only when it is about how you answer or treat the person.
 
@@ -44,7 +61,7 @@ The reply is about their question. Never open it by talking about preferences, n
 
 ## Look back
 
-If they ask what they keep correcting, or want you to learn from past conversations, follow [look-back.md](look-back.md). It asks before it reads anything. Never start it on your own.
+If they ask what they keep correcting, or want you to learn from past conversations, follow [look-back.md](look-back.md). It asks before it reads anything. Never start it on your own. Offer it only as "First time" says.
 
 ## Write a rule
 
@@ -88,6 +105,6 @@ Then run the script again and tell them in one line what changed: `Saved. To mak
 - 2026-01-15: asked what a name I had made up meant
 ```
 
-The headings stay in English in every language, because other programs read them too. Everything is copied to the agents except `## Noticed`, `## About me` (facts about the person) and `## In <app>` (rules that belong to one app). Leave those last two alone.
+The headings stay in English in every language, because other programs read them too. Everything is copied to the agents except `## Noticed`, `## Learning (off)`, `## About me` (facts about the person) and `## In <app>` (rules that belong to one app). Leave those last two alone.
 
-Any line can be deleted. Without the `## Learning` section, nothing new is learned and the rest still works. To forget something, delete its line and run the script.
+Any line can be deleted. With `## Learning (off)`, or without that section, nothing new is learned and the rest still works. To forget something, delete its line and run the script.

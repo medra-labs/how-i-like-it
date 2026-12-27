@@ -128,3 +128,16 @@ test("the product can be renamed by renaming the folder and the text", (t) => {
   run(HOME, ["uninstall", "--all"], copy);
   assert.deepEqual(snapshot(HOME), before);
 });
+
+test("learning is turned off from the installer, and installing again respects it", (t) => {
+  const HOME = lived(t);
+  const rules = () => fs.readFileSync(path.join(HOME, ".claude/CLAUDE.md"), "utf8");
+  assert.match(run(HOME, []), /learning off/);
+  assert.match(rules(), /## Learning/);
+  run(HOME, ["learning", "off"]);
+  run(HOME, []);
+  assert.doesNotMatch(rules(), /## Learning/);
+  assert.match(rules(), /Answer what I asked/);
+  run(HOME, ["learning", "on"]);
+  assert.match(rules(), /## Learning/);
+});

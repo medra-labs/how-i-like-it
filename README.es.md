@@ -15,7 +15,9 @@
 
 **Una skill para agentes de código: respuestas de IA fáciles de leer, y aprende cómo te gustan a ti.** · [English](README.md)
 
-Pregúntale «¿qué te corrijo siempre?» y repasa tus conversaciones anteriores para proponerte reglas con lo que has pedido más de una vez. Solo cuando se lo pides, solo si le das permiso para leerlas, y hoy solo en Claude Code y Codex.
+1. **Desde el primer día:** unas pocas reglas para que las respuestas se lean fácil. Puedes cambiar o borrar cualquiera.
+2. **La primera vez que la usas:** te ofrece repasar tus conversaciones anteriores y adaptarse a lo que sueles pedir. Pregunta antes de leer nada, y hoy solo funciona en Claude Code y Codex.
+3. **A partir de ahí, si quieres:** aprende cuando la corriges. Puedes apagarlo y quedarte con todo lo demás.
 
 <p align="center">
   <picture>
@@ -37,7 +39,13 @@ cd how-i-like-it
 node install.mjs
 ```
 
-Para quitarla y conservar tu archivo: `node install.mjs uninstall`.
+Después abre tu agente y pregúntale lo que sea, o dile «repasa mis conversaciones anteriores y adáptate a cómo me gustan las respuestas».
+
+| Para | Haz esto |
+|---|---|
+| Que deje de aprender mientras habláis | Dile «deja de aprender», o ejecuta `node install.mjs learning off` |
+| Que vuelva a aprender | Dile «vuelve a aprender de mí», o ejecuta `node install.mjs learning on` |
+| Quitarla y conservar tu archivo | `node install.mjs uninstall` |
 
 ## Qué se sabe
 

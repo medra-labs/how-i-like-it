@@ -135,7 +135,7 @@ test("too many rules, or one that is too long, are reported and nothing is lost"
   assert.doesNotMatch(run("sync").out, /limit|TOO/);
   const starter = read(mine);
   const add = (n) => starter.replace("## Learning", `${Array.from({ length: n }, (_, i) => `- Mine ${i}.`).join("\n")}\n\n## Learning`);
-  const own = starter.match(/^- /gm).length - 1; // the line of Learning is not a rule
+  const own = starter.match(/^- /gm).length - 2; // the lines of Learning and First time are not rules
   fs.writeFileSync(mine, `${add(20 - own)}\n## Noticed\n- one\n- two\n`);
   assert.match(run("sync").out, /^20 rules, the limit/m);
   fs.writeFileSync(mine, add(21 - own));
@@ -232,4 +232,51 @@ test("SKILL.md follows the open format", () => {
   const { name, description } = Object.fromEntries(front.trim().split("\n").map((l) => l.split(/: (.*)/s)));
   assert.equal(name, path.basename(SKILL));
   assert.ok(description.length <= 1024);
+});
+
+test("learning can be turned off and on, and the person's own words under it are kept", (t) => {
+  const { home, files, mine, run } = setup(t, ["Codex"]);
+  const ask = (...args) => {
+    const lines = [];
+    const code = main(args[0], { HOME: home }, (line) => lines.push(line), args[1]);
+    return { code, out: lines.join("\n") };
+  };
+  run("sync");
+  fs.writeFileSync(mine, read(mine).replace("## Learning\n", "## Learning\n\n- My own line.\n"));
+  const before = read(mine);
+  assert.match(run("status").out, /Learning as you talk: on/);
+  assert.match(ask("learning", "off").out, /Learning as you talk: off/);
+  assert.doesNotMatch(read(files.Codex), /My own line|## Learning/);
+  assert.match(read(files.Codex), /Answer what I asked/);
+  const off = read(mine);
+  assert.match(ask("note", "wanted a table").out, /Learning is off/);
+  ask("learning", "off");
+  run("sync");
+  assert.equal(read(mine), off);
+  ask("learning", "on");
+  assert.equal(read(mine), before);
+  assert.match(read(files.Codex), /My own line/);
+  assert.equal(ask("learning", "maybe").code, 2);
+});
+
+test("learning comes back even if the person deleted its section", (t) => {
+  const { home, mine, run } = setup(t, ["Codex"]);
+  fs.mkdirSync(path.dirname(mine), { recursive: true });
+  fs.writeFileSync(mine, "## Always\n- Mine.\n");
+  assert.match(run("status").out, /Learning as you talk: off/);
+  main("learning", { HOME: home }, () => {}, "on");
+  assert.match(read(mine), /^## Always\n- Mine\.\n\n## Learning\n\n- Before each reply[^\n]*\n$/);
+});
+
+test("the offer to look back is made once and never comes back", (t) => {
+  const { files, mine, run } = setup(t, ["Codex"]);
+  run("sync");
+  assert.match(read(files.Codex), /## First time/);
+  run("offered");
+  const after = read(mine);
+  assert.doesNotMatch(after + read(files.Codex), /First time|past conversations/);
+  assert.match(after, /## Learning/);
+  run("offered");
+  run("sync");
+  assert.equal(read(mine), after);
 });
