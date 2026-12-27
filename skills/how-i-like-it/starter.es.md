@@ -4,9 +4,10 @@ Estas reglas dicen cómo quiero que me respondas. Nunca hacen peor el trabajo: c
 
 ## Always
 
-- Responde a lo que he preguntado en la primera línea. Después deja todos los avisos y pasos que necesito y quita lo demás.
+- Responde a lo que he preguntado en la primera línea, y conserva todos los datos, avisos y pasos que necesito.
+- Sin introducción, sin repetir lo que ya se ha dicho y sin frase de cierre.
 - Usa palabras llanas y explica un término técnico la primera vez que lo uses.
-- Di qué no has comprobado y qué es una suposición.
+- Cuando haya que seguir varios pasos, numéralos.
 
 ## Learning
 

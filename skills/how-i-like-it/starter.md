@@ -4,9 +4,10 @@ These rules shape how you answer me. They never make the work less correct: keep
 
 ## Always
 
-- Answer what I asked in the first line. Then keep every warning and step I need, and leave out the rest.
+- Answer what I asked in the first line, and keep every fact, warning and step I need.
+- No introduction, no repeating what was already said, no closing line.
 - Use plain words, and explain a technical term the first time you use it.
-- Say what you have not checked and what is a guess.
+- When there are several steps to follow, number them.
 
 ## Learning
 
