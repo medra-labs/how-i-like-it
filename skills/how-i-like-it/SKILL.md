@@ -61,7 +61,7 @@ If they ask what they keep correcting, or want you to learn from past conversati
 
 ## When it is full
 
-An agent forgets rules when there are many. When the script says that the file is full or has a rule that is too long, fix it in the same reply, in this order:
+A long file is hard for the person to read and to change. When the script says that the file is full or has a rule that is too long, fix it in the same reply, in this order:
 
 1. **Two rules that contradict each other:** keep what the person said last.
 2. **Two about the same subject:** join them in one line that keeps both wishes. Do not glue together rules about different things to save a line.
