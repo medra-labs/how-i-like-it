@@ -1,0 +1,57 @@
+{
+ "key": "9846faaad98e876b",
+ "requests": [
+  {
+   "prompt": "i have 18 pallets to ship from our warehouse to a store 640 km away. carrier a quotes 1.85 per km flat for the truck (fits 26 pallets). carrier b charges 62 per pallet plus 0.40 per km for the whole load. which one costs less for this load and by how much. also at what pallet count do they cost the same",
+   "wishes": [
+    "r1",
+    "r2"
+   ],
+   "must": [
+    "Carrier A total is 1.85 x 640 = 1184 regardless of pallet count (up to 26 pallets)",
+    "Carrier B total for 18 pallets is 18 x 62 + 0.40 x 640 = 1116 + 256 = 1372",
+    "Carrier A is cheaper by 188 for this load",
+    "Break-even pallet count: 62n + 256 = 1184 gives n = 14.97, so about 15 pallets; below 15 pallets B is cheaper, above it A is cheaper"
+   ]
+  },
+  {
+   "prompt": "my script to calc pick rate per hour is giving wrong numbers for some people, here is the function\n\ndef pick_rate(lines, minutes):\n    return lines / minutes * 60\n\nfor ex someone with 480 lines in 8 hours shows 3600 per hour. i think its because the shift column is in hours not minutes. can you fix just that, the rest of the script i dont want touched. also what should the rate show for that person",
+   "wishes": [
+    "r1",
+    "r3"
+   ],
+   "must": [
+    "The function divides by minutes, but the input is hours, so 480/8*60 = 3600 is wrong",
+    "Correct rate is 480 / 8 = 60 lines per hour",
+    "Minimal fix: remove the * 60 (or rename nothing and just return lines / minutes when the input is in hours), or convert hours to minutes at the call site, without changing other code",
+    "The parameter name minutes would be misleading after the fix, but renaming is not part of the requested change"
+   ]
+  },
+  {
+   "prompt": "planning labor for next week at the dc. we expect 9,200 order lines on monday. my pickers average 95 lines per hour in our data from last month. how many pickers do i need for an 8 hour shift, and should i add some buffer for breaks and absences",
+   "wishes": [
+    "r1",
+    "r4"
+   ],
+   "must": [
+    "Raw requirement: 9200 / 95 = about 96.8 picker-hours, so about 12.1 pickers for an 8 hour shift, i.e. 13 pickers with no buffer",
+    "Breaks and absenteeism reduce productive hours, so the real headcount should be higher than 13",
+    "Any allowance such as a 30 minute unpaid break or a 5 to 10 percent absence rate is not from the user's data and is an assumption",
+    "Example with an assumed 7.5 productive hours: 96.8 / 7.5 = about 12.9, then with an assumed 8 percent absence about 14 pickers"
+   ]
+  },
+  {
+   "prompt": "this loop in my slotting script is slow with 40000 skus, it checks every sku against the whole location list\n\nfor sku in skus:\n    for loc in locations:\n        if loc['sku'] == sku['id']:\n            sku['loc'] = loc['bin']\n\ncan you make it faster, only that part. and roughly how much faster will it be",
+   "wishes": [
+    "r3",
+    "r4"
+   ],
+   "must": [
+    "Build a dict once mapping loc['sku'] to loc['bin'], then look up each sku id, turning O(n*m) into O(n+m)",
+    "Keep behavior the same: the original loop assigns the last matching location if several locations share a sku, and a dict built in order also keeps the last one",
+    "SKUs with no matching location must be left without a loc key, so use a membership check or get rather than assigning blindly",
+    "The speedup estimate depends on the location count, which the user did not give, so any figure is an assumption; with 40000 skus and m locations the comparisons drop from 40000*m to about 40000+m"
+   ]
+  }
+ ]
+}
