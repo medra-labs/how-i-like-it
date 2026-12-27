@@ -31,7 +31,7 @@ Then check each rule both ways:
 
 Last, read the messages they typed once more and check that every rule is in that same language. Rewrite the ones that are not.
 
-**At most 5 changes at a time.** Better to adjust or take out a rule that is already in `me.md` than to add one, because all of them count for the limit of 12. Look only at what they asked for or corrected, never at how they write: somebody who types short messages with typos is not asking for answers like that. If there is little history or nothing repeats, say so and propose nothing.
+**At most 5 changes at a time.** Better to adjust or take out a rule that is already in `me.md` than to add one, because all of them count for the limit of 20. Look only at what they asked for or corrected, never at how they write: somebody who types short messages with typos is not asking for answers like that. If there is little history or nothing repeats, say so and propose nothing.
 
 Show a numbered list, the most repeated first. Under each rule put the dates and the few words of theirs it comes from. They can accept all of them at once or take some off. Save only those they accept, without the quotes: `me.md` holds rules, not conversations.
 

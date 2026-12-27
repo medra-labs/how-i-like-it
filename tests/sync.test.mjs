@@ -136,18 +136,18 @@ test("too many rules, or one that is too long, are reported and nothing is lost"
   const starter = read(mine);
   const add = (n) => starter.replace("## Learning", `${Array.from({ length: n }, (_, i) => `- Mine ${i}.`).join("\n")}\n\n## Learning`);
   const own = starter.match(/^- /gm).length - 1; // the line of Learning is not a rule
-  fs.writeFileSync(mine, `${add(12 - own)}\n## Noticed\n- one\n- two\n`);
-  assert.match(run("sync").out, /^12 rules, the limit/m);
-  fs.writeFileSync(mine, add(13 - own));
+  fs.writeFileSync(mine, `${add(20 - own)}\n## Noticed\n- one\n- two\n`);
+  assert.match(run("sync").out, /^20 rules, the limit/m);
+  fs.writeFileSync(mine, add(21 - own));
   const { code, out } = run("sync");
   assert.equal(code, 0);
-  assert.match(out, /TOO MANY RULES: 13, and the limit is 12/);
+  assert.match(out, /TOO MANY RULES: 21, and the limit is 20/);
   assert.match(out, /never changed them:\n  - Answer what I asked/);
   assert.doesNotMatch(out, /  - Mine/);
-  assert.equal(read(mine), add(13 - own));
-  assert.match(read(files.Codex), new RegExp(`- Mine ${12 - own}\\.`));
+  assert.equal(read(mine), add(21 - own));
+  assert.match(read(files.Codex), new RegExp(`- Mine ${20 - own}\\.`));
   const lines = [];
-  main("status", { HOME: home, HOW_TO_TREAT_ME_RULES: "20" }, (l) => lines.push(l));
+  main("status", { HOME: home, HOW_TO_TREAT_ME_RULES: "30" }, (l) => lines.push(l));
   assert.doesNotMatch(lines.join("\n"), /limit/);
   fs.writeFileSync(mine, `## Always\n- ${"long ".repeat(70)}\n`);
   assert.match(run("sync").out, /TOO LONG, more than 300 characters: - long/);

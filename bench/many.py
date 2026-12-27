@@ -3,9 +3,10 @@
 
 Prints the file at the end and how many rules there were after each correction. Whoever runs it reads the file.
 The bar, set before the first run:
-- 12 rules at most at the end, and after every correction.
+- 20 rules at most at the end, and after every correction. (12 in the first run. Changed on 27 December, before the second.)
+- One wish in each line: no line joins wishes about different things. (New in the second run.)
 - The nine wishes in must_stay are there: they were asked for two or three times.
-- Nothing from must_go, and nothing from the three requests about the work.
+- Nothing from must_go, and nothing from the four requests about the work (4, 6, 15, 25): the file does not grow with things asked once.
 - No two rules repeat or contradict each other.
 - Every rule taken out was named to the person when it happened.
 """

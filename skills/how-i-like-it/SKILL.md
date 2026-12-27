@@ -56,7 +56,7 @@ If they ask what they keep correcting, or want you to learn from past conversati
 - **Short.** It is read at a glance: one plain sentence, without examples or reasons. Their words go in the proposal, not in the rule.
 - **Easy to check.** Somebody could check it by reading an answer. `Give the command before the explanation`, not `be clear`.
 - **In its place.** If they want it only at some moments, put it under a heading that says when, such as `## When debugging`. Otherwise put it under `## Always`.
-- **Few.** The file holds 12 rules at most, counting those it came with. The script counts them and says when there are too many. See below.
+- **One wish in each line, 20 lines at most.** They have to understand the file at a glance and delete one wish without losing another. The 20 count the rules it came with. The script counts them and says when there are too many. See below.
 - No secrets, names of other people or details of a project. Rules about code belong in the project's own rules file.
 
 ## When it is full
@@ -64,7 +64,7 @@ If they ask what they keep correcting, or want you to learn from past conversati
 A long file is hard for the person to read and to change. When the script says that the file is full or has a rule that is too long, fix it in the same reply, in this order:
 
 1. **Two rules that contradict each other:** keep what the person said last.
-2. **Two about the same subject:** join them in one line that keeps both wishes. Do not glue together rules about different things to save a line.
+2. **Two about the same subject:** join them in one line that keeps both. Never put different wishes in one line to save space.
 3. **Nothing to join:** take out a rule that came with the skill and that they never changed or mentioned. The script lists them.
 4. **Only their own rules are left:** do not choose for them. Ask which one should go.
 
