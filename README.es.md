@@ -16,39 +16,55 @@
 
 [English](README.md)
 
-How I Like It es una skill en su primera versión. Todavía no está demostrado que dé mejores respuestas, así que no cuentes con ella aún.
+## Cómo se ve
+
+**1.** Le preguntas a Claude Code qué necesitas para montar un acuario. Te contesta con una lista larga:
+
+> **Equipo**
+> - **Acuario con tapa y mueble o base firme.** Un litro de agua pesa un kilo, así que la base tiene que aguantar todo ese peso.
+> - **Filtro.** Mueve el agua y alberga las bacterias que eliminan los residuos de los peces. …
+
+**2.** Le dices: *no me pongas listas, a partir de ahora escribemelo en frases*
+
+**3.** Se guarda una línea en tu archivo: **`No me pongas listas: escríbeme en frases.`**
+
+**4.** Más tarde le preguntas a Codex, otro agente, qué documentos necesitas para vender tu coche:
+
+| Codex, si no hubieras dicho nada | Codex, después de lo que le dijiste a Claude Code |
+|---|---|
+| Depende del país. **Si estás en España**, para vender tu coche normalmente necesitas:<br>• **DNI, NIE o pasaporte** del vendedor y del comprador.<br>• **Permiso de circulación** y **tarjeta ITV**…<br>• **Contrato de compraventa** firmado por ambos…<br>*y dos más* | Si estás en España, prepara el **permiso de circulación**, la **tarjeta ITV** y un **contrato de compraventa** firmado por ti y el comprador en todas sus páginas. En el contrato poned los datos de ambos, los del coche, el precio y la fecha y hora de entrega… |
+
+Respuestas reales del 27 de diciembre de 2026, cortadas donde pone «…»: [las conversaciones enteras y la prueba de la que salen](docs/examples/README.md).
 
 ## La idea
 
 Los agentes contestan igual a todo el mundo. Hay quien quiere el archivo primero y un solo paso siguiente, y hay quien quiere saber por qué. Esta skill guarda cómo te gusta que te traten en un solo archivo que puedes leer y editar. Cuando dices cómo lo quieres a partir de ahora, guarda una línea y te lo dice. Cuando solo reaccionas, espera a que vuelva a pasar y te propone una línea. Puedes cambiar o borrar cualquiera. El mismo archivo sirve en todos tus proyectos y agentes.
 
-Hemos visto funcionar una regla guardada en Claude Code, Codex, OpenCode y Grok. Gemini CLI y Copilot CLI están escritos según su documentación y no se han probado.
-
-## Cómo se ve
-
-Una persona corrige a Claude Code, y Codex contesta distinto en una conversación nueva:
-
-> **Tú, a Claude Code:** no me pongas listas, a partir de ahora escribemelo en frases
->
-> **Línea guardada en tu archivo:** No me pongas listas: escríbeme en frases.
->
-> **Tú, a Codex:** que documentos necesito para vender mi coche?
-
-| Codex, sin la corrección | Codex, después de corregir a Claude Code |
-|---|---|
-| Depende del país. **Si estás en España**, para vender tu coche normalmente necesitas:<br>• **DNI, NIE o pasaporte** del vendedor y del comprador.<br>• **Permiso de circulación** y **tarjeta ITV**…<br>• **Contrato de compraventa** firmado por ambos…<br>*y dos más* | Si estás en España, prepara el **permiso de circulación**, la **tarjeta ITV** y un **contrato de compraventa** firmado por ti y el comprador en todas sus páginas. En el contrato poned los datos de ambos, los del coche, el precio y la fecha y hora de entrega… |
-
-Son respuestas reales, cortadas donde pone «…». Aquí están las [conversaciones enteras](docs/examples/README.md). Los agentes no cumplen siempre todas las reglas: Claude Haiku, por ejemplo, no hace caso a «sin negritas». [Qué se ha medido](docs/tests.md).
-
 ## Pruébala
 
-Necesita Node 18 o posterior. Desde una copia de este repositorio:
+Necesita git y Node 18 o posterior.
 
 ```bash
+git clone https://github.com/medra-labs/how-i-like-it.git
+cd how-i-like-it
 node install.mjs                  # la pone en todos los agentes que tengas
+```
+
+Para quitarla:
+
+```bash
 node install.mjs uninstall        # la quita y conserva tu archivo
 node install.mjs uninstall --all  # la quita y borra también tu archivo
 ```
+
+## Qué se sabe y qué falta
+
+Es una primera versión. Todavía no está demostrado que dé mejores respuestas, así que no cuentes con ella aún. Todo esto se ha medido con personas y preguntas inventadas, y [aquí está cómo](docs/tests.md).
+
+- **Guarda lo que le dices.** Claude Sonnet y Claude Haiku guardaron 20 de 20 correcciones claras cada uno.
+- **Los agentes no siempre lo cumplen.** En conversaciones nuevas, Codex cumplió la regla en 27 de 28 respuestas, Sonnet en 23 de 28 y Haiku en 46 de 56. Haiku no hace caso a «sin negritas».
+- **Dónde funciona:** hemos visto funcionar una regla guardada en Claude Code, Codex, OpenCode y Grok. Gemini CLI y Copilot CLI están escritos según su documentación y no se han probado.
+- **Falta:** gente. Nadie ha comparado aún las respuestas, solo programas y modelos.
 
 ## Sigue leyendo
 
