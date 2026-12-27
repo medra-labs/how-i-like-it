@@ -54,11 +54,12 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("step", choices=("answer", "judge", "report"))
     parser.add_argument("--cases", default="holdout-*")
+    parser.add_argument("--same-family", action="store_true", help="let a judge of the same family judge; the report has to say it")
     parser.add_argument("--config", help="JSON file whose keys replace those of config.json")
     args = parser.parse_args(argv)
     core.config(args.config)
     cases, texts, agent, who = core.load_cases(args.cases), styles(), settings()["agent"], settings()["judge"]
-    if agents.family_of(agent) == agents.family_of(who):
+    if agents.family_of(agent) == agents.family_of(who) and not args.same_family:
         parser.error("the judge has to be from another family")
     if args.step == "answer":
         return bool(core.run_jobs([(agent, answer_path(s, c), core.digest(agents.model_of(agent), core.render_prompt(c), texts[s]), {},
