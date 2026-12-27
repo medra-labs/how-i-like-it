@@ -9,8 +9,9 @@
   <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/cover/cover-dark.svg">
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/cover/cover.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/cover/cover-animated-dark.svg">
-  <img src="assets/cover/cover-animated.svg" alt="A person says: Keep it short. The first agent answers: Got it. Two more agents have ditto marks below, meaning the same." width="100%">
+  <img src="assets/cover/cover-animated.svg" alt="An invented example. The same answer, first as one solid paragraph and then with what matters first and three steps. Then phrases said in different conversations become a proposal, and what is accepted stays on a page." width="100%">
 </picture>
+<sub>A made-up example.</sub>
 
 **A skill for coding agents: AI answers that are easy to read, and it learns how you like them.** · [Español](README.es.md)
 
