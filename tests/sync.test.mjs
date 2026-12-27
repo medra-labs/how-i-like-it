@@ -147,7 +147,7 @@ test("too many rules, or one that is too long, are reported and nothing is lost"
   assert.equal(read(mine), add(21 - own));
   assert.match(read(files.Codex), new RegExp(`- Mine ${20 - own}\\.`));
   const lines = [];
-  main("status", { HOME: home, HOW_TO_TREAT_ME_RULES: "30" }, (l) => lines.push(l));
+  main("status", { HOME: home, HOW_I_LIKE_IT_RULES: "30" }, (l) => lines.push(l));
   assert.doesNotMatch(lines.join("\n"), /limit/);
   fs.writeFileSync(mine, `## Always\n- ${"long ".repeat(70)}\n`);
   assert.match(run("sync").out, /TOO LONG, more than 300 characters: - long/);

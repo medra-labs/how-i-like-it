@@ -23,9 +23,9 @@ export function expand(text, env = process.env) {
   return path.resolve(filled.replace(/^~(?=[\\/]|$)/, env.HOME || os.homedir()));
 }
 
-/** Where the person's file is. HOW_TO_TREAT_ME_FILE changes it. */
+/** Where the person's file is. HOW_I_LIKE_IT_FILE changes it. */
 export function personFile(env = process.env) {
-  return expand(env.HOW_TO_TREAT_ME_FILE || `\${XDG_CONFIG_HOME:-~/.config}/${NAME}/me.md`, env);
+  return expand(env.HOW_I_LIKE_IT_FILE || `\${XDG_CONFIG_HOME:-~/.config}/${NAME}/me.md`, env);
 }
 
 /** The part of me.md that agents receive. */
@@ -38,13 +38,13 @@ export function rules(text) {
   return lines.join("\n").trim();
 }
 
-/** How many rules and how long, before the person is told. HOW_TO_TREAT_ME_RULES and HOW_TO_TREAT_ME_LENGTH change them. */
+/** How many rules and how long, before the person is told. HOW_I_LIKE_IT_RULES and HOW_I_LIKE_IT_LENGTH change them. */
 const LIMITS = { rules: 20, length: 300 };
 
 /** What makes the file too much to follow, in lines for the person. Changes nothing. The line that turns learning on is not a rule. */
 export function tooMuch(text, env = process.env) {
-  const most = Number(env.HOW_TO_TREAT_ME_RULES) || LIMITS.rules;
-  const longest = Number(env.HOW_TO_TREAT_ME_LENGTH) || LIMITS.length;
+  const most = Number(env.HOW_I_LIKE_IT_RULES) || LIMITS.rules;
+  const longest = Number(env.HOW_I_LIKE_IT_LENGTH) || LIMITS.length;
   const list = (body) => rules(body.replace(/^## Learning\s*$[^]*?(?=^##? |$(?![^]))/m, "")).split("\n").filter((line) => line.startsWith("- "));
   const mine = list(text);
   const out = [];
