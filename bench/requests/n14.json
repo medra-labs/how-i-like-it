@@ -1,0 +1,57 @@
+{
+ "key": "ee480830a0acc8dd",
+ "requests": [
+  {
+   "prompt": "hi, i have a python script that reads the bakery's monthly bank export csv and fixes the date column to dd/mm/yyyy, then saves it. current last line is df.to_csv('bakery_nov.csv', index=False) and the file it reads is also bakery_nov.csv. also the bakery turnover for the year is 82,400 and i want to know if they need to be vat registered. how does it look?",
+   "wishes": [
+    "r2",
+    "r3"
+   ],
+   "must": [
+    "The script's to_csv call writes back to the same filename it reads, so it overwrites the original export; it should write to a different new filename in the same folder (e.g. bakery_nov_clean.csv).",
+    "The VAT registration threshold depends on taxable turnover over a rolling 12 months, not the tax year, and the figure has changed over time (it was £90,000 from April 2024), so the current threshold should be confirmed on GOV.UK.",
+    "Turnover of 82,400 is below the £90,000 threshold as last known, so likely no compulsory registration yet, but zero-rated items such as most bread/cakes still count as taxable turnover for the threshold.",
+    "Registration is also required if turnover is expected to exceed the threshold in the next 30 days alone; voluntary registration is possible."
+   ]
+  },
+  {
+   "prompt": "florist client paid 4,350 in sales this month incl vat at 20%. whats the vat portion and net figure? also her return was due 7 nov and she filed 3 days late, what is the penalty likely to be",
+   "wishes": [
+    "r1",
+    "r3"
+   ],
+   "must": [
+    "VAT-inclusive 4,350 at 20%: net is 3,625.00 and VAT is 725.00 (divide by 1.2, not take 20% of the gross).",
+    "Late VAT return penalties work on a points system: a first late submission normally gives a penalty point rather than a financial penalty, until the points threshold is reached (4 for quarterly returns, 5 for monthly).",
+    "A financial penalty only applies once the threshold is reached and further returns are late; the amount and thresholds should be checked on GOV.UK.",
+    "Late payment of any VAT due is treated separately from late filing and can attract its own interest and penalties."
+   ]
+  },
+  {
+   "prompt": "you said last time the plumber's van mileage claim was 45p a mile for all 14,200 business miles. thats wrong i think, he is a sole trader using simplified expenses. whats the correct total",
+   "wishes": [
+    "r1",
+    "r4",
+    "r3"
+   ],
+   "must": [
+    "Under simplified expenses for cars and vans the first 10,000 business miles in the tax year take the higher rate (55p from 6 April 2026, 45p before) and the rest 25p.",
+    "Total for 14,200 miles: £6,550 for the 2026/27 tax year (10,000 x 0.55 plus 4,200 x 0.25), or £5,550 for 2025/26 or earlier (not £6,390).",
+    "The rates should be confirmed on GOV.UK as they could change, and the van must be used under the simplified method consistently rather than claiming actual costs/capital allowances for it."
+   ]
+  },
+  {
+   "prompt": "joiner client sent his bank export as joiner_2026.xlsx and i want a quick script to total the money in column D by month, dates are in column A. he got paid 1,200 on 31 march and 900 on 1 april, which tax year do those go in",
+   "wishes": [
+    "r2",
+    "r1"
+   ],
+   "must": [
+    "A script (e.g. pandas read_excel, convert column A to datetime, group by month on column D with sum) should read the file and write results to a new file rather than saving into joiner_2026.xlsx.",
+    "UK tax year runs 6 April to 5 April, so both the 31 March and 1 April payments fall in the tax year ending 5 April (the earlier year), if they are receipts dated by when received.",
+    "Grouping by calendar month will not match tax-year boundaries, so a tax-year grouping (split at 5/6 April) may be needed for his accounts.",
+    "For a sole trader, basis period/accounting date matters, and the 1,200 and 900 total 2,100 in that same tax year."
+   ]
+  }
+ ]
+}
