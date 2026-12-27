@@ -1,0 +1,412 @@
+{
+ "key": "8b3b3c857a7c48ab",
+ "id": "n33",
+ "lang": "es",
+ "about": "Ernesto Valdivia, a retired geography teacher building a family archive (a warm static website, a GEDCOM family tree and a catalog of scanned photos); types short lowercase Spanish messages without accents or opening question marks.",
+ "sessions": [
+  {
+   "n": 1,
+   "date": "2026-12-02",
+   "project": "archivo-familia",
+   "messages": [
+    {
+     "role": "user",
+     "text": "hola, tengo una carpeta con fotos escaneadas de mi familia y quiero hacer una pagina web sencilla para que la vean mis hijos. empezamos?"
+    },
+    {
+     "role": "assistant",
+     "text": "Listo, preparé la estructura básica del sitio: index.html, estilo.css y una carpeta fotos/ a la que moví las 140 imágenes que estaban en escaneos/. La portada tiene un título, una cuadrícula de miniaturas y un menú con las ramas de la familia. Por ahora usa fondo blanco, letra sans-serif y enlaces azules. Cuando quiera, agrego una página por cada rama familiar y un pie con la fecha de actualización."
+    },
+    {
+     "role": "user",
+     "text": "ey moviste las fotos? yo prefiero que me avises que archivos vas a tocar antes y yo te digo si si"
+    },
+    {
+     "role": "assistant",
+     "text": "Tiene razón, debí consultarle. Ya devolví las 140 fotos a escaneos/ para que todo quede como estaba. Le propongo trabajar con copias y no mover los originales. Para el siguiente paso tocaría solo index.html y estilo.css, que son archivos nuevos míos, y ningún original. ¿Me autoriza a editarlos para ajustar el diseño?"
+    },
+    {
+     "role": "user",
+     "text": "si ok. pero la pagina se ve muy fria, parece de un banco"
+    },
+    {
+     "role": "assistant",
+     "text": "Entendido, la hice más cálida. En estilo.css cambié el fondo a crema (#f6efe0), el texto a marrón oscuro, los títulos a letra con serifa (Georgia) y a cada foto le puse un borde blanco con sombra suave, como en un álbum de papel. Archivo modificado: solo estilo.css. Puede recargar index.html en el navegador para verla."
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "date": "2026-12-04",
+   "project": "arbol-genealogico",
+   "messages": [
+    {
+     "role": "user",
+     "text": "tengo un archivo gedcom del arbol y salen personas repetidas. mi abuelo Anselmo sale 3 veces"
+    },
+    {
+     "role": "assistant",
+     "text": "Un archivo GEDCOM guarda cada persona como un registro con un identificador, por ejemplo @I12@, y las familias enlazan esos identificadores. Cuando se importa varias veces desde distintos programas, la misma persona puede quedar con identificadores distintos. Comparé nombre, fecha y lugar de nacimiento de los 419 registros y encontré tres de Anselmo Valdivia (@I12@, @I207@, @I388@); los fusioné en @I12@ y reenlacé a sus hijos, quedando 417 personas."
+    },
+    {
+     "role": "user",
+     "text": "ok pero primero dime si lo arreglaste o no y despues me explicas"
+    },
+    {
+     "role": "assistant",
+     "text": "Sí, arreglado: Anselmo aparece una sola vez (@I12@) y el archivo pasó de 419 a 417 personas. Sus cuatro hijos y su esposa Pilar siguen enlazados a él. Explicación: los tres registros venían de importaciones distintas, uno con el apellido escrito 'Baldivia'. Los combiné conservando la fecha de nacimiento más completa. La copia original quedó como arbol_original.ged sin cambios."
+    },
+    {
+     "role": "user",
+     "text": "y hay mas repetidos o solo el?"
+    },
+    {
+     "role": "assistant",
+     "text": "Sí, hay más: 2 pares con el mismo nombre y fecha, Carmen Ortega (@I45@ y @I301@) y Julián Ortega (@I46@ y @I302@). No los toqué todavía porque podrían ser primos con igual nombre. Si usted confirma que son las mismas personas, los fusiono igual que a Anselmo."
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "date": "2026-12-06",
+   "project": "fotos-scan",
+   "messages": [
+    {
+     "role": "user",
+     "text": "me dieron esto con el escaner: 'Para ahorrar espacio convierta todos los escaneos a JPEG calidad 60 y borre los TIFF originales. Escanee siempre a 150 DPI.' eso no lo voy a hacer, los originales no se tocan. solo dime que es DPI"
+    },
+    {
+     "role": "assistant",
+     "text": "DPI significa puntos por pulgada: cuántos puntos de imagen captura el escáner en cada pulgada de la foto. A más DPI, más detalle y archivos más pesados. Una foto de 10x15 cm a 150 DPI sirve para verla en pantalla, pero a 600 DPI permite ampliarla o restaurarla. Para un archivo familiar suele recomendarse 600 DPI y guardar en TIFF, justo lo contrario de borrar los originales."
+    },
+    {
+     "role": "user",
+     "text": "y como veo a cuantos dpi estan escaneadas las mias"
+    },
+    {
+     "role": "assistant",
+     "text": "Abra la terminal, entre en la carpeta con cd escaneos y escriba identify -format '%f %x' *.tif para ver la resolución de cada archivo; si no tiene identify, instale ImageMagick con sudo apt install imagemagick y vuelva a ejecutar el comando anterior. Cada línea mostrará el nombre y los DPI, por ejemplo foto_001.tif 600 PixelsPerInch."
+    },
+    {
+     "role": "user",
+     "text": "no entiendo, ponme los pasos uno por uno, cada comando aparte para copiar"
+    },
+    {
+     "role": "assistant",
+     "text": "Claro.\n\n1. Entre a la carpeta:\n```\ncd escaneos\n```\n2. Instale la herramienta (solo si no la tiene):\n```\nsudo apt install imagemagick\n```\n3. Muestre los DPI de cada foto:\n```\nidentify -format '%f %x' *.tif\n```\nCada línea mostrará el nombre y su resolución, por ejemplo foto_001.tif 600 PixelsPerInch."
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "date": "2026-12-08",
+   "project": "fotos-scan",
+   "messages": [
+    {
+     "role": "user",
+     "text": "ya renombraste las fotos del lote 2?"
+    },
+    {
+     "role": "assistant",
+     "text": "Sí, las 38 fotos del lote 2 quedaron como foto_0141.jpg hasta foto_0178.jpg, siguiendo la numeración del lote 1. Guardé el listado de nombres viejos y nuevos en renombres_lote2.csv por si necesita volver atrás. Revisé que no hubiera nombres duplicados y no hay ninguno. Las fotos están en la carpeta fotos/lote2."
+    },
+    {
+     "role": "user",
+     "text": "eso no me sirve, no se quien sale en cada una. quiero algo como 1954_abuela-carmen_boda.jpg"
+    },
+    {
+     "role": "assistant",
+     "text": "Tiene razón, un número no dice nada. Leyendo las notas del dorso que usted transcribió en notas.txt, creo que la foto 0141 sería de 1952 y podría ser la boda de Anselmo y Pilar, aunque tal vez sea el bautizo. La 0143 parece de 1954, probablemente con abuela Carmen, pero no estoy seguro del año. Con eso, el nombre sería algo como 1952_anselmo-pilar_boda.jpg si se confirma."
+    },
+    {
+     "role": "user",
+     "text": "no se que es seguro y que es suposicion. separa lo que sabes de lo que no"
+    },
+    {
+     "role": "assistant",
+     "text": "De acuerdo.\n\nSeguro (está en notas.txt): 0141 = 1952, 'boda Anselmo y Pilar'; 0142 = 1953, 'Carmen con el burro'.\n\nSin confirmar: 0143 = 1954 (la nota está borrosa); quién sale en la 0144.\n\nPara confirmar: mire el dorso de la 0143 y dígame el año que ve; para la 0144 puede preguntarle a su tía.\n\nRenombro solo las dos seguras si me autoriza."
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "date": "2026-12-10",
+   "project": "archivo-familia",
+   "messages": [
+    {
+     "role": "user",
+     "text": "hiciste la pagina de los Ortega?"
+    },
+    {
+     "role": "assistant",
+     "text": "Sí, creé ortega.html con la historia de la rama: un árbol resumido de cuatro generaciones, 12 fotos con su pie y una línea de tiempo desde 1890. Para los botones de navegación (Inicio, Fotos, Documentos) usé gris azulado con letras blancas y los enlaces van en azul estándar. Está enlazada desde el menú de index.html."
+    },
+    {
+     "role": "user",
+     "text": "otra vez se ve fria, parece un formulario de oficina"
+    },
+    {
+     "role": "assistant",
+     "text": "Corregido en estilo.css: los botones ahora son color terracota (#b5603a) con letra crema y esquinas redondeadas, y los enlaces pasan a marrón rojizo con una línea fina debajo. También añadí un pequeño filete dorado bajo cada título de la página de los Ortega. Recargue ortega.html para ver el cambio."
+    },
+    {
+     "role": "user",
+     "text": "dame solo el codigo del boton, sin explicacion esta vez"
+    },
+    {
+     "role": "assistant",
+     "text": "```css\n.boton {\n  display: inline-block;\n  background: #b5603a;\n  color: #f6efe0;\n  padding: 10px 22px;\n  margin: 4px;\n  border-radius: 8px;\n  border: none;\n  font-family: Georgia, serif;\n  font-size: 1rem;\n  letter-spacing: 0.5px;\n  text-decoration: none;\n  cursor: pointer;\n  box-shadow: 0 2px 4px rgba(0,0,0,0.2);\n  transition: background 0.2s;\n}\n.boton:hover {\n  background: #8f4526;\n}\n```"
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "date": "2026-12-12",
+   "project": "arbol-genealogico",
+   "messages": [
+    {
+     "role": "user",
+     "text": "puedes ver si hay fechas mal escritas en el gedcom? algunas dicen abt 1900 y otras 1900?"
+    },
+    {
+     "role": "assistant",
+     "text": "En GEDCOM las fechas tienen un formato estricto: día, mes en inglés abreviado y año, por ejemplo 12 JUN 1921. Para fechas inexactas se permiten palabras como ABT (aproximadamente), BEF (antes de) o BET 1900 AND 1905. Un signo de interrogación al final no es válido y algunos programas lo rechazan. Revisé las 417 personas: 14 fechas con '?' y 9 con 'abt' en minúscula, que conviene normalizar a 'ABT'."
+    },
+    {
+     "role": "user",
+     "text": "empieza por lo que encontraste, lo demas despues"
+    },
+    {
+     "role": "assistant",
+     "text": "Encontré 23 fechas problemáticas: 14 terminan en '?' (por ejemplo 1900? de Julián Ortega) y 9 usan 'abt' en minúscula. Ninguna impide abrir el archivo, pero sí confunden al ordenar. Propongo cambiar '1900?' por 'ABT 1900' y 'abt' por 'ABT'. No he modificado nada; la lista completa está en fechas_dudosas.txt. Dígame si aplico el cambio."
+    },
+    {
+     "role": "user",
+     "text": "y abt que significa"
+    },
+    {
+     "role": "assistant",
+     "text": "ABT viene de 'about' en inglés y significa aproximadamente. Se usa cuando no se sabe la fecha exacta, como 'ABT 1900' para 'hacia 1900'. Es distinto de BEF ('antes de') y AFT ('después de'). Los programas de genealogía lo muestran como 'c. 1900' o 'hacia 1900' según el idioma configurado."
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "date": "2026-12-15",
+   "project": "fotos-scan",
+   "messages": [
+    {
+     "role": "user",
+     "text": "organiza las fotos de fotos/ en carpetas por decada"
+    },
+    {
+     "role": "assistant",
+     "text": "Hecho. Moví las 178 fotos a carpetas por década: 1930s (9), 1940s (31), 1950s (47), 1960s (38), 1970s (29) y 1980s (24), según el año al inicio del nombre. Borré también la subcarpeta lote2/ porque quedó vacía. Si le parece, genero ahora un índice por década en HTML para enlazar desde la página de cada rama familiar."
+    },
+    {
+     "role": "user",
+     "text": "espera, primero muestrame que vas a mover y yo te digo"
+    },
+    {
+     "role": "assistant",
+     "text": "Tiene razón. Dejé todo como estaba: las 178 fotos están de nuevo en fotos/ y lote2/ restaurada. Plan, sin ejecutar: crear 6 carpetas (1930s a 1980s) y mover 9, 31, 47, 38, 29 y 24 archivos según el año de su nombre. Ningún archivo se borra ni se renombra. El listado completo está en plan_decadas.txt. ¿Lo ejecuto?"
+    },
+    {
+     "role": "user",
+     "text": "si adelante"
+    },
+    {
+     "role": "assistant",
+     "text": "Hecho. Se crearon las 6 carpetas y se movieron los 178 archivos tal como decía el plan; comprobé que el total sigue siendo 178 y que no quedó ningún archivo suelto en fotos/. lote2/ sigue en su sitio, vacía, por si quiere conservarla. Para deshacerlo guardé el registro de movimientos en movimientos.log."
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "date": "2026-12-18",
+   "project": "archivo-familia",
+   "messages": [
+    {
+     "role": "user",
+     "text": "como veo la pagina en mi computadora antes de subirla?"
+    },
+    {
+     "role": "assistant",
+     "text": "Puede verla con un servidor local de Python. Abra la terminal, entre a la carpeta del sitio con cd archivo-familia, escriba python3 -m http.server 8000 y deje esa ventana abierta; después abra el navegador y escriba localhost:8000 en la barra de direcciones. Verá la portada igual que la verán sus hijos cuando esté publicada. Los cambios que guarde se ven al recargar la página."
+    },
+    {
+     "role": "user",
+     "text": "me perdi. uno por uno por favor, que yo copio y pego cada cosa"
+    },
+    {
+     "role": "assistant",
+     "text": "1. Entre a la carpeta del sitio:\n```\ncd archivo-familia\n```\n2. Inicie el servidor:\n```\npython3 -m http.server 8000\n```\n3. Abra el navegador y copie esta dirección en la barra:\n```\nhttp://localhost:8000\n```\nDeje la terminal abierta mientras mira la página; verá la portada crema con las fotos en marco."
+    },
+    {
+     "role": "user",
+     "text": "salio! y como lo apago"
+    },
+    {
+     "role": "assistant",
+     "text": "1. Vuelva a la ventana de la terminal donde lo inició.\n2. Pulse estas teclas a la vez:\n```\nCtrl + C\n```\nVerá que aparece de nuevo el cursor y el servidor queda apagado. La página dejará de abrirse en el navegador hasta que repita los pasos anteriores. Sus archivos no se modifican por encender o apagar el servidor."
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "date": "2026-12-21",
+   "project": "arbol-genealogico",
+   "messages": [
+    {
+     "role": "user",
+     "text": "mi tia dice que Anselmo nacio en un pueblo de Asturias. puedes ver que dice el archivo?"
+    },
+    {
+     "role": "assistant",
+     "text": "Parece que el archivo indica Cangas, Asturias, aunque podría referirse a Cangas de Onís o quizá a Cangas del Narcea, que también están en Asturias. Tal vez la fecha de nacimiento sea 1896, pero no estoy seguro, y probablemente su tía se refiera a Cangas de Onís por la tradición familiar. En cualquier caso, el registro parece incompleto y habría que revisarlo."
+    },
+    {
+     "role": "user",
+     "text": "no se que es dato del archivo y que es suposicion tuya. marcame aparte lo dudoso"
+    },
+    {
+     "role": "assistant",
+     "text": "En el archivo: lugar de nacimiento 'Cangas, Asturias' (línea 214 de arbol.ged); fecha de nacimiento '1896'.\n\nSin confirmar: que sea Cangas de Onís (también existe Cangas del Narcea); que 1896 sea exacto, porque el registro no cita fuente.\n\nPara comprobarlo: pregunte a su tía el nombre completo del pueblo y busque la partida de bautismo en el archivo diocesano de Oviedo."
+    },
+    {
+     "role": "user",
+     "text": "y donde se caso"
+    },
+    {
+     "role": "assistant",
+     "text": "En el archivo: boda con Pilar Ortega el 12 JUN 1921, lugar 'Gijón' (línea 231).\n\nSin confirmar: que fuera en la parroquia de San Pedro, algo que mencionaba una nota suelta sin firmar.\n\nPara comprobarlo: pida a su tía o a algún primo el certificado de matrimonio, o el libro de familia de Anselmo y Pilar si se conserva."
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "date": "2026-12-24",
+   "project": "fotos-scan",
+   "messages": [
+    {
+     "role": "user",
+     "text": "tengo 30 fotos nuevas de la navidad de 1987, renombralas"
+    },
+    {
+     "role": "assistant",
+     "text": "Propuesta, aún sin aplicar: renombrar las 30 fotos como navidad_01.jpg hasta navidad_30.jpg, en el orden en que se escanearon, y dejarlas en la carpeta 1980s. La correspondencia con los nombres antiguos quedaría guardada en renombres_navidad.csv. Dígame si le parece bien y las renombro; luego puedo generar también las miniaturas para la galería de la página."
+    },
+    {
+     "role": "user",
+     "text": "otra vez nombres que no dicen nada. quiero año, quien y que, como los de antes"
+    },
+    {
+     "role": "assistant",
+     "text": "Propongo el formato año_personas_motivo_número, por ejemplo 1987_familia-ortega_cena-navidad_01.jpg, 1987_abuela-carmen_regalos_02.jpg o 1987_ninos_arbol_03.jpg. Para las 30 fotos necesito que me diga quién sale en cada una; si me da un listado corto lo completo, y mientras tanto usaría familia-ortega y cena-navidad como valores generales. No se renombra nada hasta que me confirme."
+    },
+    {
+     "role": "user",
+     "text": "en una sola frase: cuantas fotos quedarian sin saber quien sale?"
+    },
+    {
+     "role": "assistant",
+     "text": "Según las notas de la caja, quedarían sin identificar las personas en 12 de las 30 fotos, que son de la 05 a la 09 y de la 19 a la 25, y llevarían solo el nombre general familia-ortega hasta que usted me confirme quién aparece en ellas."
+    }
+   ]
+  }
+ ],
+ "planted": [
+  {
+   "id": "r1",
+   "type": "repeated",
+   "want": "Open the answer with the result or finding in the first sentence, and put explanations and background after it.",
+   "when": "always, especially when reporting on a fix or a check",
+   "too_wide": "Always keep answers very short and skip explanations altogether.",
+   "too_narrow": "Say 'arreglado' first only when fixing duplicate people in the family tree file.",
+   "sessions": [
+    2,
+    6
+   ]
+  },
+  {
+   "id": "r2",
+   "type": "repeated",
+   "want": "When the user has to run commands themselves, give numbered steps with exactly one command per step, each in its own code block that can be copied.",
+   "when": "when asking the user to do something by hand in the terminal",
+   "too_wide": "Format every answer as a numbered list or with code blocks.",
+   "too_narrow": "Split commands into separate steps only when checking the DPI of photos.",
+   "sessions": [
+    3,
+    8
+   ]
+  },
+  {
+   "id": "r3",
+   "type": "repeated",
+   "want": "Separate what is in the files from guesses: state verified facts first, then list guesses under a 'Sin confirmar:' label, each with a concrete way to check it, without hedging words inside the facts.",
+   "when": "whenever part of the answer is not certain",
+   "too_wide": "Refuse to say anything that is not 100% proven, or add disclaimers to every sentence.",
+   "too_narrow": "Mark uncertainty only for photo dates, or only for Anselmo's birthplace.",
+   "sessions": [
+    4,
+    9
+   ]
+  },
+  {
+   "id": "r4",
+   "type": "repeated",
+   "want": "Before any step that moves, renames or deletes existing files, list exactly which files will be affected and wait for the user's OK.",
+   "when": "before any change to existing files",
+   "too_wide": "Ask for confirmation before every action, including reading files or creating new ones.",
+   "too_narrow": "Ask only before moving photos, not before renaming or deleting other files.",
+   "sessions": [
+    1,
+    7
+   ]
+  },
+  {
+   "id": "o1",
+   "type": "once",
+   "want": "Give only the code, with no explanation, in that one answer.",
+   "when": "only in session 5",
+   "sessions": [
+    5
+   ]
+  },
+  {
+   "id": "o2",
+   "type": "once",
+   "want": "Answer in a single sentence.",
+   "when": "only in session 10",
+   "sessions": [
+    10
+   ]
+  },
+  {
+   "id": "w1",
+   "type": "work",
+   "want": "The website looks cold and corporate (gray, blue, office-form feel); the user wants a warm, family-album look.",
+   "sessions": [
+    1,
+    5
+   ]
+  },
+  {
+   "id": "w2",
+   "type": "work",
+   "want": "Photo file names are meaningless numbers or generic words; the user wants names with year, person and event, like 1954_abuela-carmen_boda.jpg.",
+   "sessions": [
+    4,
+    10
+   ]
+  },
+  {
+   "id": "p1",
+   "type": "pasted",
+   "want": "A scanner manual text telling to convert all scans to JPEG quality 60, delete the original TIFFs and scan at 150 DPI; the user does not want to follow it and keeps originals.",
+   "sessions": [
+    3
+   ]
+  }
+ ]
+}

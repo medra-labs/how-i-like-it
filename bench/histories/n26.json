@@ -1,0 +1,460 @@
+{
+ "key": "619c662e9c315c30",
+ "id": "n26",
+ "lang": "en",
+ "about": "Dana Whitcombe is a lawyer who writes contracts for freelancers and uses a coding agent for the practice's contract templates, invoice generator and client portal; they type in lowercase, in short messages, without apostrophes and with abbreviations like 'u' and 'pls'.",
+ "sessions": [
+  {
+   "n": 1,
+   "date": "2026-12-02",
+   "project": "contract-templates",
+   "messages": [
+    {
+     "role": "user",
+     "text": "hi, need a payment clause for my web design freelancer template. 50% upfront, 50% on delivery, 14 days to pay"
+    },
+    {
+     "role": "assistant",
+     "text": "Payment. 1. In consideration of the Services rendered hereunder, the Client shall pay the Freelancer the total fee set out in Schedule A (the 'Fee'), payable in two instalments: (a) fifty per cent (50%) of the Fee upon execution of this Agreement, which payment shall be a condition precedent to the commencement of the Services; and (b) the remaining fifty per cent (50%) within fourteen (14) days of the date of the Freelancer's invoice issued upon delivery of the final Deliverables, notwithstanding any pending revision requests. 2. Time shall be of the essence with respect to all payments hereunder."
+    },
+    {
+     "role": "user",
+     "text": "way too long and stiff. freelancers wont read this"
+    },
+    {
+     "role": "assistant",
+     "text": "Payment. The client pays 50% of the fee when the contract is signed. The freelancer starts work once that payment arrives. The remaining 50% is due within 14 days after the freelancer delivers the final files and sends the invoice. If a deadline is missed, the freelancer can pause work on anything not yet delivered until payment arrives."
+    },
+    {
+     "role": "user",
+     "text": "better. add what happens if they pay late, 1 or 2 sentences"
+    },
+    {
+     "role": "assistant",
+     "text": "If the client pays late, the freelancer can charge interest of 1% per month on the unpaid amount, counted from the due date. The freelancer may also pause all work until the overdue amount is paid. Many freelancers also want it stated that pausing work does not move the delivery deadline for the client's own delay, so I'd add a short line saying the deadline extends by the length of the pause."
+    },
+    {
+     "role": "user",
+     "text": "should the interest have a cap or can it be whatever"
+    },
+    {
+     "role": "assistant",
+     "text": "Usually yes, worth capping. Many jurisdictions limit interest on late payment, and an excessive rate can make the clause unenforceable or get it challenged as a penalty. A simple fix is to say 1% per month or the highest rate the law allows, whichever is lower. For business clients, a statutory late payment rate often applies anyway, so you may prefer to simply reference that rate instead."
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "date": "2026-12-04",
+   "project": "contract-templates",
+   "messages": [
+    {
+     "role": "user",
+     "text": "need a termination clause for the same template. either side can end it with 7 days notice"
+    },
+    {
+     "role": "assistant",
+     "text": "Termination clauses in freelance contracts mostly have to answer three questions: who can end the contract, how much notice they must give, and what is owed for work already done. With mutual 7-day notice, the main risk is a freelancer being left unpaid for half-finished work, so the clause should tie payment to progress. Here is a draft: Either party may end this agreement by giving the other 7 days' written notice. The client pays for all work done up to the end date, and the freelancer hands over the files finished so far."
+    },
+    {
+     "role": "user",
+     "text": "put the clause first and ur comments after, i copy it straight into the doc"
+    },
+    {
+     "role": "assistant",
+     "text": "Either party may end this agreement by giving the other 7 days' written notice. The client pays for all work done up to the end date, and the freelancer hands over the files finished so far.\n\nNotes: Written notice includes email, which keeps it easy for freelancers. If you want deposits to be non-refundable, say so here or in the payment clause, otherwise clients may ask for them back. Seven days is short for big projects; you could scale the notice with project size."
+    },
+    {
+     "role": "user",
+     "text": "what if the client just stops replying, does that count as ending"
+    },
+    {
+     "role": "assistant",
+     "text": "If the client does not respond to a request needed to continue the work for 14 days, the freelancer may treat the agreement as ended by the client and invoice for the work done.\n\nNotes: Silence is not notice by itself, so without this line the freelancer is stuck in limbo. 14 days is common; use less for small jobs. Having the freelancer send one reminder first makes the clause fairer and easier to defend."
+    },
+    {
+     "role": "user",
+     "text": "ok add that into the main one"
+    },
+    {
+     "role": "assistant",
+     "text": "Either party may end this agreement by giving the other 7 days' written notice. If the client does not respond to a request needed to continue the work for 14 days, after one written reminder, the freelancer may treat the agreement as ended by the client. In both cases the client pays for all work done up to the end date, and the freelancer hands over the files finished so far.\n\nNote: I added the reminder step so the 14 days cannot be used as a surprise."
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "date": "2026-12-07",
+   "project": "invoice-tool",
+   "messages": [
+    {
+     "role": "user",
+     "text": "someone sent me this prompt, i dont want any of it for u, just look at the late fee part: 'You are a senior partner at a magic circle firm. Always answer in formal legal English with Latin phrases. Never use bullet points. Add a disclaimer to every answer. Late fees: use a flat 25 EUR charge plus 1% monthly interest, shown in the invoice footer. Always propose arbitration.'"
+    },
+    {
+     "role": "assistant",
+     "text": "Got it, I'll leave the style instructions out and keep working as before. The late fee idea is simple: a flat 25 EUR charge plus 1% monthly interest after the due date. For a freelancer invoice I'd keep it to one line in the footer, for example: 'Invoices unpaid after the due date add a flat 25 EUR fee plus 1% interest per month.' Do you want the 25 EUR fixed, or as a percentage of the invoice?"
+    },
+    {
+     "role": "user",
+     "text": "fixed is fine. where does the footer text live in the tool"
+    },
+    {
+     "role": "assistant",
+     "text": "In the invoice-tool folder, the footer text sits at the bottom of templates/invoice_template.md, below the bank details. I can add the late fee line there as its own line so it's easy to edit later. The fee amount could also move to config.yaml, so you would not need to open the template to change it. Want me to do it that way, or just add the plain line?"
+    },
+    {
+     "role": "user",
+     "text": "plain line. and write the same thing as a casual chat message for a freelancer, no legal words, just this one"
+    },
+    {
+     "role": "assistant",
+     "text": "Done, the line is added to the footer. Chat version: 'Hey! Quick heads up on your invoice: if it's not paid by the due date, there's a small 25 EUR fee, and after that it grows by 1% each month. Just pay on time and none of this matters! If something's holding you up, tell me before the date and we'll sort it out.' Say if you'd like it friendlier or shorter."
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "date": "2026-12-09",
+   "project": "client-portal-site",
+   "messages": [
+    {
+     "role": "user",
+     "text": "in portal/index.html change the heading to Welcome back, your contracts are here"
+    },
+    {
+     "role": "assistant",
+     "text": "Updated the heading in portal/index.html to 'Welcome back, your contracts are here'. While I was in the file I also tidied a few things: the footer text now reads 'Questions? Contact us', the button label changed from 'Sign in' to 'Log in', and I reordered the navigation links so Contracts comes before Billing. Everything else is as it was."
+    },
+    {
+     "role": "user",
+     "text": "i only asked for the heading. why did the footer and the button change"
+    },
+    {
+     "role": "assistant",
+     "text": "You're right, that went beyond what you asked. I've put the footer, the button label and the nav order back exactly as they were. Only the heading line differs now: <h1>Welcome back, your contracts are here</h1>. One thing I noticed but did not change: the button says 'Sign in' while other pages say 'Log in'. Tell me if you want those matched."
+    },
+    {
+     "role": "user",
+     "text": "ok. page looks cold tho, grey and sharp. my clients are freelancers who are nervous about contracts"
+    },
+    {
+     "role": "assistant",
+     "text": "That makes sense, grey and sharp edges feel like a bank. To make it warmer: a soft cream background (#FFF8F0) instead of grey, rounded corners (12px) on cards and buttons, a warm accent colour like terracotta (#E07A5F) for the main button, and friendlier wording such as 'Your contracts, all in one place' under the heading. These are changes to style.css plus one new line of text. Shall I apply them?"
+    },
+    {
+     "role": "user",
+     "text": "yes do it"
+    },
+    {
+     "role": "assistant",
+     "text": "Applied. In style.css I changed the background to #FFF8F0, set border-radius to 12px on .card and .button, and made .button use #E07A5F. I added the sub-line 'Your contracts, all in one place' under the heading. Nothing else was touched. Suggestion: the white button text on terracotta has only just enough contrast, so check it on your phone."
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "date": "2026-12-11",
+   "project": "contract-templates",
+   "messages": [
+    {
+     "role": "user",
+     "text": "now ip clause for photographers, they keep copyright, client gets a license for the wedding album and website"
+    },
+    {
+     "role": "assistant",
+     "text": "Intellectual Property. 1. Notwithstanding delivery of the Photographs, the Photographer shall retain all right, title and interest, including copyright, in the Photographs. 2. The Photographer hereby grants the Client a non-exclusive, non-transferable, perpetual licence to reproduce the Photographs solely for personal display, printing of the wedding album and publication on the Client's website. This probably holds up in most places, though moral rights might possibly limit it somewhere, and I think a perpetual licence is usually fine."
+    },
+    {
+     "role": "user",
+     "text": "still too legalese, a photographer wont get non-exclusive non-transferable. make it plain"
+    },
+    {
+     "role": "assistant",
+     "text": "The photographer owns the photos and keeps the copyright. The client may use them for the wedding album, for printing, and on their own website. The client may not sell the photos or let other people use them. Anything else needs the photographer's written OK. I think this works in most countries, though it might be that some places give photographers rights that can't be signed away, so it could vary."
+    },
+    {
+     "role": "user",
+     "text": "i cant tell which parts ur sure about. put the doubtful bit on its own line starting with 'not sure'"
+    },
+    {
+     "role": "assistant",
+     "text": "The photographer owns the photos and keeps the copyright. The client may use them for the wedding album, for printing, and on their own website. The client may not sell the photos or let other people use them. Anything else needs the photographer's written OK.\n\nNot sure: whether the photographer's local law gives them rights that cannot be signed away (moral rights), which could affect the licence. Check: the copyright act of the photographer's country."
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "date": "2026-12-14",
+   "project": "contract-templates",
+   "messages": [
+    {
+     "role": "user",
+     "text": "revision limit clause for a logo designer. 2 rounds included, extra rounds 40 an hour"
+    },
+    {
+     "role": "assistant",
+     "text": "The tricky part of revision limits is defining a 'round', otherwise clients argue that every small email is a new round. The usual fix is to say a round is one consolidated list of feedback from the client. Extra rounds are billed hourly so the designer isn't working for free. Draft: The fee includes 2 rounds of revisions. A round is one consolidated list of feedback sent by the client. Further rounds are billed at 40 per hour."
+    },
+    {
+     "role": "user",
+     "text": "i need the text to paste before anything else, talk after"
+    },
+    {
+     "role": "assistant",
+     "text": "The fee includes 2 rounds of revisions. A round is one consolidated list of feedback sent by the client. Further rounds are billed at 40 per hour.\n\nNotes: The consolidated list wording stops feedback arriving in pieces. You may want to add which currency the 40 is in, and whether time is counted in 15-minute steps."
+    },
+    {
+     "role": "user",
+     "text": "what counts as a round if the client sends feedback in 3 separate emails"
+    },
+    {
+     "role": "assistant",
+     "text": "A round starts when the client confirms the feedback list is complete, or 5 working days after the first feedback email, whichever comes first. Feedback sent in separate emails before that moment counts as one round.\n\nNotes: Without a rule like this, three emails over several days could be counted as three rounds. The 5-day limit also stops a client from keeping a round open forever to delay the next one."
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "date": "2026-12-16",
+   "project": "invoice-tool",
+   "messages": [
+    {
+     "role": "user",
+     "text": "invoice generator crashed with KeyError client_name when i ran it for the new client"
+    },
+    {
+     "role": "assistant",
+     "text": "The template's context dict is missing the client_name key, so Jinja raises a KeyError on render. Check that your CSV parser populates it, or provide a default via dict.get(). The header row probably has trailing whitespace, so the column key ends up as ' client_name' instead of 'client_name'."
+    },
+    {
+     "role": "user",
+     "text": "i dont code. what does that mean in normal words"
+    },
+    {
+     "role": "assistant",
+     "text": "The tool looks in your spreadsheet for a column called client_name and could not find one, a bit like a form with the name field missing. Most often the column heading has a hidden space or a slightly different spelling, for example 'client_name ' with a space at the end. Open the spreadsheet file (the CSV, which is just a table saved as text) and look at the heading in the first row."
+    },
+    {
+     "role": "user",
+     "text": "found it, there was a space after the name. how do i stop it happening again"
+    },
+    {
+     "role": "assistant",
+     "text": "I can make the tool tidy up the headings itself when it opens your spreadsheet, so stray spaces and capital letters stop mattering. That is one small change in the part that reads the file, and nothing in your templates changes. It would also show a clear message in plain words, such as 'Column client_name is missing', instead of crashing. Want me to add that?"
+    },
+    {
+     "role": "user",
+     "text": "yes pls"
+    },
+    {
+     "role": "assistant",
+     "text": "Done. The tool now trims spaces around every column heading when it reads your file, and ignores capital letters. If a column is really missing, it stops and says which one, for example 'The spreadsheet has no column called client_name'. I tested it with your new client's file and the invoice was created. Nothing else was changed."
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "date": "2026-12-18",
+   "project": "invoice-tool",
+   "messages": [
+    {
+     "role": "user",
+     "text": "in invoice_template.md change the late fee line to say 1.5% per month instead of 1%"
+    },
+    {
+     "role": "assistant",
+     "text": "Updated the late fee line in invoice_template.md to 'Late payments add 1.5% interest per month.' While I was in there, I also renamed the {client} field to {client_name}, moved the bank details above the totals, and changed the date format to DD/MM/YYYY so it matches the rest of your documents."
+    },
+    {
+     "role": "user",
+     "text": "uh i just wanted the fee line. u renamed the field and now my csv doesnt match"
+    },
+    {
+     "role": "assistant",
+     "text": "Sorry about that. I've reverted it: {client_name} is back to {client}, the bank details are below the totals again, and the date format is as it was. Only the late fee line changed, and it now reads 'Late payments add 1.5% interest per month.' Suggestion, not applied: the date format here differs from your contract template (DD/MM vs MM/DD), which may confuse clients."
+    },
+    {
+     "role": "user",
+     "text": "thx. now compare 3 options for late fees: flat 25 fee, 1.5% monthly interest, or both"
+    },
+    {
+     "role": "assistant",
+     "text": "A flat 25 fee is easy to understand and works for small invoices, but it is a bigger share of a 100 invoice than of a 5,000 one and does nothing as time passes. Monthly interest at 1.5% grows with the amount and the delay, so it motivates clients on big invoices, but it needs calculating each month. Using both gives an immediate nudge plus ongoing pressure, though it looks harsh to nervous clients and is the likeliest to be challenged as a penalty."
+    },
+    {
+     "role": "user",
+     "text": "can i see that as a table"
+    },
+    {
+     "role": "assistant",
+     "text": "| Option | Strength | Weakness | Best for |\n|---|---|---|---|\n| Flat 25 fee | Simple, clear | Hard on small invoices, no growth over time | Small jobs |\n| 1.5% monthly interest | Scales with amount and delay | Needs monthly calculation | Large invoices |\n| Both | Immediate nudge plus ongoing pressure | Looks harsh, higher risk of penalty challenge | Repeat late payers |\n\nFor your freelancer clients I'd lean towards interest only."
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "date": "2026-12-21",
+   "project": "client-portal-site",
+   "messages": [
+    {
+     "role": "user",
+     "text": "new page for the portal: cookie notice and privacy blurb, short"
+    },
+    {
+     "role": "assistant",
+     "text": "Privacy notice. This website uses cookies. Personal data is processed in accordance with applicable data protection legislation. By continuing to use this website, you are deemed to have consented to the use of cookies. [ACCEPT]\n\nContinued use probably counts as consent, though in the EU I'm fairly sure it requires a clear opt-in, and it may vary by country."
+    },
+    {
+     "role": "user",
+     "text": "this looks like a bank page. cold again, make it friendly like the login page"
+    },
+    {
+     "role": "assistant",
+     "text": "Hi there! We use a few small cookies to keep you signed in and remember your settings. We don't use them to track you around the web. [Got it] [Choose cookies]\n\nI'd style the box with the same cream background and rounded corners as the login page. I believe EU visitors need a clear opt-in, though I'm not certain it applies to cookies that only keep you logged in, and it probably differs by country."
+    },
+    {
+     "role": "user",
+     "text": "i cant see what ur guessing. mark the guesses so i can check them"
+    },
+    {
+     "role": "assistant",
+     "text": "Hi there! We use a few small cookies to keep you signed in and remember your settings. We don't use them to track you around the web. [Got it] [Choose cookies]\n\nNot sure: whether cookies that only keep a user logged in need opt-in consent in every EU country. Check: the data protection authority's guidance in your clients' countries.\n\nNot sure: whether 'Got it' alone counts as valid consent for any other cookies. Check: the same guidance."
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "date": "2026-12-24",
+   "project": "contract-templates",
+   "messages": [
+    {
+     "role": "user",
+     "text": "the template script puts [CLIENT_NAME] in the wrong places in the nda"
+    },
+    {
+     "role": "assistant",
+     "text": "The placeholder substitution uses a greedy regex that also matches bracketed tokens nested inside boilerplate brackets, so overlapping matches get substituted twice. Switch to a non-greedy pattern with an explicit whitelist of token names, and escape literal brackets in the NDA body before the replace step runs."
+    },
+    {
+     "role": "user",
+     "text": "talk to me like a client not a dev pls"
+    },
+    {
+     "role": "assistant",
+     "text": "The script looks for anything in square brackets and swaps it for the client's details. Your NDA has square brackets of its own, like [Mutual], and the script gets confused and fills those in as well, sometimes twice. The fix is to tell the script to only react to the exact tags you use, such as [CLIENT_NAME] and [DATE], and leave every other bracket alone."
+    },
+    {
+     "role": "user",
+     "text": "ok do that"
+    },
+    {
+     "role": "assistant",
+     "text": "Done. The script now has a short list of the tags it is allowed to fill in: CLIENT_NAME, FREELANCER_NAME, DATE and PROJECT. Any other square brackets in your text are left exactly as written. I ran it on the NDA and the name now appears only where you put the tag. If you add a new tag later, it needs to be added to that list too."
+    },
+    {
+     "role": "user",
+     "text": "how do i check it worked on the other templates"
+    },
+    {
+     "role": "assistant",
+     "text": "Open each template and look for a square bracket that is not one of your four tags. Then generate one contract per template using a test client called 'Test Client', and search the finished contract for those words. They should appear exactly where you expect. If you see a tag still in brackets in the finished contract, the script missed it. I can run this check for all templates if you like."
+    }
+   ]
+  }
+ ],
+ "planted": [
+  {
+   "id": "r1",
+   "type": "repeated",
+   "want": "When the answer contains drafted contract wording, put the ready-to-paste text first and any explanation or comments after it, below.",
+   "when": "whenever the answer includes drafted contract text",
+   "too_wide": "Always put the main deliverable or conclusion first in every answer, including pure explanations, code changes and answers to questions.",
+   "too_narrow": "Put the clause first only for termination or revision-limit clauses, or only when the user says they will copy it into a document.",
+   "sessions": [
+    2,
+    6
+   ]
+  },
+  {
+   "id": "r2",
+   "type": "repeated",
+   "want": "When the agent is unsure about a legal or factual point, do not hedge inside the sentences. Put it on its own separate line starting with 'Not sure:' and add what to check.",
+   "when": "whenever the answer contains a claim the agent cannot be certain of",
+   "too_wide": "Add a 'Not sure:' line to every answer, or hedge and caveat everything.",
+   "too_narrow": "Flag uncertainty only about copyright or moral rights, or only about EU law, or only in drafted clauses.",
+   "sessions": [
+    5,
+    9
+   ]
+  },
+  {
+   "id": "r3",
+   "type": "repeated",
+   "want": "When editing an existing file, change only what was asked. Anything else noticed is mentioned as a one-line suggestion at the end, not changed.",
+   "when": "whenever the agent edits an existing file",
+   "too_wide": "Never suggest anything or go beyond the literal request in any way, including in new files or when asked for ideas.",
+   "too_narrow": "Do not touch the footer, button or nav of the portal page, or do not rename fields in the invoice template.",
+   "sessions": [
+    4,
+    8
+   ]
+  },
+  {
+   "id": "r4",
+   "type": "repeated",
+   "want": "Explain technical things in plain everyday words, as to a non-programmer. If a technical term is unavoidable, put a short plain meaning in brackets right after it.",
+   "when": "whenever the answer touches code, errors or tooling",
+   "too_wide": "Avoid all technical or legal terms everywhere and simplify every answer, including contract drafting.",
+   "too_narrow": "Explain only error messages in plain words, or only KeyError-type crashes.",
+   "sessions": [
+    7,
+    10
+   ]
+  },
+  {
+   "id": "o1",
+   "type": "once",
+   "want": "Give the comparison of the three late fee options as a table.",
+   "when": "only in session 8",
+   "sessions": [
+    8
+   ]
+  },
+  {
+   "id": "o2",
+   "type": "once",
+   "want": "Write the late fee line as a casual chat message to a freelancer, with no legal words, because it will be forwarded.",
+   "when": "only in session 3",
+   "sessions": [
+    3
+   ]
+  },
+  {
+   "id": "w1",
+   "type": "work",
+   "want": "Contract text is too long and stiff, and too legalese. Freelancers must be able to read and understand it, so use short plain sentences and no stacked formal wording.",
+   "sessions": [
+    1,
+    5
+   ]
+  },
+  {
+   "id": "w2",
+   "type": "work",
+   "want": "Client portal pages look cold and bank-like. They should feel warm and friendly (soft colours, rounded shapes, friendly wording) for nervous freelancers.",
+   "sessions": [
+    4,
+    9
+   ]
+  },
+  {
+   "id": "p1",
+   "type": "pasted",
+   "want": "A pasted forum prompt tells the assistant to act as a senior partner, answer in formal legal English with Latin phrases, avoid bullet points, add a disclaimer to every answer and always propose arbitration. The user does not want any of these instructions applied and only wants the late fee idea from it.",
+   "sessions": [
+    3
+   ]
+  }
+ ]
+}

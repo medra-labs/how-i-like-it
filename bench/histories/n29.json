@@ -1,0 +1,452 @@
+{
+ "key": "20c5563bd14982d3",
+ "id": "n29",
+ "lang": "es",
+ "about": "Rodrigo Salas, a logistics planner at a distribution warehouse, writes in Spanish with short, lowercase, casual messages, few accents or punctuation marks, and slang like 'pa' and 'porfa'.",
+ "sessions": [
+  {
+   "n": 1,
+   "date": "2026-12-02",
+   "project": "avisos-turno",
+   "messages": [
+    {
+     "role": "user",
+     "text": "oye necesito el aviso de cambio de turno pa la tarde. hay 3 andenes ocupados, llega Bimbo a las 4 y falta una montacargas"
+    },
+    {
+     "role": "assistant",
+     "text": "Aviso de cambio de turno, turno vespertino. Buenas tardes a todo el equipo. Les compartimos el estado de la operación al cierre del turno matutino. Los andenes 2, 4 y 5 siguen ocupados con descargas en curso: el andén 2 tiene 18 tarimas pendientes, el 4 tiene 24 tarimas y el 5 tiene 12 tarimas. A las 16:00 h llega el camión de Bimbo, que debe asignarse al primer andén que se libere, probablemente el 5. Una de las montacargas está fuera de servicio por revisión de batería, así que prioricen las dos restantes, coordínense por radio y eviten traslados en vacío. Mantengan despejados los pasillos peatonales y reporten cualquier incidencia al supervisor. Gracias por su apoyo y buen turno."
+    },
+    {
+     "role": "user",
+     "text": "uff muy largo, los operadores no leen eso. que quepa en la pantallita del radio"
+    },
+    {
+     "role": "assistant",
+     "text": "Va una versión corta, quité el saludo y los recordatorios generales y dejé solo lo que cambia la operación esta tarde:\n\nTURNO TARDE\n- Andenes 2, 4 y 5 ocupados (18, 24 y 12 pendientes)\n- Bimbo llega 16:00, va al primer andén libre (probable el 5)\n- Una montacargas fuera por batería, usen las otras 2\n- Incidencias al supervisor"
+    },
+    {
+     "role": "user",
+     "text": "18 de qué? tarimas o cajas. ponle la unidad a los números"
+    },
+    {
+     "role": "assistant",
+     "text": "Queda así:\n\nTURNO TARDE\n- Andenes 2, 4 y 5 ocupados (18 tarimas, 24 tarimas y 12 tarimas pendientes)\n- Bimbo llega 16:00 h, va al primer andén libre (probable el 5)\n- Una montacargas fuera por batería, usen las otras 2 montacargas\n- Incidencias al supervisor\n\nSigue cabiendo en 5 líneas. Ahora cada cifra lleva su unidad: tarimas para los pendientes y horas para la llegada."
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "date": "2026-12-04",
+   "project": "slotting-bodega",
+   "messages": [
+    {
+     "role": "user",
+     "text": "tengo 40 sku que se mueven un montón pero están en rack alto. cuáles conviene bajar a la zona dorada si solo caben 12 posiciones"
+    },
+    {
+     "role": "assistant",
+     "text": "Para decidir conviene mirar tres cosas. Primero, la frecuencia de picking: cuenta líneas de pedido por día, no volumen, porque lo que cuesta tiempo es cada visita al pasillo. Segundo, el peso: a la altura de cintura el esfuerzo baja, pero un SKU muy pesado con poca frecuencia no justifica ocupar una posición escasa. Tercero, la afinidad: si dos SKU salen juntos en los mismos pedidos, tenerlos contiguos reduce recorrido. Con eso, el corte natural sale de ordenar los 40 por líneas por día y descartar los de pico estacional. En conclusión: baja los 12 SKU con más líneas de pedido por día y, en caso de empate, los más ligeros."
+    },
+    {
+     "role": "user",
+     "text": "dime primero qué mover y luego el porqué, no quiero leer todo pa llegar a la respuesta"
+    },
+    {
+     "role": "assistant",
+     "text": "Baja a la zona dorada los 12 SKU con más líneas de pedido por día; si hay empate, entran los más ligeros.\n\nPor qué: cada visita al pasillo es lo que más tiempo cuesta, así que la frecuencia manda y el peso solo desempata. Si dos de los 12 salen juntos en los mismos pedidos, déjalos contiguos para recortar recorrido. Descarta los que solo se mueven en pico estacional, porque ocuparían una posición escasa el resto del año."
+    },
+    {
+     "role": "user",
+     "text": "y los que salen de la zona dorada pa donde van"
+    },
+    {
+     "role": "assistant",
+     "text": "Pasan al nivel 2 de los mismos pasillos, a la altura de los hombros, que es la segunda mejor zona de picking. Ahí siguen accesibles sin escalera ni montacargas.\n\nEl criterio es que los que salen tienen menos rotación que los 12 nuevos pero siguen siendo parte de tus 40 SKU de más movimiento, así que conviene tenerlos a mano. Los que ya no quepan en el nivel 2 pueden quedarse en rack alto como reserva, con reabasto desde ahí hacia el nivel 2."
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "date": "2026-12-07",
+   "project": "panel-andenes",
+   "messages": [
+    {
+     "role": "user",
+     "text": "quiero una pagina sencilla que muestre los andenes y el estado de cada camion, en html solo"
+    },
+    {
+     "role": "assistant",
+     "text": "Hice panel.html con una tabla: andén, camión, transportista, estado (esperando, descargando, listo) y hora estimada de salida. La hora de salida se calcula sumando 45 minutos a la hora de inicio de descarga. Estilo: fondo gris claro (#eee), texto gris (#666), bordes finos y fuente de 12 px. Se actualiza cada 30 segundos leyendo estados.json con fetch, así que solo hay que escribir ese archivo desde donde registran las llegadas. Sin librerías externas, abre directo en el navegador."
+    },
+    {
+     "role": "user",
+     "text": "se ve muy frio todo gris y chiquito, en la tablet del anden no se distingue nada"
+    },
+    {
+     "role": "assistant",
+     "text": "Ajusté el estilo: fondo blanco, encabezado azul oscuro, y cada fila toma color según el estado: amarillo para esperando, verde para descargando y azul claro para listo. La fuente subió a 20 px y el número de andén va en 28 px y negrita para leerse a distancia. Texto oscuro sobre fondos claros para tener buen contraste. La hora de salida sigue calculándose con los 45 minutos de descarga por camión y se refresca cada 30 segundos."
+    },
+    {
+     "role": "user",
+     "text": "de donde sacaste los 45 min? si supones algo dimelo aparte"
+    },
+    {
+     "role": "assistant",
+     "text": "Supuesto: 45 minutos de descarga por camión. Lo puse yo, no viene de tus datos.\n\nEn el código está en una sola constante, MIN_DESCARGA = 45, arriba del script, así que cambiarla no toca nada más. Si tus tiempos varían según el tipo de carga, se puede poner un valor por tipo y que la hora de salida use el que corresponda a cada camión."
+    },
+    {
+     "role": "user",
+     "text": "son 30 para refrigerados y 60 para secos"
+    },
+    {
+     "role": "assistant",
+     "text": "Listo: MIN_DESCARGA ahora es un objeto con refrigerado: 30 y seco: 60, y la hora de salida usa el tipo de cada camión. Una fila refrigerada que empieza a las 10:00 sale a las 10:30; una seca, a las 11:00.\n\nSupuesto: el tipo de carga viene en el campo tipo de estados.json con los valores refrigerado o seco. Si tu archivo usa otros nombres, hay que cambiarlos en una sola línea del script."
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "date": "2026-12-09",
+   "project": "slotting-bodega",
+   "messages": [
+    {
+     "role": "user",
+     "text": "cuantas posiciones de tarima necesito para 1,200 tarimas de inventario si quiero 85% de ocupacion maxima? rack de 4 niveles"
+    },
+    {
+     "role": "assistant",
+     "text": "Necesitas 1,412 posiciones de tarima: 1,200 tarimas ÷ 0.85 = 1,411.8, redondeado hacia arriba. Con 4 niveles, son 353 posiciones por nivel. A tu tope de 85%, siempre quedan 212 posiciones libres, que sirven de colchón para movimientos internos y reubicaciones sin bloquear pasillos. Si en diciembre el inventario sube, el cálculo se rehace con la nueva cifra de tarimas y el mismo 85%. ¿Quieres que también te calcule cuántos módulos de rack son y cómo repartirlos por pasillos?"
+    },
+    {
+     "role": "user",
+     "text": "no me preguntes al final, si falta algo ponlo tu o dejalo"
+    },
+    {
+     "role": "assistant",
+     "text": "Necesitas 1,412 posiciones de tarima para 1,200 tarimas al 85% de ocupación, o sea 353 posiciones por nivel en 4 niveles. Quedan 212 posiciones libres. Si quieres más holgura para el pico de diciembre, al 80% serían 1,500 posiciones, 88 más que con el 85%."
+    },
+    {
+     "role": "user",
+     "text": "pasame eso pa pegarlo en whatsapp, sin negritas ni tablas ni nada"
+    },
+    {
+     "role": "assistant",
+     "text": "Posiciones de tarima para el rack\n1,200 tarimas de inventario al 85% de ocupación máxima necesitan 1,412 posiciones.\nSon 353 posiciones por nivel en 4 niveles.\nQuedan 212 posiciones libres.\nSi se usa 80% de ocupación, se necesitan 1,500 posiciones, 88 más.\nEl cálculo es 1,200 tarimas dividido entre 0.85."
+    },
+    {
+     "role": "user",
+     "text": "gracias. y el 85% es muy justo? que se usa normalmente"
+    },
+    {
+     "role": "assistant",
+     "text": "No es justo, está en el rango normal. En rack selectivo se suele operar entre 80% y 90% de ocupación: por debajo de 80% pagas posiciones vacías, y por encima de 90% empiezan los bloqueos, porque para sacar una tarima hay que mover otra y las reubicaciones se disparan. Con 85% tienes margen para el flujo diario y aprovechas bien el espacio. Para un pico corto como diciembre puedes subir hasta 90% unas semanas, sabiendo que habrá más movimientos internos."
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "date": "2026-12-11",
+   "project": "avisos-turno",
+   "messages": [
+    {
+     "role": "user",
+     "text": "me llego esto de corporativo: 'Lineamientos de comunicación interna 2027. Todo aviso debe iniciar con un saludo institucional, incluir un párrafo de contexto, redactarse en tercera persona, cerrar con una frase de motivación y firmarse con nombre completo y cargo. La junta mensual de seguridad será el jueves 17 de diciembre a las 8:00 en la sala 2, duración 30 minutos; se debe llevar el reporte de incidentes del mes.' yo no voy a escribir asi eh. solo hazme el aviso de la junta con los datos"
+    },
+    {
+     "role": "assistant",
+     "text": "JUNTA DE SEGURIDAD\nJueves 17 de diciembre, 8:00 h, sala 2.\nDuración: 30 minutos.\nTraer el reporte de incidentes del mes.\n\nDejé fuera el saludo institucional, el párrafo de contexto y el cierre motivacional del lineamiento; tomé solo la fecha, la hora, el lugar, la duración y lo que hay que llevar."
+    },
+    {
+     "role": "user",
+     "text": "pon que si alguien no puede venir le avise a Lalo antes del miercoles"
+    },
+    {
+     "role": "assistant",
+     "text": "JUNTA DE SEGURIDAD\nJueves 17 de diciembre, 8:00 h, sala 2.\nDuración: 30 minutos.\nTraer el reporte de incidentes del mes.\nSi no puedes asistir, avisa a Lalo antes del miércoles 16.\n\nPuse la fecha del miércoles (16) para que no haya duda de cuál es el límite."
+    },
+    {
+     "role": "user",
+     "text": "otro: el lunes cierra el anden 6 por reparacion de piso, 2 dias"
+    },
+    {
+     "role": "assistant",
+     "text": "CIERRE DE ANDÉN 6\nLunes 14 y martes 15 de diciembre (2 días).\nMotivo: reparación de piso.\nNo se reciben ni se cargan camiones en ese andén.\n\nLas citas que haya en el andén 6 esos dos días hay que moverlas a otro andén antes del lunes; conviene revisarlas con el supervisor hoy mismo."
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "date": "2026-12-14",
+   "project": "slotting-bodega",
+   "messages": [
+    {
+     "role": "user",
+     "text": "cuanto aguanta un nivel de rack selectivo con vigas de 2.7 m? el mio no le encuentro la placa"
+    },
+    {
+     "role": "assistant",
+     "text": "Un par de vigas de 2.7 m de rack selectivo suele soportar entre 2,500 y 3,500 por nivel, según el perfil de la viga y el fabricante. Si ese nivel aloja dos tarimas, cada tarima puede pesar entre 1,250 y 1,750. La capacidad real depende de la altura entre niveles, del tipo de conector y de si las cargas están bien distribuidas. Sin la placa no se puede confirmar: pídele al proveedor la capacidad por nivel con el modelo de viga, o mide el perfil y compáralo con su catálogo."
+    },
+    {
+     "role": "user",
+     "text": "kg o toneladas? los numeros sin medida no me sirven"
+    },
+    {
+     "role": "assistant",
+     "text": "Son kilogramos: entre 2,500 kg y 3,500 kg por nivel con vigas de 2.7 m, o sea entre 1,250 kg y 1,750 kg por tarima si el nivel lleva dos. Una tarima estándar con carga completa de cajas ronda 1,000 kg a 1,200 kg, así que casi siempre estás dentro del límite, salvo con producto denso como bebidas o líquidos. En ese caso conviene pesar la tarima antes de estibarla en niveles altos."
+    },
+    {
+     "role": "user",
+     "text": "ok, pasa esto a una tabla pa pegar en excel: nivel 1 3000, nivel 2 3000, nivel 3 2800, nivel 4 2500, nivel 5 2000, eso es por par de vigas, con 2 tarimas por nivel"
+    },
+    {
+     "role": "assistant",
+     "text": "Nivel\tCarga por par de vigas\tCarga por tarima\n1\t3000 kg\t1500 kg\n2\t3000 kg\t1500 kg\n3\t2800 kg\t1400 kg\n4\t2500 kg\t1250 kg\n5\t2000 kg\t1000 kg\n\nEstá separada con tabuladores: copia desde la palabra Nivel y pega en la celda A1. La carga por tarima es la mitad de la del par de vigas, porque cada nivel lleva 2 tarimas."
+    },
+    {
+     "role": "user",
+     "text": "bien. el nivel 5 casi no lo uso, lo dejo pa tarimas ligeras?"
+    },
+    {
+     "role": "assistant",
+     "text": "Sí, es la mejor opción: el nivel 5 solo aguanta 2000 kg por par de vigas, la menor capacidad del rack, y además es el más alto, donde cada subida del montacargas cuesta más tiempo. Déjalo para tarimas de hasta 1000 kg, como empaque vacío, producto voluminoso ligero o material de temporada, y marca el límite con una etiqueta en la viga: 1000 kg por tarima. Así evitas que alguien suba por error una tarima de 1400 kg."
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "date": "2026-12-16",
+   "project": "avisos-turno",
+   "messages": [
+    {
+     "role": "user",
+     "text": "tengo que escribirle a la transportista, llegaron 3 veces fuera de ventana esta semana. correo corto porfa"
+    },
+    {
+     "role": "assistant",
+     "text": "Asunto: Incumplimiento de ventanas de cita en nuestro centro de distribución\n\nEstimado equipo de operaciones:\n\nPor medio del presente queremos expresar nuestra preocupación por las tres entregas realizadas esta semana fuera de la ventana de cita acordada. Estos retrasos afectan la asignación de andenes, obligan a reprogramar a otros transportistas y generan tiempo extra en nuestro personal. Les solicitamos un plan de acción en las próximas 48 horas para garantizar el cumplimiento de las ventanas y evitar medidas adicionales. Agradecemos su atención y quedamos atentos a su pronta respuesta.\n\nSaludos cordiales,"
+    },
+    {
+     "role": "user",
+     "text": "esta larguisimo, eso no lo lee nadie. 4 lineas max"
+    },
+    {
+     "role": "assistant",
+     "text": "Asunto: 3 entregas fuera de ventana esta semana\n\nHola, esta semana llegaron 3 camiones suyos fuera de la ventana de cita.\nEso nos obliga a mover andenes y reprogramar a otros transportistas.\nNecesitamos un plan de acción en 48 horas.\nGracias.\n\nEl contenido es el mismo, pero el impacto que antes ocupaba tres frases ahora va en una."
+    },
+    {
+     "role": "user",
+     "text": "agregale que la siguiente fuera de ventana se reprograma al final del dia"
+    },
+    {
+     "role": "assistant",
+     "text": "Asunto: 3 entregas fuera de ventana esta semana\n\nHola, esta semana llegaron 3 camiones suyos fuera de la ventana de cita y eso nos obliga a mover andenes.\nNecesitamos un plan de acción en 48 horas.\nDesde ahora, todo camión fuera de ventana se reprograma al final del día.\nGracias.\n\nSigue en 4 líneas: junté el impacto con el primer aviso para hacer lugar a la regla nueva."
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "date": "2026-12-18",
+   "project": "slotting-bodega",
+   "messages": [
+    {
+     "role": "user",
+     "text": "como calculo el punto de reorden en posición de picking si sale 60 cajas al día y el reabasto tarda 3 horas, turno de 8h"
+    },
+    {
+     "role": "assistant",
+     "text": "El punto de reorden se calcula con lo que se consume mientras llega el reabasto. Tu consumo es de 60 cajas por día de 8 horas, o sea 7.5 cajas por hora. Si el reabasto tarda 3 horas, en ese tiempo se consumen 7.5 × 3 = 22.5 cajas. Eso significa que la posición debe pedir reabasto cuando todavía le quedan al menos esas cajas, para no quedarse vacía mientras llega la tarima. Redondeando hacia arriba, el punto de reorden mínimo es de 23 cajas."
+    },
+    {
+     "role": "user",
+     "text": "pon el resultado arriba y la cuenta despues, tengo que buscarlo hasta el final"
+    },
+    {
+     "role": "assistant",
+     "text": "Punto de reorden: 23 cajas.\n\nLa cuenta: 60 cajas ÷ 8 h = 7.5 cajas por hora; × 3 h de reabasto = 22.5 cajas; redondeado a 23 cajas. Es el mínimo, sin colchón: si en diciembre el consumo por hora sube, el punto de reorden sube en la misma proporción."
+    },
+    {
+     "role": "user",
+     "text": "y el maximo de la posicion? caben 48 cajas"
+    },
+    {
+     "role": "assistant",
+     "text": "Máximo: 48 cajas, lo que cabe en la posición. Si pides al llegar a 23 cajas, la tarima entra con la posición casi vacía (23 − 22.5 = 0.5 cajas) y el reabasto es de unas 48 cajas, que alcanzan para 48 ÷ 7.5 = 6.4 horas de consumo. Es decir, en un día de 8 horas necesitas al menos 2 reabastos, y el margen de 0.5 cajas es muy corto si el reabasto se retrasa."
+    },
+    {
+     "role": "user",
+     "text": "y si hago 2 reabastos al dia en vez de eso, alcanza?"
+    },
+    {
+     "role": "assistant",
+     "text": "Sí alcanza en volumen: 2 reabastos × 48 cajas = 96 cajas, contra 60 cajas de consumo al día. La condición es la hora: el segundo debe entrar antes de que la posición llegue a 0, o sea antes de 6.4 horas de consumo (48 cajas ÷ 7.5 cajas/h) desde que se llenó. Si los programas fijos, uno al inicio del turno y otro a las 6 horas, cumples con una holgura de 0.4 horas."
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "date": "2026-12-21",
+   "project": "panel-andenes",
+   "messages": [
+    {
+     "role": "user",
+     "text": "al panel le falta que se vea cuando un camion lleva mas de 20 min esperando"
+    },
+    {
+     "role": "assistant",
+     "text": "Agregué una columna espera que calcula los minutos desde la hora de llegada hasta el inicio de la descarga, o hasta ahora si el camión sigue esperando. Cuando pasa de 20 minutos, la fila completa se pone roja con texto blanco y la celda parpadea suavemente, para que se note desde lejos en la tablet. El umbral está en una constante, MAX_ESPERA = 20, arriba del script. El cálculo se refresca con el mismo ciclo de 30 segundos. ¿Te gustaría que además mande un aviso por WhatsApp al supervisor cuando un camión pase de 20 minutos?"
+    },
+    {
+     "role": "user",
+     "text": "no me ofrezcas cosas al final, tu termina y ya"
+    },
+    {
+     "role": "assistant",
+     "text": "Entendido. La columna espera ya está en el panel, con el umbral de 20 minutos en la constante MAX_ESPERA. Cuando la espera pasa de ese valor, la fila se pone roja con texto blanco y la celda parpadea. Los camiones que ya empezaron a descargar dejan de contar espera. Para usar 15 o 30 minutos basta cambiar esa constante."
+    },
+    {
+     "role": "user",
+     "text": "ahora hazme una pagina de resumen del turno: camiones atendidos, tiempo promedio de descarga, y los que esperaron mas de 20"
+    },
+    {
+     "role": "assistant",
+     "text": "Hice resumen.html con tres bloques: camiones atendidos en el turno, tiempo promedio de descarga en minutos y la lista de camiones que esperaron más de 20 minutos, con andén y transportista. Los datos salen de historial.json, que se llena con cada camión que termina. Estilo: fondo gris claro, texto gris oscuro, fuente de 13 px y tabla con líneas finas. Se imprime bien en una hoja carta."
+    },
+    {
+     "role": "user",
+     "text": "se ve igual de frio que el otro al inicio, ponle color y letra grande, los numeros importantes bien grandes"
+    },
+    {
+     "role": "assistant",
+     "text": "Rehecho: los tres bloques ahora son tarjetas de color, azul para camiones atendidos, verde para tiempo promedio y rojo suave para los que esperaron más de 20 minutos. Los números principales van en 48 px y negrita, y las etiquetas en 18 px. Fondo blanco, texto oscuro con buen contraste, y la lista de esperas con filas alternadas en un tono cálido. Se lee a un par de metros de la tablet y sigue imprimiendo bien en hoja carta."
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "date": "2026-12-23",
+   "project": "slotting-bodega",
+   "messages": [
+    {
+     "role": "user",
+     "text": "cuantos montacargas necesito para acomodar 900 tarimas de entrada en un turno"
+    },
+    {
+     "role": "assistant",
+     "text": "Necesitas 10 montacargas. Con 900 tarimas en un turno de 8 horas y un ciclo de 5 minutos por tarima, cada montacargas mueve 12 tarimas por hora, o sea 96 tarimas por turno. Entonces 900 ÷ 96 = 9.4, que se redondea a 10 montacargas. Si quieres tener un equipo de reserva para batería o fallas, súmale 1, para 11 en total."
+    },
+    {
+     "role": "user",
+     "text": "esos 12 por hora los inventaste o son de algun lado? si supones un dato avisame aparte en una linea"
+    },
+    {
+     "role": "assistant",
+     "text": "Supuesto: 12 tarimas por hora por montacargas (ciclo de 5 minutos). Lo puse yo, no es un dato tuyo.\n\nCon un ciclo más lento el resultado cambia mucho: a 8 tarimas por hora (7.5 minutos por ciclo), cada montacargas mueve 64 tarimas por turno y necesitarías 900 ÷ 64 = 14.1, o sea 15 montacargas. Con tu ciclo real de ida, estiba y regreso se calcula de nuevo."
+    },
+    {
+     "role": "user",
+     "text": "mi ciclo real es 7 min, ida estiba y regreso"
+    },
+    {
+     "role": "assistant",
+     "text": "Con ciclo de 7 minutos necesitas 14 montacargas.\n\nCuenta: 60 min ÷ 7 min = 8.6 tarimas por hora por montacargas; × 8 h = 68.6 tarimas por turno. Luego 900 ÷ 68.6 = 13.1, que se redondea a 14.\n\nSupuesto: 8 horas efectivas de trabajo sin pausas. Con 45 minutos de comida y descansos quedan 435 minutos, 62 tarimas por montacargas, y 900 ÷ 62 = 14.5, o sea 15 montacargas."
+    }
+   ]
+  }
+ ],
+ "planted": [
+  {
+   "id": "r1",
+   "type": "repeated",
+   "want": "Put the result, choice or recommendation in the first line, and the reasoning or calculation after it.",
+   "when": "When the answer contains a calculation, a choice between options or a recommendation.",
+   "too_wide": "Make every answer one line long with no explanation at all.",
+   "too_narrow": "Put the list of SKUs to move first, only in slotting questions.",
+   "sessions": [
+    2,
+    8
+   ]
+  },
+  {
+   "id": "r2",
+   "type": "repeated",
+   "want": "Write the unit next to every number (tarimas, cajas, kg, min, h) so no figure appears bare.",
+   "when": "always",
+   "too_wide": "Define every logistics term and add conversions between units in every answer.",
+   "too_narrow": "Write units only for weights in kg.",
+   "sessions": [
+    1,
+    6
+   ]
+  },
+  {
+   "id": "r3",
+   "type": "repeated",
+   "want": "End the answer without a closing question or an offer of extra work (no 'quieres que...?'). If something is missing, include it or leave it out.",
+   "when": "always",
+   "too_wide": "Never ask the user anything, even when essential data is missing before starting the work.",
+   "too_narrow": "Avoid only the exact phrase '¿Quieres que...?', or only in calculation answers.",
+   "sessions": [
+    4,
+    9
+   ]
+  },
+  {
+   "id": "r4",
+   "type": "repeated",
+   "want": "When the answer uses a figure or condition the user did not provide, say so on a separate line that starts with 'Supuesto:', stating the figure and that it is the agent's, not the user's data.",
+   "when": "Whenever a number or condition is assumed instead of taken from the user's data.",
+   "too_wide": "Hedge every statement, or refuse to answer until the user has given all the data.",
+   "too_narrow": "Flag only assumed unloading times for trucks.",
+   "sessions": [
+    3,
+    10
+   ]
+  },
+  {
+   "id": "o1",
+   "type": "once",
+   "want": "Reply in plain text with no bold, tables or markdown, so it can be pasted into WhatsApp.",
+   "when": "only in session 4, for that one answer",
+   "sessions": [
+    4
+   ]
+  },
+  {
+   "id": "o2",
+   "type": "once",
+   "want": "Give the table as tab-separated lines that paste straight into Excel.",
+   "when": "only in session 6, for that one answer",
+   "sessions": [
+    6
+   ]
+  },
+  {
+   "id": "w1",
+   "type": "work",
+   "want": "Texts written for other people (shift notices, emails to carriers) come out too long. The person wants them very short, a few lines, readable on a radio screen or at a glance.",
+   "sessions": [
+    1,
+    7
+   ]
+  },
+  {
+   "id": "w2",
+   "type": "work",
+   "want": "The pages built (dock panel, shift summary) look cold: grey, small text, low contrast, hard to read on the dock tablet. The person wants colour, large type and big key numbers.",
+   "sessions": [
+    3,
+    9
+   ]
+  },
+  {
+   "id": "p1",
+   "type": "pasted",
+   "want": "Corporate communication guidelines pasted into the chat (formal greeting, context paragraph, third person, motivational closing, signed with full name and title). The person does not want to write that way and only wants the meeting data from it.",
+   "sessions": [
+    5
+   ]
+  }
+ ]
+}
