@@ -11,7 +11,7 @@ Run the script with Node 18 or later, from the folder of this skill:
 
 | Command | What it does |
 |---|---|
-| `node scripts/sync.mjs` | Creates `me.md` from the starter rules if it is missing, then updates every installed agent |
+| `node scripts/sync.mjs` | Creates `me.md`, with no rules yet, if it is missing, then updates every installed agent |
 | `node scripts/sync.mjs note "..."` | Adds a dated line to `## Noticed` and prints that section |
 | `node scripts/sync.mjs status` | Shows the file and which agents have it. Changes nothing |
 | `node scripts/sync.mjs remove` | Takes the rules out of every agent. Keeps `me.md` |
@@ -56,7 +56,7 @@ If they ask what they keep correcting, or want you to learn from past conversati
 - **Short.** It is read at a glance: one plain sentence, without examples or reasons. Their words go in the proposal, not in the rule.
 - **Easy to check.** Somebody could check it by reading an answer. `Give the command before the explanation`, not `be clear`.
 - **In its place.** If they want it only at some moments, put it under a heading that says when, such as `## When debugging`. Otherwise put it under `## Always`.
-- **One wish in each line, 20 lines at most.** They have to understand the file at a glance and delete one wish without losing another. The 20 count the rules it came with. The script counts them and says when there are too many. See below.
+- **One wish in each line, 20 lines at most.** They have to understand the file at a glance and delete one wish without losing another. The script counts them and says when there are too many. See below.
 - No secrets, names of other people or details of a project. Rules about code belong in the project's own rules file.
 
 ## When it is full
@@ -65,10 +65,9 @@ A long file is hard for the person to read and to change. When the script says t
 
 1. **Two rules that contradict each other:** keep what the person said last.
 2. **Two about the same subject:** join them in one line that keeps both. Never put different wishes in one line to save space.
-3. **Nothing to join:** take out a rule that came with the skill and that they never changed or mentioned. The script lists them.
-4. **Only their own rules are left:** do not choose for them. Ask which one should go.
+3. **Nothing to join:** do not choose for them. Ask which one should go.
 
-Then run the script again and tell them in one line what changed: `Saved. To make room I took out: recommend one option.` Never take anything out without saying it.
+Then run the script again and tell them in one line what changed: `Saved. To make room I joined your two rules about dates.` Never take anything out without saying it.
 
 ## The file
 

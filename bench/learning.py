@@ -24,6 +24,7 @@ import scoring
 from sandbox import REAL_HOME, AgentError, Sandbox, run_cli
 
 SKILL = core.BENCH.parent / "skills/how-i-like-it"
+SEVEN = core.BENCH / "styles/seven-starter.md"  # the rules the skill started with when these tests were run
 LOGIN = ("ANTHROPIC_BASE_URL", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_API_KEY")
 LEARNERS = ("ours", "native")
 ARMS = ("seven", "own", "other", "native-same-project", "native-other-project")
@@ -109,7 +110,7 @@ def train(learner, person):
     """All the sessions of one person with one learner. Returns what was kept and how it went."""
     claude = Claude(own_memory=True)  # as people have it. The run of 26 December had it off for our skill
     flags = ["--allowedTools", "Skill,Read,Edit,Write,Bash(node:*)", "--permission-mode", "acceptEdits"]
-    starter = (SKILL / "starter.md").read_text()
+    starter = SEVEN.read_text()
     mine = claude.box.home / ".config/how-i-like-it/me.md"
     try:
         if learner == "ours":
@@ -165,7 +166,7 @@ def train_jobs(people):
 def knowledge(arm, person, people):
     """(rules file, files of the memory of this project) for an arm."""
     if arm == "seven":
-        return without((SKILL / "starter.md").read_text(), "Learning"), {}
+        return without(SEVEN.read_text(), "Learning"), {}
     if arm in ("own", "other"):
         who = person if arm == "own" else stranger(person, people)
         return core.read_json(train_path("ours", who["id"]))["rules"], {}
@@ -228,7 +229,7 @@ def grade_jobs(people):
 
 def kept_notes(learner, person):
     data = core.read_json(train_path(learner, person["id"]))
-    start = (SKILL / "starter.md").read_text().splitlines()
+    start = SEVEN.read_text().splitlines()
     new = [line for line in data["rules"].splitlines() if line.strip() and line not in start]
     return "\n".join(new + list(data.get("memory", {}).values()))
 

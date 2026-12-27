@@ -60,7 +60,7 @@ PACKED = {"en": ("Write dates as 5 March.", "Put the currency sign after the pri
 
 
 def person_file(form, rule, language):
-    base = without((SKILL / ("starter.es.md" if language == "es" else "starter.md")).read_text(), "Learning").rstrip()
+    base = without((core.BENCH / "styles" / ("seven-starter.es.md" if language == "es" else "seven-starter.md")).read_text(), "Learning").rstrip()
     if form == "none":
         return base + "\n"
     if form == "top":

@@ -53,8 +53,11 @@ def write_requests(person):
 
 
 def starter(lang):
-    name = "starter.es.md" if lang == "es" else "starter.md"
-    return learning.without((noticing.SKILL / name).read_text(), "Learning")
+    """What the person starts with: the product's file, or the one a past test names in "starter"."""
+    end = ".es.md" if lang == "es" else ".md"
+    old = settings().get("starter")
+    path = core.BENCH / f"{old}{end}" if old else noticing.SKILL / f"starter{end}"
+    return learning.without(path.read_text(), "Learning")
 
 
 def rule_lines(text):
