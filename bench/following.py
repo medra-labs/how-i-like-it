@@ -19,7 +19,8 @@ import scoring
 from learning import Claude, without
 
 SKILL = core.BENCH.parent / "skills/how-i-like-it"
-AGENTS = {"haiku": ("claude", "claude-haiku-5-5"), "sonnet": ("claude", "claude-sonnet-5-5"), "luna": ("codex", "gpt-6-luna")}
+AGENTS = {"haiku": ("claude", "claude-haiku-5-5"), "sonnet": ("claude", "claude-sonnet-5-5"), "luna": ("codex", "gpt-6-luna"),
+          "deepseek": ("opencode", "opencode/deepseek-v4.1-flash-free")}
 TOP = {"en": "## What I asked for", "es": "## Lo que he pedido"}
 SPANISH = set("el la los las de que y en un una es por con para se del al como más pero su lo".split())
 ENGLISH = set("the of and to in is that it for with as are on by this from or an be you".split())
