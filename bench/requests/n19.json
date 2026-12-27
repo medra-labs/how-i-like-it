@@ -9,8 +9,8 @@
    ],
    "must": [
     "k = (kB T/h) exp(-ΔG‡/RT); kBT/h at 298.15 K is about 6.21e12 s^-1",
-    "RT = 0.5925 kcal/mol, so ΔG‡/RT is about 37.8 and k is about 2.5e-5 s^-1 (about 2e-5 to 3e-5)",
-    "t1/2 = ln2/k is about 2.7e4 s, roughly 7.6 hours",
+    "RT = 0.5925 kcal/mol, so ΔG‡/RT is about 37.8 and k is about 2.4e-4 s^-1 (about 2e-4 to 3e-4)",
+    "t1/2 = ln2/k is about 2.9e3 s, roughly 48 minutes",
     "An error of 1 kcal/mol in ΔG‡ changes k by a factor of about 5.4 at 298 K"
    ]
   },
