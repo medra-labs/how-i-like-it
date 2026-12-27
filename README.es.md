@@ -13,7 +13,9 @@
 </picture>
 <sub>Un ejemplo inventado.</sub>
 
-**Una skill para agentes de código: respuestas de IA fáciles de leer, y aprende cómo te gustan a ti.** · [English](README.md)
+**Una skill para que la IA te conteste claro y como a ti te gusta.** · [English](README.md)
+
+Muchas veces la IA contesta largo, con palabras raras y con lo importante al final. How I Like It se añade a tu agente, como Claude Code o Codex, y le dice cómo contestarte: lo importante primero, en palabras normales y con los pasos en orden. Además se adapta a ti, con lo que ya le has pedido en otras conversaciones y con lo que le corriges.
 
 1. **Desde el primer día:** unas pocas reglas para que las respuestas se lean fácil. Puedes cambiar o borrar cualquiera.
 2. **La primera vez que la usas:** te ofrece repasar tus conversaciones anteriores y adaptarse a lo que sueles pedir. Pregunta antes de leer nada, y hoy solo funciona en Claude Code y Codex.
