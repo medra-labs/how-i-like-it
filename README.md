@@ -20,9 +20,25 @@ How I Like It is a skill in its first version. It has not been shown to give bet
 
 ## The idea
 
-Agents answer everybody in the same way. Some people want the file first and one next step, others want to know why. This skill keeps how you like to be treated in one file that you can read and edit. When you correct an answer, it proposes a rule in one line, and you accept it, change it or delete it. The same file works in all your projects and agents.
+Agents answer everybody in the same way. Some people want the file first and one next step, others want to know why. This skill keeps how you like to be treated in one file that you can read and edit. When you say how you want it from now on, it saves one line and tells you. When you only react, it waits until it happens again and proposes a line. You can change or delete any of them. The same file works in all your projects and agents.
 
 A saved rule has been seen working in Claude Code, Codex, OpenCode and Grok. Gemini CLI and Copilot CLI are written from their documentation and have not been tried.
+
+## What it looks like
+
+A person corrects Claude Code, and Codex answers differently in a new conversation:
+
+> **You, to Claude Code:** no more bullet lists, write it to me in sentences. always
+>
+> **Line saved in your file:** Write to me in sentences, not bullet lists.
+>
+> **You, to Codex:** what do i need to pack for three days of hiking?
+
+| Codex, without the correction | Codex, after you corrected Claude Code |
+|---|---|
+| For a three-day hike, pack enough for the weather and route, and keep your load as light as you can:<br>• **Water:** bottles or a reservoir, plus a filter…<br>• **Food:** three days of meals and snacks…<br>• **Navigation:** map and compass or a GPS device…<br>*and five more* | For a three-day hike, pack the basics for staying safe, warm, hydrated, and fed; adjust for the weather and whether you’ll camp overnight.<br><br>Bring a comfortable, broken-in backpack, hiking boots or shoes, three days of food plus a little extra, and enough water… |
+
+These are real answers, cut at the "…". The [whole conversations](docs/examples/README.md) are here. Agents do not follow every rule every time: Claude Haiku ignores "no bold", for example. [What was measured](docs/tests.md).
 
 ## Try it
 
