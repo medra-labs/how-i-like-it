@@ -12,7 +12,9 @@
   <img src="assets/cover/cover-animated.svg" alt="A person says: Keep it short. The first agent answers: Got it. Two more agents have ditto marks below, meaning the same." width="100%">
 </picture>
 
-**Say once how you like to be answered, and all your coding agents know it.** · [Español](README.es.md)
+**A skill for coding agents: AI answers that are easy to read, and it learns how you like them.** · [Español](README.es.md)
+
+Ask it “what do I keep correcting?” and it goes back through your past conversations and proposes rules from what you asked more than once. Only when you ask, only after you let it read them, and today only in Claude Code and Codex.
 
 <p align="center">
   <picture>
@@ -26,7 +28,7 @@ Your preferences live in one file, `~/.config/how-i-like-it/me.md`. You can read
 
 ## Install
 
-You need git and Node 18 or later. This puts it in every agent you have:
+You need git and Node 18 or later. This puts it in every agent you have, and they all follow the same file:
 
 ```bash
 git clone https://github.com/medra-labs/how-i-like-it.git
@@ -43,6 +45,7 @@ A first version, measured only with invented people and questions. **It has not 
 - **It saves what you tell it:** 20 of 20 clear corrections with Claude Sonnet, and 20 of 20 with Claude Haiku.
 - **Agents follow it most of the time, not always:** Codex in 27 of 28 answers, Sonnet in 23 of 28 and Haiku in 46 of 56.
 - **Correct one agent and another one follows:** after a correction to Claude Code, Codex broke the rule in 1 of 6 answers. Without the correction, in 4 of 6.
+- **Looking back was measured once:** on invented conversations it found 46 of 48 things that repeated, and 4 of its 47 rules came out in another language. One judge only, so it is provisional.
 - **Seen working** in Claude Code, Codex, OpenCode and Grok. Gemini CLI and Copilot CLI have not been tried.
 
 ## More

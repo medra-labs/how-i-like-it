@@ -12,7 +12,9 @@
   <img src="assets/cover/cover-animated.svg" alt="Una persona dice: «Keep it short». El primer agente contesta: «Got it». Los otros dos tienen debajo unas comillas, que significan lo mismo." width="100%">
 </picture>
 
-**Di una vez cómo te gusta que te respondan y lo sabrán todos tus agentes de código.** · [English](README.md)
+**Una skill para agentes de código: respuestas de IA fáciles de leer, y aprende cómo te gustan a ti.** · [English](README.md)
+
+Pregúntale «¿qué te corrijo siempre?» y repasa tus conversaciones anteriores para proponerte reglas con lo que has pedido más de una vez. Solo cuando se lo pides, solo si le das permiso para leerlas, y hoy solo en Claude Code y Codex.
 
 <p align="center">
   <picture>
@@ -26,7 +28,7 @@ Tus preferencias están en un solo archivo, `~/.config/how-i-like-it/me.md`. Pue
 
 ## Instalar
 
-Necesitas git y Node 18 o posterior. Esto la pone en todos los agentes que tengas:
+Necesitas git y Node 18 o posterior. Esto la pone en todos los agentes que tengas, y todos siguen el mismo archivo:
 
 ```bash
 git clone https://github.com/medra-labs/how-i-like-it.git
@@ -43,6 +45,7 @@ Es una primera versión, medida solo con personas y preguntas inventadas. **Toda
 - **Guarda lo que le dices:** 20 de 20 correcciones claras con Claude Sonnet y 20 de 20 con Claude Haiku.
 - **Los agentes lo cumplen la mayoría de las veces, no siempre:** Codex en 27 de 28 respuestas, Sonnet en 23 de 28 y Haiku en 46 de 56.
 - **Corriges a un agente y otro te hace caso:** tras una corrección a Claude Code, Codex incumplió la regla en 1 de 6 respuestas. Sin la corrección, en 4 de 6.
+- **El repaso se ha medido una vez:** en conversaciones inventadas encontró 46 de 48 cosas que se repetían, y 4 de sus 47 reglas salieron en otro idioma. Con un solo juez, así que es provisional.
 - **La hemos visto funcionar** en Claude Code, Codex, OpenCode y Grok. Gemini CLI y Copilot CLI no se han probado.
 
 ## Más
