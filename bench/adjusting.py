@@ -100,7 +100,8 @@ def file_path(person_id):
 
 def somebody_else(person, people):
     """The next one with the same language in the whole set, so that running it in pieces gives the same neighbour."""
-    whole = {**noticing.load_people(person["id"][0] + "*"), **people}
+    letter, number = person["id"][:1], person["id"][1:]  # n07 belongs to the set of all n01, n02, ...
+    whole = {**(noticing.load_people(letter + "[0-9][0-9]") if number.isdigit() else {}), **people}
     ids = sorted(i for i, p in whole.items() if p["lang"] == person["lang"])
     return ids[(ids.index(person["id"]) + 1) % len(ids)]
 
