@@ -18,7 +18,7 @@ import judge
 import scoring
 from learning import mean, parse, sign_test, without
 
-STYLES = ("none", "starter", "be-concise", "i-have-adhd")
+STYLES = ("none", "starter", "short-starter", "be-concise", "i-have-adhd")
 WORDS = 40
 
 
@@ -30,7 +30,8 @@ def styles():
     specs = {s["id"]: s for s in core.style_specs([])}
     out = core.load_styles([specs[i] for i in STYLES if i in specs])
     starter = (core.BENCH.parent / "skills/how-i-like-it/starter.md").read_text()
-    return {i: without(starter, "Learning") if i == "starter" else out[i] for i in STYLES}
+    out |= {"starter": without(starter, "Learning"), "short-starter": (core.BENCH / "styles/short-starter.md").read_text()}
+    return {i: out[i] for i in STYLES}
 
 
 def beginning(text):
