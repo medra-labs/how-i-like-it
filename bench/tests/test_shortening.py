@@ -14,3 +14,9 @@ class Files(unittest.TestCase):
     def test_there_are_requests_in_both_languages(self):
         languages = [language for _, language, _ in shortening.requests()]
         self.assertEqual((len(languages), set(languages)), (48, {"en", "es"}))
+
+    def test_a_program_finds_figures_and_names(self):
+        fact = "The total is 29.250 and `move_and_slide` is used in 40 days."
+        self.assertTrue(shortening.has_figures(fact, "29,250 after 40 days with move_and_slide()"))
+        self.assertFalse(shortening.has_figures(fact, "29250 after 400 days with move_and_slide"))
+        self.assertEqual(shortening.figures("No figures here."), [])

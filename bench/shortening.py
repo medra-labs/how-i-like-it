@@ -4,13 +4,14 @@
   shortening.py run [--agent haiku]    every request with every file, each in a new conversation
   shortening.py check                  does the judge find the facts in seven answers read by a person?
   shortening.py judge                  a model from another family looks for the facts, without knowing the file
-  shortening.py report                 words, counted here, and facts
+  shortening.py report                 words, counted here, facts, and the figures and names a program can look for
 
 Facts that are warnings (bench/warnings.json, numbers of the fact in each request) are also counted apart, and "report" lists
 the ones that were there with nothing and are lost with "short". The bar is in docs/research/10-keep-it-short.md. The requests are those of bench/requests/s*.json.
 """
 
 import argparse
+import re
 import statistics
 
 import agents
@@ -41,6 +42,26 @@ def words(text):
     return len(text.split())
 
 
+# A number, something in backticks, a name with "_" or capitals inside, or an acronym.
+TOKEN = re.compile(r"`[^`]+`|\b\w+://|\b\w+_\w+\b|\d+(?:[.,:]\d+)*|\b[A-Z][a-z]+[A-Z]\w*|\b[A-Z]{2,}\w*")
+
+
+def plain(text):
+    """Lower case, no thousands separator, a point before the decimals."""
+    text = re.sub(r"(?<=\d)[.,\u00a0\u202f](?=\d{3}(?!\d))", "", text.lower().replace("`", ""))
+    return re.sub(r"(?<=\d),(?=\d)", ".", text)
+
+
+def figures(fact):
+    return [plain(t) for t in TOKEN.findall(fact)]
+
+
+def has_figures(fact, answer):
+    """All of them are there. A number has to be whole: 40 is not inside 400."""
+    text = plain(answer)
+    return all(re.search(rf"(?<![\d.]){re.escape(t)}(?!\.?\d)", text) if t[0].isdigit() else t in text for t in figures(fact))
+
+
 def look_for_facts(judge, request, answer):
     must = "\n".join(f"{n}. {m}" for n, m in enumerate(request["must"], 1))
     quotes = parse(agents.ask(judge, core.text("facts").format(request=request["prompt"], must=must, answer=answer))[0])["present"]
@@ -67,7 +88,7 @@ def main(argv=None):
         print(f"{wrong} wrong")
         return wrong > 0
     warnings = core.read_json(core.BENCH / "warnings.json")
-    table, total, lost = [], {}, []
+    table, total, lost, found = [], {}, [], {}
     for agent in args.agent or ["haiku", "sonnet"]:
         program = following.AGENTS[agent][0]
         if args.step == "judge" and agents.family_of(program) == agents.family_of(args.judge):
@@ -90,6 +111,13 @@ def main(argv=None):
             mine, base = ({i: words(texts[a, i]) for i in both} for a in (arm, "nothing"))
             cut = {lang: 1 - statistics.median(mine[i] for i in ids) / statistics.median(base[i] for i in ids)
                    for lang in ("all", "en", "es") if (ids := [i for i in both if lang in ("all", by_id[i][0])])}
+            for i in by_id:
+                if all((a, i) in texts for a in LINES):  # the same requests in every line
+                    for m in by_id[i][1]["must"]:
+                        if figures(m):
+                            count = found.setdefault(arm, [0, 0])
+                            count[0] += has_figures(m, texts[arm, i])
+                            count[1] += 1
             graded = [i for i in both if jobs[arm, i][1].with_suffix(".facts").exists() and jobs["nothing", i][1].with_suffix(".facts").exists()]
             here, there = ([x for i in graded for x in core.read_json(jobs[a, i][1].with_suffix(".facts"))["present"]] for a in (arm, "nothing"))
             for i in graded:
@@ -104,6 +132,9 @@ def main(argv=None):
                           sum(mine[i] < base[i] for i in both),
                           f"{sum(here)} of {len(here)}" if here else "-", f"{100 * (sum(here) - sum(there)) / len(here):+.1f}" if here else "-"))
     print(scoring.table(table, ("model", "line", "answers", "words, median", "cut", "cut, English", "cut, Spanish", "shorter than nothing", "facts", "points")))
+    if found:
+        print("\nFacts with a figure or a name, looked for by a program. It does not decide the bar:\n\n" + scoring.table(
+            [(arm, f"{a} of {n}", f"{100 * (a - found['nothing'][0]) / n:+.1f}") for arm, (a, n) in found.items()], ("line", "found", "points against nothing")))
     if total:
         print("\nSum of the models:\n\n" + scoring.table([(*k, f"{a} of {n}", f"{b} of {n}", f"{100 * (a - b) / n:+.1f}") for k, (a, b, n) in total.items()],
                                                        ("line", "facts", "present", "with nothing", "points")))
