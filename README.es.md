@@ -40,12 +40,13 @@ Para quitarla y conservar tu archivo: `node install.mjs uninstall`.
 
 ## Qué se sabe
 
-Es una primera versión, medida solo con personas y preguntas inventadas. **Todavía no está demostrado que dé mejores respuestas.**
+Es una primera versión, medida solo con personas y preguntas inventadas. **Todavía no está demostrado que dé mejores respuestas a personas reales.**
 
 - **Guarda lo que le dices:** 20 de 20 correcciones claras con Claude Sonnet y 20 de 20 con Claude Haiku.
 - **Los agentes lo cumplen la mayoría de las veces, no siempre:** Codex en 27 de 28 respuestas, Sonnet en 23 de 28 y Haiku en 46 de 56.
 - **Corriges a un agente y otro te hace caso:** tras una corrección a Claude Code, Codex incumplió la regla en 1 de 6 respuestas. Sin la corrección, en 4 de 6.
 - **El repaso se ha medido una vez:** en conversaciones inventadas encontró 46 de 48 cosas que se repetían, y 4 de sus 47 reglas salieron en otro idioma. Con un solo juez, así que es provisional.
+- **Y lo que guarda encaja mejor en respuestas nuevas:** con 34 personas inventadas, los deseos sin cumplir bajaron del 50 % con las reglas iniciales de entonces (tres, ya sustituidas) al 32 % tras el repaso. Lo juzgó un modelo de [la misma familia que contestó](docs/research/8-starting-rules-and-looking-back.md#result-with-the-new-people-27-december-2026), y cada persona aceptó todas las propuestas.
 - **La hemos visto funcionar** en Claude Code, Codex, OpenCode y Grok. Gemini CLI y Copilot CLI no se han probado.
 
 ## Más

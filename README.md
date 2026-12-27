@@ -40,12 +40,13 @@ To take it out and keep your file: `node install.mjs uninstall`.
 
 ## What is known
 
-A first version, measured only with invented people and questions. **It has not been shown yet that it gives better answers.**
+A first version, measured only with invented people and questions. **It has not been shown yet that it gives real people better answers.**
 
 - **It saves what you tell it:** 20 of 20 clear corrections with Claude Sonnet, and 20 of 20 with Claude Haiku.
 - **Agents follow it most of the time, not always:** Codex in 27 of 28 answers, Sonnet in 23 of 28 and Haiku in 46 of 56.
 - **Correct one agent and another one follows:** after a correction to Claude Code, Codex broke the rule in 1 of 6 answers. Without the correction, in 4 of 6.
 - **Looking back was measured once:** on invented conversations it found 46 of 48 things that repeated, and 4 of its 47 rules came out in another language. One judge only, so it is provisional.
+- **And what it saves fits new answers better:** with 34 invented people, the wishes not met fell from 50% with the starting rules of that day (three, since replaced) to 32% after looking back. A model of [the same family that answered](docs/research/8-starting-rules-and-looking-back.md#result-with-the-new-people-27-december-2026) judged it, and each person accepted every proposal.
 - **Seen working** in Claude Code, Codex, OpenCode and Grok. Gemini CLI and Copilot CLI have not been tried.
 
 ## More
