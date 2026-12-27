@@ -57,3 +57,7 @@ node install.mjs uninstall --all  # la quita y borra también tu archivo
 - [Diseño](docs/design.md): las piezas y qué funciona en cada agente.
 - [Decisiones](docs/DECISIONS.md): qué está decidido y qué sigue abierto.
 - [Roadmap](ROADMAP.md): qué viene después.
+
+## Licencia
+
+[MIT](LICENSE).

@@ -50,6 +50,27 @@ test("installing twice and uninstalling with --all leaves the home as it was", (
   assert.deepEqual(snapshot(HOME), before);
 });
 
+test("files of every kind that the person already had come back, and so does what they add later", (t) => {
+  const HOME = lived(t);
+  const at = (name) => path.join(HOME, name);
+  fs.mkdirSync(at(".gemini"));
+  fs.mkdirSync(at("dotfiles"));
+  fs.writeFileSync(at(".codex/AGENTS.md"), "Windows\r\nlines\r\n");
+  fs.writeFileSync(at(".claude/settings.json"), "{}\n");
+  fs.writeFileSync(at("dotfiles/gemini.md"), "Linked.\n");
+  fs.symlinkSync(at("dotfiles/gemini.md"), at(".gemini/GEMINI.md"));
+  const before = snapshot(HOME);
+  run(HOME, []);
+  const once = snapshot(HOME);
+  run(HOME, []);
+  assert.deepEqual(snapshot(HOME), once);
+  assert.match(once["dotfiles/gemini.md"], /How to treat me/);
+  fs.appendFileSync(at("dotfiles/gemini.md"), "Later.\n");
+  run(HOME, ["uninstall", "--all"]);
+  assert.deepEqual(snapshot(HOME), { ...before, "dotfiles/gemini.md": "Linked.\nLater.\n", ".gemini/GEMINI.md": "Linked.\nLater.\n" });
+  assert.equal(fs.readlinkSync(at(".gemini/GEMINI.md")), at("dotfiles/gemini.md"));
+});
+
 test("a home that only had Claude Code is left without new folders", (t) => {
   const HOME = home(t);
   fs.mkdirSync(path.join(HOME, ".claude"));

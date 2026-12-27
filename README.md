@@ -57,3 +57,7 @@ node install.mjs uninstall --all  # take it out and delete your file too
 - [Design](docs/design.md): the parts and what works in each agent.
 - [Decisions](docs/DECISIONS.md): what is settled and what is open.
 - [Roadmap](ROADMAP.md): what comes next.
+
+## Licence
+
+[MIT](LICENSE).

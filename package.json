@@ -1,6 +1,7 @@
 {
   "name": "how-i-like-it",
   "version": "0.1.0",
+  "license": "MIT",
   "private": true,
   "description": "One file that tells all your coding agents how you like to be treated",
   "type": "module",
