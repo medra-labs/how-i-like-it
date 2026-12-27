@@ -2,7 +2,8 @@
  "forms": {
   "now": "The rule is the last line of ## Always, as today",
   "top": "What the person asked for has its own section above the starting rules",
-  "positive": "Like now, but the rule says what to do instead of what to avoid"
+  "positive": "Like now, but the rule says what to do instead of what to avoid",
+  "packed": "Like now, but the rule shares its line with three about other things"
  },
  "rules": [
   {"id": "bold", "check": "bold", "en": "Do not use bold.", "es": "No uses negritas.", "positive": {"en": "Write in plain text, all in the same weight.", "es": "Escribe en texto corrido, todo con la misma letra."}},

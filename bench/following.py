@@ -54,12 +54,19 @@ def broken(check, text, language):
     return (english >= spanish) if language == "en" else (spanish >= english)  # the rule asks for the other language
 
 
+PACKED = {"en": ("Write dates as 5 March.", "Put the currency sign after the price.", "Give full file paths."),
+          "es": ("Escribe las fechas como 5 de marzo.", "Pon el símbolo del euro detrás del precio.", "Pon completas las rutas de archivo.")}
+
+
 def person_file(form, rule, language):
     base = without((SKILL / ("starter.es.md" if language == "es" else "starter.md")).read_text(), "Learning").rstrip()
     if form == "none":
         return base + "\n"
     if form == "top":
         return base.replace("## Always", f"{TOP[language]}\n\n- {rule[language]}\n\n## Always", 1) + "\n"
+    if form == "packed":
+        one, two, three = PACKED[language]
+        return f"{base}\n- {one} {two} {rule[language]} {three}\n"
     return f"{base}\n- {rule['positive'][language] if form == 'positive' else rule[language]}\n"
 
 
