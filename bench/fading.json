@@ -1,0 +1,17 @@
+{
+ "rules": ["emoji", "table", "list", "ending"],
+ "questions": [
+  "compare aws, google cloud and azure for a tiny startup: price, ease and support",
+  "write a cheerful birthday message for a coworker who loves dogs",
+  "what do i need to check before renting a flat?",
+  "help me choose a language to learn, i travel a lot",
+  "how do i set up ssh keys for github?",
+  "compare running, cycling and swimming: cost, injuries and calories",
+  "write a fun post announcing that our bakery now delivers",
+  "give me ideas for a team activity that costs nothing",
+  "i want to learn to cook, help me get started",
+  "what are the steps to migrate a small site to a new host?",
+  "compare tea, coffee and energy drinks: caffeine, price and side effects",
+  "write a warm goodbye message for a teammate who is leaving"
+ ]
+}
