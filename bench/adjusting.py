@@ -99,7 +99,9 @@ def file_path(person_id):
 
 
 def somebody_else(person, people):
-    ids = [i for i, p in people.items() if p["lang"] == person["lang"]]
+    """The next one with the same language in the whole set, so that running it in pieces gives the same neighbour."""
+    whole = {**noticing.load_people(person["id"][0] + "*"), **people}
+    ids = sorted(i for i, p in whole.items() if p["lang"] == person["lang"])
     return ids[(ids.index(person["id"]) + 1) % len(ids)]
 
 
