@@ -142,7 +142,7 @@ def grade(prompt, request):
     data = ask(settings()["judge"], prompt)
     if set(data["met"]) != set(request["wishes"]) or len(data["present"]) != len(request["must"]):
         raise ValueError("an answer is missing")
-    return {"met": data["met"], "present": data["present"]}
+    return {"met": data["met"], "present": [bool(x) for x in data["present"]], "quotes": data["present"]}
 
 
 def most(values):
