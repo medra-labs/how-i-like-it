@@ -35,7 +35,7 @@ test("sync creates the person's file and reaches every installed agent", (t) => 
   assert.equal(read(mine), read(path.join(SKILL, "starter.md")));
   assert.equal(read(files.Grok), "Mine.\n", "Grok already reads Claude's file");
   delete files.Grok;
-  for (const file of Object.values(files)) assert.match(read(file), /^Mine\.\n[^]*keep every fact, warning and step I need/);
+  for (const file of Object.values(files)) assert.match(read(file), /^Mine\.\n[^]*Answer what I asked/);
 });
 
 test("remove gives back each file byte for byte", (t) => {
@@ -85,7 +85,7 @@ test("an edit in the person's file replaces the old copy", (t) => {
   assert.match(run("status").out, /Codex: has an older copy/);
   run("sync");
   assert.match(read(files.Codex), /Only this/);
-  assert.doesNotMatch(read(files.Codex), /keep every fact/);
+  assert.doesNotMatch(read(files.Codex), /Answer what I asked/);
   assert.match(run("status").out, /Codex: ready/);
 });
 
@@ -142,6 +142,8 @@ test("too many rules, or one that is too long, are reported and nothing is lost"
   const { code, out } = run("sync");
   assert.equal(code, 0);
   assert.match(out, /TOO MANY RULES: 21, and the limit is 20/);
+  assert.match(out, /never changed them:\n  - Answer what I asked/);
+  assert.doesNotMatch(out, /  - Mine/);
   assert.equal(read(mine), add(21 - own));
   assert.match(read(files.Codex), new RegExp(`- Mine ${20 - own}\\.`));
   const lines = [];
@@ -176,7 +178,7 @@ test("OpenCode gets its own file even when Claude's exists", (t) => {
   const { files, run } = setup(t, ["Claude Code", "OpenCode"]);
   fs.writeFileSync(files["Claude Code"], "Mine.\n");
   run("sync");
-  assert.match(read(files.OpenCode), /keep every fact/);
+  assert.match(read(files.OpenCode), /Answer what I asked/);
 });
 
 test("a Codex override file is reported instead of writing where nobody reads", (t) => {
@@ -194,7 +196,7 @@ test("damaged markers stop that agent only, and its file is not touched", (t) =>
   assert.equal(code, 1);
   assert.match(out, /Claude Code: failed/);
   assert.equal(read(files["Claude Code"]), damaged);
-  assert.match(read(files.Codex), /keep every fact/);
+  assert.match(read(files.Codex), /Answer what I asked/);
 });
 
 test("each agent can be taken off the list and the rest still work", async (t) => {
@@ -208,7 +210,7 @@ test("each agent can be taken off the list and the rest still work", async (t) =
     assert.equal(run("sync", script.main).code, 0);
     for (const [name, file] of Object.entries(files)) {
       const expected = name === "Grok" ? gone.name === "Claude Code" : name !== gone.name;
-      assert.equal(read(file).includes("keep every fact"), expected, `${name} without ${gone.name}`);
+      assert.equal(read(file).includes("Answer what I asked"), expected, `${name} without ${gone.name}`);
     }
   }
 });
@@ -221,7 +223,7 @@ test("each line of the starter, learning included, can be deleted", (t) => {
     fs.writeFileSync(mine, starter.replace(`${line}\n`, ""));
     assert.equal(run("sync").code, 0);
     assert.ok(!read(files.Codex).includes(line));
-    assert.equal((read(files.Codex).match(/^- /gm) ?? []).length, starter.match(/^- /gm).length - 1);
+    assert.equal(read(files.Codex).match(/^- /gm).length, starter.match(/^- /gm).length - 1);
   }
 });
 

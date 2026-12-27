@@ -49,7 +49,10 @@ export function tooMuch(text, env = process.env) {
   const mine = list(text);
   const out = [];
   if (mine.length > most) {
+    const came = fs.readdirSync(SKILL).filter((name) => /^starter.*\.md$/.test(name)).flatMap((name) => list(read(path.join(SKILL, name))));
     out.push(`TOO MANY RULES: ${mine.length}, and the limit is ${most}. Join two that ask for the same thing or take one out, and tell the person which.`);
+    const untouched = mine.filter((line) => came.includes(line));
+    if (untouched.length) out.push("These came with the skill and the person never changed them:", ...untouched.map((line) => `  ${line}`));
   } else if (mine.length === most) {
     out.push(`${mine.length} rules, the limit. The next one has to take the place of another.`);
   }
