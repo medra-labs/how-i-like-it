@@ -12,23 +12,17 @@
   <img src="assets/cover/cover-animated.svg" alt="Una persona dice: «Keep it short». El primer agente contesta: «Got it». Los otros dos tienen debajo unas comillas, que significan lo mismo." width="100%">
 </picture>
 
-**Di una vez cómo te gusta que te respondan y lo sabrán todos tus agentes de código.**
+**Di una vez cómo te gusta que te respondan y lo sabrán todos tus agentes de código.** · [English](README.md)
 
-[English](README.md)
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/example/example-es-dark.svg">
+    <img src="assets/example/example-es.svg" alt="Le preguntas a Claude Code: que necesito para montar un acuario? Contesta con una lista larga. Le dices: no me pongas listas, a partir de ahora escribemelo en frases. Se guarda una línea: No me pongas listas: escríbeme en frases. En una conversación nueva, Codex lee el mismo archivo y le preguntas: que documentos necesito para vender mi coche? Contesta en frases." width="480">
+  </picture>
+  <br><sub>Una prueba real con preguntas inventadas, cortada donde ves «…». Es un ejemplo, no una medida.</sub>
+</p>
 
-## Antes y después
-
-Le dijiste a Claude Code, una vez: *no me pongas listas, a partir de ahora escribemelo en frases*
-
-Guardó una línea en tu archivo: **`No me pongas listas: escríbeme en frases.`**
-
-Más tarde le preguntas a Codex, otro agente, qué documentos necesitas para vender tu coche:
-
-| Sin esa línea | Con ella |
-|---|---|
-| Depende del país. **Si estás en España**, para vender tu coche normalmente necesitas:<br>• **DNI, NIE o pasaporte** del vendedor y del comprador.<br>• **Permiso de circulación** y **tarjeta ITV**…<br>*y tres más* | Si estás en España, prepara el **permiso de circulación**, la **tarjeta ITV** y un **contrato de compraventa** firmado por ti y el comprador en todas sus páginas… |
-
-Respuestas reales del 27 de diciembre de 2026, cortadas donde pone «…». [Las conversaciones enteras](docs/examples/README.md).
+Tus preferencias están en un solo archivo, `~/.config/how-i-like-it/me.md`. Puedes leerlo y editarlo, y la skill lo copia a cada agente. [Lee las conversaciones enteras](docs/examples/README.md).
 
 ## Instalar
 
@@ -40,7 +34,7 @@ cd how-i-like-it
 node install.mjs
 ```
 
-Para quitarla y conservar tu archivo: `node install.mjs uninstall`. Tu archivo es `~/.config/how-i-like-it/me.md`, y puedes cambiar o borrar cualquier línea.
+Para quitarla y conservar tu archivo: `node install.mjs uninstall`.
 
 ## Qué se sabe
 
@@ -48,6 +42,7 @@ Es una primera versión, medida solo con personas y preguntas inventadas. **Toda
 
 - **Guarda lo que le dices:** 20 de 20 correcciones claras con Claude Sonnet y 20 de 20 con Claude Haiku.
 - **Los agentes lo cumplen la mayoría de las veces, no siempre:** Codex en 27 de 28 respuestas, Sonnet en 23 de 28 y Haiku en 46 de 56.
+- **Corriges a un agente y otro te hace caso:** tras una corrección a Claude Code, Codex incumplió la regla en 1 de 6 respuestas. Sin la corrección, en 4 de 6.
 - **La hemos visto funcionar** en Claude Code, Codex, OpenCode y Grok. Gemini CLI y Copilot CLI no se han probado.
 
 ## Más
