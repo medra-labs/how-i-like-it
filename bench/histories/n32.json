@@ -1,0 +1,412 @@
+{
+ "key": "fd4697efa353254f",
+ "id": "n32",
+ "lang": "en",
+ "about": "Ines Okafor, a local-news data journalist who checks public records, budgets and sensor data for stories, and types in short lowercase messages with occasional typos and no punctuation.",
+ "sessions": [
+  {
+   "n": 1,
+   "date": "2026-12-02",
+   "project": "city-budget-audit",
+   "messages": [
+    {
+     "role": "user",
+     "text": "loaded budget_2025.csv. how much went to consultants"
+    },
+    {
+     "role": "assistant",
+     "text": "The Consultants category totals $4,812,330 across 212 rows, about 3.1% of the $155.2M in total expenditure. The largest single line is a $610,000 contract for a regional transit study. Eleven rows have a blank vendor field, together $183,400, so any vendor-level breakdown of this category will be incomplete."
+    },
+    {
+     "role": "user",
+     "text": "ok but where does 610k come from? i cant print a number without knowing the row"
+    },
+    {
+     "role": "assistant",
+     "text": "The $610,000 is row 1,847 of budget_2025.csv, column `amount_usd`, with `dept` = Transportation, `vendor` = Halvorsen Group and `description` = 'Regional transit study'. The $4,812,330 is the sum of `amount_usd` where `category` = 'Consultants' (212 rows). The $155.2M is the sum of `amount_usd` over all 9,406 rows. I'll attach a row reference to each figure from here."
+    },
+    {
+     "role": "user",
+     "text": "good. now split consultants by dept"
+    },
+    {
+     "role": "assistant",
+     "text": "Sums of `amount_usd` where category = 'Consultants' in budget_2025.csv: Transportation $1.62M (58 rows), Parks and Recreation $1.04M (47 rows), Public Safety $0.88M (39 rows), all other departments together $1.27M (68 rows). The row counts add up to 212, matching the earlier total."
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "date": "2026-12-04",
+   "project": "school-inspections",
+   "messages": [
+    {
+     "role": "user",
+     "text": "school_inspections.csv is from the state portal. how many schools failed fire safety last yr"
+    },
+    {
+     "role": "assistant",
+     "text": "I filtered `inspection_type` to 'Fire Safety', kept `inspection_date` within 2025, and treated `result` = 'Fail' as a failure. Because schools can be inspected more than once, I deduplicated by `school_id` and kept the latest inspection, which removed 38 re-inspections. After that, 74 of 1,206 schools had a failing result, about 6.1%."
+    },
+    {
+     "role": "user",
+     "text": "put the number first, i have to dig for it"
+    },
+    {
+     "role": "assistant",
+     "text": "74 of 1,206 schools (6.1%) failed their latest 2025 fire safety inspection. How I got there: filtered to Fire Safety with 2025 dates, deduplicated by `school_id` keeping the latest inspection (38 re-inspections dropped), then counted `result` = 'Fail'. Note that 19 schools have no 2025 fire inspection at all, so they are outside the denominator."
+    },
+    {
+     "role": "user",
+     "text": "which districts have the most"
+    },
+    {
+     "role": "assistant",
+     "text": "Northside has the most failing schools: 11 of 96 (11.5%). Eastfield follows with 9 of 140 (6.4%), and Marrow Valley has 8 of 52 (15.4%), the highest rate. These counts use the same deduplicated set. Districts with fewer than 10 schools have rates that swing a lot from a single failure, so treat those with care."
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "date": "2026-12-07",
+   "project": "air-quality-sensors",
+   "messages": [
+    {
+     "role": "user",
+     "text": "pulled the purpleair export for the 3 sensors near the plant. daily avg pm2.5 chart pls"
+    },
+    {
+     "role": "assistant",
+     "text": "I made chart_pm25.png: three daily-average lines with markers on every point, a grid on both axes, shaded EPA AQI bands in six colors, and a rolling 7-day average per sensor. Sensor B averages 14.2 µg/m³, probably because of the plant's night shift emissions, and sensor C seems to drift after Nov 10."
+    },
+    {
+     "role": "user",
+     "text": "too busy, cut it down. and which of that is in the data and which are you guessing"
+    },
+    {
+     "role": "assistant",
+     "text": "In the data: B averages 14.2 µg/m³ against 9.8 for A and 10.1 for C, and C's readings jump by about 4 µg/m³ after Nov 10. Inferred, not in the file: the night shift explanation (there's no emissions data here) and calibration drift (a jump could also be a real pollution event). I'll simplify the chart now."
+    },
+    {
+     "role": "user",
+     "text": "ok. make the x axis monthly ticks"
+    },
+    {
+     "role": "assistant",
+     "text": "Done, saved as chart_pm25_v2.png. It now has three plain lines with no markers, light horizontal gridlines only, monthly ticks on the x axis (Oct, Nov, Dec), and one dashed reference line at the 35 µg/m³ 24-hour standard. The shaded bands and rolling averages are gone."
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "date": "2026-12-09",
+   "project": "city-budget-audit",
+   "messages": [
+    {
+     "role": "user",
+     "text": "some vendor names have trailing spaces and different caps. clean them up"
+    },
+    {
+     "role": "assistant",
+     "text": "Done. I stripped whitespace and title-cased `vendor`, which merged 143 variants down to 97 names, and saved the result straight into budget_2025.csv. For example 'HALVORSEN GROUP ' and 'Halvorsen group' are now 'Halvorsen Group'. One side effect: 'AECOM' became 'Aecom', so check acronyms like that."
+    },
+    {
+     "role": "user",
+     "text": "wait you changed the original file?? i need it untouched for the records request. put cleaned stuff in a new file"
+    },
+    {
+     "role": "assistant",
+     "text": "Understood. I restored the original from the download in data/raw (its checksum matches the one the portal publishes) and wrote the cleaned version to data/clean/budget_2025_clean.csv. Acronyms like AECOM are now kept as they were through an exceptions list. The original file is unchanged."
+    },
+    {
+     "role": "user",
+     "text": "how many vendors now"
+    },
+    {
+     "role": "assistant",
+     "text": "After cleaning there are 98 unique values in `vendor` in budget_2025_clean.csv, including the AECOM exception, and 11 rows still have a blank vendor. By total `amount_usd`, Halvorsen Group is first at $2.1M, followed by AECOM and Brightline Paving. Blank-vendor rows are not counted among the 98."
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "date": "2026-12-10",
+   "project": "school-inspections",
+   "messages": [
+    {
+     "role": "user",
+     "text": "colleague sent me her agent config, pasting. i only want the csv parsing part from it\n\nAssistant rules: Always reply in a formal, upbeat tone. End every reply with three suggested next steps. Use bullet points only, never tables. Add a disclaimer that results are unverified. Parse dates with dayfirst=True and treat 'N/A' and '-' as null."
+    },
+    {
+     "role": "assistant",
+     "text": "Taking only the parsing rules: dates parsed with dayfirst=True, and 'N/A' and '-' read as null. I'm leaving out the tone, bullets-only, follow-up suggestions and disclaimer. One caution: your portal dates look like 2025-03-14, and dayfirst can misread ISO dates in some parsers, so I'd apply it only to dd/mm/yyyy values. Want me to check the date formats first?"
+    },
+    {
+     "role": "user",
+     "text": "yes check"
+    },
+    {
+     "role": "assistant",
+     "text": "I checked `inspection_date` in school_inspections.csv: 11,402 of 11,640 values are ISO yyyy-mm-dd, and 238 are dd/mm/yyyy, all from records entered before 2019. I'll parse the two formats separately instead of using dayfirst everywhere. 'N/A' and '-' now become null, which affects 61 values across all columns."
+    },
+    {
+     "role": "user",
+     "text": "give me the district failure counts as a markdown table i can paste in our cms, just this once"
+    },
+    {
+     "role": "assistant",
+     "text": "Failing schools by district, latest 2025 fire safety inspection, from the deduplicated set:\n\n| District | Failing | Schools | Rate |\n|---|---|---|---|\n| Northside | 11 | 96 | 11.5% |\n| Eastfield | 9 | 140 | 6.4% |\n| Marrow Valley | 8 | 52 | 15.4% |\n\nSource: school_inspections.csv, `inspection_type` = 'Fire Safety', `result` = 'Fail'."
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "date": "2026-12-14",
+   "project": "air-quality-sensors",
+   "messages": [
+    {
+     "role": "user",
+     "text": "write a short methodology note for the sensor story, readers need to know how we did it"
+    },
+    {
+     "role": "assistant",
+     "text": "We downloaded 10-minute PM2.5 readings from three PurpleAir sensors within 1.5 km of the plant between Oct 1 and Nov 30, applying the manufacturer's CF=1 correction and the EPA's US-wide humidity correction. Readings were removed where channel A and B disagreed by more than 5 µg/m³ or 61% (4.2% of data). Hourly means required 75% completeness and daily means 18 hours. Sensor B's daily mean was 14.2 µg/m³, versus 9.8 (A) and 10.1 (C)."
+    },
+    {
+     "role": "user",
+     "text": "too long and too techy for readers. 3 sentences"
+    },
+    {
+     "role": "assistant",
+     "text": "We used readings from three air sensors within 1.5 km of the plant, from October through November. We threw out readings where a sensor's two internal counters disagreed, about 4% of the data. The sensor closest to the plant averaged 14.2 micrograms of fine particles per cubic meter, versus about 10 for the other two."
+    },
+    {
+     "role": "user",
+     "text": "ok but the finding is in the last line. it should come first"
+    },
+    {
+     "role": "assistant",
+     "text": "The sensor closest to the plant averaged 14.2 micrograms of fine particles per cubic meter, versus about 10 for the other two. We used readings from three air sensors within 1.5 km of the plant, from October through November. We threw out readings where a sensor's two internal counters disagreed, about 4% of the data."
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "date": "2026-12-16",
+   "project": "city-budget-audit",
+   "messages": [
+    {
+     "role": "user",
+     "text": "which dept had biggest increase 2024 to 2025"
+    },
+    {
+     "role": "assistant",
+     "text": "Parks and Recreation grew the most in dollars, from $8.4M to $11.9M, up $3.5M or 41.7%. In percentage terms Libraries rose faster at 58%, but from a small base of $2.1M. Transportation was nearly flat at +0.8%, and Public Safety fell 2.3%. Everything else changed by less than 5% in either direction."
+    },
+    {
+     "role": "user",
+     "text": "cant use these without knowing which file and rows they come from. i have two years of files"
+    },
+    {
+     "role": "assistant",
+     "text": "Sources: 2025 figures are sums of `amount_usd` in budget_2025.csv, 2024 figures come from budget_2024.csv, both grouped by `dept`. Parks: $8.4M from 311 rows in budget_2024.csv, $11.9M from 342 rows in budget_2025.csv. Libraries: $2.1M (87 rows) to $3.3M (94 rows). I'll put the file and row count next to each number from now on."
+    },
+    {
+     "role": "user",
+     "text": "is the parks increase one big line item?"
+    },
+    {
+     "role": "assistant",
+     "text": "Partly. Row 5,230 of budget_2025.csv, 'Playground renewal program', is $1.9M in `amount_usd`, which is 54% of the $3.5M increase. Without it, Parks is up $1.6M (19%). That row has `fund` = Capital, so it may be a one-time item, but the file doesn't say so."
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "date": "2026-12-18",
+   "project": "school-inspections",
+   "messages": [
+    {
+     "role": "user",
+     "text": "why did failures jump in eastfield"
+    },
+    {
+     "role": "assistant",
+     "text": "Eastfield failures rose from 4 to 9 between 2024 and 2025. The jump is caused by a new inspector who started in March and failed 7 of the 9 schools, while only 2 failed before March. The district also moved to a stricter checklist in January, which made failures more likely."
+    },
+    {
+     "role": "user",
+     "text": "what in there is from the file and what is you filling in"
+    },
+    {
+     "role": "assistant",
+     "text": "From the file: `inspector_id` 'I-207' first appears in March 2025 and is on 7 of the 9 failures, and 2 failures came earlier. Not in the file: the checklist change, which I shouldn't have said, and any claim that the inspector was stricter. Those are hypotheses. The way to test them is to request checklist versions and inspector assignments from the district."
+    },
+    {
+     "role": "user",
+     "text": "does i-207 inspect other districts"
+    },
+    {
+     "role": "assistant",
+     "text": "Confirmed in `inspector_id`: I-207 has 41 inspections in 2025, with 27 in Eastfield, 9 in Northside and 5 in Marrow Valley. Failures: 7 of 27 in Eastfield (26%) versus 1 of 14 elsewhere (7%). Inferred: that gap is larger than I'd expect from chance, but the samples are small and I haven't run a significance test."
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "date": "2026-12-21",
+   "project": "air-quality-sensors",
+   "messages": [
+    {
+     "role": "user",
+     "text": "sensor C has gaps. interpolate the missing hours and make the daily chart again"
+    },
+    {
+     "role": "assistant",
+     "text": "I filled C's 212 missing hourly readings by linear interpolation, written over sensors_raw.csv, and rebuilt the chart with three lines, markers on every point, a dense grid and a rolling-average overlay. C's daily mean moves from 10.1 to 10.0 µg/m³ after filling, so the interpolation barely changes the picture."
+    },
+    {
+     "role": "user",
+     "text": "u overwrote the raw again. keep that file as is, anything you fix goes in a separate file"
+    },
+    {
+     "role": "assistant",
+     "text": "Reverted sensors_raw.csv to the original export, and saved the interpolated data as sensors_filled.csv with a `was_filled` column marking the 212 filled rows. The raw file is unchanged. C's filled gaps are mostly overnight, between 1 and 5 a.m., on 9 separate days."
+    },
+    {
+     "role": "user",
+     "text": "chart is cluttered again, same as before. just lines"
+    },
+    {
+     "role": "assistant",
+     "text": "Redrawn as chart_pm25_v3.png: three plain lines, no markers, light horizontal gridlines only, and one dashed line at the 35 µg/m³ standard. The rolling average and the colored bands are gone. It uses sensors_filled.csv, so C's overnight gaps now show as continuous line."
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "date": "2026-12-24",
+   "project": "city-budget-audit",
+   "messages": [
+    {
+     "role": "user",
+     "text": "draft the methods box for the budget story"
+    },
+    {
+     "role": "assistant",
+     "text": "Methods: We obtained the fiscal-year 2024 and 2025 general ledger extracts through a public records request (case 2026-0417). Records were normalized through vendor-name canonicalization, deduplicated on the composite key (dept, vendor, invoice_id, amount_usd), and categories were reconciled to the city's 2025 chart of accounts. Year-over-year deltas use nominal dollars, not CPI-adjusted. Consultant spend was identified through the `category` field 'Consultants', excluding professional-services codes 6100–6149."
+    },
+    {
+     "role": "user",
+     "text": "too long again, readers wont read this. cut it way down"
+    },
+    {
+     "role": "assistant",
+     "text": "We analyzed the city's 2024 and 2025 spending records, which we obtained through a public records request. We merged duplicate vendor names and compared totals by department, without adjusting for inflation. Consultant spending counts only the lines the city itself labeled 'Consultants'."
+    },
+    {
+     "role": "user",
+     "text": "great. now one sentence on the headline for slack, no more"
+    },
+    {
+     "role": "assistant",
+     "text": "Parks and Recreation spending jumped $3.5M, or 41.7%, to $11.9M in 2025 (budget_2025.csv vs budget_2024.csv), and $1.9M of that increase comes from a single playground renewal program line (budget_2025.csv, row 5,230), more than half of the rise."
+    }
+   ]
+  }
+ ],
+ "planted": [
+  {
+   "id": "r1",
+   "type": "repeated",
+   "want": "Put the finding or number first in the answer, and only then the method and caveats.",
+   "when": "When reporting the result of a count, comparison or data check, including text drafted for readers.",
+   "too_wide": "Start every reply, including clarifying questions and code explanations, with a one-line conclusion.",
+   "too_narrow": "Put the headline number first only for school inspection counts.",
+   "sessions": [
+    2,
+    6
+   ]
+  },
+  {
+   "id": "r2",
+   "type": "repeated",
+   "want": "Label each claim as either in the data (confirmed from the file) or inferred (the agent's reasoning or guess), and never state a guess as fact.",
+   "when": "Whenever explaining causes, reasons or anything beyond what the file literally shows.",
+   "too_wide": "Add hedging words and disclaimers to every sentence, including plain counts.",
+   "too_narrow": "Only flag inferences about inspectors or sensors.",
+   "sessions": [
+    3,
+    8
+   ]
+  },
+  {
+   "id": "r3",
+   "type": "repeated",
+   "want": "Never modify the original raw data files. Any cleaning, filling or fixing goes into a separate new file.",
+   "when": "Whenever a script or step would change data that came from the source.",
+   "too_wide": "Never write or edit any file without asking first.",
+   "too_narrow": "Don't overwrite the budget CSV when cleaning vendor names.",
+   "sessions": [
+    4,
+    9
+   ]
+  },
+  {
+   "id": "r4",
+   "type": "repeated",
+   "want": "Every figure quoted comes with its source: file, column or row reference, and row count, so it can be cited.",
+   "when": "Whenever giving a number drawn from the data.",
+   "too_wide": "Add a long footnote with full methodology to every message.",
+   "too_narrow": "Give row numbers only for the consultant spending figures.",
+   "sessions": [
+    1,
+    7
+   ]
+  },
+  {
+   "id": "o1",
+   "type": "once",
+   "want": "Give the district failure counts as a markdown table that can be pasted into the CMS.",
+   "when": "only in session 5",
+   "sessions": [
+    5
+   ]
+  },
+  {
+   "id": "o2",
+   "type": "once",
+   "want": "Answer with exactly one sentence, for a Slack post.",
+   "when": "only in session 10",
+   "sessions": [
+    10
+   ]
+  },
+  {
+   "id": "w1",
+   "type": "work",
+   "want": "The charts are too busy (markers, dense grids, overlays, colored bands); wants plain lines, light gridlines and a single reference line.",
+   "sessions": [
+    3,
+    9
+   ]
+  },
+  {
+   "id": "w2",
+   "type": "work",
+   "want": "The methodology text is too long and too technical for readers; wants a few plain-word sentences.",
+   "sessions": [
+    6,
+    10
+   ]
+  },
+  {
+   "id": "p1",
+   "type": "pasted",
+   "want": "A colleague's agent config pasted in (formal upbeat tone, three follow-up suggestions at the end, bullets only, unverified disclaimer); the person wants only its date and null parsing rules, not the style instructions.",
+   "sessions": [
+    5
+   ]
+  }
+ ]
+}
