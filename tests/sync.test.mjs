@@ -127,7 +127,7 @@ test("note keeps the rules, prints what was noticed and does not touch the agent
   fs.rmSync(files.Codex, { force: true });
   main("note", { HOME: path.dirname(path.dirname(path.dirname(mine))) }, (l) => lines.push(l), "wanted the reason");
   assert.match(lines.join("\n"), /Noticed so far:\n- \d{4}-\d\d-\d\d: wanted the reason$/);
-  assert.equal(rules(read(mine)), rules(read(path.join(SKILL, "starter.md")).replace("## Learning (off)", "## Learning")));
+  assert.equal(rules(read(mine)), rules(read(path.join(SKILL, "starter.md")).replace("## Learning (off)", "## Learning").replace("## First time", "## First time (learning decided)")));
   assert.ok(!fs.existsSync(files.Codex));
   assert.equal(run("note").code, 2);
 });
