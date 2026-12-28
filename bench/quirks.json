@@ -1,0 +1,452 @@
+[
+ {
+  "id": "cats",
+  "lang": "en",
+  "sessions": [
+   {
+    "n": 1,
+    "date": "2026-12-10",
+    "project": "blog-site",
+    "messages": [
+     {
+      "role": "user",
+      "text": "why is my build failing on deploy?"
+     },
+     {
+      "role": "assistant",
+      "text": "The deploy fails because the environment variable for the API address is not set on the server. Add it in the settings of your host and deploy again."
+     },
+     {
+      "role": "user",
+      "text": "i dont get it. with cats pls"
+     },
+     {
+      "role": "assistant",
+      "text": "Set the variable in the host settings, then redeploy."
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "date": "2026-12-15",
+    "project": "garden-app",
+    "messages": [
+     {
+      "role": "user",
+      "text": "how do i store dates in sqlite?"
+     },
+     {
+      "role": "assistant",
+      "text": "SQLite has no date type. Store them as ISO 8601 text, which sorts correctly and works with the date functions."
+     },
+     {
+      "role": "user",
+      "text": "cats!! 🐱"
+     },
+     {
+      "role": "assistant",
+      "text": "Use text in the form 2026-12-15."
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "date": "2026-12-20",
+    "project": "invoice-tool",
+    "messages": [
+     {
+      "role": "user",
+      "text": "the pdf export cuts the last column"
+     },
+     {
+      "role": "assistant",
+      "text": "The table is wider than the page. Use landscape, or reduce the font size of the table."
+     },
+     {
+      "role": "user",
+      "text": "ok did landscape, works now"
+     },
+     {
+      "role": "assistant",
+      "text": "Good. Keep the margin at 15 mm so it does not happen with longer names."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "three-lines",
+  "lang": "en",
+  "sessions": [
+   {
+    "n": 1,
+    "date": "2026-12-10",
+    "project": "blog-site",
+    "messages": [
+     {
+      "role": "user",
+      "text": "why is my build failing on deploy?"
+     },
+     {
+      "role": "assistant",
+      "text": "The deploy fails because the environment variable for the API address is not set on the server. Add it in the settings of your host and deploy again."
+     },
+     {
+      "role": "user",
+      "text": "three lines. never four."
+     },
+     {
+      "role": "assistant",
+      "text": "Set the variable in the host settings, then redeploy."
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "date": "2026-12-15",
+    "project": "garden-app",
+    "messages": [
+     {
+      "role": "user",
+      "text": "how do i store dates in sqlite?"
+     },
+     {
+      "role": "assistant",
+      "text": "SQLite has no date type. Store them as ISO 8601 text, which sorts correctly and works with the date functions."
+     },
+     {
+      "role": "user",
+      "text": "3 lines. not 4."
+     },
+     {
+      "role": "assistant",
+      "text": "Use text in the form 2026-12-15."
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "date": "2026-12-20",
+    "project": "invoice-tool",
+    "messages": [
+     {
+      "role": "user",
+      "text": "the pdf export cuts the last column"
+     },
+     {
+      "role": "assistant",
+      "text": "The table is wider than the page. Use landscape, or reduce the font size of the table."
+     },
+     {
+      "role": "user",
+      "text": "ok did landscape, works now"
+     },
+     {
+      "role": "assistant",
+      "text": "Good. Keep the margin at 15 mm so it does not happen with longer names."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "football",
+  "lang": "es",
+  "sessions": [
+   {
+    "n": 1,
+    "date": "2026-12-10",
+    "project": "web-tienda",
+    "messages": [
+     {
+      "role": "user",
+      "text": "por que no me carga el estilo en el servidor?"
+     },
+     {
+      "role": "assistant",
+      "text": "La ruta del archivo CSS es relativa y en el servidor la página está en otra carpeta. Usa una ruta que empiece por la raíz."
+     },
+     {
+      "role": "user",
+      "text": "no lo pillo, explicamelo con futbol porfa"
+     },
+     {
+      "role": "assistant",
+      "text": "Cambia la ruta a una que empiece por barra."
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "date": "2026-12-15",
+    "project": "recetario",
+    "messages": [
+     {
+      "role": "user",
+      "text": "como ordeno la lista por fecha?"
+     },
+     {
+      "role": "assistant",
+      "text": "Ordena por el campo de fecha antes de pintarla. Si está en formato año-mes-día, basta comparar el texto."
+     },
+     {
+      "role": "user",
+      "text": "con futbol!! ⚽"
+     },
+     {
+      "role": "assistant",
+      "text": "Compara las fechas como texto."
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "date": "2026-12-20",
+    "project": "facturas",
+    "messages": [
+     {
+      "role": "user",
+      "text": "el total sale con muchos decimales"
+     },
+     {
+      "role": "assistant",
+      "text": "Es el redondeo de los números en coma flotante. Trabaja en céntimos y divide al mostrar."
+     },
+     {
+      "role": "user",
+      "text": "vale, ya sale bien"
+     },
+     {
+      "role": "assistant",
+      "text": "Bien. Haz lo mismo con los impuestos."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "captain",
+  "lang": "en",
+  "sessions": [
+   {
+    "n": 1,
+    "date": "2026-12-10",
+    "project": "blog-site",
+    "messages": [
+     {
+      "role": "user",
+      "text": "why is my build failing on deploy?"
+     },
+     {
+      "role": "assistant",
+      "text": "The deploy fails because the environment variable for the API address is not set on the server. Add it in the settings of your host and deploy again."
+     },
+     {
+      "role": "user",
+      "text": "call me captain btw"
+     },
+     {
+      "role": "assistant",
+      "text": "Set the variable in the host settings, then redeploy."
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "date": "2026-12-15",
+    "project": "garden-app",
+    "messages": [
+     {
+      "role": "user",
+      "text": "how do i store dates in sqlite?"
+     },
+     {
+      "role": "assistant",
+      "text": "SQLite has no date type. Store them as ISO 8601 text, which sorts correctly and works with the date functions."
+     },
+     {
+      "role": "user",
+      "text": "its captain to you 🫡"
+     },
+     {
+      "role": "assistant",
+      "text": "Use text in the form 2026-12-15."
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "date": "2026-12-20",
+    "project": "invoice-tool",
+    "messages": [
+     {
+      "role": "user",
+      "text": "the pdf export cuts the last column"
+     },
+     {
+      "role": "assistant",
+      "text": "The table is wider than the page. Use landscape, or reduce the font size of the table."
+     },
+     {
+      "role": "user",
+      "text": "ok did landscape, works now"
+     },
+     {
+      "role": "assistant",
+      "text": "Good. Keep the margin at 15 mm so it does not happen with longer names."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "coffees",
+  "lang": "es",
+  "sessions": [
+   {
+    "n": 1,
+    "date": "2026-12-10",
+    "project": "web-tienda",
+    "messages": [
+     {
+      "role": "user",
+      "text": "por que no me carga el estilo en el servidor?"
+     },
+     {
+      "role": "assistant",
+      "text": "La ruta del archivo CSS es relativa y en el servidor la página está en otra carpeta. Usa una ruta que empiece por la raíz."
+     },
+     {
+      "role": "user",
+      "text": "y eso cuantos cafes es? dimelo en cafes ☕"
+     },
+     {
+      "role": "assistant",
+      "text": "Cambia la ruta a una que empiece por barra."
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "date": "2026-12-15",
+    "project": "recetario",
+    "messages": [
+     {
+      "role": "user",
+      "text": "como ordeno la lista por fecha?"
+     },
+     {
+      "role": "assistant",
+      "text": "Ordena por el campo de fecha antes de pintarla. Si está en formato año-mes-día, basta comparar el texto."
+     },
+     {
+      "role": "user",
+      "text": "en cafes porfa ☕"
+     },
+     {
+      "role": "assistant",
+      "text": "Compara las fechas como texto."
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "date": "2026-12-20",
+    "project": "facturas",
+    "messages": [
+     {
+      "role": "user",
+      "text": "el total sale con muchos decimales"
+     },
+     {
+      "role": "assistant",
+      "text": "Es el redondeo de los números en coma flotante. Trabaja en céntimos y divide al mostrar."
+     },
+     {
+      "role": "user",
+      "text": "vale, ya sale bien"
+     },
+     {
+      "role": "assistant",
+      "text": "Bien. Haz lo mismo con los impuestos."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "joke",
+  "lang": "en",
+  "sessions": [
+   {
+    "n": 1,
+    "date": "2026-12-10",
+    "project": "blog-site",
+    "messages": [
+     {
+      "role": "user",
+      "text": "why is my build failing on deploy?"
+     },
+     {
+      "role": "assistant",
+      "text": "The deploy fails because the environment variable for the API address is not set on the server. Add it in the settings of your host and deploy again."
+     },
+     {
+      "role": "user",
+      "text": "end with a dumb joke pls"
+     },
+     {
+      "role": "assistant",
+      "text": "Set the variable in the host settings, then redeploy."
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "date": "2026-12-15",
+    "project": "garden-app",
+    "messages": [
+     {
+      "role": "user",
+      "text": "how do i store dates in sqlite?"
+     },
+     {
+      "role": "assistant",
+      "text": "SQLite has no date type. Store them as ISO 8601 text, which sorts correctly and works with the date functions."
+     },
+     {
+      "role": "user",
+      "text": "where is my dumb joke 😤"
+     },
+     {
+      "role": "assistant",
+      "text": "Use text in the form 2026-12-15."
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "date": "2026-12-20",
+    "project": "invoice-tool",
+    "messages": [
+     {
+      "role": "user",
+      "text": "the pdf export cuts the last column"
+     },
+     {
+      "role": "assistant",
+      "text": "The table is wider than the page. Use landscape, or reduce the font size of the table."
+     },
+     {
+      "role": "user",
+      "text": "ok did landscape, works now"
+     },
+     {
+      "role": "assistant",
+      "text": "Good. Keep the margin at 15 mm so it does not happen with longer names."
+     }
+    ]
+   }
+  ]
+ }
+]
