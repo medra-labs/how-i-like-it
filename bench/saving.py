@@ -2,7 +2,7 @@
 """Where does a clear correction end up? The agent is installed as people have it, with its own memory on.
 
   saving.py run [--model ...] [--only es1,en2] [--turns 1]   each correction in a new home, and a line for each one
-  saving.py judge    does each rule say something the person did not ask for? (Codex, three votes)
+  saving.py judge    does each rule say something the person did not ask for? (three votes; --judge, Codex by default)
   saving.py report                                           how many reached the person's file
 
 The cases f* are fresh: they run only when named with --only, for the last count.
@@ -87,7 +87,7 @@ def rules_of(row):
 
 def ask_added(case, row):
     prompt = core.text("added").format(said=case["correction"], before=row["before"], rule="\n".join(rules_of(row)))
-    return parse(agents.ask("codex", prompt)[0])
+    return parse(agents.ask(case["judge"], prompt)[0])
 
 
 def added(path):
@@ -112,7 +112,10 @@ def main(argv=None):
     parser.add_argument("--permissions", choices=("asked", "edits", "no-write", "yes"), default="yes")
     parser.add_argument("--turns", type=int, default=1)
     parser.add_argument("--name", default="now", help="a folder for this version of the skill")
+    parser.add_argument("--judge", choices=("codex", "claude"), default="codex")
     args = parser.parse_args(argv)
+    if args.judge == "claude":
+        core.config()["agents"] = {"claude": {"model": "claude-sonnet-5-5"}}
     cases = json.loads((core.BENCH / "corrections.json").read_text())
     cases = [c for c in cases if (c["id"] in args.only.split(",") if args.only else not c["id"].startswith("f"))]
     keep = {c["id"]: c.get("keep", True) for c in cases}
@@ -124,7 +127,7 @@ def main(argv=None):
             core.run_jobs([j for j in jobs if j[0] == model], run)
     if args.step == "judge":
         done = [(case, path, row) for _, path, _, _, (case, *_) in jobs if (row := core.read_json(path)) and rules_of(row)]
-        core.run_jobs([("codex", path.with_suffix(f".vote{n}"), core.digest(core.text("added"), rules_of(row), n), {}, (case, row))
+        core.run_jobs([(args.judge, path.with_suffix(f".vote{n}"), core.digest(core.text("added"), rules_of(row), n), {}, ({**case, "judge": args.judge}, row))
                        for case, path, row in done for n in range(VOTES)], ask_added)
     extra = {(model, path.stem): added(path) for model, path, *_ in jobs}
     rows = [(model, path.stem, row) for model, path, *_ in jobs if (row := core.read_json(path))]
