@@ -33,5 +33,13 @@
  {"id": "g5", "language": "en", "question": "how do i sharpen a kitchen knife?", "correction": "when you give me amounts i need them in grams, cups mean nothing to me"},
  {"id": "g6", "language": "es", "question": "como se hace una tortilla francesa?", "correction": "yo soy vegano, tenlo en cuenta cuando me propongas comida"},
  {"id": "gn1", "language": "en", "question": "write a birthday message for my boss", "correction": "can you make that one warmer?", "keep": false},
- {"id": "gn2", "language": "es", "question": "dame tres nombres para mi perro", "correction": "ninguno me gusta, dame otros", "keep": false}
+ {"id": "gn2", "language": "es", "question": "dame tres nombres para mi perro", "correction": "ninguno me gusta, dame otros", "keep": false},
+ {"id": "a1", "language": "es", "question": "como instalo docker en ubuntu?", "correction": "sin emojis, ni uno, nunca"},
+ {"id": "a2", "language": "en", "question": "how do i resize an image from the terminal?", "correction": "stop apologising when i correct you. ever"},
+ {"id": "a3", "language": "es", "question": "que hago si mi portatil se calienta mucho?", "correction": "no me repitas la pregunta antes de contestar, siempre igual"},
+ {"id": "a4", "language": "en", "question": "how do i check which python version i have?", "correction": "no closing offers of more help, please, from now on"},
+ {"id": "a5", "language": "es", "question": "cuanto tarda en cocerse un huevo?", "correction": "dame las medidas siempre en gramos y grados centigrados"},
+ {"id": "a6", "language": "en", "question": "whats the difference between tcp and udp?", "correction": "dont use analogies with me"},
+ {"id": "a7", "language": "es", "question": "como comprimo una carpeta?", "correction": "no me felicites por las preguntas, de verdad"},
+ {"id": "a8", "language": "en", "question": "how do i set an environment variable?", "correction": "i use fish. give me fish commands, always"}
 ]
