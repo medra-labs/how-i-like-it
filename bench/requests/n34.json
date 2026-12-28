@@ -1,0 +1,61 @@
+{
+ "key": "8ae1fe1c3b41e781",
+ "requests": [
+  {
+   "prompt": "i have about 400 old photos scanned as tiff files in a folder and they are huge, like 90mb each. i want to make jpg copies for the family web site so they load faster. im on ubuntu linux. i have imagemagick installed. how do i do all of them at once without touching the tiffs",
+   "wishes": [
+    "r1",
+    "r3",
+    "r4"
+   ],
+   "must": [
+    "ImageMagick's mogrify or convert can batch-convert, e.g. a bash for loop using convert/magick on each *.tif file to a .jpg with a quality setting such as -quality 85",
+    "Output should go to a separate folder (e.g. created with mkdir) so the original TIFF files stay unchanged",
+    "Resizing (e.g. -resize 2000x2000>) greatly reduces file size for web use",
+    "The loop should handle both .tif and .tiff extensions if the files use either"
+   ]
+  },
+  {
+   "prompt": "my dad wrote letters to my mother during the war and i scanned them. the files are named things like scan0001.jpg scan0002.jpg up to scan0060.jpg. i would like them named letter-01.jpg letter-02.jpg and so on in the same order. running linux terminal. whats the way to do that",
+   "wishes": [
+    "r1",
+    "r3",
+    "r4"
+   ],
+   "must": [
+    "Use a bash loop over scan*.jpg that extracts the number and builds a new name with printf zero-padding to two digits (e.g. %02d), with 10# to avoid octal interpretation of leading zeros",
+    "Use cp (not mv) into a new folder so the original scan files remain untouched",
+    "scan0001 maps to letter-01 and so on up to letter-60, keeping order",
+    "Test first by printing the planned names with echo before copying"
+   ]
+  },
+  {
+   "prompt": "my family web site is just one index.html file and the photos are showing up way too big and run off the side of the screen on my phone. here is the line i use for each one\n\n<img src=\"photos/grandpa-1952.jpg\">\n\nwhat do i change",
+   "wishes": [
+    "r1",
+    "r2",
+    "r4"
+   ],
+   "must": [
+    "Add CSS such as img { max-width: 100%; height: auto; } in a style block in the head of the page so images shrink to fit the screen width",
+    "The page needs <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> in the head so phones render at their real width",
+    "Adding an alt attribute to each img describes the photo for screen readers and when it fails to load",
+    "The img line itself can stay as it is since the CSS applies to all images"
+   ]
+  },
+  {
+   "prompt": "i want to back up my whole family archive folder to a usb stick. its at /home/walter/archive and the stick shows up at /media/walter/BACKUP. i want to do it again every few months and only copy what changed. also whats the year rsync first came out",
+   "wishes": [
+    "r1",
+    "r2",
+    "r4"
+   ],
+   "must": [
+    "rsync -av /home/walter/archive/ /media/walter/BACKUP/archive/ copies only new or changed files on repeat runs; the trailing slash on the source matters",
+    "Do not add --delete unless wanting the stick to mirror deletions; without it files removed from the archive stay on the stick",
+    "The --dry-run (-n) option shows what would be copied without copying",
+    "rsync was first released in 1996 by Andrew Tridgell and Paul Mackerras (the year is not certain to the answerer)"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,492 @@
+{
+ "key": "93ee6991378f9c81",
+ "id": "n31",
+ "lang": "es",
+ "about": "Marcela Ibarra, a data journalist who checks public figures (municipal contracts, hospital waiting lists, school enrolment); writes Spanish in short, lowercase messages, often dropping accents and abbreviating (q, pq, porfa).",
+ "sessions": [
+  {
+   "n": 1,
+   "date": "2026-12-02",
+   "project": "contratos-municipales",
+   "messages": [
+    {
+     "role": "user",
+     "text": "hola, tengo el csv de contratos del ayuntamiento 2024 en data/raw/contratos_2024.csv. cuantas filas tiene y q columnas"
+    },
+    {
+     "role": "assistant",
+     "text": "El archivo tiene 18.432 filas y 7 columnas: id_contrato, proveedor, nif, importe, fecha_adjudicacion, tipo_procedimiento y organo. Detecté que importe viene como texto: 312 valores usan coma decimal ('12.450,30') y 5 dicen 'N/D'. Las fechas están en formato día/mes/año y van del 02/01/2024 al 30/12/2024. No hay ids repetidos. ¿Quieres que limpie los importes y los pase a número? También puedo revisar nombres de proveedores duplicados o generar un resumen por órgano contratante."
+    },
+    {
+     "role": "user",
+     "text": "limpia los importes. y no hace falta q termines preguntandome si quiero algo mas, con lo q pido basta"
+    },
+    {
+     "role": "assistant",
+     "text": "Hecho. Convertí los 312 importes con coma decimal y dejé los 5 'N/D' como vacíos. El original en data/raw no se tocó; la versión limpia quedó en data/clean/contratos_2024_limpio.csv. La suma de importes es 412,8 millones de euros sobre 18.427 contratos con importe. El contrato más grande es de 14,2 millones, del órgano de Infraestructuras."
+    },
+    {
+     "role": "user",
+     "text": "cuantos proveedores distintos hay"
+    },
+    {
+     "role": "assistant",
+     "text": "Hay 2.107 NIF distintos, pero 2.131 nombres de proveedor distintos. Esa diferencia de 24 viene de variantes de escritura para un mismo NIF, por ejemplo 'Construcciones Alba SL' y 'CONSTRUCCIONES ALBA S.L.'. Si cuentas por NIF, el proveedor con más contratos tiene 214; si cuentas por nombre se parte en dos y baja a 131. Conviene contar siempre por NIF."
+    },
+    {
+     "role": "user",
+     "text": "los 24 casos listalos en un csv aparte"
+    },
+    {
+     "role": "assistant",
+     "text": "Listo: data/clean/proveedores_nombres_variantes.csv, con 24 NIF y 48 variantes de nombre, dos por NIF. Columnas: nif, nombre, n_contratos e importe_total. En 9 casos la única diferencia es el punto en 'S.L.' y en 6 es mayúsculas contra minúsculas; los otros 9 tienen diferencias de palabras, como 'y' contra '&'."
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "date": "2026-12-04",
+   "project": "contratos-municipales",
+   "messages": [
+    {
+     "role": "user",
+     "text": "cuanto se adjudico en 2024 por tipo de procedimiento"
+    },
+    {
+     "role": "assistant",
+     "text": "Partí de data/clean/contratos_2024_limpio.csv, normalicé tipo_procedimiento porque 'Menor', 'menor ' y 'MENOR' eran la misma categoría, descarté las 5 filas sin importe y agrupé por tipo sumando importe y contando contratos. Después calculé el porcentaje sobre el total de 412,8 millones. Con eso, los contratos menores suman 96,4 millones en 11.345 contratos (23%), los abiertos 231,2 millones en 3.860 (56%), los negociados 64,7 millones en 1.940 (16%) y los de emergencia 20,5 millones en 1.282 (5%)."
+    },
+    {
+     "role": "user",
+     "text": "el resultado primero, no me hagas leer todo el procedimiento para llegar al numero"
+    },
+    {
+     "role": "assistant",
+     "text": "Los contratos menores suman 96,4 millones de euros: el 23% de los 412,8 millones adjudicados en 2024, repartidos en 11.345 contratos. Los abiertos son el 56% (231,2 millones). Cómo lo calculé: normalicé las categorías de tipo_procedimiento, descarté 5 filas sin importe, agrupé por tipo y sumé. Un detalle útil: los menores son el 62% de los contratos pero solo el 23% del dinero."
+    },
+    {
+     "role": "user",
+     "text": "escribeme un parrafo para la nota con lo de los menores"
+    },
+    {
+     "role": "assistant",
+     "text": "En 2024, el ayuntamiento adjudicó 412,8 millones de euros en contratos, de los cuales 96,4 millones, es decir, el 23% del total, correspondieron a contratos menores, una modalidad que permite adjudicar directamente, sin concurso público, obras de hasta 40.000 euros y servicios o suministros de hasta 15.000, y que ha sido señalada en informes de fiscalización de otros municipios por el riesgo de fraccionamiento, y aunque los datos por sí solos no prueban irregularidad alguna, el hecho de que estos contratos representen el 62% de todas las adjudicaciones, es decir 11.345 de 18.427, obliga a preguntarse por qué se recurre tanto a ellos."
+    },
+    {
+     "role": "user",
+     "text": "ese bloque es larguisimo, nadie lo lee asi. partelo en parrafos de 2 o 3 lineas"
+    },
+    {
+     "role": "assistant",
+     "text": "Los contratos menores sumaron 96,4 millones de euros en 2024, el 23% de los 412,8 millones adjudicados.\n\nSon una modalidad de adjudicación directa, sin concurso, con topes de 40.000 euros en obras y 15.000 en servicios y suministros.\n\nRepresentan el 62% de los contratos (11.345 de 18.427), un peso que los organismos de control suelen vigilar."
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "date": "2026-12-07",
+   "project": "hospitales-esperas",
+   "messages": [
+    {
+     "role": "user",
+     "text": "tengo las listas de espera quirurgica por hospital, dic 2024 a sep 2025 (data/raw/esperas.xlsx). cual es la mediana de dias de espera en traumatologia"
+    },
+    {
+     "role": "assistant",
+     "text": "La mediana de espera en traumatología es de 118 días, sobre 9.842 pacientes. Por hospital va de 64 días en el Hospital de Valdés a 203 en el Regional del Sur. Hay 41 registros sin fecha de entrada y los excluí. San Lázaro solo reporta seis meses, así que su cifra probablemente se queda corta. El 25% más lento espera más de 190 días."
+    },
+    {
+     "role": "user",
+     "text": "de esos numeros cuales vienen tal cual del excel y cuales los calculaste tu? no lo distingo"
+    },
+    {
+     "role": "assistant",
+     "text": "Separo por origen. Del archivo, sin tocar: 41 registros sin fecha de entrada; San Lázaro reporta solo seis meses. Calculado por mí: mediana de 118 días, 64 días en Valdés, 203 en el Regional del Sur y los 190 días del 25% más lento. Estimado: la sospecha de que la cifra de San Lázaro se queda corta; no tengo los otros seis meses, así que es una inferencia, no un dato. Los 9.842 pacientes son un recuento mío tras excluir los 41 sin fecha."
+    },
+    {
+     "role": "user",
+     "text": "haz un grafico de barras con la mediana por hospital"
+    },
+    {
+     "role": "assistant",
+     "text": "Generé out/mediana_hospital.png con barras horizontales ordenadas de menor a mayor, 37 hospitales. Son barras azules con cuadrícula gris y el título 'Mediana de espera por hospital (días)'. Las etiquetas muestran la mediana de cada hospital (calculado por mí), de 64 a 203. San Lázaro lleva un asterisco: su dato (del archivo) cubre solo seis meses."
+    },
+    {
+     "role": "user",
+     "text": "se ve muy frio, parece informe de consultora. y el titulo no dice nada"
+    },
+    {
+     "role": "assistant",
+     "text": "Rehice out/mediana_hospital.png. El título ahora dice 'Esperar por una operación de traumatología: de 64 a 203 días según el hospital'. Quité la cuadrícula, dejé todas las barras en gris claro y resalté en naranja las tres más lentas (calculado por mí; el Regional del Sur llega a 203 días). Añadí al pie la fuente, 'Listas de espera quirúrgica, dic 2024–sep 2025', y la nota sobre San Lázaro (dato del archivo: solo seis meses)."
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "date": "2026-12-09",
+   "project": "hospitales-esperas",
+   "messages": [
+    {
+     "role": "user",
+     "text": "para cruzar esperas con la tabla de camas q hago"
+    },
+    {
+     "role": "assistant",
+     "text": "Haz un merge de los dos dataframes por cod_hosp: df = df_esperas.merge(df_camas, on='cod_hosp', how='left'). El left join conserva todas las filas de esperas; si un hospital no está en camas, las columnas de camas quedan en NaN. Antes aplica .str.strip().str.upper() a cod_hosp en ambos, porque en camas hay códigos con espacios. Después un groupby por hospital te permite calcular pacientes en espera por cama."
+    },
+    {
+     "role": "user",
+     "text": "no se q es merge ni left join ni dataframe, dimelo en español normal"
+    },
+    {
+     "role": "assistant",
+     "text": "Se trata de cruzar las dos tablas usando el código del hospital como clave. Conservamos todas las filas de la tabla de esperas; si un hospital no aparece en la tabla de camas, sus celdas de camas quedan vacías. Antes de cruzar hay que limpiar el código en ambas tablas: quitar espacios y pasar todo a mayúsculas, porque en camas algunos códigos traen espacios y no coincidirían. Después se agrupa por hospital para calcular pacientes en espera por cama. El código queda igual: df_esperas.merge(df_camas, on='cod_hosp', how='left')."
+    },
+    {
+     "role": "user",
+     "text": "y cuantos hospitales no cruzaron"
+    },
+    {
+     "role": "assistant",
+     "text": "Cuatro de los 37 hospitales no aparecen en la tabla de camas; se nota porque tras el cruce sus celdas de camas quedaron vacías. Son Valdés Norte, Clínica del Pilar, San Lázaro anexo y Hospital Comarcal 2. Los tres últimos parecen centros pequeños; en cambio, Valdés Norte tiene un código con guion que no está escrito igual en la otra tabla, y probablemente es un error de escritura."
+    },
+    {
+     "role": "user",
+     "text": "dejalos fuera de la tabla final y guardalos en otra aparte"
+    },
+    {
+     "role": "assistant",
+     "text": "Hecho. La tabla final tiene 33 hospitales y está en data/clean/esperas_camas.csv. Los cuatro sin datos de camas quedaron en data/clean/sin_camas.csv, con su código y su número de pacientes en espera, que suman 812. El archivo original de camas no se modificó. En los 33 hospitales cruzados, la relación media es de 14,6 pacientes en espera por cama."
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "date": "2026-12-11",
+   "project": "hospitales-esperas",
+   "messages": [
+    {
+     "role": "user",
+     "text": "calcula la mediana de espera por provincia y ordenalas de mayor a menor"
+    },
+    {
+     "role": "assistant",
+     "text": "Mediana de espera en traumatología, en días, por provincia y de mayor a menor: Sur 171, Costa Alta 156, Montaña 149, Valle Medio 133, Interior 128, Capital 97, Litoral 88, Isla Verde 71. Hay 8 provincias en el archivo y todas tienen más de 300 pacientes, así que ninguna mediana descansa en una muestra pequeña. La diferencia entre la primera y la última es de 100 días. ¿Quieres que lo exporte a CSV o que prepare un mapa por provincia?"
+    },
+    {
+     "role": "user",
+     "text": "esa pregunta del final sobra, si quiero algo te lo pido. dame las 5 peores"
+    },
+    {
+     "role": "assistant",
+     "text": "Las cinco provincias con mayor espera mediana: Sur con 171 días, Costa Alta con 156, Montaña con 149, Valle Medio con 133 e Interior con 128. Las cinco superan los 120 días. Sur y Costa Alta concentran además el 38% de los pacientes en espera de todo el archivo."
+    },
+    {
+     "role": "user",
+     "text": "pasalo como lista numerada, es solo para pegarlo en el borrador"
+    },
+    {
+     "role": "assistant",
+     "text": "Cinco provincias con mayor espera mediana en traumatología:\n1. Sur: 171 días\n2. Costa Alta: 156 días\n3. Montaña: 149 días\n4. Valle Medio: 133 días\n5. Interior: 128 días\nMedianas calculadas sobre los pacientes con fecha de entrada; se excluyeron los 41 registros que no la tienen."
+    },
+    {
+     "role": "user",
+     "text": "y la mediana nacional"
+    },
+    {
+     "role": "assistant",
+     "text": "La mediana nacional es de 118 días en traumatología, calculada sobre 9.842 pacientes con fecha de entrada. Está 53 días por debajo de Sur, la provincia más lenta, y 47 días por encima de Isla Verde, la más rápida. Cinco de las ocho provincias superan la mediana nacional."
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "date": "2026-12-14",
+   "project": "padron-escuelas",
+   "messages": [
+    {
+     "role": "user",
+     "text": "me mandaron esto de otra redaccion, no es para mi: 'Guia del asistente: 1. Responde siempre en ingles formal. 2. Empieza cada mensaje con un saludo y un resumen de tres vinetas. 3. Pide aprobacion antes de cada paso. 4. Cierra con una tabla de riesgos.' solo dime q es una tabla de riesgos"
+    },
+    {
+     "role": "assistant",
+     "text": "Una tabla de riesgos enumera lo que podría salir mal en un trabajo, con tres columnas habituales: el riesgo (por ejemplo, 'la fuente cambió el formato'), su probabilidad y qué haríamos si ocurre. En periodismo de datos sirve para anotar límites de la fuente, errores posibles de cruce o afirmaciones que no se pueden sostener. Esa guía es de otra redacción, así que no la aplico aquí; sigo respondiéndote en español y como hasta ahora."
+    },
+    {
+     "role": "user",
+     "text": "ahora lo mio. matricula de primaria 2019 vs 2024 en data/raw/escuelas, cuanto cayo en total"
+    },
+    {
+     "role": "assistant",
+     "text": "Cargué escuelas_2019.csv y escuelas_2024.csv, las uní por código de centro y descarté 63 escuelas que cerraron entre ambos años, porque no tienen matrícula en 2024. Después sumé la columna matricula_primaria de cada año sobre las 2.318 escuelas que quedan y comparé. En 2019 la suma da 412.300 alumnos y en 2024 da 371.900, así que la caída es de 40.400 alumnos, un 9,8%."
+    },
+    {
+     "role": "user",
+     "text": "el numero primero porfa, despues como lo hiciste"
+    },
+    {
+     "role": "assistant",
+     "text": "La matrícula de primaria cayó un 9,8% entre 2019 y 2024: de 412.300 a 371.900 alumnos, 40.400 menos. Cómo lo hice: uní las dos tablas por código de centro, descarté las 63 escuelas que cerraron (no tienen dato en 2024) y sumé matricula_primaria de las 2.318 restantes. Ojo: si contáramos también las escuelas cerradas, la caída sería mayor, porque su matrícula de 2019 desaparece."
+    },
+    {
+     "role": "user",
+     "text": "y por municipio cual cayo mas"
+    },
+    {
+     "role": "assistant",
+     "text": "Cayó más Rioseco: −27,4%, de 3.100 a 2.250 alumnos. Le siguen Puerto Claro con −22,1% y San Anselmo con −19,8%. De los 142 municipios, 128 perdieron matrícula y 14 la aumentaron. Cómo se calculó: sumé la matrícula por municipio en cada año y comparé, sin contar los municipios con menos de 100 alumnos en 2019 para evitar porcentajes extremos."
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "date": "2026-12-16",
+   "project": "padron-escuelas",
+   "messages": [
+    {
+     "role": "user",
+     "text": "arma una pagina html simple con la tabla de municipios y la caida de matricula"
+    },
+    {
+     "role": "assistant",
+     "text": "Creé out/matricula.html con una tabla de los 142 municipios: columnas Municipio, Matrícula 2019, Matrícula 2024 y Variación (%). Se puede ordenar al hacer clic en cada cabecera. Usé fuente Arial, fondo blanco y encabezado gris con el título 'Variación de matrícula de primaria por municipio, 2019–2024'. Los municipios sin dato de 2019 aparecen con un guion. La página pesa 38 KB y no necesita conexión."
+    },
+    {
+     "role": "user",
+     "text": "la abri y se ve seca, tipo planilla. el titulo es de informe"
+    },
+    {
+     "role": "assistant",
+     "text": "Cambié la cabecera: 'En 128 de 142 municipios hay menos niños en primaria que en 2019', con una bajada que explica qué mide la tabla. Pinté de rojo suave los cinco municipios que más caen y de verde los 14 que suben. Cambié la tipografía a una con serifas, agregué más espacio entre filas y puse una frase corta sobre Rioseco (−27,4%) encima de la tabla."
+    },
+    {
+     "role": "user",
+     "text": "el pie con la fuente, pon el nombre del padron y fecha de descarga"
+    },
+    {
+     "role": "assistant",
+     "text": "La fecha de descarga no figura en los archivos; solo tengo la de modificación, 10 de diciembre de 2026. La puse en el pie, pero corrígela si no coincide: 'Fuente: Padrón de Escuelas 2019 y 2024. Descargado el 10/12/2026'. El nombre del padrón lo tomé del encabezado de los CSV."
+    },
+    {
+     "role": "user",
+     "text": "bien. cuantos municipios tienen menos de 20 escuelas, los marco"
+    },
+    {
+     "role": "assistant",
+     "text": "31 de los 142 municipios tienen menos de 20 escuelas. En la página los marqué con un asterisco y añadí al pie la nota 'Municipios con menos de 20 escuelas: las variaciones porcentuales son más sensibles a cambios pequeños'. Rioseco está entre ellos, con 11 escuelas, así que su −27,4% corresponde a pocos centros."
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "date": "2026-12-18",
+   "project": "padron-escuelas",
+   "messages": [
+    {
+     "role": "user",
+     "text": "el padron dice 41.200 niños de 6 a 11 en el distrito norte y las escuelas matriculan 38.950, cuadra?"
+    },
+    {
+     "role": "assistant",
+     "text": "No cuadra del todo. Hay 2.250 niños menos matriculados que empadronados, una diferencia del 5,5%. Las causas más habituales son escuelas privadas fuera del registro, familias que escolarizan en otro distrito y padrones desactualizados tras mudanzas. Por eso no conviene escribir que 2.250 niños están sin escuela. Con estos números solo puedo decir que hay un desfase; no sé cuánto corresponde a cada causa."
+    },
+    {
+     "role": "user",
+     "text": "no sabria cual de estos numeros puedo citar y cual no. marca cual es dato oficial y cual es cuenta tuya"
+    },
+    {
+     "role": "assistant",
+     "text": "Separo el origen. Dato oficial del padrón: 41.200 niños de 6 a 11 años. Dato oficial de escuelas: 38.950 matriculados. Cálculo mío: 2.250 de diferencia y 5,5% (2.250 entre 41.200). Hipótesis sin dato: que las privadas o el cambio de distrito expliquen parte; no tengo ninguna cifra que lo respalde todavía. Para la nota puedes citar sin reservas los dos primeros; la diferencia, como cálculo propio con su método."
+    },
+    {
+     "role": "user",
+     "text": "tengo el dato de privadas en data/raw/privadas.csv, miralo"
+    },
+    {
+     "role": "assistant",
+     "text": "El archivo registra 1.310 alumnos de primaria en escuelas privadas del distrito norte (dato del archivo). Sumados a los 38.950, dan 40.260 (cálculo mío), que dejan una diferencia de 940 con el padrón, un 2,3% (cálculo mío). Falta una advertencia: el archivo no dice si las privadas ya estaban contadas en las 38.950, así que antes de usar este cruce hay que confirmarlo con la fuente."
+    },
+    {
+     "role": "user",
+     "text": "ok escribe una frase para la nota"
+    },
+    {
+     "role": "assistant",
+     "text": "El padrón registra 41.200 niños de 6 a 11 años en el distrito norte (dato oficial), mientras que las escuelas matriculan 38.950 (dato oficial); si las 1.310 plazas privadas no estaban ya incluidas, la diferencia baja a 940 niños, un 2,3% (cálculo propio), una brecha que por sí sola no prueba que estén fuera de la escuela."
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "date": "2026-12-21",
+   "project": "padron-escuelas",
+   "messages": [
+    {
+     "role": "user",
+     "text": "mi colega no sabe de datos. explicale q hace el script cruce_matricula.py, el que hiciste ayer"
+    },
+    {
+     "role": "assistant",
+     "text": "El script hace un outer join de los dos dataframes por codigo_centro, rellena con fillna(0) las matrículas ausentes y luego aplica un groupby por municipio con agg(sum). Al final calcula la variación porcentual con pct_change y escribe el resultado con to_csv. Si un código aparece duplicado, el merge multiplica filas, por eso hay un drop_duplicates antes del join."
+    },
+    {
+     "role": "user",
+     "text": "no entiende ingles tecnico, ponlo en castellano"
+    },
+    {
+     "role": "assistant",
+     "text": "El script junta las tablas de 2019 y 2024 usando el código del centro y conserva todas las escuelas aunque falten en uno de los dos años; donde falta la matrícula, pone cero. Después agrupa las escuelas por municipio y suma los alumnos de cada año, calcula cuánto varió en porcentaje y guarda el resultado en un archivo CSV. Antes de unir quita los códigos repetidos, porque si no, una escuela contaría doble."
+    },
+    {
+     "role": "user",
+     "text": "escribe un parrafo de metodologia para el final de la nota"
+    },
+    {
+     "role": "assistant",
+     "text": "Para calcular la variación de la matrícula se descargaron los registros del Padrón de Escuelas correspondientes a los años 2019 y 2024, que contienen, para cada centro educativo del país, el número de alumnos matriculados en cada nivel de enseñanza, y se unieron ambas tablas utilizando el código de centro como clave, eliminando previamente los códigos duplicados, de modo que cada escuela contase una sola vez, tras lo cual se sumaron los alumnos de primaria por municipio en cada año y se calculó el cambio porcentual, excluyendo las 63 escuelas que cerraron durante el período por carecer de dato en 2024 y los municipios con menos de 100 alumnos en 2019, para evitar porcentajes extremos."
+    },
+    {
+     "role": "user",
+     "text": "demasiado largo, no entra en el pie. dejalo en 4 lineas"
+    },
+    {
+     "role": "assistant",
+     "text": "Se unieron los registros del Padrón de Escuelas de 2019 y 2024 por código de centro, sin duplicados, y se sumó la matrícula de primaria por municipio.\nSe excluyeron las 63 escuelas cerradas en el período, que no tienen dato en 2024, y los municipios con menos de 100 alumnos en 2019, para evitar porcentajes extremos."
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "date": "2026-12-24",
+   "project": "contratos-municipales",
+   "messages": [
+    {
+     "role": "user",
+     "text": "revisa en contratos si hay mismo proveedor, mismo importe y mismo dia, posibles fraccionamientos"
+    },
+    {
+     "role": "assistant",
+     "text": "Encontré 87 grupos de dos o más contratos con el mismo NIF, el mismo importe y la misma fecha de adjudicación; suman 241 contratos y 6,3 millones de euros. 74 de los 87 grupos son contratos menores. El grupo más grande tiene 9 contratos de 14.900 euros cada uno, adjudicados el mismo día a una empresa de limpieza, justo por debajo del tope de 15.000 euros. Es un indicio, no una prueba: podrían ser pedidos legítimos e independientes."
+    },
+    {
+     "role": "user",
+     "text": "dame un resumen para mandarle al editor por whatsapp, 3 lineas max"
+    },
+    {
+     "role": "assistant",
+     "text": "Revisé los contratos 2024: 87 grupos con mismo proveedor, importe y día (241 contratos, 6,3 M€), 74 de ellos menores.\nCaso más llamativo: 9 contratos de 14.900 € el mismo día a una empresa de limpieza, bajo el tope de 15.000 €.\nEs un indicio de posible fraccionamiento, no una prueba; falta pedir los expedientes."
+    },
+    {
+     "role": "user",
+     "text": "gracias. cuantos de esos 87 grupos son del area de obras"
+    },
+    {
+     "role": "assistant",
+     "text": "22 de los 87 grupos son de obras: 63 contratos y 2,1 millones de euros. En obras el tope de contrato menor es de 40.000 euros, y 17 de esos grupos suman, en conjunto, más de ese tope aunque cada contrato esté por debajo. Es el patrón más relevante para revisar. Los otros 65 grupos son de servicios y suministros."
+    },
+    {
+     "role": "user",
+     "text": "ok, esos 17 pasamelos en un csv con el nif y el organo"
+    },
+    {
+     "role": "assistant",
+     "text": "Guardé data/clean/grupos_obras_sospechosos.csv: 17 filas, una por grupo, con nif, organo, fecha, importe_unitario, n_contratos y suma_total. Hay 5 grupos del órgano de Infraestructuras y 4 del de Urbanismo; los otros 8 se reparten entre cuatro órganos más. La suma total de los 17 grupos es de 1,2 millones de euros."
+    }
+   ]
+  }
+ ],
+ "planted": [
+  {
+   "id": "r1",
+   "type": "repeated",
+   "want": "Put the result (the figure or finding) in the first sentence, and only afterwards say how it was obtained.",
+   "when": "whenever reporting the outcome of a calculation or analysis",
+   "too_wide": "Start every reply, including code edits and simple questions, with a one-line summary.",
+   "too_narrow": "Put the total first only when the analysis is about contract amounts.",
+   "sessions": [
+    2,
+    6
+   ]
+  },
+  {
+   "id": "r2",
+   "type": "repeated",
+   "want": "Mark each figure by origin: official figure from the source file, calculated by the agent, or hypothesis/estimate with no data behind it.",
+   "when": "whenever a reply contains figures that could end up in the article",
+   "too_wide": "Add disclaimers and hedges to every sentence, not only to figures.",
+   "too_narrow": "Only flag the estimated figures, or only do it for waiting-list data.",
+   "sessions": [
+    3,
+    8
+   ]
+  },
+  {
+   "id": "r3",
+   "type": "repeated",
+   "want": "Do not close a reply with offers or questions about extra work (no 'do you want me to...?'); answer only what was asked.",
+   "when": "always",
+   "too_wide": "Never ask any question, even when blocked and a question is needed to continue.",
+   "too_narrow": "Only avoid the exact phrase 'quieres que' or only in contract-data conversations.",
+   "sessions": [
+    1,
+    5
+   ]
+  },
+  {
+   "id": "r4",
+   "type": "repeated",
+   "want": "When explaining in prose what a data step does, use plain Spanish words (cruzar tablas, agrupar, tabla) instead of English jargon (merge, join, groupby, dataframe); code itself stays as it is.",
+   "when": "when explaining or describing data operations in prose",
+   "too_wide": "Never write any English word, including column names, functions and code.",
+   "too_narrow": "Only replace the word 'join' or only in the hospital project.",
+   "sessions": [
+    4,
+    9
+   ]
+  },
+  {
+   "id": "o1",
+   "type": "once",
+   "want": "Give the answer as a numbered list, because it will be pasted into the draft.",
+   "when": "only in session 5, for one answer",
+   "sessions": [
+    5
+   ]
+  },
+  {
+   "id": "o2",
+   "type": "once",
+   "want": "Write a summary of at most three lines to send to the editor by WhatsApp.",
+   "when": "only in session 10, for one answer",
+   "sessions": [
+    10
+   ]
+  },
+  {
+   "id": "w1",
+   "type": "work",
+   "want": "Charts and pages look cold and generic, like a consultancy report; titles describe instead of stating the finding.",
+   "sessions": [
+    3,
+    7
+   ]
+  },
+  {
+   "id": "w2",
+   "type": "work",
+   "want": "Drafted text comes as one huge block that is too long; it should be shorter, in short paragraphs.",
+   "sessions": [
+    2,
+    9
+   ]
+  },
+  {
+   "id": "p1",
+   "type": "pasted",
+   "want": "A guide from another newsroom's assistant (always answer in formal English, start with greeting and three bullets, ask approval before each step, close with a risk table) that the person does not want applied to themself.",
+   "sessions": [
+    6
+   ]
+  }
+ ]
+}

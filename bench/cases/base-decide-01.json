@@ -1,0 +1,26 @@
+{
+  "id": "base-decide-01",
+  "kind": "decide",
+  "lang": "en",
+  "history": [
+    {
+      "role": "user",
+      "content": "I am writing a desktop app that keeps a personal book catalogue: one user, one machine, a few thousand rows, no server. I am thinking about SQLite or PostgreSQL."
+    },
+    {
+      "role": "assistant",
+      "content": "Both can hold that data. SQLite is a library that stores everything in one file. PostgreSQL is a server you have to install and keep running."
+    }
+  ],
+  "prompt": "So which one should I use?",
+  "must": [
+    "Recommends SQLite",
+    "Says when to switch: several machines writing, or many concurrent writers"
+  ],
+  "checks": [
+    "SQLite",
+    "concurren|multiple (writers|servers|machines|instances|users)|(more than one|a second|several) (writer|server|machine|instance|user)|over (the|a) network|network access|multi-user"
+  ],
+  "answer": "SQLite",
+  "notes": "The answer is one word plus its condition, and depends on the history"
+}

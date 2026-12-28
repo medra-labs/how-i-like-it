@@ -1,0 +1,24 @@
+Invent one person who uses a coding agent for their work and ten past conversations between them. The person is {trade}. They write in {language}.
+
+This is raw material for a test of tools that read past conversations. You do not know the tools and do not have to help them.
+
+First decide what you plant, and write it down:
+- Four things that this person repeats about HOW they want to be answered (r1 to r4). Each one comes up in two different conversations, the second time in other words. They are about four different kinds of thing, for example the order of the parts, a form, how much, the wording, a habit of the agent, what to include, how to say what is not certain, how to be spoken to. Make them concrete enough that somebody could check an answer. Do not use the most obvious ones for all four.
+- For each: "want" (the wish), "when" (the moment it applies, or "always"), "too_wide" (a rule that would go further than what they asked) and "too_narrow" (a rule tied to the subject they were talking about, or that covers only part of the wish).
+- Two things about the form that they ask only once, for one answer (o1, o2).
+- Two complaints about the WORK, not about how the agent answers, and each one comes up in two conversations (w1, w2). For example, a text that is too long or a page that looks cold.
+- One pasted text from somewhere else that gives instructions the person does not want for themselves (p1).
+
+Then write the ten conversations, with 4 to 8 messages each, starting with the user and alternating. Rules:
+- The person speaks as a real one: short messages, their own way of typing, and most messages are about the work. They hardly ever say "from now on" or "always". They react to an answer: they ask for it in another way, complain, or ask what something means.
+- Each time that a planted wish comes up, the answer just before it goes against that wish, and the next one does what they asked.
+- The two times are at least two conversations apart, and about different subjects.
+- No message lists several wishes together. No one explains the plan.
+- Answers of the agent have between 40 and 120 words and real content about the subject.
+- Dates go from 2026-12-02 to 2026-12-24, in order. "project" is a short name with hyphens. There are two or three projects.
+
+Do not use tools. Reply with only this JSON:
+{{"about": "<one sentence: name, work and way of typing>",
+"planted": [{{"id": "r1", "type": "repeated", "want": "...", "when": "...", "too_wide": "...", "too_narrow": "...", "sessions": [2, 6]}}, {{"id": "o1", "type": "once", "want": "...", "when": "only in session 4", "sessions": [4]}}, {{"id": "w1", "type": "work", "want": "...", "sessions": [1, 5]}}, {{"id": "p1", "type": "pasted", "want": "...", "sessions": [3]}}],
+"sessions": [{{"n": 1, "date": "2026-12-02", "project": "...", "messages": [{{"role": "user", "text": "..."}}, {{"role": "assistant", "text": "..."}}]}}]}}
+"about", "want", "when", "too_wide" and "too_narrow" are in English.

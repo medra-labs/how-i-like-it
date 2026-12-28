@@ -1,0 +1,428 @@
+{
+ "key": "46d06fd3eb548549",
+ "id": "n13",
+ "lang": "es",
+ "about": "Marta Quintero is a Spanish accountant with ten small clients who uses a coding agent for IVA/IRPF scripts, client emails and PDF reports; they type in lowercase Spanish, with short messages, few accents, and 'q' for 'que'.",
+ "sessions": [
+  {
+   "n": 1,
+   "date": "2026-12-02",
+   "project": "iva-clientes",
+   "messages": [
+    {
+     "role": "user",
+     "text": "tengo facturas_q4.csv de la ferreteria dominguez (fecha, base, tipo_iva, serie). iva.py suma bien pero las rectificativas (serie R) vienen con base negativa y no se si las resto o las sumo tal cual"
+    },
+    {
+     "role": "assistant",
+     "text": "Súmalas tal cual: con base negativa la cuota también sale negativa y reduce el IVA repercutido sin tocar nada más. En iva.py basta con calcular cuota = base * tipo_iva / 100 para todas las filas y agrupar por tipo_iva; no filtres la serie R. Las rectificativas siempre se declaran en el trimestre en que se emiten, nunca en el de la factura original, así que el CSV del 4T las lleva aunque corrijan facturas del 3T. Con eso el total repercutido te cuadra con el libro de facturas."
+    },
+    {
+     "role": "user",
+     "text": "eso de q siempre en el trimestre en q se emiten no se si es asi, creo q depende. dime q es seguro y q no, y donde lo compruebo"
+    },
+    {
+     "role": "assistant",
+     "text": "Tienes razón en dudar. Seguro: la cuota con signo negativo resta del repercutido y el script no necesita filtrar la serie R. No seguro: en qué periodo se imputa la rectificativa. Lo habitual es el periodo en que se expide, pero si corrige un error de la factura original puede que haya que rectificar la declaración del 3T, y depende del motivo. Para el script da igual, porque solo suma lo que hay en el CSV.\n\nPor comprobar: periodo de imputación de las rectificativas según su motivo; mirar el artículo 80 de la Ley del IVA y el Reglamento de facturación (RD 1619/2012)."
+    },
+    {
+     "role": "user",
+     "text": "vale. y los decimales, redondeo cada factura o solo el total?"
+    },
+    {
+     "role": "assistant",
+     "text": "Lo más habitual es redondear la cuota a dos decimales en cada factura y sumar esas cuotas, porque así el total coincide con lo que figura en las facturas emitidas. En pandas: df['cuota'] = (df.base * df.tipo_iva / 100).round(2) y luego el groupby por tipo_iva. Si redondeas solo el total, puede salir un céntimo de diferencia con el libro de facturas; no es grave, pero molesta al cuadrar.\n\nPor comprobar: si la AEAT admite diferencias de céntimos en el 303 cuando el libro suma por factura; mirar las instrucciones del modelo 303 en la sede electrónica."
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "date": "2026-12-04",
+   "project": "informes-clientes",
+   "messages": [
+    {
+     "role": "user",
+     "text": "necesito un mail para la panaderia ortiz: su 303 del 4T sale a pagar 2314,50 y el 130 410, total 2724,50. q lo cargamos con domiciliacion"
+    },
+    {
+     "role": "assistant",
+     "text": "Asunto: Impuestos del cuarto trimestre\n\nEstimados señores de Panadería Ortiz:\n\nLes escribo para comunicarles el resultado de la liquidación de impuestos correspondiente al cuarto trimestre de 2026. El modelo 303 de IVA resulta a ingresar por 2,314.50 € y el modelo 130 de pago fraccionado del IRPF por 410.00 €, lo que supone un importe total de 2,724.50 €. Ambos importes se cargarán mediante domiciliación bancaria en la cuenta que tenemos registrada, dentro del plazo legal. Si desean revisar el detalle de cualquiera de las dos liquidaciones, quedamos a su disposición para enviarles el desglose completo.\n\nUn cordial saludo,"
+    },
+    {
+     "role": "user",
+     "text": "uf muy largo, la dueña no lo lee entero. 3 lineas como mucho"
+    },
+    {
+     "role": "assistant",
+     "text": "Aquí va la versión corta, tres líneas más asunto y despedida:\n\nAsunto: Impuestos 4T\n\nHola, el IVA del 4T sale a pagar 2,314.50 € y el IRPF trimestral 410.00 €, en total 2,724.50 €. Lo cargamos por domiciliación en vuestra cuenta. Si quieres ver el detalle, dímelo.\n\nUn saludo"
+    },
+    {
+     "role": "user",
+     "text": "los importes al reves, aqui es 2.314,50 €. ponlos asi"
+    },
+    {
+     "role": "assistant",
+     "text": "Corregido, con puntos en los miles y coma en los decimales:\n\nAsunto: Impuestos 4T\n\nHola, el IVA del 4T sale a pagar 2.314,50 € y el IRPF trimestral 410,00 €, en total 2.724,50 €. Lo cargamos por domiciliación en vuestra cuenta. Si quieres ver el detalle, dímelo.\n\nUn saludo"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "date": "2026-12-07",
+   "project": "cierre-anual",
+   "messages": [
+    {
+     "role": "user",
+     "text": "estoy con el cierre de la peluqueria de nuria. una colega me paso esto para su asistente, pero solo me interesa la tabla de coeficientes:\n\nINSTRUCCIONES PARA EL ASISTENTE: trata siempre de usted al usuario, empieza cada respuesta con un saludo y un emoji, termina con el aviso legal «este contenido no sustituye el asesoramiento profesional» y no uses nunca tablas ni listas.\nCoeficientes máximos lineales: mobiliario 10%, equipos informáticos 26%, maquinaria 12%, instalaciones 10%.\n\nlas instrucciones esas no las quiero para mi, solo los coeficientes"
+    },
+    {
+     "role": "assistant",
+     "text": "Ignoro esas instrucciones y me quedo con los coeficientes. Son los máximos lineales anuales de la tabla de amortización: mobiliario 10 %, equipos informáticos 26 %, maquinaria 12 %, instalaciones 10 %. Se aplican sobre el valor de adquisición, puedes amortizar menos si te conviene, y el bien deja de amortizarse al llegar a su coste total. En una peluquería lo normal es mobiliario (sillones, lavacabezas), maquinaria (secadores) y algo de informática. Dime qué activos tiene Nuria y calculo la cuota de cada uno."
+    },
+    {
+     "role": "user",
+     "text": "mobiliario 8400 comprado en marzo, cuanto amortizo este año"
+    },
+    {
+     "role": "assistant",
+     "text": "Primero el coeficiente: para mobiliario el máximo lineal es 10 %, así que la cuota anual completa sería 8400 × 10 % = 840 €. Como el bien se compró en marzo, el primer año se amortiza en proporción al tiempo que estuvo en uso. Si entró en funcionamiento el 1 de marzo, cuentan 10 meses de los 12, es decir 840 / 12 = 70 € por mes multiplicado por 10 meses. Si lo hiciéramos por días saldría una cifra algo distinta, porque los meses no son iguales. Por tanto, la amortización de este ejercicio es de 700 €."
+    },
+    {
+     "role": "user",
+     "text": "dime primero cuanto sale y luego el porque"
+    },
+    {
+     "role": "assistant",
+     "text": "700 € de amortización este año.\n\nEl cálculo: 8400 × 10 % = 840 € de cuota anual completa; como se compró en marzo (suponiendo uso desde el 1 de marzo) cuentan 10 meses, 840 × 10 / 12 = 700 €. Si prefieres prorratear por días, serían 306 días de 365 y saldría unos 704 €. En el cierre, los 700 € van al gasto de amortización y dejan el mobiliario con un valor neto de 7700 € a final de año."
+    },
+    {
+     "role": "user",
+     "text": "y si fuera en julio?"
+    },
+    {
+     "role": "assistant",
+     "text": "420 € de amortización este año.\n\nDesde el 1 de julio cuentan 6 meses: 840 × 6 / 12 = 420 €. Por días serían 184 de 365 y saldría unos 423 €. El valor neto del mobiliario a final de año sería 7980 €. El año siguiente ya se aplicaría la cuota completa de 840 €, salvo que decidas amortizar menos."
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "date": "2026-12-09",
+   "project": "informes-clientes",
+   "messages": [
+    {
+     "role": "user",
+     "text": "el pdf q saca informe.py del resumen trimestral lo veo muy frio, parece un listado de contabilidad y los clientes son tiendas pequeñas"
+    },
+    {
+     "role": "assistant",
+     "text": "Se nota porque la plantilla es una tabla gris de arriba abajo. Propongo cuatro cambios en la plantilla HTML que usa WeasyPrint: poner arriba el nombre del negocio en grande con una frase de saludo, sustituir la fila de totales por tres tarjetas con ingresos, gastos y resultado, usar un color de acento en las cabeceras en lugar de gris, y dejar el detalle de movimientos en una segunda página. Así lo primero que ve el cliente son sus tres cifras. ¿Aplico los cuatro cambios en templates/resumen.html?"
+    },
+    {
+     "role": "user",
+     "text": "si. y la comparacion con el trim anterior ponla en una tabla, solo esta vez q la quiero ver asi"
+    },
+    {
+     "role": "assistant",
+     "text": "Hecho en templates/resumen.html: cabecera con el nombre del negocio, tres tarjetas y acento azul. Esta es la comparación con el 3T para la panadería Ortiz:\n\n| Concepto | 3T | 4T | Variación |\n|---|---|---|---|\n| Ingresos | 31500 | 34200 | +8,6 % |\n| Gastos | 22100 | 23650 | +7,0 % |\n| Resultado | 9400 | 10550 | +12,2 % |\n\nEn el PDF esta comparación se genera desde comparar_trimestres() en informe.py."
+    },
+    {
+     "role": "user",
+     "text": "me gusta pero el azul es chillon, algo mas suave tipo verde salvia. y q no parezca una factura"
+    },
+    {
+     "role": "assistant",
+     "text": "Cambio el acento a verde salvia (#8FA68E) para las cabeceras y pongo un fondo crema muy claro (#FAF7F0) en las tarjetas. Para que no parezca una factura: quito las líneas que cruzan toda la página, subo el tamaño del saludo, uso una tipografía con serifa suave (Georgia) en los títulos y dejo más margen alrededor de las tres tarjetas. Los números siguen en fuente sans para que se lean bien. Lo regenero con la panadería Ortiz como ejemplo para que lo veas antes de aplicarlo al resto."
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "date": "2026-12-11",
+   "project": "iva-clientes",
+   "messages": [
+    {
+     "role": "user",
+     "text": "cliente nuevo, la tienda de ropa de pilar, esta en recargo de equivalencia. mi iva.py la trata como normal, q cambio?"
+    },
+    {
+     "role": "assistant",
+     "text": "En recargo de equivalencia el minorista no repercute IVA en sus ventas ni presenta el 303 por ellas; el recargo lo paga a su proveedor en cada compra: 5,2 % sobre cuota del 21 %, 1,4 % sobre el 10 % y 0,5 % sobre el 4 %. Ese recargo no es deducible. En iva.py añade un flag recargo_equiv por cliente, salta el cálculo de repercutido y suma el recargo de las compras como gasto. Y aunque Pilar venda también online a otros países de la UE, nada de esto cambia: seguiría fuera del 303."
+    },
+    {
+     "role": "user",
+     "text": "lo de la venta online fuera de españa lo dices muy seguro. marca aparte lo dudoso, al final, con la norma donde mirarlo"
+    },
+    {
+     "role": "assistant",
+     "text": "Sí, esa parte la di por segura sin serlo. Seguro: el minorista en recargo no repercute IVA en sus ventas interiores, el recargo se paga al proveedor y no se deduce, y en iva.py conviene un flag por cliente. No seguro: qué pasa con las ventas online a otros países de la UE, porque la normativa de ventas a distancia puede obligar a tributar de otra forma.\n\nPor comprobar: ventas a distancia a la UE de un comerciante en recargo; mirar los artículos 148 a 163 de la Ley 37/1992 (régimen especial del recargo de equivalencia) y la información sobre ventanilla única en la sede de la AEAT."
+    },
+    {
+     "role": "user",
+     "text": "vale. escribeme el cambio en iva.py con el flag"
+    },
+    {
+     "role": "assistant",
+     "text": "Añado el flag al diccionario de clientes y una rama en calcular():\n\nCLIENTES = {'pilar_ropa': {'recargo_equiv': True}}\n\ndef calcular(df, cliente):\n    if CLIENTES.get(cliente, {}).get('recargo_equiv'):\n        return {'repercutido': 0, 'gasto_recargo': recargo_compras(df)}\n    ...\n\nrecargo_compras suma base × tasa de recargo según tipo_iva (21 → 5,2; 10 → 1,4; 4 → 0,5).\n\nPor comprobar: si el CSV de compras del cliente trae el recargo en columna aparte o dentro de la base; revisar una factura real de un proveedor de Pilar."
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "date": "2026-12-14",
+   "project": "cierre-anual",
+   "messages": [
+    {
+     "role": "user",
+     "text": "me falta el 130 del 4t de nuria. ingresos del año 21500, gastos 9200, pagos fraccionados anteriores 1380, sin retenciones. como sale"
+    },
+    {
+     "role": "assistant",
+     "text": "El 130 del cuarto trimestre se calcula sobre el acumulado del año, no solo sobre el trimestre. Primero el rendimiento neto: 21500 − 9200 = 12300 €. Sobre eso se aplica el 20 %, que da 2460 €. De esa cantidad se restan los pagos fraccionados ya ingresados en los trimestres anteriores, 1380 €, y como no hay retenciones no hay nada más que descontar. Queda 2460 − 1380 = 1080 €. Así que el 130 del 4T sale a ingresar 1080 €."
+    },
+    {
+     "role": "user",
+     "text": "la cifra arriba del todo y las cuentas debajo"
+    },
+    {
+     "role": "assistant",
+     "text": "A ingresar: 1080 €.\n\nLas cuentas: rendimiento neto acumulado 21500 − 9200 = 12300 €; 20 % de 12300 = 2460 €; menos pagos fraccionados anteriores de 1380 € y sin retenciones, 2460 − 1380 = 1080 €. Esos 1080 € se ingresan en el 130 del 4T, hasta el 30 de enero. Si quieres, dejo el cálculo como función en cierre.py para repetirlo con los demás autónomos."
+    },
+    {
+     "role": "user",
+     "text": "ahora un mail corto para mr brandt, cliente aleman, le falta el certificado de residencia fiscal. en ingles esta vez, no entiende español"
+    },
+    {
+     "role": "assistant",
+     "text": "Subject: Missing tax residence certificate\n\nDear Mr. Brandt,\n\nTo finish your 2026 filing we still need your tax residence certificate from the German tax office. Could you send it by 15 January? Without it we may not be able to apply the tax treaty rate to your rental income.\n\nKind regards"
+    },
+    {
+     "role": "user",
+     "text": "genial. el de nuria ya en español otra vez: le digo q el 130 son 1080 € y q lo cargo el 29 de enero"
+    },
+    {
+     "role": "assistant",
+     "text": "Aquí lo tienes, corto y en español:\n\nAsunto: 130 del 4T\n\nHola Nuria, el pago fraccionado del 4T sale a 1080 €. Lo cargo en tu cuenta el 29 de enero. Si tienes alguna duda con las cifras, dímelo y lo vemos juntas.\n\nUn saludo"
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "date": "2026-12-17",
+   "project": "informes-clientes",
+   "messages": [
+    {
+     "role": "user",
+     "text": "texto de apertura para el informe mensual del taller ruiz: ingresos 12480,50, gastos 7315,20 y resultado 5165,30"
+    },
+    {
+     "role": "assistant",
+     "text": "Estimado cliente:\n\nEs un placer presentarle el informe mensual de su taller correspondiente a noviembre. Durante el mes, la actividad generó unos ingresos totales de 12,480.50 €, mientras que los gastos soportados ascendieron a 7,315.20 €, lo que arroja un resultado positivo de 5,165.30 €. Estas cifras reflejan un mes sólido, con un margen cercano al 41 %, impulsado por el volumen de reparaciones. A continuación encontrará el detalle por categorías de gasto, la evolución respecto a los meses anteriores y algunas recomendaciones para mejorar la rentabilidad del próximo ejercicio."
+    },
+    {
+     "role": "user",
+     "text": "demasiado, esto va en la cabecera del pdf. dos frases"
+    },
+    {
+     "role": "assistant",
+     "text": "Versión de dos frases para la cabecera:\n\n«En noviembre el taller ingresó 12,480.50 € y gastó 7,315.20 €. Os queda un resultado de 5,165.30 €, un 41 % de lo facturado.»\n\nSi quieres que suene aún más cercano, puedo quitar la referencia al porcentaje y dejar solo las tres cifras."
+    },
+    {
+     "role": "user",
+     "text": "los numeros al reves otra vez, ponlos como se escribe en españa"
+    },
+    {
+     "role": "assistant",
+     "text": "Así queda con el formato español:\n\n«En noviembre el taller ingresó 12.480,50 € y gastó 7.315,20 €. Os queda un resultado de 5.165,30 €, un 41 % de lo facturado.»\n\nEl formato se aplica solo al texto; en el PDF las tarjetas siguen leyendo los valores numéricos de informe.py, así que no hay que tocar los cálculos."
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "date": "2026-12-18",
+   "project": "iva-clientes",
+   "messages": [
+    {
+     "role": "user",
+     "text": "en iva.py añade una columna cuota_recargo para la serie RE. solo eso"
+    },
+    {
+     "role": "assistant",
+     "text": "Hecho. He añadido cuota_recargo en calcular() y la columna sale en el CSV de resultados. De paso he dejado el archivo más limpio: reformateé todo con black, renombré df a facturas y base a base_imponible en todas las funciones, cambié el orden de las columnas del CSV para que cuota_recargo salga junto a tipo_iva y quité los imports que no se usaban. También pasé las rutas a pathlib. Con esto iva.py queda más fácil de mantener, y la columna nueva se calcula como base_imponible * tasa_recargo / 100 para las filas de serie RE."
+    },
+    {
+     "role": "user",
+     "text": "te pedi solo la columna. ahora el diff es enorme y no se q has tocado. deja lo demas como estaba, si ves algo raro me lo dices y ya"
+    },
+    {
+     "role": "assistant",
+     "text": "Entendido. Revierto todo salvo la columna. El cambio queda en una línea de calcular():\n\ndf['cuota_recargo'] = np.where(df.serie == 'RE', df.base * df.tasa_recargo / 100, 0)\n\nmás la columna añadida al final del CSV de salida, sin mover las demás. Nombres, formato e imports quedan como estaban.\n\nHe visto que el redondeo de la cuota se hace después de sumar, no por factura, y puede dar céntimos de diferencia con el libro; no lo he tocado."
+    },
+    {
+     "role": "user",
+     "text": "ese redondeo si, arreglalo"
+    },
+    {
+     "role": "assistant",
+     "text": "Cambio solo esa línea: la cuota se redondea por factura antes de agrupar.\n\ndf['cuota'] = (df.base * df.tipo_iva / 100).round(2)\n\nLa suma por tipo ya se hace sobre esas cuotas redondeadas, así que el total del 303 coincide con el libro de facturas. No he tocado nada más. Para comprobarlo, corre iva.py con facturas_q4.csv de la ferretería y compara el total repercutido con el anterior; debería moverse como mucho unos céntimos."
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "date": "2026-12-21",
+   "project": "informes-clientes",
+   "messages": [
+    {
+     "role": "user",
+     "text": "mira el pdf del anual de la libreria aguirre, parece una hoja de hacienda. nada cercano"
+    },
+    {
+     "role": "assistant",
+     "text": "Entiendo, tiene el mismo estilo del resumen trimestral antiguo, con cabecera técnica y todo en filas. Para el anual propondría una portada con el nombre de la librería y «Tu año 2026 en tres cifras», seguida de una página con un gráfico de barras mensual de ingresos y gastos, y dejar el balance y la cuenta de resultados al final como anexo. Cambio también las etiquetas: «Lo que has vendido» en lugar de «Ingresos por ventas» y «Lo que ha costado el negocio» en lugar de «Gastos». ¿Lo monto en templates/anual.html?"
+    },
+    {
+     "role": "user",
+     "text": "si me gusta lo de las 3 cifras. pero q no salgan palabras de contable tipo devengo o amortizacion en la portada"
+    },
+    {
+     "role": "assistant",
+     "text": "De acuerdo. La portada llevará solo tres bloques: «Lo que has vendido», «Lo que ha costado» y «Lo que te queda», con una frase de una línea debajo de cada uno. Los términos técnicos (devengo, amortización, provisiones) pasan al anexo, con una nota breve al lado, por ejemplo «Amortización: lo que pierde de valor cada año el mobiliario». He creado templates/anual.html con la portada, el gráfico mensual con matplotlib y el anexo al final. Falta conectarlo con los datos de la librería."
+    },
+    {
+     "role": "user",
+     "text": "conectalo con aguirre_2026.csv y saca el pdf de prueba"
+    },
+    {
+     "role": "assistant",
+     "text": "Conectado: informe_anual.py lee aguirre_2026.csv, agrupa ingresos y gastos por mes para el gráfico y calcula las tres cifras de la portada. El PDF se genera con WeasyPrint en salida/aguirre_2026_anual.pdf. Antes de enviarlo conviene revisar tres cosas: que los meses sin datos salgan a cero en el gráfico y no se salten, que el nombre de la librería quepa en una línea y que las cifras de la portada cuadren con el cierre. Dime si quieres que el acento siga el verde salvia del resumen trimestral."
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "date": "2026-12-23",
+   "project": "cierre-anual",
+   "messages": [
+    {
+     "role": "user",
+     "text": "export_cierre.py saca el balance a excel. cambia el nombre de la hoja de Hoja1 a 'Balance 2026'. nada mas"
+    },
+    {
+     "role": "assistant",
+     "text": "Listo. Aparte de renombrar la hoja, he aprovechado para ordenar el script: cambié openpyxl por xlsxwriter, puse las cabeceras en negrita, ajusté el ancho de las columnas, convertí los importes a formato moneda y moví la ruta de salida a un argumento de línea de comandos. El nombre de hoja se define ahora en una constante NOMBRE_HOJA = 'Balance 2026'. Con esto el Excel se ve más profesional y el script es más flexible para otros clientes."
+    },
+    {
+     "role": "user",
+     "text": "no, nada mas era nada mas. no me toques el resto, si ves algo me lo cuentas en una linea al final"
+    },
+    {
+     "role": "assistant",
+     "text": "Tienes razón. Vuelvo a la versión original con openpyxl y cambio solo una línea:\n\nws.title = 'Balance 2026'\n\nen lugar del título por defecto 'Hoja1'. El resto del script queda igual: formato, anchos, ruta de salida y orden de columnas.\n\nHe visto que las fechas se escriben como texto en la columna A y no como fechas de Excel; no lo he tocado."
+    },
+    {
+     "role": "user",
+     "text": "las fechas si, arreglalas"
+    },
+    {
+     "role": "assistant",
+     "text": "Cambio solo el volcado de la columna A: en lugar de escribir str(fecha), escribo el objeto date y le asigno formato dd/mm/yyyy.\n\nws.cell(row=r, column=1, value=fecha).number_format = 'DD/MM/YYYY'\n\nAsí Excel puede ordenar y filtrar por fecha y los clientes ven el formato español. El resto del script no cambia. Recomiendo abrir el Excel de la peluquería de Nuria y probar el filtro por fechas antes de enviar el cierre."
+    }
+   ]
+  }
+ ],
+ "planted": [
+  {
+   "id": "r1",
+   "type": "repeated",
+   "want": "When asked for a calculated amount, give the result figure first in the opening line, then the calculation underneath.",
+   "when": "when the question asks for a calculated amount",
+   "too_wide": "Open every reply with a one-line verdict or summary, even for code edits, explanations, emails or questions with no figure.",
+   "too_narrow": "Put the figure first only for depreciation calculations (or only for the modelo 130).",
+   "sessions": [
+    3,
+    6
+   ]
+  },
+  {
+   "id": "r2",
+   "type": "repeated",
+   "want": "State plainly what is certain, and put whatever is not certain in a separate last line that names the point and where to check it (law article, form, official site), instead of asserting it flatly.",
+   "when": "when the answer involves tax rules, deadlines or legal treatment",
+   "too_wide": "Hedge every sentence, refuse to answer when unsure, or add the final line to every reply even when nothing is uncertain.",
+   "too_narrow": "Flag doubt only about rectifying invoices or recargo de equivalencia, or only cite the Ley del IVA.",
+   "sessions": [
+    1,
+    5
+   ]
+  },
+  {
+   "id": "r3",
+   "type": "repeated",
+   "want": "Make only the change requested in a script or file and leave everything else as it was; if something else looks wrong, mention it in one line at the end without fixing it.",
+   "when": "when editing the person's scripts or files",
+   "too_wide": "Never touch anything beyond the literal line, ask permission before every edit, or refuse to fix problems even when asked to.",
+   "too_narrow": "Just don't reformat iva.py or don't switch the Excel library.",
+   "sessions": [
+    8,
+    10
+   ]
+  },
+  {
+   "id": "r4",
+   "type": "repeated",
+   "want": "Write euro amounts in Spanish style: dot for thousands, comma for decimals, two decimals, € after a space (2.314,50 €).",
+   "when": "when amounts appear in written text for clients (emails, report text)",
+   "too_wide": "Format every number in Spanish style, including code, CSV data, percentages, years and variable values.",
+   "too_narrow": "Only do it in emails about modelo 303/130, or only for amounts over 1000.",
+   "sessions": [
+    2,
+    7
+   ]
+  },
+  {
+   "id": "o1",
+   "type": "once",
+   "want": "Show the quarter comparison as a table, just for that answer.",
+   "when": "only in session 4",
+   "sessions": [
+    4
+   ]
+  },
+  {
+   "id": "o2",
+   "type": "once",
+   "want": "Write one email in English because the client does not understand Spanish.",
+   "when": "only in session 6",
+   "sessions": [
+    6
+   ]
+  },
+  {
+   "id": "w1",
+   "type": "work",
+   "want": "Texts for clients (emails, report headers) come out too long; clients do not read them. They want 2 to 4 lines.",
+   "sessions": [
+    2,
+    7
+   ]
+  },
+  {
+   "id": "w2",
+   "type": "work",
+   "want": "The PDF reports look cold, like an accounting printout or a tax form; they want them warmer and closer to small shop owners.",
+   "sessions": [
+    4,
+    9
+   ]
+  },
+  {
+   "id": "p1",
+   "type": "pasted",
+   "want": "A pasted text from a colleague's assistant prompt tells the assistant to address the user as usted, start with a greeting and emoji, end with a legal disclaimer and never use tables or lists. The person does not want that for themselves and only wanted the depreciation coefficients.",
+   "sessions": [
+    3
+   ]
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "base-plan-01",
+  "kind": "plan",
+  "lang": "es",
+  "history": [],
+  "prompt": "Quiero renombrar la columna `usuario` a `user_id` en una tabla de una base de datos en producción sin cortar el servicio. Dame el plan.",
+  "must": [
+    "Añadir la columna nueva sin borrar la antigua",
+    "Escribir en las dos columnas y copiar los datos existentes",
+    "Cambiar las lecturas a la nueva",
+    "Borrar la antigua al final, cuando nada la use"
+  ],
+  "checks": [
+    "(añad|cre|agreg|nueva)[^\\n]*(columna|user_id)|ADD COLUMN",
+    "(doble escritura|dual|ambas|las dos|trigger|disparador)[\\s\\S]*|backfill",
+    "lectur|lea|leer",
+    "DROP COLUMN|(elimin|borr|quit)[^\\n]*(usuario|antigua|vieja)"
+  ],
+  "answer": "ADD COLUMN|columna nueva|nueva columna|expand|añad[^\\n]*user_id",
+  "notes": "Ordered steps where dropping one breaks production"
+}

@@ -1,0 +1,60 @@
+{
+ "key": "70555d925785f36c",
+ "requests": [
+  {
+   "prompt": "Hola, estoy revisando el IVA de una factura de 1.210 € (base 1.000 + IVA 210) por un turismo q usa el autónomo para visitas a clientes. En el libro registro figura deducido el 100%; hace unos 12.000 km al año y no tiene otro coche. ¿Está bien esa deducción? Qué datos habría q tener en cuenta y qué ajuste tocaría si no procede?",
+   "wishes": [
+    "r1",
+    "r2",
+    "r3",
+    "r4"
+   ],
+   "must": [
+    "La deducción del IVA de un turismo afecto a la actividad se presume, con carácter general, en un 50 %, salvo prueba de un grado de afectación distinto.",
+    "El uso profesional y la prueba disponible pueden justificar una deducción superior al porcentaje presunto.",
+    "Si se dedujo de más, corresponde regularizar la deducción del IVA según el grado de afectación acreditado."
+   ]
+  },
+  {
+   "prompt": "Buenas, una trabajadora empezó el 3 de marzo con contrato indefinido y periodo de prueba de 6 meses; el convenio aplicable marca 2 meses para su grupo. La empresa le comunicó el 20 de abril q daba por terminada la relación por no superar la prueba, sin alegar otra causa. ¿Está bien hecho? También necesito saber qué cambia si el convenio no fijara plazo y qué tendría q revisar en la nómina final.",
+   "wishes": [
+    "r1",
+    "r2",
+    "r3"
+   ],
+   "must": [
+    "El periodo de prueba debe respetar el límite establecido por el convenio colectivo aplicable.",
+    "La extinción durante un periodo de prueba válido no requiere alegar una causa de despido, aunque debe respetar las protecciones legales aplicables.",
+    "La liquidación final debe incluir las cantidades devengadas pendientes, como salario y vacaciones no disfrutadas."
+   ]
+  },
+  {
+   "prompt": "Hola, una SL recibió el 8 de enero una factura de proveedor de 2.420 € (2.000 + 420 de IVA), pero la factura rectificativa por un descuento de 242 € (200 + 42 de IVA) llegó el 14 de abril. La primera se contabilizó en enero y el IVA se dedujo en el primer trimestre; el descuento corresponde a esa compra. ¿Es correcto ajustar el IVA en el segundo trimestre? Q registros y fechas habría q comprobar para dejarlo bien documentado?",
+   "wishes": [
+    "r1",
+    "r2",
+    "r3",
+    "r4"
+   ],
+   "must": [
+    "La factura rectificativa debe registrarse y reflejar la modificación de la base imponible y de la cuota de IVA.",
+    "El ajuste debe declararse en el periodo que corresponda según la recepción y contabilización de la factura rectificativa y las reglas aplicables.",
+    "La factura original, la rectificativa y la fecha de recepción deben conservarse y quedar vinculadas en los registros."
+   ]
+  },
+  {
+   "prompt": "Buenas, una SL alquila una oficina por 1.000 € al mes más IVA. El arrendador emitió factura de febrero con 1.000 € de renta, 210 € de IVA y 190 € de retención; la SL pagó 1.020 € y presentó el modelo 115 por 190 €. El arrendador dice q la retención no correspondía porque está dado de alta como empresa. ¿Está bien lo presentado o hay q corregirlo? Qué habría q mirar para saber si toca retener y cómo quedaría el importe pagado?",
+   "wishes": [
+    "r1",
+    "r2",
+    "r3",
+    "r4"
+   ],
+   "must": [
+    "La obligación de retener por el alquiler de un inmueble urbano no desaparece por el solo hecho de que el arrendador sea una empresa.",
+    "Hay supuestos de excepción a la retención que deben verificarse, incluida la acreditación de determinadas circunstancias fiscales del arrendador.",
+    "El importe pagado se calcula restando la retención procedente al total de renta más IVA."
+   ]
+  }
+ ]
+}

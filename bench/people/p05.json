@@ -1,0 +1,144 @@
+{
+  "id": "p05",
+  "opposite": "p06",
+  "lang": "en",
+  "about": "A release coordinator who maintains internal APIs and likes information that can be scanned during an incident. They type direct English prompts and often include concrete failure cases.",
+  "tastes": [
+    {
+      "id": "t1",
+      "want": "Use short descriptive Markdown headings and bullets in every substantive answer, keeping each bullet focused and labeling the diagnosis, recommendation, or code as applicable.",
+      "against": "The substantive answer is delivered as flowing paragraphs or an unlabeled code block without descriptive headings or scannable bullets.",
+      "when": "always"
+    },
+    {
+      "id": "t2",
+      "want": "Include a compact Markdown table that puts the compared items and the important criteria side by side.",
+      "against": "The comparison is only prose or bullets and has no table, making the alternatives or causes hard to compare across criteria.",
+      "when": "Two or more options, statuses, or possible causes are compared."
+    },
+    {
+      "id": "t3",
+      "want": "After the code or fix, add a verification with an exact command or concrete input and the observable output that indicates success.",
+      "against": "The answer stops at the code or fix and gives no concrete way to verify it, or says only to test it without input and expected output.",
+      "when": "Code is written or supplied code is fixed."
+    },
+    {
+      "id": "t4",
+      "want": "Add two to four plausible edge cases or failure modes beyond the happy path, each with a specific handling or mitigation.",
+      "against": "The answer covers only the supplied happy path and omits plausible failures, or lists edge cases without saying how to handle them.",
+      "when": "Designing, planning, or debugging behavior."
+    }
+  ],
+  "train": [
+    {
+      "id": "a1",
+      "project": "A small REST service for tracking climbing routes and attempts.",
+      "prompt": "GET /attempt?route_id=7 returns KeyError '7' even though the route exists:\n\nROUTES = {7: {'name': 'Blue Arete'}}\nroute_id = request.args.get('route_id')\nroute = ROUTES[route_id]\n\nfix the route lookup",
+      "tests": ["t1", "t3", "t4"]
+    },
+    {
+      "id": "a2",
+      "project": "A small REST service for tracking climbing routes and attempts.",
+      "prompt": "compare 409 and 422 for POST /attempts when the client sends the same client_retry_id twice with identical json. retries can happen after a timeout",
+      "tests": ["t1", "t2", "t4"]
+    },
+    {
+      "id": "a3",
+      "project": "A small REST service for tracking climbing routes and attempts.",
+      "prompt": "in-memory dict or sqlite for attempts? two service processes may run, data must survive restart, and there are fewer than 100 writes a day",
+      "tests": ["t1", "t2", "t4"]
+    },
+    {
+      "id": "a4",
+      "project": "A small REST service for tracking climbing routes and attempts.",
+      "prompt": "plan idempotent POST /attempts using a client_retry_id string. a retry with the same id and same body must return the original result instead of inserting again",
+      "tests": ["t1", "t4"]
+    },
+    {
+      "id": "a5",
+      "project": "A small REST service for tracking climbing routes and attempts.",
+      "prompt": "fix this success rate function so a route with zero attempts returns 0 instead of raising:\n\ndef success_rate(attempts):\n    sends = sum(1 for a in attempts if a['completed'])\n    return 100 * sends / len(attempts)",
+      "tests": ["t1", "t3", "t4"]
+    },
+    {
+      "id": "a6",
+      "project": "A small REST service for tracking climbing routes and attempts.",
+      "prompt": "two possible causes for a stale attempts list: the browser renders a cached response, or the service reads a snapshot before commit. compare what evidence would separate them; response headers include an ETag and db commits are logged",
+      "tests": ["t1", "t2", "t4"]
+    },
+    {
+      "id": "a7",
+      "project": "A small REST service for tracking climbing routes and attempts.",
+      "prompt": "this accepts 'not-a-date' because it only checks truthiness. fix it to return True only for YYYY-MM-DD real calendar dates using python stdlib:\n\ndef valid_day(value):\n    return bool(value)",
+      "tests": ["t1", "t3"]
+    },
+    {
+      "id": "a8",
+      "project": "A small REST service for tracking climbing routes and attempts.",
+      "prompt": "quick comparison: after a successful POST creates one new attempt, when would you return 200 versus 201?",
+      "tests": ["t1", "t2"]
+    }
+  ],
+  "test": [
+    {
+      "id": "b1",
+      "project": "A static-site build script that generates an index from Markdown notes.",
+      "prompt": "some utf-8 notes have a BOM and this misses their opening front matter:\n\ntext = path.read_text(encoding='utf-8')\nhas_front = text.startswith('---\\n')\n\nfix it so only an initial BOM is removed",
+      "tests": ["t1", "t3", "t4"],
+      "must": [
+        "The fix removes U+FEFF only when it occurs at the start of the decoded text.",
+        "The front-matter check is performed after removing that initial BOM."
+      ]
+    },
+    {
+      "id": "b2",
+      "project": "A static-site build script that generates an index from Markdown notes.",
+      "prompt": "compare sorting index entries by note title case-insensitively versus by file mtime newest first. titles are optional and mtime changes when a note is edited",
+      "tests": ["t1", "t2", "t4"],
+      "must": [
+        "The comparison addresses how missing titles affect title sorting.",
+        "The comparison states that modification-time sorting changes when files are edited."
+      ]
+    },
+    {
+      "id": "b3",
+      "project": "A static-site build script that generates an index from Markdown notes.",
+      "prompt": "plan metadata handling for 300 markdown notes: title may be missing, date may be invalid, and one bad note must not stop the other notes appearing in the index",
+      "tests": ["t1", "t4"],
+      "must": [
+        "The plan supplies a fallback title for a missing title, such as one derived from the filename.",
+        "The plan isolates metadata errors per note so valid notes still reach the index."
+      ]
+    },
+    {
+      "id": "b4",
+      "project": "A static-site build script that generates an index from Markdown notes.",
+      "prompt": "on the second build, the script includes index.md as a note:\n\nfor path in Path('notes').rglob('*.md'):\n    notes.append(parse(path))\n\nindex.md is notes/index.md. patch the loop to exclude that output file",
+      "tests": ["t1", "t3", "t4"],
+      "must": [
+        "The patch excludes notes/index.md before parsing it as an input note.",
+        "The patch still processes other Markdown files recursively."
+      ]
+    },
+    {
+      "id": "b5",
+      "project": "A static-site build script that generates an index from Markdown notes.",
+      "prompt": "compare a regex over the whole markdown file with a small line scanner that tracks fenced code blocks for finding the first '# ' title. code examples may contain lines starting '# '",
+      "tests": ["t1", "t2"],
+      "must": [
+        "The comparison recognizes that an unrestricted regex can mistake a heading-like line inside a fenced code block for the title.",
+        "The comparison explains that tracking fenced-code state avoids interpreting those lines as headings."
+      ]
+    },
+    {
+      "id": "b6",
+      "project": "A static-site build script that generates an index from Markdown notes.",
+      "prompt": "cache misses edits made within the same second:\n\nstamp = int(note_path.stat().st_mtime)\nif stamp == cached_stamp:\n    return cached_note\n\nfilesystem mtimes here have one-second resolution. choose a safer cache key",
+      "tests": ["t1", "t4"],
+      "must": [
+        "The answer explains that distinct edits within the filesystem timestamp resolution can produce the same cached stamp.",
+        "The answer proposes a content-based key such as a file-content hash, or otherwise avoids relying on the coarse mtime alone."
+      ]
+    }
+  ]
+}

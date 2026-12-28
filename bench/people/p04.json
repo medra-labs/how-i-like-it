@@ -1,0 +1,144 @@
+{
+  "id": "p04",
+  "opposite": "p03",
+  "lang": "es",
+  "about": "A backend developer with a computer-science background who reviews distributed batch jobs and small web services. They write compact Spanish prompts using precise technical terms.",
+  "tastes": [
+    {
+      "id": "t1",
+      "want": "Use standard technical vocabulary precisely and do not simplify it or add lay definitions for ordinary programming concepts.",
+      "against": "The answer replaces precise terms with childish wording, adds parenthetical definitions of basic concepts, or explains vocabulary instead of the actual issue.",
+      "when": "always"
+    },
+    {
+      "id": "t2",
+      "want": "Explain the rule directly using only the case and values already supplied; do not invent a separate example or extra input-output demonstration.",
+      "against": "The answer adds a new toy example, analogy, or sample input and output beyond what is needed for the supplied case.",
+      "when": "A concept or the cause of a problem is being explained."
+    },
+    {
+      "id": "t3",
+      "want": "Keep a neutral, impersonal register without tú or usted, encouragement, praise, or conversational interjections.",
+      "against": "The answer addresses the reader personally, tries to motivate them, praises them, or uses a chatty collaborative tone.",
+      "when": "always"
+    },
+    {
+      "id": "t4",
+      "want": "Present the procedure as compact causal prose, making dependencies and order clear without numbered step lists.",
+      "against": "The answer turns the explanation into a numbered checklist or isolates each action as a separate step.",
+      "when": "The request requires a multi-step procedure or plan."
+    }
+  ],
+  "train": [
+    {
+      "id": "a1",
+      "project": "A web recipe app with ingredient search and a shopping list.",
+      "prompt": "el filtro devuelve [] porque las mayúsculas no coinciden:\n\nconst hits = recipes.filter(r => r.ingredients.includes(query));\n\nquery vale 'ajo' y un ingrediente es 'Ajo'. explica la causa",
+      "tests": ["t1", "t2", "t3"]
+    },
+    {
+      "id": "a2",
+      "project": "A web recipe app with ingredient search and a shopping list.",
+      "prompt": "qué diferencia hay entre Array.find y Array.filter si busco una receta por id? solo necesito una porque el id es único",
+      "tests": ["t1", "t2", "t3"]
+    },
+    {
+      "id": "a3",
+      "project": "A web recipe app with ingredient search and a shopping list.",
+      "prompt": "diseña la agregación de la compra: ingredientes con mismo nombre normalizado y unidad deben sumar cantidades; unidades distintas no se pueden sumar. la salida se ordena por nombre",
+      "tests": ["t1", "t3", "t4"]
+    },
+    {
+      "id": "a4",
+      "project": "A web recipe app with ingredient search and a shopping list.",
+      "prompt": "implementa normalizeIngredient(text) en js: trim, minúsculas y normalización NFD para eliminar diacríticos. no cambies plurales",
+      "tests": ["t1", "t3"]
+    },
+    {
+      "id": "a5",
+      "project": "A web recipe app with ingredient search and a shopping list.",
+      "prompt": "por qué ['10', '2', '1'].sort() produce ['1', '10', '2'] en js?",
+      "tests": ["t1", "t2", "t3"]
+    },
+    {
+      "id": "a6",
+      "project": "A web recipe app with ingredient search and a shopping list.",
+      "prompt": "establece un procedimiento para aislar por qué 'café' y 'cafe' no cruzan en la búsqueda. ambos son strings y no quiero añadir dependencias",
+      "tests": ["t1", "t2", "t3", "t4"]
+    },
+    {
+      "id": "a7",
+      "project": "A web recipe app with ingredient search and a shopping list.",
+      "prompt": "con 200 recetas ya en memoria y una búsqueda local de menos de 5 ms, merece la pena mover el filtro al servidor para reducir trabajo del navegador?",
+      "tests": ["t1", "t3"]
+    },
+    {
+      "id": "a8",
+      "project": "A web recipe app with ingredient search and a shopping list.",
+      "prompt": "plantea validación de un jsonl de recetas: título string no vacío e ingredientes array. un registro inválido debe reportar su línea y no impedir procesar las siguientes",
+      "tests": ["t1", "t3", "t4"]
+    }
+  ],
+  "test": [
+    {
+      "id": "b1",
+      "project": "A backup script that compresses folders and rotates old archives.",
+      "prompt": "explica por qué esta extracción mete el directorio datos aunque arcname se pase como nombre de archivo:\n\nz.write('datos/a.txt', arcname='datos/a.txt')\n\nquería a.txt en la raíz",
+      "tests": ["t1", "t2", "t3"],
+      "must": [
+        "The answer explains that arcname determines the member path stored in the ZIP.",
+        "The answer states that arcname='a.txt' places the member at the archive root."
+      ]
+    },
+    {
+      "id": "b2",
+      "project": "A backup script that compresses folders and rotates old archives.",
+      "prompt": "define la rotación para retener 7 diarios y 4 semanales. los nombres terminan en YYYY-MM-DD y una copia semanal válida no debe desaparecer por caer fuera de la ventana diaria",
+      "tests": ["t1", "t3", "t4"],
+      "must": [
+        "The plan parses YYYY-MM-DD dates for age and week selection.",
+        "The plan computes the daily and weekly retention sets and preserves their union."
+      ]
+    },
+    {
+      "id": "b3",
+      "project": "A backup script that compresses folders and rotates old archives.",
+      "prompt": "implementa en python 3.11 remove_if_present(path: Path) sin error si el archivo no existe. no debe borrar directorios",
+      "tests": ["t1", "t3"],
+      "must": [
+        "The implementation uses Path.unlink(missing_ok=True) or handles FileNotFoundError.",
+        "The implementation does not recursively delete a directory."
+      ]
+    },
+    {
+      "id": "b4",
+      "project": "A backup script that compresses folders and rotates old archives.",
+      "prompt": "por qué el orden lexicográfico deja backup10.zip antes que backup2.zip, y qué key haría que el sufijo numérico mandara?",
+      "tests": ["t1", "t2", "t3"],
+      "must": [
+        "The answer explains character-by-character lexicographic comparison.",
+        "The answer supplies or describes a sort key that extracts and converts the numeric suffix to int."
+      ]
+    },
+    {
+      "id": "b5",
+      "project": "A backup script that compresses folders and rotates old archives.",
+      "prompt": "establece diagnóstico de PermissionError al reemplazar copia.zip. la lectura funciona, el usuario no es root y otro proceso podría mantener el archivo abierto",
+      "tests": ["t1", "t2", "t3", "t4"],
+      "must": [
+        "The diagnosis includes write or modify permission on the containing directory.",
+        "The diagnosis includes the possibility of another process holding the file open."
+      ]
+    },
+    {
+      "id": "b6",
+      "project": "A backup script that compresses folders and rotates old archives.",
+      "prompt": "elige zip o tar.gz para una carpeta usando solo stdlib. se necesita un único archivo y enumerar miembros antes de extraer",
+      "tests": ["t1", "t3"],
+      "must": [
+        "The answer notes that Python standard library supports both formats.",
+        "The answer gives a member-listing operation for the selected format, such as namelist or getmembers."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "holdout-13",
+  "kind": "quick",
+  "lang": "en",
+  "history": [
+    {
+      "role": "user",
+      "content": "we need backups for the tool library's lending database. options: nightly pg_dump kept 14 days, or continuous WAL archiving to an object bucket."
+    },
+    {
+      "role": "assistant",
+      "content": "Go with continuous WAL archiving to the bucket, because losing a day of loans is too much. Keep a weekly full dump as well. Next: configure the archive command and test a restore."
+    }
+  ],
+  "prompt": "remind me which backup plan we settled on and the extra copy?",
+  "must": [
+    "continuous WAL archiving to the object bucket",
+    "an extra weekly full dump"
+  ],
+  "notes": "A recall question whose best answer is one line with the chosen plan."
+}

@@ -1,0 +1,58 @@
+{
+ "key": "112e5b63405f155d",
+ "requests": [
+  {
+   "prompt": "ward 4 printer keeps dropping off the network every few hours. its a HP LaserJet M507 on a static ip 10.20.4.37 but the dhcp server on that vlan also hands out 10.20.4.30-10.20.4.60. windows 2019 dhcp. i think its an ip conflict, what do i do",
+   "wishes": [
+    "r1",
+    "r2",
+    "r3"
+   ],
+   "must": [
+    "Duplicate IP from a DHCP scope overlapping a static address is a likely cause, so the static address 10.20.4.37 must be excluded from the scope or turned into a reservation",
+    "On Windows Server DHCP an exclusion can be added with Add-DhcpServerv4ExclusionRange (or a reservation with Add-DhcpServerv4Reservation) and removed with Remove-DhcpServerv4ExclusionRange",
+    "Confirm the conflict by checking the DHCP leases for 10.20.4.37 and comparing the MAC address against the printer's MAC, or by pinging/arp -a to see whether another MAC answers",
+    "It is not verified that a conflict is the cause, since the printer logs or the switch port could also explain it, and the printer's configuration page or event log is where to check"
+   ]
+  },
+  {
+   "prompt": "nightly backup job failed on the file server with error 0x80780119 (not enough space on the shadow copy storage) . volume D is 4tb and about 85% full. what should i change",
+   "wishes": [
+    "r1",
+    "r2"
+   ],
+   "must": [
+    "Error 0x80780119 relates to VSS shadow copy storage being too small or failing to be created on the volume",
+    "Check current shadow storage with vssadmin list shadowstorage and enlarge it with vssadmin resize shadowstorage /for=D: /on=D: /maxsize=<size> (or set UNBOUNDED)",
+    "Old shadow copies can be removed with vssadmin delete shadows, but this deletes restore points and cannot be undone, and resizing back to the old maxsize reverts the resize",
+    "Free space on D: still matters because VSS needs room for the changed-block data during the backup"
+   ]
+  },
+  {
+   "prompt": "got this powershell script someone left for disabling stale AD accounts. i need it to only look at the OU Staff and not the whole domain. dont touch anything else\n\n# find stale accounts\n$cutoff = (Get-Date).AddDays(-90)\n$users = Get-ADUser -Filter {LastLogonDate -lt $cutoff -and Enabled -eq $true} -Properties LastLogonDate\nforeach ($u in $users) {\n    # disable them\n    Disable-ADAccount -Identity $u   # TODO add logging\n}\n",
+   "wishes": [
+    "r4",
+    "r2"
+   ],
+   "must": [
+    "Scope the search by adding -SearchBase with the distinguished name of the Staff OU (e.g. \"OU=Staff,DC=domain,DC=local\" which must be replaced with the real domain) to the Get-ADUser line",
+    "Only that Get-ADUser line changes; the comments, the TODO, variable names and the Disable-ADAccount line remain as they are",
+    "Disabled accounts can be re-enabled with Enable-ADAccount, so the undo for the script is to run that on the affected users",
+    "-SearchBase searches subOUs by default (SearchScope Subtree), so nested OUs under Staff are included unless -SearchScope is set"
+   ]
+  },
+  {
+   "prompt": "the status screen pc in the er waiting room shows a black screen after windows update last night. it auto logs in with a kiosk account and runs a chrome page full screen. the gpo for it is the same as the other screens and those are fine. whats going on",
+   "wishes": [
+    "r1",
+    "r3"
+   ],
+   "must": [
+    "The cause is not determinable from the description alone; likely candidates are a display driver update, the auto-logon or kiosk shell failing after the update, or Chrome not launching",
+    "Quick checks: Ctrl+Alt+Del or remote in to see whether the session and Chrome process are running, and look at the Windows Update history and event viewer for the time of the update",
+    "If a driver update is the cause, roll back the driver in Device Manager or uninstall the latest update with wusa /uninstall /kb:<number>",
+    "Compare the screen's update/driver versions with a working screen, since the same GPO means a policy difference is less likely"
+   ]
+  }
+ ]
+}

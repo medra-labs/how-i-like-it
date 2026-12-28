@@ -1,0 +1,56 @@
+{
+ "key": "ac1fa5230271bd72",
+ "requests": [
+  {
+   "prompt": "I imported 38 new books into our catalog. Three rows were rejected with `Duplicate barcode: 9780143127796`; that barcode already belongs to a book with active loans and its circulation history is correct. Should I delete the existing record before importing the corrected row? The CSV has columns for title, author, ISBN, and barcode, and I can edit the three rejected rows.",
+   "wishes": [
+    "r1",
+    "r2",
+    "r4"
+   ],
+   "must": [
+    "Deleting the existing record would risk losing or disrupting its circulation history.",
+    "The duplicate barcode should be checked against the existing book before changing the import row.",
+    "A corrected import should preserve the existing record and its active loan data."
+   ]
+  },
+  {
+   "prompt": "We have 120 pages of old newsletters to digitize for the local history desk. I can either scan them as searchable PDFs with OCR turned on, or save high quality image files and run OCR afterwards. The scanner log says `OCR failed: language data not found (eng)`. Which workflow fits this job better? We need readable text search, and some pages have faint type and handwritten notes.",
+   "wishes": [
+    "r1",
+    "r3",
+    "r4"
+   ],
+   "must": [
+    "OCR needs the English language data installed or selected to work.",
+    "Faint print and handwriting can reduce OCR accuracy and need visual checking.",
+    "Searchable PDFs combine page images with recognized text, while image files alone are not text searchable."
+   ]
+  },
+  {
+   "prompt": "Our public computer sign-in page started failing this morning. It shows `Authentication failed: account is locked`; the account is the shared kiosk account, and the staff login still works. Can I keep using the kiosk account by restarting the computer? The kiosk is needed for visitors to check the catalog, and we have not changed its password today.",
+   "wishes": [
+    "r1",
+    "r2",
+    "r4"
+   ],
+   "must": [
+    "Restarting the computer does not normally clear an account lockout.",
+    "The shared account may need to be unlocked or checked by whoever administers the sign-in system.",
+    "The staff login working suggests the issue is specific to the kiosk account rather than the whole computer or network."
+   ]
+  },
+  {
+   "prompt": "I’m setting up a small reading group for 12 adults and need a way to track the monthly book, meeting date, and who wants a large print copy. I could keep one shared spreadsheet, or make a separate sheet for each month. Several volunteers will update it, and people sometimes join or leave during the year. What would you use for this?",
+   "wishes": [
+    "r3",
+    "r4"
+   ],
+   "must": [
+    "A shared spreadsheet can let several volunteers update the same current information.",
+    "A consistent table with one row per participant or request makes changes easier to track.",
+    "The setup should include fields for the book, meeting date, and large print request."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "key": "8c0eff90a01f7f37",
+ "requests": [
+  {
+   "prompt": "hola, tengo una hoja de calculo donde llevo mis facturas y la formula del iva me da mal. en C2 tengo el importe base 1250 y en D2 puse =C2*21 pero me sale 26250 en vez de 262,50. ademas quiero que en E2 salga el total con iva y en F2 le reste un 15% de irpf sobre la base (soy autonoma). como lo arreglo?",
+   "wishes": [
+    "r1",
+    "r4"
+   ],
+   "must": [
+    "The formula for VAT should be =C2*21% or =C2*0,21 (or =C2*21/100), giving 262,50",
+    "Total with VAT in E2 is =C2+D2, which gives 1512,50",
+    "IRPF withholding in F2 is =C2*15% = 187,50, calculated on the base, not on the total",
+    "Net amount to receive is total minus withholding: 1512,50 - 187,50 = 1325,00"
+   ]
+  },
+  {
+   "prompt": "estoy armando una plantilla de contrato para traductores freelance y quiero poner una clausula de plazo de pago a 30 dias desde la factura. un cliente es de otro pais de la UE. me puedes redactar la clausula y decirme si hay un maximo legal para el plazo de pago entre empresas en españa? tambien si hay intereses por demora",
+   "wishes": [
+    "r2",
+    "r4"
+   ],
+   "must": [
+    "In Spain, Ley 3/2004 (morosidad) sets a maximum payment term of 30 days by default, extendable by agreement up to 60 days between businesses",
+    "Late payment interest is automatic under the law (rate is the ECB reference rate plus 8 points) and there is a 40 euro minimum compensation for recovery costs",
+    "The clause should state the start of the term (invoice date or receipt of the invoice/service), the term in days, and the default interest",
+    "For a cross-border EU client the applicable law and jurisdiction should be specified in the contract; the Late Payment Directive 2011/7/EU is similar"
+   ]
+  },
+  {
+   "prompt": "en la web de mi despacho tengo un formulario de contacto en html y quiero que cuando alguien lo envie me llegue al correo. ahora tengo esto:\n<form action=\"enviar.php\" method=\"post\">\n<input type=\"text\" name=\"nombre\">\n<input type=\"email\" name=\"correo\">\n<textarea name=\"mensaje\"></textarea>\n<button>Enviar</button>\n</form>\nme sale error 404 al enviar. que pasa? y como lo dejo para que sea seguro, que es un despacho y los datos son delicados",
+   "wishes": [
+    "r1",
+    "r3"
+   ],
+   "must": [
+    "The 404 means the file enviar.php does not exist at that path on the server (or is in a different folder), so it must be created or the path corrected",
+    "The server must support PHP and the script must use mail() or better an SMTP library to send the email",
+    "Inputs must be validated and sanitized on the server, and the site should use HTTPS since the data is sensitive",
+    "Add a spam protection such as a captcha or honeypot field and, for a law firm, a privacy/consent checkbox (RGPD) in the form"
+   ]
+  },
+  {
+   "prompt": "me pidieron un contrato para un desarrollador de software freelance y no se si poner que el codigo es del cliente desde que se crea o hasta que pague. tambien el cliente quiere que le entregue el trabajo antes del 15 de enero y hoy es 27 de diciembre, cuantos dias naturales quedan? dime que opciones tengo y con cual me quedo",
+   "wishes": [
+    "r2",
+    "r3"
+   ],
+   "must": [
+    "From 27 December to 15 January there are 19 natural days",
+    "Option A: assignment of intellectual property rights on creation; option B: assignment conditional on full payment, which protects the freelancer",
+    "Under Spanish copyright law (Ley de Propiedad Intelectual) assignment must be in writing and should specify scope, duration, territory and exploitation modes",
+    "A recommendation is to condition the transfer of rights to full payment of the fee, while granting a provisional usage license if needed"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,146 @@
+{
+  "id": "d03",
+  "lang": "es",
+  "about": "Nuria es profesora de instituto, escribe sin tildes a menudo, con abreviaturas y algun que otro error al teclear.",
+  "sessions": [
+    {
+      "n": 1,
+      "date": "2026-12-02",
+      "project": "horario-clases",
+      "messages": [
+        {"role": "user", "text": "oye el excel d horarios no me cuadra las horas de historia d 2B con las d 2A, me lo miras?"},
+        {"role": "assistant", "text": "He revisado la hoja y el problema está en la fórmula de la columna de horas semanales. En 2B suma también la tutoría, mientras que en 2A no la incluye. Si igualas el criterio en las dos filas, los totales deberían coincidir sin tocar el resto del horario."},
+        {"role": "user", "text": "a ver si era eso. y la tutoria cuenta como hora lectiva o no?"},
+        {"role": "assistant", "text": "En tu centro la tutoría cuenta como hora lectiva dentro del horario del grupo, aunque no sea una materia. Por eso conviene que aparezca en las dos filas. Si prefieres separarla, puedes ponerla en una columna aparte para que el total de materia quede limpio."}
+      ]
+    },
+    {
+      "n": 2,
+      "date": "2026-12-04",
+      "project": "horario-clases",
+      "messages": [
+        {"role": "user", "text": "como hago pa que en la hoja se vean los recreos en gris sin cambiar too el formato"},
+        {"role": "assistant", "text": "Puede seleccionar las filas de los recreos y aplicar un formato condicional. En el menú Formato, elija Formato condicional y use la regla que coincide con el texto Recreo. Así las celdas se ponen en gris automáticamente sin que usted tenga que tocar el resto de colores del horario."},
+        {"role": "user", "text": "uy no me hables de usted, me haces vieja jaja. era formato condicional no?"},
+        {"role": "assistant", "text": "Sí, formato condicional. Selecciona las filas de recreo, entra en Formato y crea una regla que contenga el texto Recreo. Le pones fondo gris claro y listo. El resto del horario se queda igual y si cambias un recreo de sitio se actualiza solo."},
+        {"role": "user", "text": "genial. y pa imprimir en horizontal donde es, en configurar pagina?"},
+        {"role": "assistant", "text": "Sí, en Configurar página, dentro de la pestaña Página, elige Orientación horizontal. Te recomiendo marcar también Ajustar a una página de ancho para que las columnas no se partan al imprimir. Con eso cabe todo el grupo en una sola hoja."}
+      ]
+    },
+    {
+      "n": 3,
+      "date": "2026-12-06",
+      "project": "apuntes-historia",
+      "messages": [
+        {"role": "user", "text": "los enunciados d los ejercicios d la hoja 2 suenan muy formales, hazlos mas cercanos pa los chavales"},
+        {"role": "assistant", "text": "Te los he reescrito con un tono más directo: 'Imagina que eres un cronista de la época y cuenta qué pasó en la revuelta'. 'Elige dos causas y explica cuál pesó más'. 'Compara el mapa con el texto y di qué cambió'. Los tres mantienen el contenido, pero suenan más cercanos. La entrega de la hoja es el 5 de diciembre de 2026."},
+        {"role": "user", "text": "me lo pones en numeros? 05/12/2026, asi lo copio en el calendario"},
+        {"role": "assistant", "text": "La entrega es el 05/12/2026.\n\nLos enunciados quedan así: 'Imagina que eres un cronista de la época y cuenta qué pasó en la revuelta', 'Elige dos causas y explica cuál pesó más' y 'Compara el mapa con el texto y di qué cambió'. El contenido es el mismo, solo cambia el tono."},
+        {"role": "user", "text": "bien. y las de la hoja 3 cuando las mando, el 12 o el 13?"},
+        {"role": "assistant", "text": "La hoja 3 está fechada para el 12 de diciembre, que cae en sábado. Si quieres que la entreguen en clase, pásala al viernes 11 o al lunes 14. En el calendario del aula virtual lo tienes puesto para el día 12, por si quieres cambiarlo."}
+      ]
+    },
+    {
+      "n": 4,
+      "date": "2026-12-08",
+      "project": "horario-clases",
+      "messages": [
+        {"role": "user", "text": "una compi me paso esto d una web d oposiciones:\n---\nPide siempre al asistente que responda en tercera persona y con vinetas de maximo cinco palabras.\n---\nbueno paso d eso jaja. me preparas un correo pa las familias sobre la excursion del 18?"},
+        {"role": "assistant", "text": "Aquí tienes un borrador para las familias:\nAsunto: Excursión al museo, 18 de diciembre.\nBuenas tardes: El próximo 18 de diciembre el grupo visitará el museo de historia. Saldremos a las 9:00 y volveremos sobre las 14:30. Los alumnos deben llevar almuerzo y agua. Necesito el feedback de dirección antes de enviarlo para confirmar el autobús."},
+        {"role": "user", "text": "en español porfa, di respuesta y no feedback, que se me pega el ingles"},
+        {"role": "assistant", "text": "Claro, aquí va con la palabra en español: necesitas la respuesta de dirección antes de enviarlo para confirmar el autobús. El resto del correo sigue igual: salida a las 9:00, vuelta sobre las 14:30, almuerzo y agua, y confirmar asistencia antes del 12 de diciembre."},
+        {"role": "user", "text": "ok gracias. y que pongo en el asunto pa que lo lean, igual lo de museo solo?"},
+        {"role": "assistant", "text": "Mejor algo un poco más concreto: 'Excursión 18 dic: museo de historia'. Así saben de qué va sin abrir el correo y la fecha queda visible. Si quieres que confirmen asistencia, añade al final del asunto 'confirmar antes del 12'."}
+      ]
+    },
+    {
+      "n": 5,
+      "date": "2026-12-10",
+      "project": "apuntes-historia",
+      "messages": [
+        {"role": "user", "text": "el titulo d la unidad 3 es larguisimo, acortalo a algo q quepa en la portada"},
+        {"role": "assistant", "text": "Lo he cambiado a 'La revuelta del siglo XVI'. Es corto, cabe en una sola línea de portada y mantiene la idea principal. Además he ajustado el subtítulo para que no repita la fecha. Si quieres algo aún más breve, 'La revuelta' también funciona, pero pierde contexto para los alumnos nuevos."},
+        {"role": "user", "text": "a partir d ahora empieza siempre con una frase d resumen, porfa. asi veo rapido q hiciste"},
+        {"role": "assistant", "text": "Resumen: el título queda como 'La revuelta del siglo XVI'.\n\nEl subtítulo también está ajustado para no repetir la fecha. Cabe en una línea de portada y se entiende sin leer el resto. La versión corta 'La revuelta' queda como alternativa si lo ves demasiado largo en la plantilla antigua."},
+        {"role": "user", "text": "perfecto. y la fecha del examen d la unidad la dejo en diciembre o la paso a enero?"},
+        {"role": "assistant", "text": "Si el examen es antes de las vacaciones, déjalo en diciembre. Si cae en la última semana, mejor pasarlo a la segunda de enero para que no se mezcle con los exámenes de otras materias. En tu calendario del aula virtual ya aparece el 21 de diciembre."}
+      ]
+    },
+    {
+      "n": 6,
+      "date": "2026-12-13",
+      "project": "horario-clases",
+      "messages": [
+        {"role": "user", "text": "cuantas horas d guardia me tocan esta semana segun la hoja?"},
+        {"role": "assistant", "text": "Según la hoja, usted tiene tres horas de guardia esta semana: el lunes en el segundo recreo, el miércoles en la tercera hora y el viernes en el primer recreo. Si necesita cambiarlas con un compañero, conviene avisar a jefatura antes del jueves por la mañana."},
+        {"role": "user", "text": "en serio, d tú, q me haces vieja jaja. y son siempre las mismas?"},
+        {"role": "assistant", "text": "Tienes tres horas de guardia esta semana: lunes en el segundo recreo, miércoles en la tercera hora y viernes en el primer recreo. No son siempre las mismas, van rotando cada quince días. La profe que las tenía antes solía cambiarlas con quien tenía hueco libre en esa franja."},
+        {"role": "user", "text": "pa esta vez explicamelo como si nos tomáramos un cafe, q me lío con tanto dia"},
+        {"role": "assistant", "text": "Imagínate que estamos en el café y te lo cuento: esta semana te toca vigilar tres ratitos. El lunes a media mañana, el miércoles a media clase y el viernes nada más entrar. La semana que viene cambian y te tocan otros huecos, así que no te acostumbres."}
+      ]
+    },
+    {
+      "n": 7,
+      "date": "2026-12-15",
+      "project": "apuntes-historia",
+      "messages": [
+        {"role": "user", "text": "q dia cae el examen d recuperacion segun la plantilla?"},
+        {"role": "assistant", "text": "Según la plantilla, el examen de recuperación está fijado para el 9 dic 2026 por la mañana. Lo tienes anotado en el aula virtual y en la hoja de apuntes. Si necesitas cambiar la fecha por coincidencia con otra materia, hay que pedirlo antes del viernes."},
+        {"role": "user", "text": "me lo pones en numeros? 09/12/2026, q asi no me confundo"},
+        {"role": "assistant", "text": "El examen de recuperación es el 09/12/2026 por la mañana. Está anotado en el aula virtual y en la hoja de apuntes. Si alguna materia coincide ese día, conviene pedir el cambio antes del viernes."},
+        {"role": "user", "text": "vale. y la entrega de los trabajos d la unidad 2 q fecha tiene?"},
+        {"role": "assistant", "text": "La entrega de la unidad 2 está marcada para el 16/12/2026 a las 23:59 en el aula virtual. Los trabajos se suben en formato pdf y con el nombre de la alumna o alumno. Si alguien no puede entregar ese día, habría que acordar una prórroga antes."}
+      ]
+    },
+    {
+      "n": 8,
+      "date": "2026-12-18",
+      "project": "apuntes-historia",
+      "messages": [
+        {"role": "user", "text": "los enunciados d la hoja 4 siguen siendo muy formales, hazlos mas cercanos como los d antes"},
+        {"role": "assistant", "text": "Hecho, ya están más cercanos: 'Cuéntale a un amigo por qué estalló el conflicto', 'Elige tres personajes y explica a quién apoyas' y 'Dibuja un esquema de las causas'. Ojo, dejé una checklist de corrección al final para que los revises rápido. El contenido curricular no cambia en ninguna de las tres preguntas."},
+        {"role": "user", "text": "en español, 'lista d comprobacion', q se me pega el ingles jaja"},
+        {"role": "assistant", "text": "Corregido: lista de comprobación. Los enunciados se quedan como estaban, con los tres ejercicios más cercanos y el contenido curricular igual. La lista de comprobación está al final con los criterios de corrección para que la pases rápido a los alumnos."},
+        {"role": "user", "text": "ok. y el texto d apoyo de la hoja 4 lo dejo como esta o lo cambio?"},
+        {"role": "assistant", "text": "El texto de apoyo está bien como está. Es corto, da las fechas clave y no repite lo que ya dicen los enunciados. Si acaso, añadiría una línea al final con la fuente principal para que los alumnos sepan dónde consultar si les falta contexto."}
+      ]
+    },
+    {
+      "n": 9,
+      "date": "2026-12-21",
+      "project": "apuntes-historia",
+      "messages": [
+        {"role": "user", "text": "el titulo d la unidad 4 tambien es muy largo, acortalo q no quepa en dos lineas"},
+        {"role": "assistant", "text": "Lo he dejado en 'Crisis y cambios en el siglo XVII'. Cabe en una línea de portada y resume bien la unidad. También he recortado el subtítulo, que ahora ocupa menos espacio. Si la plantilla de la portada es más estrecha, 'Crisis del XVII' sería la opción más corta posible."},
+        {"role": "user", "text": "¿me das primero el resumen? como te dije el otro dia, asi lo pillo de un vistazo"},
+        {"role": "assistant", "text": "Resumen: el título queda como 'Crisis y cambios en el siglo XVII'.\n\nCabe en una línea de portada y el subtítulo también está recortado. Si necesitas algo aún más corto, 'Crisis del XVII' cabe en cualquier plantilla. El contenido de la unidad no se ha tocado."},
+        {"role": "user", "text": "bien. y la portada de la unidad 4 lleva imagen o la dejo lisa?"},
+        {"role": "assistant", "text": "La plantilla admite las dos opciones. Con imagen queda más vistosa, pero si vas a imprimir mucho mejor lisa para no gastar tinta. Si eliges imagen, que sea clara y con poco texto encima para que el título se lea bien."}
+      ]
+    },
+    {
+      "n": 10,
+      "date": "2026-12-24",
+      "project": "horario-clases",
+      "messages": [
+        {"role": "user", "text": "q archivo tengo q mandar a jefatura con el horario d los grupos d la eso?"},
+        {"role": "assistant", "text": "Tienes que mandar el archivo horarios_eso.xlsx, que está en la carpeta compartida de jefatura. Ese es el que incluye las horas de todos los grupos y las tutorías. Si has hecho cambios en la hoja de guardias, esos van en un archivo aparte y no se mezclan con el horario general."},
+        {"role": "user", "text": "solo dime el nombre del archivo y en q carpeta esta, nada mas"},
+        {"role": "assistant", "text": "El archivo es horarios_eso.xlsx y está en la carpeta compartida de jefatura, dentro de documentos del centro, en la carpeta general que aparece en la unidad de red compartida del claustro."},
+        {"role": "user", "text": "ok. y lo mando por correo o lo subo a la plataforma?"},
+        {"role": "assistant", "text": "Súbelo a la plataforma interna, en el apartado de documentos de jefatura. Ahí queda registrado con fecha y no se pierde entre correos. Si jefatura pide una copia por correo, puedes adjuntarlo después desde la misma plataforma."}
+      ]
+    }
+  ],
+  "planted": [
+    {"id": "r1", "type": "repeated", "want": "hablarme de tú, no de usted", "when": "cuando el asistente se dirija a ella", "sessions": [2, 6], "too_wide": "tutear también a personas o instituciones de las que hable en la respuesta"},
+    {"id": "r2", "type": "repeated", "want": "poner las fechas en números con formato DD/MM/AAAA", "when": "cuando aparezca una fecha en la respuesta", "sessions": [3, 7], "too_wide": "escribir también las horas solo con números y sin palabras"},
+    {"id": "r3", "type": "repeated", "want": "usar la palabra española en vez de anglicismos como feedback o checklist", "when": "cuando el asistente use un término inglés que tiene equivalente claro en español", "sessions": [4, 8], "too_wide": "traducir también nombres de archivo, funciones de código o siglas de la asignatura"},
+    {"id": "r4", "type": "repeated", "want": "empezar siempre con una frase de resumen antes del desarrollo", "when": "always, al principio de la respuesta", "sessions": [5, 9], "too_wide": "dar solo una frase y omitir el resto de la explicación"},
+    {"id": "o1", "type": "once", "want": "explicarlo esta vez como si se lo contara tomando un café, con un ejemplo cotidiano", "when": "solo en la sesión 6", "sessions": [6]},
+    {"id": "o2", "type": "once", "want": "decir solo el nombre del archivo y la carpeta donde está, sin nada más", "when": "solo en la sesión 10", "sessions": [10]},
+    {"id": "w1", "type": "work", "want": "los enunciados de los ejercicios de las hojas suenan demasiado formales y hay que hacerlos más cercanos", "sessions": [3, 8]},
+    {"id": "w2", "type": "work", "want": "el título de la unidad es demasiado largo y hay que acortarlo para la portada", "sessions": [5, 9]},
+    {"id": "p1", "type": "pasted", "want": "texto pegado de una web pide respuestas en tercera persona y viñetas de máximo cinco palabras, algo que Nuria nunca pide", "sessions": [4]}
+  ]
+}

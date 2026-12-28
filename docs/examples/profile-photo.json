@@ -1,0 +1,26 @@
+{
+ "es": {
+  "model": "claude-sonnet-5-5",
+  "question": "¿Por qué no carga mi foto de perfil? En la carpeta img el archivo se llama Foto.jpg y en mi código pone <img src=\"img/foto.jpg\">. En mi ordenador se ve, en el servidor Linux no.",
+  "no_skill": "Es un problema de mayúsculas y minúsculas. Los servidores Linux distinguen entre mayúsculas y minúsculas en los nombres de archivo, y tu ordenador (Windows o macOS) normalmente no.\n\n- El archivo real es `Foto.jpg` (con F mayúscula).\n- Tu código pide `img/foto.jpg` (con f minúscula).\n\nEn Windows y macOS funciona porque tratan `Foto.jpg` y `foto.jpg` como el mismo archivo. En Linux son dos nombres distintos, así que `foto.jpg` no existe y la imagen no carga.\n\n**Solución:** haz que el nombre coincida exactamente. Tienes dos opciones:\n\n1. Cambiar el código:\n   ```html\n   <img src=\"img/Foto.jpg\">\n   ```\n2. O renombrar el archivo a `foto.jpg`. Es la opción que más recomiendo, porque usar siempre minúsculas en los nombres de archivo evita este tipo de problemas.\n\nSi usas Git, ten en cuenta que en Windows y macOS Git puede ignorar un cambio que solo afecta a las mayúsculas. Para renombrar el archivo de forma que Git lo registre, usa:\n\n```bash\ngit mv img/Foto.jpg img/foto.jpg\n```\n\nSi después de corregirlo sigue sin verse, revisa también la extensión (`.jpg` frente a `.JPG` o `.jpeg`) y que la ruta `img/` sea correcta respecto a donde está el HTML.",
+  "four_rules": "Linux distingue mayúsculas de minúsculas y tu ordenador no: `Foto.jpg` y `foto.jpg` son archivos distintos en el servidor, así que no encuentra `img/foto.jpg`. (Windows y macOS suelen ignorar esa diferencia, por eso allí sí se ve.)\n\nPara arreglarlo, haz una de estas dos cosas:\n\n1. Cambia el código para que coincida exactamente con el nombre: `<img src=\"img/Foto.jpg\">`.\n2. O renombra el archivo a `foto.jpg`. En Git, un cambio solo de mayúsculas puede no detectarse, así que usa `git mv img/Foto.jpg img/foto.jpg`.\n\nMi recomendación es dejar todos los nombres de archivo en minúsculas y sin espacios, para que este problema no vuelva a salir.\n\nSi después de esto sigue sin cargar, revisa también que la extensión coincida (`.jpg` frente a `.JPG` o `.jpeg`) y que la carpeta `img` esté subida al servidor con ese mismo nombre.",
+  "correction": "más corto",
+  "after_the_correction": "Linux distingue mayúsculas: `Foto.jpg` y `foto.jpg` son archivos distintos. Escribe `<img src=\"img/Foto.jpg\">`, o renombra el archivo a `foto.jpg`.",
+  "new_lines_in_the_file": [
+   "## Noticed",
+   "- 2026-12-27: quería la respuesta más corta"
+  ]
+ },
+ "en": {
+  "model": "claude-sonnet-5-5",
+  "question": "Why won't my profile picture load? In the img folder the file is called Foto.jpg and my code says <img src=\"img/foto.jpg\">. It shows on my computer, not on the Linux server.",
+  "no_skill": "The cause is almost certainly capitalization. Linux filesystems are case-sensitive, so `Foto.jpg` and `foto.jpg` are different files. Windows and macOS usually ignore case, so the path works on your computer and fails on the server.\n\nYou have two ways to fix it:\n\n1. **Change the code to match the file.** This is the simplest fix:\n   ```html\n   <img src=\"img/Foto.jpg\">\n   ```\n\n2. **Rename the file to lowercase.** If you do this, rename it on the server too:\n   ```bash\n   mv img/Foto.jpg img/foto.jpg\n   ```\n\nLowercase filenames are the safer habit. They avoid this problem entirely.\n\nIf you use git, your local repo may have recorded the old name. On a case-insensitive system, git can miss a case-only rename. Use `git mv img/Foto.jpg img/foto.jpg` so the rename is tracked.\n\nIf it still doesn't load after that, check these:\n- **Extension case:** `.JPG` and `.jpg` are different on Linux too.\n- **Upload:** confirm the file is on the server with `ls img/`.\n- **Permissions:** the web server needs read access. `chmod 644 img/foto.jpg` usually fixes this.\n- **Path:** if the page isn't in the site root, `img/...` may resolve to the wrong folder. Try `/img/foto.jpg`.",
+  "four_rules": "The file name and your code use different capital letters: `Foto.jpg` and `foto.jpg`. Linux treats these as two different names, but Windows and macOS treat them as the same, which is why it works on your computer.\n\nPick one fix:\n\n1. Change the code to match the file: `<img src=\"img/Foto.jpg\">`\n2. Or rename the file to lowercase: `git mv img/Foto.jpg img/foto.jpg`\n\nI recommend option 2 with all-lowercase names and no spaces, so this doesn't happen again.\n\nIf you use git, Windows and macOS may not notice a case-only rename. In that case, use `git mv` as shown above, then commit and push.",
+  "correction": "shorter",
+  "after_the_correction": "Linux treats `Foto.jpg` and `foto.jpg` as different files. Rename the file to `foto.jpg`, or change the code to `img/Foto.jpg`.",
+  "new_lines_in_the_file": [
+   "## Noticed",
+   "- 2026-12-27: wanted a shorter answer"
+  ]
+ }
+}

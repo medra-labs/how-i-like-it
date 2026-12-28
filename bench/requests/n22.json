@@ -1,0 +1,57 @@
+{
+ "key": "45f2c358a1e97dbf",
+ "requests": [
+  {
+   "prompt": "hey so pier 9 had a power outage last night and we had to close early, kitchen was down from about 6pm. we had like 40 reservations and had to cancel them all. can you write the instagram story text and also something i can send to the people who had reservations. we want to offer them a free appetizer next time they come in thru end of january",
+   "wishes": [
+    "r1",
+    "r2"
+   ],
+   "must": [
+    "The apology should state plainly that Pier 9 closed early due to a power outage and reservations were cancelled",
+    "The offer is a free appetizer on a return visit, valid through the end of January",
+    "The message to guests should tell them how to rebook or redeem (e.g. mention the offer when booking or show the message)",
+    "The Instagram story text should be short and fit a story format, separate from the longer guest message"
+   ]
+  },
+  {
+   "prompt": "need a name for the new tuesday night thing at taverna ro, its a 3 course greek set menu for $35 with a glass of wine. the old tuesday special was just called 'tuesday supper' and nobody cared. what should we call it",
+   "wishes": [
+    "r4",
+    "r1"
+   ],
+   "must": [
+    "Names should reflect Taverna Ro's Greek identity and the Tuesday set menu",
+    "The offer details to convey are 3 courses plus a glass of wine for $35",
+    "A name should be short and easy to say and use as a hashtag or sign"
+   ]
+  },
+  {
+   "prompt": "can you fix the typo in our casa lume newsletter blurb, i dont want anything else touched. here it is:\n\n\"Join us this Friday for Casa Lume's winter tasting night! Enjoy five small plates paired with wines from Rioja, live guitar from 7pm, and a chance to meet our new chef Daniel. Resrvations are limited so book early at casalume.com/tasting. See you ther!\"\n\nalso is it ok to put a link in an instagram caption, will people be able to click it",
+   "wishes": [
+    "r3",
+    "r2",
+    "r1"
+   ],
+   "must": [
+    "Typos to fix are 'Resrvations' to 'Reservations' and 'ther' to 'there'",
+    "The rest of the blurb text stays exactly as written",
+    "Links in regular Instagram post captions are not clickable; people usually use the link in bio or a link sticker in stories",
+    "Platform behavior may change, so the link answer cannot be fully verified"
+   ]
+  },
+  {
+   "prompt": "we are doing a new year's eve thing at all three places and i need to reply to a guest who commented on the casa lume post saying 'is there a vegetarian option for the nye dinner??'. the menu is 4 courses $85 and yes there is a vegetarian version, same price, but they need to tell us 48 hours ahead. also what should i post tomorrow to get more bookings, any ideas",
+   "wishes": [
+    "r1",
+    "r4"
+   ],
+   "must": [
+    "The reply confirms a vegetarian version of the 4 course dinner exists at the same $85 price",
+    "The reply tells the guest to notify the restaurant at least 48 hours ahead",
+    "Since today is Dec 27, the 48 hour notice means the guest must tell them by Dec 29 for NYE on Dec 31",
+    "Post ideas should push NYE bookings and mention limited availability or the booking route"
+   ]
+  }
+ ]
+}

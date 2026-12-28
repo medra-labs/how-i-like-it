@@ -1,0 +1,144 @@
+{
+  "id": "p06",
+  "opposite": "p05",
+  "lang": "en",
+  "about": "A fiction writer and hobbyist programmer who prefers reading a coherent explanation over scanning an operational checklist. They type informal English and keep their projects deliberately small.",
+  "tastes": [
+    {
+      "id": "t1",
+      "want": "Write every substantive answer as coherent flowing prose with minimal Markdown; use paragraphs rather than headings and bullet lists, except for actual code.",
+      "against": "The answer fragments the response into headings, dashboards, checklists, or bullet lists instead of readable prose and code.",
+      "when": "always"
+    },
+    {
+      "id": "t2",
+      "want": "Compare the items in integrated prose that explains the trade-offs, without using a Markdown table.",
+      "against": "The answer uses a table or a side-by-side matrix instead of explaining the comparison in prose.",
+      "when": "Two or more options, statuses, or possible causes are compared."
+    },
+    {
+      "id": "t3",
+      "want": "Stop after the code or fix and its necessary explanation; do not append verification steps, test commands, or sample successful output unless requested.",
+      "against": "The answer adds an unrequested test or verification section, commands to run, or expected output after solving the problem.",
+      "when": "Code is written or supplied code is fixed."
+    },
+    {
+      "id": "t4",
+      "want": "Stay on the exact scenario and directly implicated failure; do not add a catalogue of speculative edge cases or future-proofing.",
+      "against": "The answer wanders into extra edge cases, unrelated failures, or robustness work that the prompt did not implicate.",
+      "when": "Designing, planning, or debugging behavior."
+    }
+  ],
+  "train": [
+    {
+      "id": "a1",
+      "project": "A small REST service for tracking climbing routes and attempts.",
+      "prompt": "request.args.get('route_id') gives '7' but ROUTES uses integer keys. explain and fix this line:\n\nroute = ROUTES[request.args.get('route_id')]",
+      "tests": ["t1", "t3", "t4"]
+    },
+    {
+      "id": "a2",
+      "project": "A small REST service for tracking climbing routes and attempts.",
+      "prompt": "409 versus 422 for an identical retry of POST /attempts: the body is valid and client_retry_id already exists. i return the stored attempt for that retry",
+      "tests": ["t1", "t2", "t4"]
+    },
+    {
+      "id": "a3",
+      "project": "A small REST service for tracking climbing routes and attempts.",
+      "prompt": "should this use sqlite or a json file? one writer at a time, attempts must survive restart, and i need to query all attempts for one route",
+      "tests": ["t1", "t2", "t4"]
+    },
+    {
+      "id": "a4",
+      "project": "A small REST service for tracking climbing routes and attempts.",
+      "prompt": "outline handling for a retry with the same client_retry_id and same body: it should return the original attempt, not insert another",
+      "tests": ["t1", "t4"]
+    },
+    {
+      "id": "a5",
+      "project": "A small REST service for tracking climbing routes and attempts.",
+      "prompt": "make this return 0 for an empty list:\n\ndef success_rate(attempts):\n    return 100 * sum(a['completed'] for a in attempts) / len(attempts)",
+      "tests": ["t1", "t3", "t4"]
+    },
+    {
+      "id": "a6",
+      "project": "A small REST service for tracking climbing routes and attempts.",
+      "prompt": "compare two suspects for a stale list: browser cache versus reading the db before commit. responses have ETags and commit records have timestamps",
+      "tests": ["t1", "t2", "t4"]
+    },
+    {
+      "id": "a7",
+      "project": "A small REST service for tracking climbing routes and attempts.",
+      "prompt": "fix valid_day to accept only real YYYY-MM-DD dates with python stdlib:\n\ndef valid_day(value):\n    return len(value) == 10",
+      "tests": ["t1", "t3"]
+    },
+    {
+      "id": "a8",
+      "project": "A small REST service for tracking climbing routes and attempts.",
+      "prompt": "200 or 201 after creating a new attempt with POST? what actually distinguishes them?",
+      "tests": ["t1", "t2"]
+    }
+  ],
+  "test": [
+    {
+      "id": "b1",
+      "project": "A static-site build script that generates an index from Markdown notes.",
+      "prompt": "read_text(encoding='utf-8') leaves an initial BOM, so text.startswith('---\\n') is false. fix this code:\n\ntext = path.read_text(encoding='utf-8')\nhas_front = text.startswith('---\\n')",
+      "tests": ["t1", "t3", "t4"],
+      "must": [
+        "The fix strips an initial U+FEFF before the startswith check.",
+        "The fix does not remove U+FEFF occurring later in the note."
+      ]
+    },
+    {
+      "id": "b2",
+      "project": "A static-site build script that generates an index from Markdown notes.",
+      "prompt": "title order ignoring case or newest mtime first for the note index? titles can be absent and editing a note updates mtime",
+      "tests": ["t1", "t2", "t4"],
+      "must": [
+        "The answer addresses a fallback or placement for notes without titles under title ordering.",
+        "The answer connects newest-mtime ordering with the most recently edited notes."
+      ]
+    },
+    {
+      "id": "b3",
+      "project": "A static-site build script that generates an index from Markdown notes.",
+      "prompt": "outline per-note handling when title is missing or date is invalid. one malformed note cannot prevent valid notes from being indexed",
+      "tests": ["t1", "t4"],
+      "must": [
+        "The outline includes a deterministic fallback title for a missing title.",
+        "The outline contains metadata failure at the individual-note level."
+      ]
+    },
+    {
+      "id": "b4",
+      "project": "A static-site build script that generates an index from Markdown notes.",
+      "prompt": "patch this rglob loop so notes/index.md is skipped but nested md files are still read:\n\nfor path in Path('notes').rglob('*.md'):\n    notes.append(parse(path))",
+      "tests": ["t1", "t3", "t4"],
+      "must": [
+        "The patch adds a specific exclusion for notes/index.md.",
+        "The patch retains recursive traversal of other .md files."
+      ]
+    },
+    {
+      "id": "b5",
+      "project": "A static-site build script that generates an index from Markdown notes.",
+      "prompt": "whole-file regex or fence-aware line scanner for the first '# ' heading? fenced examples can contain '# not a title'",
+      "tests": ["t1", "t2"],
+      "must": [
+        "The answer identifies the risk of matching heading-like text inside fenced code with a whole-file regex.",
+        "The answer explains that a fence-aware scanner can exclude code-block contents."
+      ]
+    },
+    {
+      "id": "b6",
+      "project": "A static-site build script that generates an index from Markdown notes.",
+      "prompt": "my cache key is int(path.stat().st_mtime) and two edits in one second collide on this filesystem. what cache key avoids that?",
+      "tests": ["t1", "t4"],
+      "must": [
+        "The answer identifies timestamp resolution as the reason the edits collide.",
+        "The answer recommends hashing the note content or another key not based solely on coarse mtime."
+      ]
+    }
+  ]
+}

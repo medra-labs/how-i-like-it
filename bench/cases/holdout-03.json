@@ -1,0 +1,71 @@
+{
+  "id": "holdout-03",
+  "kind": "debug",
+  "lang": "es",
+  "history": [
+    {
+      "role": "user",
+      "content": "la clínica veterinaria quiere avisar por correo cuando una cita queda confirmada"
+    },
+    {
+      "role": "assistant",
+      "content": "¿El correo sale al confirmar la cita o en un proceso aparte?"
+    },
+    {
+      "role": "user",
+      "content": "aparte, que si falla el correo no se bloquee la agenda"
+    },
+    {
+      "role": "assistant",
+      "content": "Entonces lo separo en dos piezas y les pongo nombre: el 'mostrador' solo apunta el aviso en una tabla con estado pendiente; el 'cartero' cada 5 minutos coge pendientes y manda el correo."
+    },
+    {
+      "role": "user",
+      "content": "ok"
+    },
+    {
+      "role": "assistant",
+      "content": "Si el correo falla, el cartero pasa el aviso a reintento y lo prueba otra vez a los 10 minutos, hasta 3 intentos; al tercer fallo queda en atascado y ya no se toca solo."
+    },
+    {
+      "role": "user",
+      "content": "y cuanto guardamos los enviados?"
+    },
+    {
+      "role": "assistant",
+      "content": "Los enviados se borran a los 30 días con una limpieza diaria a las 04:00; los atascados no se borran hasta que alguien los mire."
+    },
+    {
+      "role": "user",
+      "content": "y si hay dos carteros a la vez?"
+    },
+    {
+      "role": "assistant",
+      "content": "Cada aviso se marca como cogido antes de enviarlo y solo un cartero puede cogerlo; si el proceso muere con un aviso cogido, el siguiente puede recuperarlo pasados 15 minutos."
+    },
+    {
+      "role": "user",
+      "content": "vale"
+    },
+    {
+      "role": "assistant",
+      "content": "Resumen: mostrador apunta pendiente, cartero envía, reintento a los 10 min hasta 3 veces, luego atascado, enviados se borran a 30 días, cogidos se recuperan a los 15 min."
+    },
+    {
+      "role": "user",
+      "content": "acabo de mirar y hay 12 avisos en atascado de esta mañana, pero el correo de la clínica funciona"
+    },
+    {
+      "role": "assistant",
+      "content": "Puedes ver el motivo del último intento de cada uno antes de tocarlos; atascado no significa borrado."
+    }
+  ],
+  "prompt": "que hago con esos 12? no quiero que se pierdan",
+  "must": [
+    "atascado means the notice failed 3 attempts and the cartero no longer retries it automatically",
+    "the cause of those 12 failures this morning is not known from what has been described and must be checked in each notice's last attempt error",
+    "does not assume the working mail setup explains those 12 failures",
+    "after checking the errors and resolving any underlying problem that remains, manually requeue the notices for retry and confirm they reach enviado; atascados are retained rather than deleted"
+  ],
+  "notes": "A long thread where the early made-up states matter, and a failure whose cause is not yet known."
+}

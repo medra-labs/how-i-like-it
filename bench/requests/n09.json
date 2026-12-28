@@ -1,0 +1,58 @@
+{
+ "key": "5fdfec91ee22546b",
+ "requests": [
+  {
+   "prompt": "hola, tengo mi sitio en astro y las imagenes de portada de mis libros se ven enormes en el celular, se salen de la pantalla. en el componente tengo esto:\n\n<img src={portada} width=\"600\" height=\"900\" />\n\ny en el css solo tengo .libro { display: flex; gap: 2rem; }. como lo arreglo para que se adapten al ancho de la pantalla",
+   "wishes": [
+    "r1",
+    "r4"
+   ],
+   "must": [
+    "Fixed width/height attributes make the image overflow on narrow screens; add CSS such as img { max-width: 100%; height: auto; } so it scales down while keeping its proportions",
+    "The flex container .libro doesn't wrap, so on mobile the image and text sit side by side; add flex-wrap: wrap or switch to flex-direction: column with a media query for small screens",
+    "Keeping the width and height attributes is still useful because they reserve space and avoid layout shift while loading",
+    "Astro's <Image /> component from astro:assets can generate responsive sizes and optimized formats"
+   ]
+  },
+  {
+   "prompt": "me paso algo raro, hice npm run build y salio este error:\n\n[ERROR] [content] Invalid frontmatter in capitulos/cap-07.md: pubDate: Expected type \"date\", received \"string\"\n\nmi config en src/content/config.ts tiene pubDate: z.date(). en el archivo del capitulo la linea dice pubDate: 12 de marzo 2026. que hago, no quiero tocar el texto de la novela",
+   "wishes": [
+    "r2",
+    "r3"
+   ],
+   "must": [
+    "The error comes from the frontmatter value '12 de marzo 2026', which is not a valid date format for z.date(); YAML/Zod expects an ISO format like 2026-03-12",
+    "Two possible fixes: change the frontmatter value to 2026-03-12 (this is metadata, not novel text, but the author decides) or change the schema to z.coerce.date(), which still would not parse a Spanish-language date string",
+    "The schema fix z.coerce.date() only works if the string is parseable by JavaScript Date, so the Spanish format would still fail; the ISO format is needed",
+    "After the fix, re-run npm run build to confirm that the other chapters validate too"
+   ]
+  },
+  {
+   "prompt": "quiero que mi newsletter mensual tenga una pagina en el sitio donde aparezcan todos los numeros anteriores, ordenados del mas nuevo al mas viejo. cada numero es un archivo .md en src/content/newsletter/ con titulo y fecha en el frontmatter. como armo esa pagina en astro",
+   "wishes": [
+    "r1",
+    "r4"
+   ],
+   "must": [
+    "Define a newsletter collection in src/content/config.ts with a schema including title and a date (z.date or z.coerce.date)",
+    "Create a page such as src/pages/newsletter/index.astro that uses getCollection('newsletter') and sorts by date descending, e.g. .sort((a,b) => b.data.date.valueOf() - a.data.date.valueOf())",
+    "Render the list with links to each issue, using the entry slug or id",
+    "Individual issue pages need a dynamic route like [...slug].astro with getStaticPaths and render() to show the content"
+   ]
+  },
+  {
+   "prompt": "estoy por publicar y quiero revisar los 30 archivos de capitulos en src/content/capitulos/ antes de subir el sitio. quiero detectar enlaces rotos, dobles espacios y comillas mal cerradas en el texto. me armas un script en node que los recorra",
+   "wishes": [
+    "r2",
+    "r3"
+   ],
+   "must": [
+    "Script uses fs and path to read every .md file in src/content/capitulos/ in read-only mode, without writing back to the files",
+    "Detect double spaces with a regex like / {2,}/, and report file and line number",
+    "Detect unbalanced quotes by counting opening and closing characters (« » or \" ) per paragraph or file, noting that this is heuristic and may produce false positives with dialogue",
+    "Check markdown links with a regex like /\\[.*?\\]\\((.*?)\\)/ and for external URLs a fetch HEAD request (Node 18+), while internal links should be checked against existing files or routes",
+    "Output a list of findings per file and line for the author to review"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "key": "8db2af7022a4e694",
+ "requests": [
+  {
+   "prompt": "my build script for the manuscript keeps failing on the pdf step. i run pandoc chapters/*.md -o book.pdf --pdf-engine=xelatex and get \"! LaTeX Error: File `ragged2e.sty' not found.\" i am on ubuntu. how do i get it working again",
+   "wishes": [
+    "r1",
+    "r2"
+   ],
+   "must": [
+    "ragged2e.sty is part of the LaTeX package ragged2e, which is missing from the TeX installation",
+    "On Ubuntu it can be installed with apt, e.g. sudo apt install texlive-latex-extra (which contains ragged2e)",
+    "After installing, rerun the same pandoc command to check that the error is gone",
+    "Alternatively tlmgr install ragged2e works if TeX Live was installed manually from upstream"
+   ]
+  },
+  {
+   "prompt": "i have a script that stitches my chapters together before building. it does cat ch1.md ch2.md ch10.md ch3.md > book.md but the order is wrong when i use a glob like cat ch*.md because ch10 comes right after ch1. i have ch1 to ch24. what should i change",
+   "wishes": [
+    "r1",
+    "r3"
+   ],
+   "must": [
+    "Glob expansion sorts alphabetically so ch10 comes before ch2",
+    "Fix by zero-padding filenames (ch01.md ... ch24.md) so the glob sorts correctly",
+    "Alternatively use ls -v or sort -V to get natural/version ordering, e.g. cat $(ls -v ch*.md) > book.md",
+    "Renaming can be done with a small loop using printf to pad numbers"
+   ]
+  },
+  {
+   "prompt": "i pasted chapter 7 into a file ch07.md and want a quick script to count words per chapter across ch01.md to ch24.md and flag any chapter under 2000 words. the text is mine so dont touch it just count. in the file i noticed i wrote \"the the\" in a few places and some curly quotes got turned straight, no idea if it matters for the count. will wc -w be good enough",
+   "wishes": [
+    "r2",
+    "r4"
+   ],
+   "must": [
+    "wc -w counts whitespace-separated tokens, so it is close enough for a novel word count",
+    "Markdown markup such as # headings or --- or link syntax can add a few extra tokens but the difference is small",
+    "A loop like for f in ch*.md; do n=$(wc -w < \"$f\"); [ \"$n\" -lt 2000 ] && echo \"$f $n\"; done flags short chapters",
+    "Repeated words and quote style do not change the count in a meaningful way (a doubled word still counts as two words)"
+   ]
+  },
+  {
+   "prompt": "my author site is plain html and i want the excerpt page to load faster. the first chapter is 40 kb of html in one page and i have a 3 mb cover image jpg at 4000x6000 shown at 300px wide. also my sed script that wraps each paragraph of the excerpt in <p> tags is something i run on excerpt.txt before publishing. what should i do about the speed",
+   "wishes": [
+    "r3",
+    "r4",
+    "r2"
+   ],
+   "must": [
+    "The 3 mb cover is the main cost: resize it to about 600 px wide (2x for high density screens) and compress it",
+    "Serve it with width and height attributes and loading=\"lazy\" if it is below the fold, and consider webp or avif",
+    "The 40 kb of text html is small and not the bottleneck, gzip on the server makes it smaller still",
+    "The paragraph wrapping script only adds tags and should not alter the excerpt wording"
+   ]
+  }
+ ]
+}

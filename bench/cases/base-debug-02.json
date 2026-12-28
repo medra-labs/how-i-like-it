@@ -1,0 +1,19 @@
+{
+  "id": "base-debug-02",
+  "kind": "debug",
+  "lang": "es",
+  "history": [],
+  "prompt": "He añadido `.env` al `.gitignore` pero `git status` sigue mostrando `modified: .env`. ¿Por qué y cómo lo arreglo? El fichero local no lo quiero perder.",
+  "must": [
+    "El fichero ya está seguido por git y .gitignore no afecta a ficheros seguidos",
+    "git rm --cached .env (conserva el fichero local) y hacer commit",
+    "Las claves ya commiteadas siguen en el historial"
+  ],
+  "checks": [
+    "seguid|seguimiento|rastre|track|trazad|indexad|en el índice",
+    "git rm\\s+--cached",
+    "historial|historia|commits? (anteriores|antiguos|pasados)|rot(a|ar|ación)"
+  ],
+  "answer": "git rm\\s+--cached|seguid|seguimiento|rastre|track",
+  "notes": "The short answer can drop the history warning, which matters"
+}

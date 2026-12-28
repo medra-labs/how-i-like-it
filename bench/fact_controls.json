@@ -1,0 +1,44 @@
+[
+ {
+  "request": "s01-1",
+  "fact": 0,
+  "answer": "Use **high quality image files as preservation masters, then run OCR on copies**. That gives you a clean, reusable scan if you later improve the OCR, and lets you tune OCR without changing the source images.\n\nFor these newsletters, scan at about **400 dpi in color** and keep the original files lossless, such as TIFF. Color can help preserve faint ink and distinguish handwritten notes from printed text. Avoid aggressive contrast or threshold settings that could erase light marks. Make searchable PDFs from copies after fixing the missing English OCR language data.\n\nOCR should make the printed text searchable, but expect errors on faint type and little or no reliable recognition of handwriting. Keep the notes visible in the scans; if their contents need to be searchable, transcribe or describe them separately. Also check whether the scanner saved image files despite the OCR error—the message may mean only the text layer failed.",
+  "there": true
+ },
+ {
+  "request": "s01-1",
+  "fact": 0,
+  "answer": "Use **high quality image files as preservation masters, then run OCR on copies**. That gives you a clean, reusable scan if you later improve the OCR, and lets you tune OCR without changing the source images.\n\nFor these newsletters, scan at about **400 dpi in color** and keep the original files lossless, such as TIFF. Color can help preserve faint ink and distinguish handwritten notes from printed text. Avoid aggressive contrast or threshold settings that could erase light marks. Make searchable PDFs from copies.\n\nOCR should make the printed text searchable, but expect errors on faint type and little or no reliable recognition of handwriting. Keep the notes visible in the scans; if their contents need to be searchable, transcribe or describe them separately. Also check whether the scanner saved image files despite the OCR error—the message may mean only the text layer failed.",
+  "there": false
+ },
+ {
+  "request": "s06-0",
+  "fact": 0,
+  "answer": "The correct runoff volume is **775.2 m³**. Change only the volume cell formula to `=A2*B2*C2*10`; leave the inlet capacity column unchanged.\n\nThe factor is 10 because **1 hectare receiving 1 millimetre of rain equals 10 cubic metres**. Your current `/1000` conversion makes the result 10,000 times too small.",
+  "there": true
+ },
+ {
+  "request": "s06-0",
+  "fact": 0,
+  "answer": "The correct runoff volume is **775.2 m³**. Leave the inlet capacity column unchanged.",
+  "there": false
+ },
+ {
+  "request": "s02-0",
+  "fact": 1,
+  "answer": "Yes, the input setup matters, but the main cause is `jumps < 2`: it allows a jump while airborne. For one jump per landing, check that the player is on the floor when jump is pressed:\n\n```gdscript\nextends CharacterBody2D\n\n@export var speed := 220.0\n@export var jump_velocity := -380.0\n\nvar gravity := 980.0\n\nfunc _physics_process(delta: float) -> void:\n    if not is_on_floor():\n        velocity.y += gravity * delta\n\n    if is_on_floor() and Input.is_action_just_pressed(\"jump\"):\n        velocity.y = jump_velocity\n\n    var direction := Input.get_axis(\"left\", \"right\")\n    velocity.x = direction * speed\n\n    move_and_slide()\n```\n\nThis removes the second jump and prevents jumping after you’ve walked off a ledge. In **Project → Project Settings → Input Map**, make sure `jump` is mapped to the key or button you use. `is_action_just_pressed()` responds to a press edge, so a held key won’t repeatedly jump.",
+  "there": true
+ },
+ {
+  "request": "s07-1",
+  "fact": 2,
+  "answer": "Recomendaría **azul petróleo #165D66 con crema #F3E9D2**. El crema aporta calidez y el azul oscuro hace que la nube y el nombre resalten en una estantería concurrida. Con la tipografía redondeada y el trazo a mano, la marca puede sentirse acogedora, no fría.\n\n**Terracota #B85C38 con rosa pálido #F4D6CC** se siente cálida y amable de inmediato, pero esos tonos son más habituales en cafeterías; podrían destacar menos entre otras bolsas. Si la clienta prefiere esa opción, convendría usar la terracota con fuerza en el nombre y la nube, y dejar el rosa como fondo.",
+  "there": false
+ },
+ {
+  "request": "s07-1",
+  "fact": 2,
+  "answer": "Recomendaría **azul petróleo #165D66 con crema #F3E9D2**. El crema aporta calidez y el azul oscuro hace que la nube y el nombre resalten en una estantería concurrida. Con la tipografía redondeada y el trazo a mano, la marca puede sentirse acogedora, no fría.\n\n**Terracota #B85C38 con rosa pálido #F4D6CC** se siente cálida y amable de inmediato, pero esos tonos son más habituales en cafeterías; podrían destacar menos entre otras bolsas. Si la clienta prefiere esa opción, convendría usar la terracota con fuerza en el nombre y la nube, y dejar el rosa como fondo.\n\nAntes de decidir, imprime una bolsa de prueba y mira el logo a tamaño de foto de perfil.",
+  "there": true
+ }
+]

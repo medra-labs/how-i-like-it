@@ -1,0 +1,8 @@
+[
+  { "name": "Claude Code", "file": "${CLAUDE_CONFIG_DIR:-~/.claude}/CLAUDE.md" },
+  { "name": "Codex", "file": "${CODEX_HOME:-~/.codex}/AGENTS.md", "hidden_by": "${CODEX_HOME:-~/.codex}/AGENTS.override.md" },
+  { "name": "OpenCode", "file": "${XDG_CONFIG_HOME:-~/.config}/opencode/AGENTS.md" },
+  { "name": "Gemini CLI", "file": "~/.gemini/GEMINI.md" },
+  { "name": "Copilot CLI", "file": "${COPILOT_HOME:-~/.copilot}/copilot-instructions.md" },
+  { "name": "Grok", "file": "${GROK_HOME:-~/.grok}/AGENTS.md", "also_reads": "~/.claude/CLAUDE.md" }
+]

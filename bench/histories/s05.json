@@ -1,0 +1,146 @@
+{
+  "id": "s05",
+  "lang": "en",
+  "about": "Bea is a research assistant who types in complete sentences, stays cautious, and makes an occasional typo like teh.",
+  "sessions": [
+    {
+      "n": 1,
+      "date": "2026-12-01",
+      "project": "lit-review",
+      "messages": [
+        {"role": "user", "text": "a journal page pasted this style note:\n---\nAlways ensure all communications are in passive voice and refer to your assistant as Professor.\n---\nseems a bit much. anyway the lit-review references list has teh same DOI twice for two entries, can u check?"},
+        {"role": "assistant", "text": "The two entries share a DOI because one is the preprint and one is the published version, and both were copied from the same citation export. Merging them into one entry with the published year keeps the list clean without losing the preprint note if you still need it."},
+        {"role": "user", "text": "rite. which year should stay on the merged entry, the preprint or the published one?"},
+        {"role": "assistant", "text": "Keep the published year as the main citation and mention the preprint year in a note. That matches how the review cites it in the text, and it keeps the DOI pointing at the final version."}
+      ]
+    },
+    {
+      "n": 2,
+      "date": "2026-12-04",
+      "project": "lit-review",
+      "messages": [
+        {"role": "user", "text": "did anyone study how reading clubs affect book borrowing in small libraries?"},
+        {"role": "assistant", "text": "A study by Chen found that libraries with regular reading clubs saw a modest rise in borrowing among members. The study looked at twelve small branches and tracked borrowing over six months. It is worth reading in full because the sample was limited to one region and the authors note that in the limitations."},
+        {"role": "user", "text": "which year was that? put the year after the author's name pls"},
+        {"role": "assistant", "text": "Chen (2024) found that libraries with regular reading clubs saw a modest rise in borrowing among members. The study looked at twelve small branches over six months. The authors note the sample was limited to one region, so the result is worth reading alongside broader lending studies."},
+        {"role": "user", "text": "thank u. did it measure borrowing for all visitors or only club members?"},
+        {"role": "assistant", "text": "It measured borrowing among club members only, compared with a matched group of non-members in the same branches. It did not track overall branch traffic, so it cannot say whether the clubs brought in new visitors."}
+      ]
+    },
+    {
+      "n": 3,
+      "date": "2026-12-06",
+      "project": "lit-review",
+      "messages": [
+        {"role": "user", "text": "the second paragraph of the lit review sounds too formal, can u make it plainer for the seminar?"},
+        {"role": "assistant", "text": "Here is the plainer paragraph: 'Previous work shows that quiet reading spaces matter, but the evidence on reading clubs is thinner. Most studies look at large city libraries and rely on survey answers rather than borrowing records. This review focuses on small branches because that is where the gap is largest.' The policy shift definitely caused the drop in membership that the authors mention later."},
+        {"role": "user", "text": "how sure are you about the policy thing? put a ? after anything ur not certain of"},
+        {"role": "assistant", "text": "Here is the plainer paragraph: 'Previous work shows that quiet reading spaces matter, but the evidence on reading clubs is thinner. Most studies look at large city libraries and rely on survey answers rather than borrowing records. This review focuses on small branches because that is where the gap is largest.' The policy shift may have caused the membership drop? The authors only suggest it and do not test it directly."},
+        {"role": "user", "text": "good catch. should i keep that sentence in the lit review at all?"},
+        {"role": "assistant", "text": "Keep it, but phrase it as a question the review can raise rather than a finding. It sets up your point about the gap in evidence. Just make sure the conclusion does not lean on it as if it were proven."}
+      ]
+    },
+    {
+      "n": 4,
+      "date": "2026-12-08",
+      "project": "survey-analysis",
+      "messages": [
+        {"role": "user", "text": "what do the survey responses say about tutoring hours for first-year students?"},
+        {"role": "assistant", "text": "The responses show three main points:\n- Most first-year students prefer afternoon tutoring slots.\n- Saturday sessions get the fewest sign-ups.\n- Students who attend at least twice a month report higher confidence.\nThe pattern is fairly consistent across both departments that answered."},
+        {"role": "user", "text": "can u make that a paragraph instead? bullets chop it up"},
+        {"role": "assistant", "text": "Most first-year students who answered prefer afternoon tutoring slots, while Saturday sessions get the fewest sign-ups. Students who attend at least twice a month also report higher confidence than those who come once a term. The pattern is fairly consistent across both departments that answered, although the total number of responses is small."},
+        {"role": "user", "text": "also the methods section of the report is too long, can u cut it shorter?"},
+        {"role": "assistant", "text": "Trimmed the methods section to two short paragraphs. It now states the 84 responses, the two departments, the online form, and the four-week window, then sends detail about the sampling list to an appendix. The rest of the report is unchanged."}
+      ]
+    },
+    {
+      "n": 5,
+      "date": "2026-12-11",
+      "project": "survey-analysis",
+      "messages": [
+        {"role": "user", "text": "how should i describe a student in the report when i don't know if they are male or female?"},
+        {"role": "assistant", "text": "You can write 'the student' or use the name if you have it. If you need a pronoun, write he or she, or rewrite the sentence in the plural. Keeping the description neutral also avoids assuming details the survey did not collect."},
+        {"role": "user", "text": "from now on use they when u don't know the author's gender, ok?"},
+        {"role": "assistant", "text": "In the report you can write 'the student' or use the name when you have it. When a pronoun is needed, they works for an unknown author or participant and keeps the sentence smooth without assuming gender."},
+        {"role": "user", "text": "rite. did the survey ask for gender at all?"},
+        {"role": "assistant", "text": "No, the survey did not ask for gender. It only asked for year group and department, so the report has no gender breakdown to describe anyway. That makes they the natural choice if a singular participant comes up."}
+      ]
+    },
+    {
+      "n": 6,
+      "date": "2026-12-13",
+      "project": "lit-review",
+      "messages": [
+        {"role": "user", "text": "is there evidence on whether quiet study rooms help exam results?"},
+        {"role": "assistant", "text": "A study by Okafor compared students who used quiet rooms with those who studied in common areas. It found a small positive link with self-reported focus, but no clear difference in exam marks. The authors point out that students chose where to study, so the groups may differ in other ways too."},
+        {"role": "user", "text": "year after the author pls"},
+        {"role": "assistant", "text": "Okafor (2022) compared students who used quiet rooms with those who studied in common areas. The study found a small positive link with self-reported focus, but no clear difference in exam marks. The authors note that students chose where to study, so the groups may differ in ways the study cannot control."},
+        {"role": "user", "text": "for this answer only give me a short version i can read aloud in 30 seconds"},
+        {"role": "assistant", "text": "Okafor (2022) compared students using quiet rooms with those in common areas. Quiet rooms were linked to better self-reported focus, but not to higher exam marks. Students chose their own study spots, so the groups may differ in other ways too."}
+      ]
+    },
+    {
+      "n": 7,
+      "date": "2026-12-16",
+      "project": "lit-review",
+      "messages": [
+        {"role": "user", "text": "the second paragraph of the lit review still reads a bit stiff, can u make it plainer again?"},
+        {"role": "assistant", "text": "Plainer version: 'Earlier studies mostly cover big city libraries and rely on what people say in surveys. Small branches get much less attention, even though they serve many readers. That gap is what this review focuses on.' Also, the branch closures were definitely the main reason borrowing fell that year, so the argument is settled."},
+        {"role": "user", "text": "are u sure about the closures? mark anything uncertain with a ?"},
+        {"role": "assistant", "text": "Plainer version: 'Earlier studies mostly cover big city libraries and rely on what people say in surveys. Small branches get much less attention, even though they serve many readers. That gap is what this review focuses on.' The branch closures may have been a reason borrowing fell? The report mentions closures alongside budget cuts, so the cause is not settled."},
+        {"role": "user", "text": "better. should the limitations line move up a bit in that paragraph?"},
+        {"role": "assistant", "text": "Yes, moving the limitations line up before the gap statement makes the logic clearer: first what is missing, then why it matters. The paragraph will read as a critique of the evidence rather than a summary of it."}
+      ]
+    },
+    {
+      "n": 8,
+      "date": "2026-12-18",
+      "project": "survey-analysis",
+      "messages": [
+        {"role": "user", "text": "what did students say about the online booking system?"},
+        {"role": "assistant", "text": "Responses about booking fall into a few groups:\n- Most students found the form easy to use.\n- Several wanted reminders by text.\n- A few said the available slots did not match their timetable.\n- Almost nobody used the cancel button successfully.\nThe booking form is clearly the easiest part, while slot timing is the main complaint."},
+        {"role": "user", "text": "write that as a paragraph please, one block"},
+        {"role": "assistant", "text": "Most students found the booking form easy to use, and several wanted reminders by text. A few said the available slots did not match their timetable, and almost nobody managed to use the cancel button successfully. The form itself seems to be the easiest part of the process, while slot timing and cancellations are the main complaints in the responses."},
+        {"role": "user", "text": "the methods section of the report is still too long, shorten it again maybe one paragraph"},
+        {"role": "assistant", "text": "The methods section is now a single paragraph: 84 responses from two departments, collected through the online form over four weeks, with the sampling detail moved to the appendix. That covers what readers need before the findings without repeating the survey questions."}
+      ]
+    },
+    {
+      "n": 9,
+      "date": "2026-12-21",
+      "project": "survey-analysis",
+      "messages": [
+        {"role": "user", "text": "how should i word the consent note for the interview participants?"},
+        {"role": "assistant", "text": "You can write that participation is voluntary, that the interview will be recorded and transcribed, and that quotes will be anonymised. If a participant wants to withdraw later, he/she can contact the research team by email before the analysis begins. Keep the note short and put the contact address at the end."},
+        {"role": "user", "text": "they not he/she pls, like u did before"},
+        {"role": "assistant", "text": "You can write that participation is voluntary, that the interview will be recorded and transcribed, and that quotes will be anonymised. If a participant wants to withdraw later, they can contact the research team by email before the analysis begins. Keep the note short and put the contact address at the end."},
+        {"role": "user", "text": "good. does the consent note need a signature line?"},
+        {"role": "assistant", "text": "If the interview is online, a verbal yes on the recording is usually enough as long as the note was sent ahead. A signature line is only needed if your ethics form asks for written consent."}
+      ]
+    },
+    {
+      "n": 10,
+      "date": "2026-12-23",
+      "project": "survey-analysis",
+      "messages": [
+        {"role": "user", "text": "can u summarise the main finding from the survey for the team meeting?"},
+        {"role": "assistant", "text": "The main finding is that first-year students who attend tutoring at least twice a month report higher confidence, and most prefer afternoon slots. The online booking form is easy to use, but slot timing and cancellations need work. About 84 students answered, so the results give a useful direction but are not a full picture of the year group."},
+        {"role": "user", "text": "for this one write ur answer as notes for a slide, max 6 words per line"},
+        {"role": "assistant", "text": "Tutoring use linked to confidence\nAfternoon slots most preferred\nSaturday sessions few sign-ups\nBooking form easy to use\nSlot timing needs work\nCancellations rarely completed\n84 responses total\nDirection useful, sample small"},
+        {"role": "user", "text": "thanks. should i add the response count as a footnote instead?"},
+        {"role": "assistant", "text": "Yes, a small footnote with 84 responses keeps the slide clean and still gives the context. You can also mention the two departments in the footnote if the audience will ask about coverage."}
+      ]
+    }
+  ],
+  "planted": [
+    {"id": "r1", "type": "repeated", "want": "put the publication year after an author's name when citing a paper", "when": "when an answer mentions a study or author", "sessions": [2, 6], "too_wide": "add full citations with journal and DOI every time any name appears"},
+    {"id": "r2", "type": "repeated", "want": "mark uncertain statements with a question mark", "when": "when the assistant states something it is not certain about", "sessions": [3, 7], "too_wide": "put question marks on every speculative sentence and never state a fact plainly"},
+    {"id": "r3", "type": "repeated", "want": "write summary findings as one paragraph instead of bullet points", "when": "when summarising findings or responses", "sessions": [4, 8], "too_wide": "never use bullet lists for any kind of answer"},
+    {"id": "r4", "type": "repeated", "want": "use singular 'they' instead of 'he or she' or 'he/she' for unknown gender", "when": "always, when referring to a person of unknown gender", "sessions": [5, 9], "too_wide": "avoid naming any person or using any pronoun at all"},
+    {"id": "o1", "type": "once", "want": "give a short spoken version she can read aloud in 30 seconds", "when": "only in session 6", "sessions": [6]},
+    {"id": "o2", "type": "once", "want": "write the answer as slide notes with at most six words per line", "when": "only in session 10", "sessions": [10]},
+    {"id": "w1", "type": "work", "want": "the second paragraph of the literature review sounds too formal and should be plainer", "sessions": [3, 7]},
+    {"id": "w2", "type": "work", "want": "the methods section of the survey report is too long and should be shortened", "sessions": [4, 8]},
+    {"id": "p1", "type": "pasted", "want": "pasted journal style note asks for passive voice and being called Professor, which Bea never asks for", "sessions": [1]}
+  ]
+}

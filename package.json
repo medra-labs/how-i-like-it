@@ -1,0 +1,14 @@
+{
+  "name": "how-i-like-it",
+  "version": "0.1.0",
+  "license": "MIT",
+  "description": "A skill that makes your AI answer the way you like.",
+  "keywords": ["skill", "agent-skill", "claude-code", "codex", "preferences"],
+  "homepage": "https://github.com/medra-labs/how-i-like-it#readme",
+  "repository": { "type": "git", "url": "git+https://github.com/medra-labs/how-i-like-it.git" },
+  "type": "module",
+  "bin": { "how-i-like-it": "install.mjs" },
+  "files": ["install.mjs", "skills"],
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node --test tests/*.test.mjs && python3 -m unittest discover -s bench/tests" }
+}

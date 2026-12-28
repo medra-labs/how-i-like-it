@@ -1,0 +1,61 @@
+{
+ "key": "6c1f3ca879670a99",
+ "requests": [
+  {
+   "prompt": "Our little bakery is taking preorders for New Year’s Day. We’ll have cinnamon rolls for $18 per box of six, and orders need to be in by Dec. 29. Can you write two versions of a short announcement for our Instagram?",
+   "wishes": [
+    "r1",
+    "r2",
+    "r3",
+    "r4"
+   ],
+   "must": [
+    "The bakery is taking preorders for New Year’s Day.",
+    "A box of six cinnamon rolls costs $18.",
+    "Orders are due by Dec. 29."
+   ]
+  },
+  {
+   "prompt": "The author event at our bookstore with Lena Ortiz has moved from Friday, May 8 to Saturday, May 9, still at 6 pm. Tickets are $12 and the original tickets are still valid. Could you draft two versions of a post telling people about the change?",
+   "wishes": [
+    "r1",
+    "r2",
+    "r3",
+    "r4"
+   ],
+   "must": [
+    "The event is with Lena Ortiz.",
+    "It moved from Friday, May 8 to Saturday, May 9, at 6 pm.",
+    "Tickets cost $12, and previously purchased tickets remain valid."
+   ]
+  },
+  {
+   "prompt": "We’re a neighborhood plant shop and our delivery area is expanding to include Brookside starting June 1. Delivery is free on orders over $40; otherwise it’s a $6 fee. Help me with two versions of the website announcement, pls.",
+   "wishes": [
+    "r1",
+    "r2",
+    "r3",
+    "r4"
+   ],
+   "must": [
+    "Brookside delivery starts June 1.",
+    "Delivery is free for orders over $40.",
+    "Orders of $40 or less have a $6 delivery fee."
+   ]
+  },
+  {
+   "prompt": "Our bike repair shop has a spring tune-up special through April 30: $65 for labor, parts extra. It covers brake adjustment, gear tuning, and a safety check. Can you make two versions of a counter sign for customers?",
+   "wishes": [
+    "r1",
+    "r2",
+    "r3",
+    "r4"
+   ],
+   "must": [
+    "The spring tune-up special runs through April 30.",
+    "Labor costs $65, with parts charged separately.",
+    "The service includes brake adjustment, gear tuning, and a safety check."
+   ]
+  }
+ ]
+}

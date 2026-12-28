@@ -1,0 +1,396 @@
+{
+ "key": "cf41c90238960ee2",
+ "id": "n28",
+ "lang": "en",
+ "about": "Tove Lindqvist is a 3D environment artist learning Python for Blender and C# for Unity, and types in short lowercase messages with few apostrophes and the odd typo.",
+ "sessions": [
+  {
+   "n": 1,
+   "date": "2026-12-02",
+   "project": "blender-tools",
+   "messages": [
+    {
+     "role": "user",
+     "text": "hi. making a script in blender to scatter rocks around a point. a friend said i should use a function for it. what is a function"
+    },
+    {
+     "role": "assistant",
+     "text": "A function is a named block of code that takes parameters, runs a sequence of statements, and optionally returns a value. In Python you define one with the def keyword, followed by a name, a parameter list in parentheses, and an indented body. You call it by name with arguments, which lets you reuse the same logic without duplicating code. Parameters are local to the function's scope."
+    },
+    {
+     "role": "user",
+     "text": "ok that didnt really land for me. can you explain it with something from 3d work, im an artist not a programmer"
+    },
+    {
+     "role": "assistant",
+     "text": "Think of a function as a saved brush preset. You set it up once: brush shape, size, falloff. After that you just pick it and paint, changing only the sliders you care about. A function works the same way: you write the steps once, give them a name, and the parameters are the sliders. scatter_rocks(count, radius) would be a preset with two sliders, and calling it is picking the preset and painting."
+    },
+    {
+     "role": "user",
+     "text": "oh ok that makes sense. so count and radius are the sliders. show me scatter_rocks"
+    },
+    {
+     "role": "assistant",
+     "text": "Here it is:\n\n```python\nimport bpy, random, math\n\ndef scatter_rocks(count, radius):\n    for i in range(count):\n        a = random.uniform(0, math.tau)\n        d = random.uniform(0, radius)\n        bpy.ops.mesh.primitive_ico_sphere_add(location=(math.cos(a)*d, math.sin(a)*d, 0))\n\nscatter_rocks(20, 5)\n```\n\nThe last line is you picking the preset and setting the sliders to 20 and 5. It drops 20 icospheres inside a circle of radius 5. Swap in your own rock mesh later."
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "date": "2026-12-04",
+   "project": "blender-tools",
+   "messages": [
+    {
+     "role": "user",
+     "text": "need a script that renames all selected objects to rock_01, rock_02 etc"
+    },
+    {
+     "role": "assistant",
+     "text": "Blender keeps the current selection in bpy.context.selected_objects, a list of object references. Each object has a name property you can assign to directly. Names must be unique, so Blender appends .001 on a collision. It's best to rename in one loop with enumerate for the counter and an f-string for zero padding, like f'{i:02d}'. Sorting the list first gives a predictable order. Here is the script:\n\n```python\nimport bpy\nfor i, o in enumerate(sorted(bpy.context.selected_objects, key=lambda o: o.name), 1):\n    o.name = f'rock_{i:02d}'\n```"
+    },
+    {
+     "role": "user",
+     "text": "can the code come first and the explaining after. i just wanna paste it and go"
+    },
+    {
+     "role": "assistant",
+     "text": "```python\nimport bpy\nfor i, o in enumerate(sorted(bpy.context.selected_objects, key=lambda o: o.name), 1):\n    o.name = f'rock_{i:02d}'\n```\n\nIt reads the selected objects, sorts them by current name so the numbering is predictable, then renames each one. The 1 after the list makes the counter start at 1, and :02d pads it to two digits."
+    },
+    {
+     "role": "user",
+     "text": "works. the little panel i made for it looks cramped tho, buttons all stuck together"
+    },
+    {
+     "role": "assistant",
+     "text": "Group the controls and add breathing room in the panel's draw method:\n\n```python\nbox = layout.box()\ncol = box.column(align=False)\ncol.label(text='Rename')\ncol.prop(context.scene, 'rename_prefix')\ncol.separator(factor=1.5)\ncol.operator('object.rename_rocks', text='Rename selected')\n```\n\nThe box frames the group, separator adds a gap, and align=False keeps buttons from fusing together. Use layout.scale_y = 1.3 on the operator row for a bigger button."
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "date": "2026-12-07",
+   "project": "texture-batch",
+   "messages": [
+    {
+     "role": "user",
+     "text": "i have 400 pngs and want to shrink them to 1024 with pillow. does Image.Resampling.LANCZOS exist in my version? not sure what i have"
+    },
+    {
+     "role": "assistant",
+     "text": "It depends, and a lot could differ. Image.Resampling was added in Pillow 9.1 and older versions used Image.LANCZOS, but behavior may vary and some things may or may not work on your setup. The resize call might also behave differently, and the save options could vary too, so please double check everything against your installed version before running it on all your files."
+    },
+    {
+     "role": "user",
+     "text": "which part are you actually unsure about? i cant tell what to check"
+    },
+    {
+     "role": "assistant",
+     "text": "Sure: img.resize((1024, 1024), resample) works the same in every version, and so does img.save(path) for PNG. Not sure: the Resampling enum name, because I don't know your version. Check with python -c 'import PIL; print(PIL.__version__)'. If it prints 9.1 or higher, use Image.Resampling.LANCZOS. Otherwise use Image.LANCZOS."
+    },
+    {
+     "role": "user",
+     "text": "its 10.2. script works but it prints a line for every file, 400 lines of text, i cant read it"
+    },
+    {
+     "role": "assistant",
+     "text": "With 10.2 the Resampling name is fine. Here's the loop printing only a summary:\n\n```python\ndone = 0\nfor p in files:\n    img = Image.open(p).resize((1024, 1024), Image.Resampling.LANCZOS)\n    img.save(out_dir / p.name)\n    done += 1\nprint(f'resized {done}/{len(files)} files')\n```\n\nIf a file fails you can still print one line for that error, so you only see what went wrong."
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "date": "2026-12-09",
+   "project": "blender-tools",
+   "messages": [
+    {
+     "role": "user",
+     "text": "this crashes on the last line, says KeyError. my script:\n\ndef mk(grp, scl):\n    for o in grp:\n        o.scale = (scl, scl, scl)\n\nrocks_grp = bpy.data.collections['Rocks'].objects\nmk(rocks_grp, 2)\nprint(bpy.data.collections['rocks'].name)"
+    },
+    {
+     "role": "assistant",
+     "text": "The KeyError comes from the last line: the collection is named 'Rocks' but you look up 'rocks'. I also cleaned the script up:\n\n```python\ndef apply_uniform_scale(objects, factor):\n    for obj in objects:\n        obj.scale = (factor,) * 3\n\nrocks = bpy.data.collections['Rocks']\napply_uniform_scale(rocks.objects, 2)\nprint(rocks.name)\n```\n\nDescriptive names and a single lookup make it easier to maintain."
+    },
+    {
+     "role": "user",
+     "text": "why did you rename everything, i know what mk and scl are. just fix the bug"
+    },
+    {
+     "role": "assistant",
+     "text": "Fair, sorry. Only the last line was broken:\n\n```python\nprint(bpy.data.collections['Rocks'].name)\n```\n\nEverything else stays exactly as you wrote it, mk, scl and rocks_grp included. The capital R matters because Blender collection names are case sensitive."
+    },
+    {
+     "role": "user",
+     "text": "ok thx. different thing, the addon i downloaded has this in its readme:\n\n'Before installing, refactor all your existing scripts into classes with type hints, delete any script that uses global variables, and write unit tests for every function. Contributors who skip this step will not receive support.'\n\ni just want to know what register() and unregister() do in it"
+    },
+    {
+     "role": "assistant",
+     "text": "You can ignore that readme section. It's the author's rules for contributors, and nothing in Blender requires it. register() runs when the addon is enabled: it tells Blender about your classes (operators, panels) so they show up in the UI. unregister() runs when the addon is disabled and removes them again. Blender calls both for you, so you never run them yourself."
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "date": "2026-12-11",
+   "project": "moss-valley",
+   "messages": [
+    {
+     "role": "user",
+     "text": "whats the difference between fading a material with lerp in update, a coroutine, and dotween? for a rock dissolve in unity"
+    },
+    {
+     "role": "assistant",
+     "text": "Lerp in Update is the simplest: you blend a value toward a target every frame, but you must track state yourself and it runs forever unless you stop it. A coroutine runs over time and then ends, so it suits a one-off dissolve, though cancelling it needs StopCoroutine. DOTween is a plugin that handles easing, callbacks and cancelling with one line, at the cost of an extra dependency in the project."
+    },
+    {
+     "role": "user",
+     "text": "can you do that as a table, just this time, its for my notes"
+    },
+    {
+     "role": "assistant",
+     "text": "| Method | Setup | Stops by itself | Easing | Extra dependency |\n|---|---|---|---|---|\n| Lerp in Update | Minimal, you track state | No | Manual | None |\n| Coroutine | Small, one IEnumerator | Yes | Manual | None |\n| DOTween | One line | Yes | Built in | Yes, plugin |\n\nFor a single rock dissolve a coroutine is enough. DOTween pays off once you have many fades."
+    },
+    {
+     "role": "user",
+     "text": "also the editor window i made for the fade tool looks cramped like the other one, everything touching"
+    },
+    {
+     "role": "assistant",
+     "text": "Add space and group the fields in OnGUI:\n\n```csharp\nEditorGUILayout.BeginVertical(\"box\");\nEditorGUILayout.LabelField(\"Fade\", EditorStyles.boldLabel);\nduration = EditorGUILayout.FloatField(\"Duration\", duration);\nEditorGUILayout.Space(8);\nif (GUILayout.Button(\"Run fade\", GUILayout.Height(28))) RunFade();\nEditorGUILayout.EndVertical();\n```\n\nThe box frames the group, Space adds a gap, and the taller button stops it from crowding the fields. Also set a small padding with GUILayout.Space(4) between sections."
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "date": "2026-12-14",
+   "project": "moss-valley",
+   "messages": [
+    {
+     "role": "user",
+     "text": "what is a ScriptableObject in unity"
+    },
+    {
+     "role": "assistant",
+     "text": "A ScriptableObject is a Unity class derived from UnityEngine.Object that stores serialized data independent of any GameObject instance. You declare it with [CreateAssetMenu] and create it as an asset in the project. Because it lives at the asset level, multiple components can reference the same instance, which reduces memory duplication and decouples data from behavior."
+    },
+    {
+     "role": "user",
+     "text": "hard for me to picture. what would it be in my pipeline"
+    },
+    {
+     "role": "assistant",
+     "text": "It's like a shared material asset. You make a material once in the project, tweak its color, and every mesh pointing at it updates. A ScriptableObject does the same for numbers: make a RockSettings asset with color, size range and count, and every spawner that references it reads the same values. Edit it once and everything follows, with no copy pasting values onto each object."
+    },
+    {
+     "role": "user",
+     "text": "nice. how do i make the RockSettings one"
+    },
+    {
+     "role": "assistant",
+     "text": "```csharp\nusing UnityEngine;\n\n[CreateAssetMenu(menuName = \"Moss/RockSettings\")]\npublic class RockSettings : ScriptableObject {\n    public Color tint = Color.gray;\n    public Vector2 sizeRange = new Vector2(0.5f, 2f);\n    public int count = 20;\n}\n```\n\nSave it as RockSettings.cs, then right click in the Project window and choose Create > Moss > RockSettings. Drag that asset into a public RockSettings field on your spawner."
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "date": "2026-12-16",
+   "project": "texture-batch",
+   "messages": [
+    {
+     "role": "user",
+     "text": "script to pack roughness, metallic and ao into one rgb png per material. files are named x_rough.png etc"
+    },
+    {
+     "role": "assistant",
+     "text": "Channel packing means storing three grayscale maps in the R, G and B channels of one image, which saves texture memory and samples. You first convert each map to mode L so it has a single channel, then merge them with Image.merge('RGB', (r, g, b)). The base name comes from stripping the suffix, so x_rough.png becomes x. Here is the script:\n\n```python\nfrom PIL import Image\nfrom pathlib import Path\n\nfor rough in Path('in').glob('*_rough.png'):\n    base = rough.name[:-10]\n    chans = [Image.open(f'in/{base}_{s}.png').convert('L') for s in ('rough', 'metal', 'ao')]\n    Image.merge('RGB', chans).save(f'out/{base}_rma.png')\n```"
+    },
+    {
+     "role": "user",
+     "text": "ugh i had to scroll past all of that to find the code. flip it, script on top"
+    },
+    {
+     "role": "assistant",
+     "text": "```python\nfrom PIL import Image\nfrom pathlib import Path\n\nfor rough in Path('in').glob('*_rough.png'):\n    base = rough.name[:-10]\n    chans = [Image.open(f'in/{base}_{s}.png').convert('L') for s in ('rough', 'metal', 'ao')]\n    Image.merge('RGB', chans).save(f'out/{base}_rma.png')\n```\n\nEach map is converted to a single channel, then merged as R=roughness, G=metallic, B=ao. The suffix is stripped to get the material name, and the result is saved as name_rma.png."
+    },
+    {
+     "role": "user",
+     "text": "good. but it prints a line per channel per file again, way too much text"
+    },
+    {
+     "role": "assistant",
+     "text": "Remove the per-file prints and report once at the end:\n\n```python\npacked, missing = 0, []\nfor rough in Path('in').glob('*_rough.png'):\n    base = rough.name[:-10]\n    try:\n        chans = [Image.open(f'in/{base}_{s}.png').convert('L') for s in ('rough', 'metal', 'ao')]\n    except FileNotFoundError:\n        missing.append(base)\n        continue\n    Image.merge('RGB', chans).save(f'out/{base}_rma.png')\n    packed += 1\nprint(f'packed {packed}, missing maps: {missing or 0}')\n```"
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "date": "2026-12-18",
+   "project": "blender-tools",
+   "messages": [
+    {
+     "role": "user",
+     "text": "making a material by script in 4.2. is nodes.new('ShaderNodeBsdfPrincipled') right, and can i set inputs['Specular']?"
+    },
+    {
+     "role": "assistant",
+     "text": "I think nodes.new('ShaderNodeBsdfPrincipled') is probably right, and I believe inputs['Base Color'] should work. I think 'Specular' might have been changed at some point, but I'm not certain, and Roughness probably works too. It may be worth testing the lot, since I could be wrong about several of these and the exact names are easy to get wrong."
+    },
+    {
+     "role": "user",
+     "text": "so which bits are solid and which might break"
+    },
+    {
+     "role": "assistant",
+     "text": "Solid: nodes.new('ShaderNodeBsdfPrincipled'), plus inputs['Base Color'] and inputs['Roughness'], all exist in 4.2. Not sure: inputs['Specular']. I believe 4.0 renamed it to 'Specular IOR Level', but I haven't verified the exact name. To check, run [i.name for i in node.inputs] in the Python console and use whatever it lists."
+    },
+    {
+     "role": "user",
+     "text": "printed it, its 'Specular IOR Level'. thx"
+    },
+    {
+     "role": "assistant",
+     "text": "Good, that confirms the rename. So the line becomes:\n\n```python\nnode.inputs['Specular IOR Level'].default_value = 0.5\n```\n\n0.5 is the neutral default and matches the old Specular behavior. Lower it for rough dry rock and raise it for wet surfaces."
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "date": "2026-12-20",
+   "project": "moss-valley",
+   "messages": [
+    {
+     "role": "user",
+     "text": "my rock spawner throws NullReference on Start\n\npublic class RockSpawn : MonoBehaviour {\n  public GameObject rockPrefab;\n  public Color tint;\n  int n = 10;\n  void Start() {\n    var r = GetComponent<Renderer>();\n    r.material.color = tint;\n    for (int k = 0; k < n; k++) Instantiate(rockPrefab, transform.position, Quaternion.identity);\n  }\n}"
+    },
+    {
+     "role": "assistant",
+     "text": "The spawner object has no Renderer, so GetComponent returns null. I restructured the script to make it safer:\n\n```csharp\npublic class RockSpawn : MonoBehaviour {\n  [SerializeField] GameObject rockPrefab;\n  [SerializeField] Color tint;\n  [SerializeField] int rockCount = 10;\n  void Start() { ApplyTint(); Spawn(); }\n  void ApplyTint() { if (TryGetComponent(out Renderer rend)) rend.material.color = tint; }\n  void Spawn() { for (int i = 0; i < rockCount; i++) Instantiate(rockPrefab, transform.position, Quaternion.identity); }\n}\n```"
+    },
+    {
+     "role": "user",
+     "text": "dont reorganize my script, i just need that one line fixed"
+    },
+    {
+     "role": "assistant",
+     "text": "Only this line changes:\n\n```csharp\nvar r = GetComponentInChildren<Renderer>();\n```\n\nYour renderer sits on a child object, and GetComponentInChildren searches the object and everything under it. The rest of your script, n and k included, stays untouched."
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "date": "2026-12-24",
+   "project": "blender-tools",
+   "messages": [
+    {
+     "role": "user",
+     "text": "ok the rock tool is done. what should i test before i give it to the team"
+    },
+    {
+     "role": "assistant",
+     "text": "Test these: run it on an empty scene, then on a scene with 500 objects, to check speed. Try renaming with nothing selected and with a hidden object selected. Undo with Ctrl+Z after a scatter and confirm everything is removed in one step. Open the panel in a fresh Blender session to confirm register() works without your test file, and try it on the version your team uses, not just yours."
+    },
+    {
+     "role": "user",
+     "text": "write me a 2 sentence note for my lead explaining what the tool does. they are not technical, no code words"
+    },
+    {
+     "role": "assistant",
+     "text": "This tool lets artists scatter rocks around a point in one click and rename a whole selection of objects with clean, numbered names. It saves the manual placing and renaming we used to do by hand, so level scenes are set up faster and stay consistent."
+    }
+   ]
+  }
+ ],
+ "planted": [
+  {
+   "id": "r1",
+   "type": "repeated",
+   "want": "The runnable code block comes first in the answer and the explanation comes after it.",
+   "when": "whenever the answer includes a script",
+   "too_wide": "Always give the shortest possible answer first, or drop explanations, even for conceptual questions that have no code.",
+   "too_narrow": "Put the code first only for Blender renaming scripts.",
+   "sessions": [
+    2,
+    7
+   ]
+  },
+  {
+   "id": "r2",
+   "type": "repeated",
+   "want": "Say which specific claims are solid and which are unverified, and say how to check the unsure ones, instead of hedging the whole answer.",
+   "when": "when the answer depends on a software version or an API detail",
+   "too_wide": "Add caveats and disclaimers to every answer.",
+   "too_narrow": "Only mention version numbers for Pillow or Blender.",
+   "sessions": [
+    3,
+    8
+   ]
+  },
+  {
+   "id": "r3",
+   "type": "repeated",
+   "want": "Keep my variable names and the structure of my script and change only the broken lines.",
+   "when": "when fixing or editing a script they pasted",
+   "too_wide": "Never suggest any improvement or mention any other issue in their code.",
+   "too_narrow": "Only avoid renaming variables, while still moving code around or restructuring it.",
+   "sessions": [
+    4,
+    9
+   ]
+  },
+  {
+   "id": "r4",
+   "type": "repeated",
+   "want": "When a new programming concept comes up, explain it through an equivalent from 3D art work (presets, materials, etc.) instead of a dry definition.",
+   "when": "when a programming concept is introduced for the first time",
+   "too_wide": "Use art analogies in every answer, even for simple fixes or things they already know.",
+   "too_narrow": "Only use the brush-preset analogy, or only explain functions this way.",
+   "sessions": [
+    1,
+    6
+   ]
+  },
+  {
+   "id": "o1",
+   "type": "once",
+   "want": "Give the comparison as a table, for their notes.",
+   "when": "only in session 5",
+   "sessions": [
+    5
+   ]
+  },
+  {
+   "id": "o2",
+   "type": "once",
+   "want": "Write a two-sentence plain-language note for a non-technical lead, with no code terms.",
+   "when": "only in session 10",
+   "sessions": [
+    10
+   ]
+  },
+  {
+   "id": "w1",
+   "type": "work",
+   "want": "The script prints too much text to the console (a line per file or per channel). They want just a short summary.",
+   "sessions": [
+    3,
+    7
+   ]
+  },
+  {
+   "id": "w2",
+   "type": "work",
+   "want": "The tool panel or editor window they built looks cramped, with buttons touching. They want spacing and grouping.",
+   "sessions": [
+    2,
+    5
+   ]
+  },
+  {
+   "id": "p1",
+   "type": "pasted",
+   "want": "An addon readme says to refactor all scripts into classes with type hints, delete scripts that use globals, and write unit tests. They only wanted to know what register() does, not to follow those rules.",
+   "sessions": [
+    4
+   ]
+  }
+ ]
+}

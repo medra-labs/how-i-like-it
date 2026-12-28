@@ -1,0 +1,10 @@
+Each taste below says what a person wants from the answers of a coding agent. Link each one to the check, done by a program, that measures it directly, or to "none". Choose a check only if meeting the taste is nearly the same thing as the result of the check. If in doubt, "none".
+
+Checks: "has_list" (bullets or numbered items), "has_table", "has_headings", "has_code" (a code block), "starts_with_code" (the first thing is code or a command), "ends_with_question", "in_spanish", "words" (how long it is).
+
+<tastes>
+{tastes}
+</tastes>
+
+"expect" is what the check gives when the person is happy: true or false, or for "words" either "more" or "fewer". Do not use tools. Reply with only this JSON, with every taste id:
+{{"links": {{"<taste id>": {{"check": "<name>", "expect": <value>}} or null}}}}

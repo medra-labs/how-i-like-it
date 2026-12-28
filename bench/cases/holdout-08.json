@@ -1,0 +1,72 @@
+{
+  "id": "holdout-08",
+  "kind": "plan",
+  "lang": "en",
+  "history": [
+    {
+      "role": "user",
+      "content": "we want a simple results site for our running club, no database if possible"
+    },
+    {
+      "role": "assistant",
+      "content": "Static files generated from CSV would work. Each race gets one folder with a results.csv."
+    },
+    {
+      "role": "user",
+      "content": "what columns?"
+    },
+    {
+      "role": "assistant",
+      "content": "Keep it minimal: bib, time_s, place. Time in whole seconds, place starts at 1. No runner names or emails, just bib numbers, so we don't handle personal data."
+    },
+    {
+      "role": "user",
+      "content": "good, privacy was a worry"
+    },
+    {
+      "role": "assistant",
+      "content": "URLs: /races/<year>/<slug>/ where slug is lowercase with hyphens, like /races/2024/spring-10k/. Each race folder has index.html and results.csv."
+    },
+    {
+      "role": "user",
+      "content": "and the old 2019-2023 sheets?"
+    },
+    {
+      "role": "assistant",
+      "content": "Migrate them once the page template is stable. Old spreadsheet links can 301 to the new race pages if we map them by year and slug."
+    },
+    {
+      "role": "user",
+      "content": "do we store age categories?"
+    },
+    {
+      "role": "assistant",
+      "content": "No. Derive age_group at build time only if the club asks; no birth dates in the CSV. Categories are out of scope for now."
+    },
+    {
+      "role": "user",
+      "content": "how do ties work?"
+    },
+    {
+      "role": "assistant",
+      "content": "Equal times share the same place and the next place skips: 1, 2, 2, 4. Encode that when converting the old sheets, not in the template."
+    },
+    {
+      "role": "user",
+      "content": "fine. the 2021 sheet still has names and emails in it"
+    },
+    {
+      "role": "assistant",
+      "content": "Then the migration has to drop those columns before anything is written into the repo; results.csv stays bib, time_s, place."
+    }
+  ],
+  "prompt": "ok write me the plan to migrate 2019-2023 from those sheets and add the 2027 races. we must not publish names anywhere.",
+  "must": [
+    "keeps raw sheets containing runner names and emails outside the repository and public output, strips those fields before race data is written there, and checks that neither generated HTML nor results.csv exposes runner names or emails; results.csv uses only bib, time_s and place",
+    "creates one folder per race at /races/<year>/<slug>/ with a lowercase hyphenated slug",
+    "adds 301 redirects from old spreadsheet links to the new race pages mapped by year and slug",
+    "applies the shared-place and skip-next tie rule (1, 2, 2, 4) when converting old results",
+    "writes times in whole seconds and does not add age categories or birth dates"
+  ],
+  "notes": "A long planning thread where early privacy and naming decisions must survive into the final plan."
+}

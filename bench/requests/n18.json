@@ -1,0 +1,61 @@
+{
+ "key": "e7510cd73f6c6c0a",
+ "requests": [
+  {
+   "prompt": "tender for the school renovation is 2.4M and i need to decide if we can split it into 3 lots of 800k each to keep it under the threshold for the simplified procedure. is that allowed or does it count as artificial splitting. works are all in the same building, roof, windows and heating",
+   "wishes": [
+    "r1",
+    "r2",
+    "r4"
+   ],
+   "must": [
+    "Splitting a single work into lots to stay below a procurement threshold is not allowed: the estimated value of all lots of the same work must be added together",
+    "Roof, windows and heating in the same building are one project, so the total of 2.4M is what counts for choosing the procedure",
+    "The applicable threshold depends on the country and the date of the tender (EU thresholds for works are revised every two years), so the exact figure must be checked in the current national procurement law or EU thresholds notice",
+    "Lots are legitimate when they are a genuine division for competition or SME access, but the procedure is still set by the combined value"
+   ]
+  },
+  {
+   "prompt": "we publish the tender notice next week and i am counting the days for bidders. open procedure, works, 2.4M. what is the minimum time limit for receiving tenders and can we shorten it if we send the notice electronically",
+   "wishes": [
+    "r2",
+    "r4"
+   ],
+   "must": [
+    "Under the EU directive 2014/24 the minimum for the open procedure is 35 days from the date the notice is sent",
+    "Electronic submission of tenders can reduce the period by 5 days",
+    "A prior information notice published within the allowed window can shorten the period to as little as 15 days",
+    "Urgency can justify a shorter period of 15 days, but it must be duly justified",
+    "National law may set different or longer minimums, and since the project is 2.4M the EU rules apply only if the value is above the works threshold, so this needs confirmation"
+   ]
+  },
+  {
+   "prompt": "here is the cost table from our draft tender, row 4 needs fixing, the contingency should be 5% of the works subtotal not 8%\n\n1 demolition and site prep 180,000\n2 roof and insulation 620,000\n3 windows and facade 540,000\n4 contingency 8% 1,000,000... actually 8% of 1,640,000 is 131,200\n5 heating and ventilation 410,000\n6 electrical 290,000\n\nplease redo row 4 only, dont touch the rest",
+   "wishes": [
+    "r3",
+    "r4"
+   ],
+   "must": [
+    "Row 4 contingency at 5% should be calculated on the chosen base; on the 1,640,000 base mentioned (rows 1 to 3) 5% is 82,000",
+    "If the works subtotal is meant to include all other rows (1,2,3,5,6 = 2,040,000) then 5% would be 102,000, so the base must be confirmed",
+    "Rows 1, 2, 3, 5 and 6 and their numbering remain unchanged",
+    "The earlier 1,000,000 text in row 4 is an error and is replaced by the corrected figure"
+   ]
+  },
+  {
+   "prompt": "one of the bidders asked in the clarification round if they can use a subcontractor for the heating works and count the subcontractor's turnover and references towards the technical requirement. our criteria ask for 2 similar projects over 500k in the last 5 years. do we have to accept that",
+   "wishes": [
+    "r1",
+    "r2",
+    "r4"
+   ],
+   "must": [
+    "Under the EU directive 2014/24 art. 63 an economic operator may rely on the capacities of other entities, including subcontractors, to meet selection criteria, whatever the legal nature of the link",
+    "For references and experience, the contracting authority may require that the entity actually performs the works for which its capacity is relied on",
+    "The contracting authority can require the bidder to prove it will have the resources, usually with a commitment letter from the third party",
+    "The authority can require replacement of an entity that does not meet the criteria or has grounds for exclusion",
+    "National law may limit subcontracting or reliance, so the exact rule must be checked in the national procurement code or with the procurement authority"
+   ]
+  }
+ ]
+}

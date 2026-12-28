@@ -1,0 +1,55 @@
+{
+ "key": "3219b6b0f1916f84",
+ "requests": [
+  {
+   "prompt": "I have a runoff sheet for a 2.4 hectare paved yard... Rainfall is 38 mm, runoff coefficient is 0.85, and the volume cell uses =A2*B2*C2/1000. It returns 0.0775. Can you help me find the problem and get the right volume? The next column has the inlet capacity, so I don't want that disturbed.",
+   "wishes": [
+    "r1",
+    "r2"
+   ],
+   "must": [
+    "The area and rainfall units require a conversion to cubic metres.",
+    "The runoff coefficient is dimensionless and should be applied to the rainfall volume.",
+    "The corrected runoff volume is 775.2 cubic metres."
+   ]
+  },
+  {
+   "prompt": "I am checking a roadside ditch... It has a 0.6 metre bottom, 2:1 side slopes, 0.35 metre flow depth, and a 0.4 percent bed slope. The lining is grass, and the design flow is 0.42 cubic metres per second. How should I judge whether this section will carry the flow, and what parts of the section matter most?",
+   "wishes": [
+    "r1",
+    "r3"
+   ],
+   "must": [
+    "Manning’s equation can estimate the ditch’s flow capacity from its geometry, slope, and roughness.",
+    "The wetted area at 0.35 metre depth is 0.455 square metres.",
+    "Grass roughness varies with condition and should be represented by an appropriate Manning roughness value."
+   ]
+  },
+  {
+   "prompt": "I wrote this little Python calculation for a grade check... It should convert millimetres to metres, but the result is 125000 instead of 0.125:\n\n```python\nheight_mm = 125\nheight_m = height_mm * 1000\nprint(height_m)\n```\n\nCan you help me fix it and tell me how to check the conversion on another value?",
+   "wishes": [
+    "r2",
+    "r4"
+   ],
+   "must": [
+    "Converting millimetres to metres requires division by 1000.",
+    "The conversion line should use `height_mm / 1000`.",
+    "For 125 millimetres, the result is 0.125 metres.",
+    "A check with 1000 millimetres should produce 1 metre."
+   ]
+  },
+  {
+   "prompt": "I am aligning an old survey with a new road plan... The survey coordinates are in metres in NAD83 / UTM zone 15N, but the plan is in NAD83 / UTM zone 16N. A point at easting 500000 and northing 4980000 is landing far from the road. The project is set to zone 16N. What should I check to get the survey into the plan correctly?",
+   "wishes": [
+    "r3",
+    "r4"
+   ],
+   "must": [
+    "The survey and plan use different coordinate reference systems because their UTM zones differ.",
+    "The survey coordinates need a transformation from zone 15N to zone 16N, rather than simply being relabeled.",
+    "The project should remain set to zone 16N so the survey can align with the road plan.",
+    "The source survey’s coordinate system should be confirmed before transforming its points."
+   ]
+  }
+ ]
+}

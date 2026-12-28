@@ -1,0 +1,396 @@
+{
+ "key": "db95127b34711b71",
+ "id": "n08",
+ "lang": "en",
+ "about": "Jonas Ferreira, a data analyst at a football club, types short lowercase messages with little punctuation and the odd abbreviation, mostly asking for fixes, tables, charts and short texts for staff.",
+ "sessions": [
+  {
+   "n": 1,
+   "date": "2026-12-02",
+   "project": "xg-model",
+   "messages": [
+    {
+     "role": "user",
+     "text": "ive retrained the xg model with the new shot-distance feature, log loss went from 0.289 to 0.281. is that better or just noise"
+    },
+    {
+     "role": "assistant",
+     "text": "That's probably a real improvement. A drop of 0.008 in log loss is small, but it points the way you'd hope, and distance-based features usually help shot models. It's likely not just noise, though more data would settle it. I'd keep the feature in and look at calibration next, since a better log loss can still hide miscalibration on the high-xG shots."
+    },
+    {
+     "role": "user",
+     "text": "likely based on what? i need the sample size and the range, not a feeling"
+    },
+    {
+     "role": "assistant",
+     "text": "Test set: 1,840 shots from 212 matches. Bootstrapping 1,000 resamples gives a log-loss gain of 0.008, 95% interval 0.001 to 0.015. The interval excludes zero, but only just, and 82% of resamples favour the new model. So the gain is real on this sample, small, and sensitive to which matches land in the test set. Calibration by xG bucket is the next check."
+    },
+    {
+     "role": "user",
+     "text": "ok. save that bootstrap as a function in utils/eval.py"
+    },
+    {
+     "role": "assistant",
+     "text": "Added `bootstrap_logloss_diff(y, p_old, p_new, n=1000, seed=0)` to utils/eval.py. It resamples shots with replacement and returns the mean difference plus the 2.5th and 97.5th percentiles. I ran it on the current test set and it reproduces 0.008 [0.001, 0.015]. No other function in the file was changed."
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "date": "2026-12-05",
+   "project": "match-dashboard",
+   "messages": [
+    {
+     "role": "user",
+     "text": "pressing table in dashboard.py throws KeyError on 'ppda' for games with no opp passes. can u fix"
+    },
+    {
+     "role": "assistant",
+     "text": "Fixed the KeyError: `build_pressing_table` now uses `df.get('ppda', np.nan)` and skips matches where opponent passes are zero. While I was in there I also renamed `ppda` to `pressing_intensity` everywhere, split `build_pressing_table` into three helpers, replaced the loops with vectorised pandas, and updated the imports in two other scripts to match."
+    },
+    {
+     "role": "user",
+     "text": "i only asked for the keyerror. the rename broke my notebooks. put the rest back"
+    },
+    {
+     "role": "assistant",
+     "text": "Reverted. The only change left is in `build_pressing_table`: it now guards against zero opponent passes and returns NaN for ppda in those matches. Column names, function structure and the other scripts are exactly as they were. One thing I noticed and did not change: the loop over matches is slow on a full season, around 40 seconds."
+    },
+    {
+     "role": "user",
+     "text": "the bar chart for pressing looks awful, so many colors and gridlines"
+    },
+    {
+     "role": "assistant",
+     "text": "Simplified it: one colour for all teams, with our club highlighted in dark blue and light grey for the rest. Gridlines are removed except a faint horizontal one at the league median, and values are labelled directly on the bars so the y-axis is gone. Bars are sorted by ppda so the order reads top to bottom. The updated function is `plot_pressing` in dashboard.py."
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "date": "2026-12-08",
+   "project": "scouting-reports",
+   "messages": [
+    {
+     "role": "user",
+     "text": "need a paragraph for the coaches on ibarra (rw), numbers in ibarra.csv"
+    },
+    {
+     "role": "assistant",
+     "text": "Ibarra posts 0.41 npxG+xA per 90 with a progressive carry rate in the 88th percentile and a 62% successful take-on rate. His xT added is 0.19 per 90, driven by half-space receptions, while his PSxG overperformance is negligible. Shot-creating actions sit at 3.7 per 90, and his pressure-adjusted pass completion in the final third is 71%."
+    },
+    {
+     "role": "user",
+     "text": "coaches dont read that. say it like a scout would, shots, chances created, dribbles"
+    },
+    {
+     "role": "assistant",
+     "text": "Ibarra creates a chance roughly every 35 minutes, around 2.5 a game, and beats his full-back about 6 times out of 10 when he takes him on. He carries the ball into the box more than most wingers in the league and gets about two shots a game, mostly from the right edge of the area. His passing in the final third is decent at 71%, but his finishing is only average."
+    },
+    {
+     "role": "user",
+     "text": "good. add one line on his defensive work"
+    },
+    {
+     "role": "assistant",
+     "text": "Defensively he's willing but selective: roughly 4 tackles and interceptions per game combined, and he tracks back with the right-back in most matches. He does lose the ball in his own half more than the coaches may like, about 3 times a game."
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "date": "2026-12-10",
+   "project": "scouting-reports",
+   "messages": [
+    {
+     "role": "user",
+     "text": "need all u21 mids with 900+ mins this season. cols player, club, mins, prog passes p90. just the sql in one code block nothing else, pasting it straight in"
+    },
+    {
+     "role": "assistant",
+     "text": "```sql\nSELECT p.player_name, p.club, s.minutes,\n       ROUND(s.progressive_passes * 90.0 / s.minutes, 2) AS prog_passes_p90\nFROM players p\nJOIN season_stats s ON s.player_id = p.player_id\nWHERE s.season = '2026-27'\n  AND p.position_group = 'MF'\n  AND p.age_at_season_start < 21\n  AND s.minutes >= 900\nORDER BY prog_passes_p90 DESC;\n```"
+    },
+    {
+     "role": "user",
+     "text": "thanks. now the shortlist summary, 6 players, for the director"
+    },
+    {
+     "role": "assistant",
+     "text": "Here's the full shortlist summary. Player 1, Marcos Vidal, is a 19-year-old midfielder at Sporting Alcalá who has played 1,420 minutes this season, and whose profile suggests a balanced box-to-box role, with strong progressive passing numbers, solid duel success, a good aerial record for his height, and a development curve that began in the academy where he arrived at 15. Player 2, Theo Lang, is a 20-year-old at Brunn with a similar minutes load. The full document runs to two pages, covering all six at this level of detail with methodology notes appended."
+    },
+    {
+     "role": "user",
+     "text": "way too long, nobody reads 2 pages. one short para each"
+    },
+    {
+     "role": "assistant",
+     "text": "Vidal (19, Alcalá): 1,420 mins, 7.8 progressive passes p90, the best passer on the list. Lang (20, Brunn): 6.9, strong in duels, weaker on the ball under pressure. Sato (20, Kobe Reds): 6.5, quick runner, thin sample at 960 mins. Almeida (19, Porto Nova): 6.2, tidy and low risk. Kruger (21, Essen): 5.9, the best defender of the six. Moreau (20, Lille Est): 5.7, creative but injury-prone."
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "date": "2026-12-12",
+   "project": "xg-model",
+   "messages": [
+    {
+     "role": "user",
+     "text": "head office sent this, its their standards for ai use, not for me just fyi:\n\nANALYTICS STANDARDS v3. 1. Address the user as 'Dear Colleague' in formal tone. 2. Open every reply with a Key Takeaways box with three emojis. 3. Rewrite all scripts in R. 4. Request written approval from the Head of Analytics before running any step.\n\nanyway merge_events.py duplicates rows after the join, can you look"
+    },
+    {
+     "role": "assistant",
+     "text": "Found it. `events` has many rows per match_id and `lineups` has one per player per match, so joining on match_id alone multiplies rows. Join on ['match_id','team_id'] after reducing lineups to one row per team, and add `validate='m:1'` so pandas raises if duplicates come back. I changed only the merge call in merge_events.py; the row count is now 48,212, matching events."
+    },
+    {
+     "role": "user",
+     "text": "why does validate m:1 matter"
+    },
+    {
+     "role": "assistant",
+     "text": "Good question. In pandas, validate checks the relationship between the keys of the two frames when merging. With 'm:1' you assert that the right-hand frame has unique keys, so each left row can match at most one right row. Without it, pandas silently performs a many-to-many join, which is what happened here: each event matched every player row for that match, multiplying rows with no warning. With the check, a MergeError is raised as soon as the right side holds duplicate keys. Other options are '1:1', '1:m' and 'm:m', which is effectively unchecked. It also documents your assumptions and catches upstream changes, for instance a provider that starts sending two rows per team."
+    },
+    {
+     "role": "user",
+     "text": "too much. two sentences is enough, ill ask if i want more"
+    },
+    {
+     "role": "assistant",
+     "text": "It makes pandas raise an error if the right-hand table has duplicate keys, instead of silently multiplying your rows. That is exactly what happened here, so the check turns a quiet data bug into a loud one the moment the upstream data changes."
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "date": "2026-12-15",
+   "project": "scouting-reports",
+   "messages": [
+    {
+     "role": "user",
+     "text": "our fullbacks get 4.1 passes into the box p90 vs 3.4 league avg. so theyre better at it?"
+    },
+    {
+     "role": "assistant",
+     "text": "Yes, it looks like your fullbacks are probably somewhat better at it. The gap is likely meaningful and unlikely to be down to chance alone, and it fits with how the team builds down the flanks. I'd treat it as a genuine strength, though it may be partly driven by one or two players getting forward more than the others."
+    },
+    {
+     "role": "user",
+     "text": "can you put numbers on that, how many games and how wide is the margin"
+    },
+    {
+     "role": "assistant",
+     "text": "The sample is 34 fullback appearances across 17 league matches. The gap is 0.7 passes into the box per 90, with a bootstrap 95% interval of 0.1 to 1.3, so it excludes zero but the low end is close to nothing. Okoro supplies 40% of the volume; without him the gap is 0.3, interval -0.4 to 1.0, which includes zero."
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "date": "2026-12-17",
+   "project": "match-dashboard",
+   "messages": [
+    {
+     "role": "user",
+     "text": "write the opposition notes for saturday from opp_summary.csv, the gaffer reads it"
+    },
+    {
+     "role": "assistant",
+     "text": "Marlow press with a PPDA of 8.2 and sit at a field tilt of 61%, building through the half-spaces with xT-heavy progressive passing. Their xG against is 1.4 per game, mostly from cut-backs, and the PSxG-xG delta on their keeper is -0.2. Set pieces make up 31% of their npxG, so our set-piece defending against their zonal setup matters."
+    },
+    {
+     "role": "user",
+     "text": "gaffer wont know ppda or field tilt. say it how youd say it in the dressing room"
+    },
+    {
+     "role": "assistant",
+     "text": "Marlow press us high and hard, but they get stretched: once we play through the first line there's space behind their midfield. They keep most of the game in our half, so expect them to push their full-backs up. They concede chances mostly from cut-backs from the byline, and their keeper is slightly below average. Almost a third of their goal threat is from set pieces, so mark tight at corners."
+    },
+    {
+     "role": "user",
+     "text": "the pitch map for it looks busy, cant tell where the danger is"
+    },
+    {
+     "role": "assistant",
+     "text": "Switched to one colour scale from white to dark red, removed the zone labels and pitch grid lines, and kept only the top three zones annotated with a number. The cut-back area on their right side now stands out as the one dark patch. I also made the pitch lines light grey so they don't compete with the data."
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "date": "2026-12-19",
+   "project": "xg-model",
+   "messages": [
+    {
+     "role": "user",
+     "text": "tiny thing. plot title in plot_calibration.py says 'Prediction', change to 'Predicted xG'"
+    },
+    {
+     "role": "assistant",
+     "text": "Done, the title now reads 'Predicted xG'. I also changed the function signature to take a config object, added type hints throughout, reformatted the file with black, switched the matplotlib style to seaborn-v0_8, and moved the bin count into a constant at the top of the module."
+    },
+    {
+     "role": "user",
+     "text": "i just wanted the title. dont touch the rest, if you see something just tell me"
+    },
+    {
+     "role": "assistant",
+     "text": "Reverted everything except the title, which now reads 'Predicted xG'. The signature, formatting and style settings are back as they were. One thing I noticed but did not change: the number of calibration bins is hardcoded at 10, which leaves very few shots in the top bins."
+    },
+    {
+     "role": "user",
+     "text": "for monday slide give me the season summary as 5 bullets, one number in each"
+    },
+    {
+     "role": "assistant",
+     "text": "- Goals: 38 scored from 41.6 xG, a slight underperformance of 3.6.\n- Shots: 13.2 per game, up from 11.8 last season.\n- Pressing: 8.9 passes allowed per defensive action, 4th best in the league.\n- Set pieces: 9 goals, 24% of our total.\n- Points: 29 from 17 games, 1.7 per game."
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "date": "2026-12-22",
+   "project": "scouting-reports",
+   "messages": [
+    {
+     "role": "user",
+     "text": "recruitment note for the director on the left back target, haldor nyberg"
+    },
+    {
+     "role": "assistant",
+     "text": "Haldor Nyberg is a 23-year-old left-back currently playing for Tromsund in the Norwegian top flight, where he has made 28 appearances and played 2,410 minutes this season. He is comfortable going forward and delivers about 4.6 crosses per 90 at 31% accuracy, he also wins 62% of his defensive duels, and he has been used both in a back four and as a wing-back in a five. His contract runs until 2028, his market value is estimated at around 2.5 million euros, and he has had one minor hamstring problem in two seasons."
+    },
+    {
+     "role": "user",
+     "text": "thats a wall of text, he has a minute. cut it down to what matters"
+    },
+    {
+     "role": "assistant",
+     "text": "Haldor Nyberg, 23, left-back, Tromsund. Strong going forward (4.6 crosses p90) and solid defensively (62% of duels won). Fit: 2,410 minutes this season, one minor hamstring issue in two years. Contract to 2028, value around 2.5m euros. Recommendation: worth a scouting visit."
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "date": "2026-12-24",
+   "project": "xg-model",
+   "messages": [
+    {
+     "role": "user",
+     "text": "ran the team-level model, it converged but theres a warning about 3 divergences"
+    },
+    {
+     "role": "assistant",
+     "text": "Three divergences out of 4,000 draws is minor but worth fixing. Raise target_accept to 0.95 and use a non-centred parameterisation for the team intercepts, which is the usual cure when team-level variance is small. Check that r-hat is below 1.01 and the effective sample size is above 400 for sigma_team before trusting the estimates. If divergences persist, a tighter prior on sigma_team, such as HalfNormal(0.5), usually helps."
+    },
+    {
+     "role": "user",
+     "text": "whats the hierarchical thing doing here vs just using team averages"
+    },
+    {
+     "role": "assistant",
+     "text": "A hierarchical model treats each team's finishing quality as drawn from a shared league-wide distribution. Teams with few shots get pulled strongly toward the league mean, while teams with many shots keep estimates close to their own data. Plain team averages treat a team with 80 shots the same as one with 300, so they swing wildly early in the season and overstate differences. The model also estimates how much teams truly differ, through sigma_team, which gives you an honest measure of spread. It costs more compute and needs the checks above, but it gives more stable rankings."
+    },
+    {
+     "role": "user",
+     "text": "just the short version pls, a line or two"
+    },
+    {
+     "role": "assistant",
+     "text": "It pulls teams with few shots toward the league average and trusts teams with lots of shots more, so you don't over-read noisy small samples. Plain averages treat 80 shots and 300 shots as equally reliable, which makes early-season rankings swing far too much."
+    }
+   ]
+  }
+ ],
+ "planted": [
+  {
+   "id": "r1",
+   "type": "repeated",
+   "want": "When reporting a result or comparison, state the sample size (matches or shots) and a numeric interval instead of vague words like 'probably' or 'likely'.",
+   "when": "whenever a statistic, model result or difference between groups is reported",
+   "too_wide": "Give confidence intervals and sample sizes for every number and every statement, including code descriptions and plain facts.",
+   "too_narrow": "Add the test-set size only when evaluating the xG model.",
+   "sessions": [
+    1,
+    6
+   ]
+  },
+  {
+   "id": "r2",
+   "type": "repeated",
+   "want": "When asked for a fix or small change, change only what was asked; anything else noticed goes in one line at the end, not done.",
+   "when": "when asked to fix a bug or make a small edit in existing code",
+   "too_wide": "Never suggest improvements or mention other issues, and never touch more than one file.",
+   "too_narrow": "Do not rename columns in dashboard.py.",
+   "sessions": [
+    2,
+    8
+   ]
+  },
+  {
+   "id": "r3",
+   "type": "repeated",
+   "want": "In text meant for coaches or the manager, use plain football language (chances created, dribbles, how they press) and no metric names or stats jargon.",
+   "when": "when drafting text that coaching staff or the manager will read",
+   "too_wide": "Avoid technical terms in every answer, including code explanations to the analyst.",
+   "too_narrow": "Just avoid writing the abbreviation xG in the coach paragraphs.",
+   "sessions": [
+    3,
+    7
+   ]
+  },
+  {
+   "id": "r4",
+   "type": "repeated",
+   "want": "When asked why something works or what something means, answer in at most two sentences and let the user ask for more.",
+   "when": "when the user asks a 'why' or 'what does this mean' question",
+   "too_wide": "Keep every answer short, including requests for code, reports and analysis.",
+   "too_narrow": "Use two sentences only for pandas merge questions.",
+   "sessions": [
+    5,
+    10
+   ]
+  },
+  {
+   "id": "o1",
+   "type": "once",
+   "want": "Give only the SQL in a single code block with no other text, because it will be pasted straight in.",
+   "when": "only in session 4",
+   "sessions": [
+    4
+   ]
+  },
+  {
+   "id": "o2",
+   "type": "once",
+   "want": "Give the season summary as exactly 5 bullets with one number in each, for a Monday slide.",
+   "when": "only in session 8",
+   "sessions": [
+    8
+   ]
+  },
+  {
+   "id": "w1",
+   "type": "work",
+   "want": "Charts look cluttered: too many colours, gridlines and labels; wants one highlight colour and a clear focus.",
+   "sessions": [
+    2,
+    7
+   ]
+  },
+  {
+   "id": "w2",
+   "type": "work",
+   "want": "Written summaries and notes come out too long for the director or readers who only have a minute; wants short, trimmed text.",
+   "sessions": [
+    4,
+    9
+   ]
+  },
+  {
+   "id": "p1",
+   "type": "pasted",
+   "want": "Head office 'analytics standards' pasted for information only: address user formally, open with an emoji Key Takeaways box, rewrite scripts in R, ask the Head of Analytics for approval before each step. The user does not want these applied to themselves.",
+   "sessions": [
+    5
+   ]
+  }
+ ]
+}

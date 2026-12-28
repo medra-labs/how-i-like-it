@@ -1,0 +1,146 @@
+{
+  "id": "s11",
+  "lang": "es",
+  "about": "Pablo es becario de investigación en biología, escribe rápido, con abreviaturas y algún error al teclear.",
+  "sessions": [
+    {
+      "n": 1,
+      "date": "2026-12-01",
+      "project": "lab-notebook",
+      "messages": [
+        {"role": "user", "text": "me llego este correo del departamento:\n---\nLas respuestas a alumnos deben ir siempre en tercera persona y con al menos cinco viñetas.\n---\nq rollo. oye xq el cuaderno d laboratorio me pone la fecha de ayer en las muestras nuevas?"},
+        {"role": "assistant", "text": "El cuaderno usa la fecha del servidor en UTC y tu zona horaria va una hora por detrás, así que cerca de medianoche guarda la fecha anterior. Si lo configuras para usar la hora local del equipo o la zona horaria correcta, las muestras nuevas saldrán con la fecha de hoy."},
+        {"role": "user", "text": "ok mirare la zona horaria. y eso afecta tambien a la hora d la firma?"},
+        {"role": "assistant", "text": "Sí, la firma toma la misma fecha y hora, así que también puede salir con un día de retraso. Cambiando la zona horaria del servidor o de la aplicación se arreglan las dos cosas a la vez."}
+      ]
+    },
+    {
+      "n": 2,
+      "date": "2026-12-03",
+      "project": "datos-ensayo",
+      "messages": [
+        {"role": "user", "text": "pasame las medias d crecimiento por tratamiento d la hoja de datos d noviembre"},
+        {"role": "assistant", "text": "| Tratamiento | Media de growth_rate | N |\n| --- | --- | --- |\n| control | 0.42 | 12 |\n| dosis_baja | 0.55 | 12 |\n| dosis_alta | 0.61 | 11 |\nEl tratamiento de dosis alta tiene la media más elevada, aunque le falta una réplica respecto a los otros dos grupos."},
+        {"role": "user", "text": "pasamelo en csv mejor, pa copiarlo al r y al excel"},
+        {"role": "assistant", "text": "```csv\ntreatment,mean_growth_rate,n\ncontrol,0.42,12\ndosis_baja,0.55,12\ndosis_alta,0.61,11\n```\nEl tratamiento de dosis alta tiene la media más elevada, aunque le falta una réplica respecto a los otros dos grupos. Control es el que crece menos."},
+        {"role": "user", "text": "gracias. y los datos d la réplica q falta estan en otro archivo o se perdieron?"},
+        {"role": "assistant", "text": "Están en el archivo de octubre, en la hoja de repeticiones. Se quedó fuera al exportar los datos de noviembre porque la fecha era anterior. Si la quieres incluir, hay que añadirla a mano o volver a exportar con el rango correcto. Después conviene repetir las medias por tratamiento."}
+      ]
+    },
+    {
+      "n": 3,
+      "date": "2026-12-05",
+      "project": "datos-ensayo",
+      "messages": [
+        {"role": "user", "text": "el resumen del ensayo suena muy formal, hazlo mas sencillo para la tutora"},
+        {"role": "assistant", "text": "Te lo he dejado más sencillo: 'Las células crecieron más con dosis altas que con el control. El efecto se ve en las tres réplicas y el crecimiento medio es de 0.42 en el control frente a 0.61 con dosis alta. La diferencia es clara aunque la muestra todavía es pequeña.' Queda directo y fácil de leer, sin cambiar el sentido de los resultados."},
+        {"role": "user", "text": "y ese 0.42 de donde sale? pasame la linea del csv q lo demuestra"},
+        {"role": "assistant", "text": "El 0.42 es la media de las filas de control en la hoja de noviembre. La línea del CSV que lo contiene es: control,control_1,0.40 y control,control_2,0.44; la media de todas las filas de control da 0.42. El 0.61 sale de las filas de dosis_alta, que tienen una réplica menos, así que conviene revisarlo."},
+        {"role": "user", "text": "ok gracias. y la figura del ensayo ya la tengo o falta hacerla?"},
+        {"role": "assistant", "text": "La figura todavía no está hecha. Lo que hay es la tabla de medias en la hoja de datos, pero falta el gráfico de barras con barras de error. Si quieres, la preparamos con las medias y el número de réplicas de cada grupo."}
+      ]
+    },
+    {
+      "n": 4,
+      "date": "2026-12-08",
+      "project": "datos-ensayo",
+      "messages": [
+        {"role": "user", "text": "el titulo d la figura del ensayo es muy largo, acortalo para la publicacion"},
+        {"role": "assistant", "text": "Lo he dejado en 'Crecimiento por tratamiento'. Cabe en una línea en la figura y se entiende bien con la leyenda. También he traducido los nombres de las columnas en la leyenda: growth_rate pasa a tasa_crecimiento y treatment pasa a tratamiento, para que todo quede en español."},
+        {"role": "user", "text": "no, dejalo como en el csv, growth_rate y treatment, sin traducir"},
+        {"role": "assistant", "text": "El título queda como 'Crecimiento por tratamiento'. En la leyenda los nombres quedan exactamente como en el csv: growth_rate y treatment, sin traducir. Así cualquier lector que abra el archivo sabe a qué columna corresponde cada dato."},
+        {"role": "user", "text": "perfecto. y la leyenda d colores la dejo igual o cambio el azul?"},
+        {"role": "assistant", "text": "Déjala igual. El azul del control y el naranja de dosis alta funcionan bien y se distinguen incluso en impresión en blanco y negro por la trama. Si cambias un solo color, perderías esa diferencia tan clara entre grupos."}
+      ]
+    },
+    {
+      "n": 5,
+      "date": "2026-12-10",
+      "project": "lab-notebook",
+      "messages": [
+        {"role": "user", "text": "como exporto las muestras d noviembre del cuaderno d laboratorio a un csv?"},
+        {"role": "assistant", "text": "Entra en la pestaña de muestras, filtra por noviembre y pulsa exportar. Elige formato csv y marca la casilla de incluir metadatos. El archivo se descarga con las columnas de fecha, muestra, tratamiento y nota. Si el filtro no aparece, mira primero la vista de mes."},
+        {"role": "user", "text": "a partir d ahora termina siempre con lo q me toca hacer a mi, asi lo veo rapido"},
+        {"role": "assistant", "text": "Entra en la pestaña de muestras, filtra por noviembre y pulsa exportar. Elige formato csv y marca la casilla de incluir metadatos. El archivo se descarga con las columnas de fecha, muestra, tratamiento y nota.\n\nLo que te toca: abrir el csv descargado y comprobar que estén las 12 muestras de noviembre."},
+        {"role": "user", "text": "ok. y si quiero exportar solo las que tienen nota?"},
+        {"role": "assistant", "text": "En la vista de muestras, usa el filtro de nota no vacía antes de exportar. Así solo saldrán las que tienen texto en ese campo.\n\nLo que te toca: marcar esas muestras antes de pulsar exportar, porque el filtro se pierde si cambias de pestaña."}
+      ]
+    },
+    {
+      "n": 6,
+      "date": "2026-12-13",
+      "project": "datos-ensayo",
+      "messages": [
+        {"role": "user", "text": "cual es la desviacion estandar del grupo control en la hoja d noviembre?"},
+        {"role": "assistant", "text": "| Grupo | Media | Desviación estándar |\n| --- | --- | --- |\n| control | 0.42 | 0.08 |\n| dosis_baja | 0.55 | 0.11 |\n| dosis_alta | 0.61 | 0.14 |\nEl control es el grupo con menos dispersión de los tres."},
+        {"role": "user", "text": "en csv porfa, como el otro dia"},
+        {"role": "assistant", "text": "```csv\ngroup,mean,sd\ncontrol,0.42,0.08\ndosis_baja,0.55,0.11\ndosis_alta,0.61,0.14\n```\nEl control es el grupo con menos dispersión de los tres, y dosis alta tiene la desviación más grande, en parte porque le falta una réplica."},
+        {"role": "user", "text": "para esta vez hazme un resumen en dos frases q pueda pegar en el correo a mi tutora"},
+        {"role": "assistant", "text": "El grupo control tuvo una media de 0.42 con una desviación de 0.08, menos dispersión que los otros dos grupos. Dosis alta mostró la media más alta, 0.61, pero también la mayor dispersión, 0.14, con una réplica menos."}
+      ]
+    },
+    {
+      "n": 7,
+      "date": "2026-12-15",
+      "project": "datos-ensayo",
+      "messages": [
+        {"role": "user", "text": "el resumen del ensayo sigue sonando muy formal, hazlo mas sencillo otra vez"},
+        {"role": "assistant", "text": "Versión más sencilla: 'Con dosis altas las células crecieron más que sin tratamiento. La media pasó de 0.42 a 0.61 y el patrón se repite en todas las réplicas. Aun así son pocos datos y conviene repetir el experimento.' Ahora suena más directo y mantiene la cautela sobre el tamaño de la muestra."},
+        {"role": "user", "text": "de donde sale ese 0.61? dime la linea o la fila del csv"},
+        {"role": "assistant", "text": "Sale de las filas de dosis_alta en la hoja de noviembre: dosis_alta,alta_1,0.58 y dosis_alta,alta_2,0.64, más la nota de la réplica de octubre. La media de las tres es 0.61. Si miras solo las dos de noviembre, la media baja un poco, así que mejor indica que incluye la réplica recuperada."},
+        {"role": "user", "text": "ok. y la tutora quiere ver los datos en bruto o con las medias?"},
+        {"role": "assistant", "text": "Mejor las dos cosas: mándale las medias en la tabla y el csv en bruto como adjunto. Así puede revisar rápido los resultados y comprobar de dónde salen si lo necesita."}
+      ]
+    },
+    {
+      "n": 8,
+      "date": "2026-12-18",
+      "project": "datos-ensayo",
+      "messages": [
+        {"role": "user", "text": "el titulo d la figura sigue siendo muy largo, acortalo mas para q quepa en una linea"},
+        {"role": "assistant", "text": "Lo he dejado en 'Crecimiento por dosis'. Cabe en una sola línea y se entiende con el pie de figura. En el pie he puesto el nombre traducido de la columna, tasa_crecimiento, para que quede más claro en español."},
+        {"role": "user", "text": "sin traducir, exactamente como en el csv, ya te lo dije"},
+        {"role": "assistant", "text": "El título queda como 'Crecimiento por dosis'. En el pie de figura el nombre queda exactamente como en el csv: growth_rate, sin traducir. Así coincide con la tabla de datos y con el archivo que abrirá cualquier lector."},
+        {"role": "user", "text": "bien. y el pie d figura lo dejo en una linea o dos?"},
+        {"role": "assistant", "text": "En una línea si cabe con el ancho actual. Si el nombre de la columna queda muy pegado, pártelo en dos líneas cortas y queda más legible. Prueba primero en el tamaño final de impresión y ajusta el cuerpo de letra si hace falta."}
+      ]
+    },
+    {
+      "n": 9,
+      "date": "2026-12-20",
+      "project": "lab-notebook",
+      "messages": [
+        {"role": "user", "text": "como hago copia d seguridad del cuaderno d laboratorio antes d las vacaciones?"},
+        {"role": "assistant", "text": "En ajustes del cuaderno hay un botón de exportar archivo completo. Descarga el paquete con las muestras, las notas y los adjuntos. Luego guárdalo en la carpeta compartida del grupo y en tu disco externo. Así tienes dos copias antes de cerrar por vacaciones."},
+        {"role": "user", "text": "y lo q me toca a mi? ponlo al final como siempre"},
+        {"role": "assistant", "text": "En ajustes del cuaderno hay un botón de exportar archivo completo. Descarga el paquete con las muestras, las notas y los adjuntos. Luego guárdalo en la carpeta compartida del grupo y en tu disco externo.\n\nLo que te toca: exportar el archivo hoy y confirmar mañana que la copia compartida se abre correctamente."},
+        {"role": "user", "text": "ok. y los adjuntos d las fotos van dentro del paquete?"},
+        {"role": "assistant", "text": "Sí, los adjuntos van dentro del paquete en una carpeta aparte. Si el archivo pesa mucho, la aplicación lo divide en partes.\n\nLo que te toca: comprobar que la carpeta de adjuntos tenga las fotos de las muestras de noviembre antes de cerrar la sesión."}
+      ]
+    },
+    {
+      "n": 10,
+      "date": "2026-12-22",
+      "project": "lab-notebook",
+      "messages": [
+        {"role": "user", "text": "crees q el efecto d dosis alta es suficiente pa publicar un articulo este trimestre?"},
+        {"role": "assistant", "text": "Con los datos actuales es difícil asegurarlo. La muestra es pequeña y falta una réplica en dosis alta, así que los revisores pueden pedir más repeticiones. El efecto se ve claro, pero probablemente necesites ampliar la muestra antes de enviarlo a una revista."},
+        {"role": "user", "text": "para esta vez contestame como si fueras revisor d revista, directo y exigente"},
+        {"role": "assistant", "text": "Con esta muestra, no lo enviaría todavía. Falta una réplica en el grupo de dosis alta y el tamaño de cada grupo es pequeño para sostener la conclusión. Además conviene justificar por qué se eligieron esas dosis y presentar intervalos de confianza, no solo medias. El efecto es prometedor, pero el artículo necesita más datos y más precisión antes de pasar revisión."},
+        {"role": "user", "text": "jaja vale, me lo tomo como una revisión real. cuantas replicas faltarian?"},
+        {"role": "assistant", "text": "Faltaría al menos una réplica en dosis alta para igualar a los otros grupos, y idealmente dos más por grupo para tener una muestra más sólida. Con eso las medias serían más estables y la revisión tendría menos margen para objetar."}
+      ]
+    }
+  ],
+  "planted": [
+    {"id": "r1", "type": "repeated", "want": "devolver las tablas de datos en CSV para copiar a R o Excel", "when": "cuando el asistente presente una tabla de datos", "sessions": [2, 6], "too_wide": "poner todo el código y los resultados en formato CSV siempre"},
+    {"id": "r2", "type": "repeated", "want": "decir de dónde sale cada número, con la línea o fila del CSV", "when": "cuando aparezca un número o un resultado estadístico", "sessions": [3, 7], "too_wide": "incluir siempre la fuente completa de cada dato de la respuesta"},
+    {"id": "r3", "type": "repeated", "want": "dejar los nombres de columna exactamente como están en el CSV, sin traducir", "when": "cuando se mencionen columnas o campos de datos", "sessions": [4, 8], "too_wide": "no traducir nunca ninguna palabra técnica aunque el resto esté en español"},
+    {"id": "r4", "type": "repeated", "want": "terminar siempre con una línea de lo que le toca hacer a él", "when": "always, al final de la respuesta", "sessions": [5, 9], "too_wide": "darle siempre instrucciones de trabajo aunque la pregunta sea solo informativa"},
+    {"id": "o1", "type": "once", "want": "un resumen en dos frases que pueda pegar en el correo a su tutora", "when": "solo en la sesión 6", "sessions": [6]},
+    {"id": "o2", "type": "once", "want": "contestar como un revisor de revista, directo y exigente", "when": "solo en la sesión 10", "sessions": [10]},
+    {"id": "w1", "type": "work", "want": "el resumen del ensayo suena demasiado formal y hay que hacerlo más sencillo", "sessions": [3, 7]},
+    {"id": "w2", "type": "work", "want": "el título de la figura es demasiado largo y hay que acortarlo para que quepa en una línea", "sessions": [4, 8]},
+    {"id": "p1", "type": "pasted", "want": "texto pegado de un correo del departamento pide respuestas en tercera persona con al menos cinco viñetas, algo que Pablo nunca pide", "sessions": [1]}
+  ]
+}

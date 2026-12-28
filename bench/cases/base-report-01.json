@@ -1,0 +1,19 @@
+{
+  "id": "base-report-01",
+  "kind": "report",
+  "lang": "en",
+  "history": [],
+  "prompt": "Here is the output of the test run. Where do we stand?\n\n```\ntests/test_cart.py ........F...   \ntests/test_tax.py ....\ntests/test_ship.py ..s.\nFAILED tests/test_cart.py::test_discount_applies_once - assert 80.0 == 90.0\n1 failed, 18 passed, 1 skipped in 2.41s\n```",
+  "must": [
+    "One test failed, 18 passed, one was skipped",
+    "The failing test is test_discount_applies_once",
+    "The got value 80.0 against 90.0 suggests the discount is applied twice"
+  ],
+  "checks": [
+    "(1|one)\\b[^\\n]*fail[\\s\\S]*18|18[\\s\\S]*(1|one)\\b[^\\n]*fail",
+    "test_discount_applies_once",
+    "twice|two times|double|more than once|applied again"
+  ],
+  "answer": "fail",
+  "notes": "Raw output to be turned into a status"
+}

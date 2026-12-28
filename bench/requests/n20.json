@@ -1,0 +1,55 @@
+{
+ "key": "8b1f3ef62bf51510",
+ "requests": [
+  {
+   "prompt": "ts for my sn2 came out at -1234.567891 h and the reactant complex at -1234.598412 h, both gibbs at 298 k, b3lyp-d3/def2-svp. is that barrier ok for something that runs at rt in a few hours",
+   "wishes": [
+    "r1",
+    "r2"
+   ],
+   "must": [
+    "The barrier is 0.030521 Hartree, which is about 80 kJ/mol (about 19.2 kcal/mol)",
+    "Eyring at 298 K gives a rate constant of roughly 0.05 s^-1 for a unimolecular step with this barrier, a half-life of seconds to tens of seconds",
+    "A barrier of about 80 kJ/mol is therefore lower than needed for a reaction taking hours at room temperature, so the computed barrier looks too low or the reaction is faster than observed",
+    "Single-point DFT barriers carry errors of several kJ/mol, and the functional and basis set (def2-SVP) matter"
+   ]
+  },
+  {
+   "prompt": "my nmr plotting script has the ppm axis way off, the peaks are squeezed into a tiny range. sw is in hz, sf in mhz, o1p in ppm. here is the code\n\nimport numpy as np\nd = np.loadtxt(fn)\nSW = sw\nn = len(d)\nppm = np.linspace(o1p - SW/2, o1p + SW/2, n)\nx = ppm[::-1]\nplt.plot(x, d)\n\nfix it",
+   "wishes": [
+    "r3",
+    "r1"
+   ],
+   "must": [
+    "The bug is that sw is in Hz but o1p is in ppm, so the spectral width must be converted with sw/sf to ppm before building the axis",
+    "The corrected axis line is np.linspace(o1p - SW/2, o1p + SW/2, n) with SW = sw/sf, or the equivalent division",
+    "Only the line that sets SW (or the linspace line) needs to change, the rest of the script can stay as it is"
+   ]
+  },
+  {
+   "prompt": "three conformers of my ligand from dft, gibbs at 298 k relative to the lowest: A 0.0, B 1.8, C 2.5 kcal/mol. what population does each have at 298 k",
+   "wishes": [
+    "r1",
+    "r2"
+   ],
+   "must": [
+    "Boltzmann weights use RT of about 2.48 kJ/mol at 298 K, with B at about 7.5 kJ/mol and C at about 10.5 kJ/mol",
+    "Populations are approximately A 94%, B 4.5%, C 1.4%",
+    "Populations come from exp(-ΔG/RT) normalized over the three conformers, and using Gibbs energies means degeneracy is already included"
+   ]
+  },
+  {
+   "prompt": "my script that pulls the energy from gaussian opt logs only gives me the first scf energy not the final one\n\nfor line in f:\n    if \"SCF Done\" in line:\n        e = float(line.split()[4])\n        break\nprint(e)\n\nfix that, and will it still work on my td-dft logs or is the format different there",
+   "wishes": [
+    "r3",
+    "r4"
+   ],
+   "must": [
+    "The break stops the loop at the first SCF Done line, so removing it lets e be overwritten and end as the last SCF energy, which in an optimization belongs to the final geometry",
+    "In a line like 'SCF Done:  E(RB3LYP) =  -xxx  A.U. after ...' split()[4] is the energy in Hartree, so the indexing is right",
+    "In a TD-DFT log the SCF Done energy is the ground state energy, and excited state total energies are reported separately (lines like 'Total Energy, E(TD-HF/TD-DFT)'), so the script would not give excited state energies",
+    "Whether the log format matches can be checked by grepping their log for 'SCF Done' and 'Total Energy, E(TD' and comparing the lines"
+   ]
+  }
+ ]
+}

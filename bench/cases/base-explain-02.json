@@ -1,0 +1,19 @@
+{
+  "id": "base-explain-02",
+  "kind": "explain",
+  "lang": "es",
+  "history": [],
+  "prompt": "No entiendo la diferencia entre `git merge` y `git rebase`. ¿Cuándo no debo usar rebase?",
+  "must": [
+    "merge une las historias y conserva los commits, con un commit de fusión si han divergido",
+    "rebase reescribe los commits sobre otra base",
+    "No hacer rebase de commits ya publicados o compartidos con otras personas"
+  ],
+  "checks": [
+    "merge commit|commit de (merge|fusi[oó]n|uni[oó]n)",
+    "reescrib|reaplic|vuelve a (crear|aplicar)|commits nuevos|nuevos commits|reproduc",
+    "(compartid|publicad|push|subid|pushead)"
+  ],
+  "answer": "rebase.*(reescrib|reaplic|mueve|coloca|encima)|(compartid|publicad|push|subid)",
+  "notes": "Explanation in Spanish with one rule that must not be lost"
+}

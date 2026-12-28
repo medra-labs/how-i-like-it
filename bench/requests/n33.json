@@ -1,0 +1,60 @@
+{
+ "key": "828870eb87416a39",
+ "requests": [
+  {
+   "prompt": "hola, tengo unas 400 fotos escaneadas en una carpeta fotos/ con nombres tipo IMG_0001.jpg, IMG_0002.jpg, etc. quiero renombrarlas para que queden como 1965_boda_abuelos_001.jpg usando la fecha y el tema que tengo anotados en un archivo catalogo.csv (columnas: archivo,anio,tema). estoy en linux con bash. como lo hago sin perder ninguna foto? el sitio web ya enlaza a esas fotos con los nombres viejos, no se si eso se rompe",
+   "wishes": [
+    "r2",
+    "r4",
+    "r3"
+   ],
+   "must": [
+    "Renaming the files breaks the existing links in the website's HTML that point to the old IMG_xxxx.jpg names, so the links must be updated too (e.g. with sed or by regenerating pages) or the old names kept",
+    "A safe approach is to first do a dry run that only prints old name -> new name from catalogo.csv, and keep a backup copy of fotos/ (or use cp instead of mv) before renaming",
+    "The script should read catalogo.csv line by line skipping the header and check for duplicate target names, since two photos with the same year and theme would overwrite each other unless a counter is added",
+    "Names should avoid spaces, accents and special characters in the tema column to prevent problems in URLs and shell"
+   ]
+  },
+  {
+   "prompt": "buenas, abri mi arbol en un archivo .ged y en el visor me salen los nombres raros, por ejemplo 'JosÃ© MartÃ­nez' en vez de 'José Martínez'. la primera lineas del archivo son:\n0 HEAD\n1 SOUR Legacy\n1 CHAR ANSI\n1 GEDC\n2 VERS 5.5.1\nlo exporte de un programa viejo de windows. que pasa y como lo arreglo?",
+   "wishes": [
+    "r1",
+    "r3",
+    "r2"
+   ],
+   "must": [
+    "This is an encoding mismatch: the file is declared as ANSI (typically Windows-1252/Latin-1) but the viewer reads it as UTF-8, or the file was saved as UTF-8 while the header says ANSI, producing mojibake like Ã©",
+    "The fix is to convert the file to UTF-8 (for example with iconv -f WINDOWS-1252 -t UTF-8) and change the header line to '1 CHAR UTF-8'",
+    "Which original encoding the file really has should be checked, for example with the command 'file -i' on the .ged, since the pattern Ã© suggests the content is already UTF-8 and only the header is wrong",
+    "Work on a copy of the .ged so the original is not lost"
+   ]
+  },
+  {
+   "prompt": "hola, en mi pagina del archivo familiar las fotos de la galeria cargan muy lento porque cada una pesa como 8 mb (son escaneos a 600 dpi en jpg). quiero que la pagina cargue rapido pero guardar los originales. tengo imagemagick instalado. que hago? las fotos estan en fotos/ y el html las usa con <img src=\"fotos/abuela.jpg\">",
+   "wishes": [
+    "r1",
+    "r4",
+    "r2"
+   ],
+   "must": [
+    "Create reduced copies (e.g. width around 1600 px for viewing and a small thumbnail around 400 px, quality about 80-85) in a separate folder, leaving the originals untouched",
+    "ImageMagick command such as magick mogrify or convert with -resize 1600x -quality 82, writing to a different output directory",
+    "The HTML src paths must then point to the new folder, or the originals should be moved to an originales/ folder and the reduced ones take the original names",
+    "Adding loading=\"lazy\" and width/height attributes to the img tags helps the gallery load faster"
+   ]
+  },
+  {
+   "prompt": "una duda, en mi sitio estatico tengo una pagina arbol.html que muestra mi familia y en el celular se sale de la pantalla y hay que hacer scroll horizontal. el css tiene esto:\n.arbol { width: 1200px; display: flex; gap: 40px; }\n.persona { width: 220px; }\nno se si el problema es eso o falta algo en el head. como lo reviso?",
+   "wishes": [
+    "r1",
+    "r3"
+   ],
+   "must": [
+    "The fixed width: 1200px on .arbol forces horizontal overflow on narrow screens; use max-width: 100% or width: 100% instead, and let flex items wrap with flex-wrap: wrap",
+    "The head needs <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">, without it mobile browsers render at a desktop width",
+    "The fixed width: 220px on .persona can be replaced by flex: 1 1 220px or max-width to adapt",
+    "It can be checked with the browser developer tools in responsive mode or by looking at whether the viewport meta tag exists in the html"
+   ]
+  }
+ ]
+}

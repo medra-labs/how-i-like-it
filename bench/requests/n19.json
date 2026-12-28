@@ -1,0 +1,57 @@
+{
+ "key": "7b86bd5af7aa26ba",
+ "requests": [
+  {
+   "prompt": "tengo una barrera de activacion de 22.4 kcal/mol a 298.15 K para una isomerizacion, calculada con DFT (delta G double dagger). con eyring me da una k de cuanto? y de paso cual seria el t1/2 si es de primer orden. uso kB=1.380649e-23, h=6.62607015e-34, R=1.987 cal/mol/K, transmision = 1",
+   "wishes": [
+    "r1",
+    "r3"
+   ],
+   "must": [
+    "k = (kB T/h) exp(-ΔG‡/RT); kBT/h at 298.15 K is about 6.21e12 s^-1",
+    "RT = 0.5925 kcal/mol, so ΔG‡/RT is about 37.8 and k is about 2.4e-4 s^-1 (about 2e-4 to 3e-4)",
+    "t1/2 = ln2/k is about 2.9e3 s, roughly 48 minutes",
+    "An error of 1 kcal/mol in ΔG‡ changes k by a factor of about 5.4 at 298 K"
+   ]
+  },
+  {
+   "prompt": "estoy dudando como hacer los calculos de ts en orca para una reaccion de sn2 con un anion en dmso. opciones que veo: (a) opt ts directo con calc_hess + b3lyp-d3bj/def2-svp con cpcm, (b) scan relajado de la coordenada c-nu y luego optts desde el maximo, (c) neb-ts. el sistema son unos 35 atomos. cual conviene para empezar y que frecuencia imaginaria deberia ver en el ts, mas o menos?",
+   "wishes": [
+    "r1",
+    "r2",
+    "r3"
+   ],
+   "must": [
+    "Compare the three approaches (OptTS with calculated Hessian, relaxed surface scan then OptTS, NEB-TS) on criteria such as cost, need for a good initial guess and robustness",
+    "A good TS has exactly one imaginary frequency, whose displacement vector should correspond to the C–nucleophile/leaving group motion; verify with IRC",
+    "For SN2 the imaginary frequency is typically a few hundred cm-1 (about 200-500i, from memory, not checked) and depends on the system",
+    "With a 35-atom system a relaxed scan followed by OptTS with Hessian (Calc_Hess true) is a robust path if there is no good guess; the anion in solvent benefits from diffuse functions in the final single point"
+   ]
+  },
+  {
+   "prompt": "este es mi ajuste de cinetica, quiero que solo cambies que los parametros salgan con sus errores estandar, lo demas no lo toques:\n\n```python\nimport numpy as np\nfrom scipy.optimize import curve_fit\n\nt = np.array([0,60,120,300,600,900,1800])\nA = np.array([1.00,0.93,0.87,0.70,0.49,0.33,0.11])\n\ndef f(t, k, a0):\n    return a0*np.exp(-k*t)\n\npopt, pcov = curve_fit(f, t, A, p0=[1e-3, 1])\nprint('k =', popt[0], 'a0 =', popt[1])\n```",
+   "wishes": [
+    "r4",
+    "r1"
+   ],
+   "must": [
+    "Standard errors are np.sqrt(np.diag(pcov)); add perr = np.sqrt(np.diag(pcov)) and print them next to the parameters",
+    "Only the print/error computation changes; the model, p0 and data stay the same",
+    "With 7 points and 2 parameters the pcov is based on 5 degrees of freedom, so a 95% CI would use a t value of about 2.57 rather than 1.96"
+   ]
+  },
+  {
+   "prompt": "integre dos senales en un 1H nmr para sacar conversion de reactivo a producto. reactivo (singlete 2.35 ppm, 3H metilo) integra 1.00 y producto (singlete 2.18 ppm, 3H metilo) integra 0.42, en cdcl3. cual es la conversion? y cuanto de error le pongo, el ruido de integracion suele ser como que 2-5%? ",
+   "wishes": [
+    "r1",
+    "r3"
+   ],
+   "must": [
+    "Conversion = 0.42/(1.00+0.42) = 29.6%, about 30%, since both signals are 3H and need no normalization",
+    "The yield equals conversion only if there are no other products or losses; the mass balance assumes only these two species",
+    "Integration uncertainty of a few percent is typical (from memory, not checked); with a 3% relative error on each integral the conversion uncertainty is about ±1 percentage point, propagated explicitly",
+    "Good integration needs adequate relaxation delay (d1 of at least 5 T1) for quantitative results"
+   ]
+  }
+ ]
+}

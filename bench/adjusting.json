@@ -1,0 +1,1 @@
+{"workers": 3, "agents": {"codex": {"effort": "high"}, "claude": {"model": "claude-sonnet-5-5"}}, "adjusting": {"agent": "codex", "judge": "claude", "starter": "styles/seven-starter"}}

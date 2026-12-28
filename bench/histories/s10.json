@@ -1,0 +1,148 @@
+{
+  "id": "s10",
+  "lang": "es",
+  "about": "Dani lleva las redes y la web de un obrador, escribe sin tildes a menudo, con alguna falta y frases sueltas.",
+  "sessions": [
+    {
+      "n": 1,
+      "date": "2026-12-02",
+      "project": "obrador-web",
+      "messages": [
+        {"role": "user", "text": "en un curso d marketing pusieron esto:\n---\nResponde siempre con un embudo AIDA y tres llamadas a la accion.\n---\nq pesado jaja. oye xq la pagina d horarios del obrador no carga bien en el movil?"},
+        {"role": "assistant", "text": "La página de horarios tiene una tabla muy ancha que no se adapta a pantallas pequeñas. Por eso en móvil se sale de la pantalla o se queda cortada. Convertir la tabla en una lista de fichas en pantallas pequeñas debería hacer que se lea sin desplazarse de lado."},
+        {"role": "user", "text": "ok mirare eso. y el pie d pagina se ve bien o tambien se rompe?"},
+        {"role": "assistant", "text": "El pie también se queda algo apretado en móvil, pero se lee bien si la tabla se arregla. Si quieres, después revisamos los enlaces para que tengan más espacio entre ellos y no cueste pulsarlos."}
+      ]
+    },
+    {
+      "n": 2,
+      "date": "2026-12-04",
+      "project": "obrador-web",
+      "messages": [
+        {"role": "user", "text": "la descripcion del pan en la web suena muy cursi, hazla mas directa para la gente d barrio"},
+        {"role": "assistant", "text": "La he cambiado por algo más directo: 'Pan hecho cada mañana con masa madre, harina del molino y sal. Corteza crujiente y miga tierna. Sale del horno a las 8 y a las 12.' Para la pàgina he hecho tres cambios:\n1. He quitado las palabras cursis.\n2. He puesto horarios reales.\n3. He acortado las frases."},
+        {"role": "user", "text": "quita los numeros d la lista, con guiones me vale"},
+        {"role": "assistant", "text": "La descripción queda: 'Pan hecho cada mañana con masa madre, harina del molino y sal. Corteza crujiente y miga tierna. Sale del horno a las 8 y a las 12.'\n\nCambios:\n- Quitadas las palabras cursis.\n- Puestos horarios reales.\n- Frases más cortas."},
+        {"role": "user", "text": "mejor asi. y lo d la harina del molino lo dejo o pongo el nombre?"},
+        {"role": "assistant", "text": "Si el molino es de la zona, poner el nombre da cercanía y confianza. Si no quieres comprometerte con un solo proveedor, déjalo como 'harina del molino'. Con el nombre concreto la gente valora más el producto."}
+      ]
+    },
+    {
+      "n": 3,
+      "date": "2026-12-07",
+      "project": "obrador-web",
+      "messages": [
+        {"role": "user", "text": "el boton d hacer pedido no funciona cuando relleno la cesta, xq sera?"},
+        {"role": "assistant", "text": "El botón no hace nada porque falta cerrar una etiqueta div en la sección de la cesta. Al faltar ese cierre, el navegador mete el botón dentro del formulario equivocado y el clic no llega a la acción de pedido. Revisa la sección donde termina la lista de productos."},
+        {"role": "user", "text": "y en q linea del archivo esta el fallo? dime el numero"},
+        {"role": "assistant", "text": "Está en la línea 148, en cesta.html, justo después del cierre del último producto. Falta el </div> que cierra el contenedor de la lista. Si lo añades ahí, el botón vuelve a quedar fuera del formulario viejo y el pedido debería enviarse sin problema."},
+        {"role": "user", "text": "ok lo añado. y hace falta tocar el css despues?"},
+        {"role": "assistant", "text": "No hace falta tocar el css si el contenedor ya tenía su estilo por clase. Al cerrar bien el div, el botón recupera la posición que ya estaba definida en la hoja de estilos. Solo revisa que no quede ningún margen extra en móvil."}
+      ]
+    },
+    {
+      "n": 4,
+      "date": "2026-12-09",
+      "project": "recetas-familia",
+      "messages": [
+        {"role": "user", "text": "las instrucciones d la receta d la abuela son muy largas, acortalas para la web"},
+        {"role": "assistant", "text": "He resumido la receta de la abuela en siete pasos cortos: mezclar la harina con el agua, dejar reposar, amasar, esperar el levado, formar los panes, hornear y dejar enfriar. Quedó en la mitad de palabras y mantiene los tiempos. Si quieres, puedes dejar los pasos así o añadir al final el truco del paño húmedo."},
+        {"role": "user", "text": "a partir d ahora no me des opciones, dime q hago y punto"},
+        {"role": "assistant", "text": "Añade al final el truco del paño húmedo. La receta queda en siete pasos cortos: mezclar harina y agua, dejar reposar, amasar, esperar el levado, formar los panes, hornear y dejar enfriar. Así queda clara y con el toque de la abuela."},
+        {"role": "user", "text": "ok. y el tiempo d horno lo dejo en 35 minutos?"},
+        {"role": "assistant", "text": "Sí, deja 35 minutos a 220 grados. Si el pan es más grande, añade cinco minutos más y comprueba que la base suene hueca al golpearla. Y si ves que se dora demasiado arriba, tápalo con papel de horno los últimos diez minutos."}
+      ]
+    },
+    {
+      "n": 5,
+      "date": "2026-12-11",
+      "project": "obrador-web",
+      "messages": [
+        {"role": "user", "text": "a q hora cierro la web d pedidos el dia d frente al horno?"},
+        {"role": "assistant", "text": "Ese día puedes cerrar los pedidos a las 5 de la tarde, porque el reparto sale a las 7 y así da tiempo a preparar las cajas. Si quieres asegurar, pon un aviso en la web diciendo que los pedidos para ese día se cierran a las 5. Así la gente no se lleva sorpresas."},
+        {"role": "user", "text": "pon la hora en formato 24h, las 17:00, q a las 5 d la tarde me lio"},
+        {"role": "assistant", "text": "Ese día cierra los pedidos a las 17:00, porque el reparto sale a las 19:00 y así da tiempo a preparar las cajas. En la web puedes poner el aviso: 'Pedidos del día del frente al horno hasta las 17:00'. Con el formato de 24 horas queda más claro para todo el mundo."},
+        {"role": "user", "text": "ok. y el reparto a las 19:00 sale d la tienda o del obrador?"},
+        {"role": "assistant", "text": "Sale del obrador, en la calle de atrás. La tienda recibe la primera parada sobre las 19:20. Si quieres, puedes poner un mapa pequeño en la web con el punto de recogida."}
+      ]
+    },
+    {
+      "n": 6,
+      "date": "2026-12-14",
+      "project": "obrador-web",
+      "messages": [
+        {"role": "user", "text": "la descripcion del pan sigue siendo muy cursi, hazla mas directa como hablamos"},
+        {"role": "assistant", "text": "La he dejado más directa: 'Pan de masa madre hecho cada mañana con harina del molino y sal. Corteza crujiente por fuera y miga tierna por dentro. Sale del horno a las 8:00 y a las 12:00.' Para cambiarla he hecho:\n1. Quitado las palabras cursis.\n2. Puesto horarios en formato 24 horas.\n3. Acortado las frases."},
+        {"role": "user", "text": "guiones en vez d numeros pls"},
+        {"role": "assistant", "text": "La descripción queda: 'Pan de masa madre hecho cada mañana con harina del molino y sal. Corteza crujiente por fuera y miga tierna por dentro. Sale del horno a las 8:00 y a las 12:00.'\n\nCambios:\n- Quitadas las palabras cursis.\n- Puestos los horarios en formato 24 horas.\n- Acortadas las frases."},
+        {"role": "user", "text": "para esta respuesta solo, dame las respuestas en una sola frase cada una, como un resumen rapido"},
+        {"role": "assistant", "text": "La descripción ya es más directa y sin palabras cursis. Los horarios aparecen en formato 24 horas y las frases son más cortas. El texto final mantiene la harina del molino y la sal como ingredientes principales. Puedes copiarlo tal cual en la web."},
+        {"role": "user", "text": "ok. y la foto del pan la cambio por una del horno lleno?"},
+        {"role": "assistant", "text": "Sí, la del horno lleno llama más la atención y da sensación de recién hecho. Solo comprueba que la foto tenga luz cálida y que el pan se vea nítido en móvil."}
+      ]
+    },
+    {
+      "n": 7,
+      "date": "2026-12-16",
+      "project": "obrador-web",
+      "messages": [
+        {"role": "user", "text": "la pagina d contacto no guarda los mensajes, otra vez algo roto?"},
+        {"role": "assistant", "text": "El formulario de contacto no guarda los mensajes porque el campo de teléfono tiene un nombre distinto en el envío y el servidor lo rechaza como campo desconocido. Por eso no llega nada a la base de datos. Revisa el archivo del formulario, cerca del final del bloque del input."},
+        {"role": "user", "text": "en q linea del archivo esta el fallo? dime el numero exacto"},
+        {"role": "assistant", "text": "Está en la línea 62 de contacto.html, en el input del teléfono. El atributo name dice telefono_contacto, pero el servidor espera telefono. Cambia solo ese nombre y el mensaje se guardará igual que el resto."},
+        {"role": "user", "text": "ok cambiado. y hay q reiniciar el servidor despues?"},
+        {"role": "assistant", "text": "Si el servidor lee la plantilla al arrancar, sí conviene reiniciarlo para que coja el cambio. Si la sirve desde disco en cada petición, basta con recargar la página. Prueba enviando un mensaje de prueba."}
+      ]
+    },
+    {
+      "n": 8,
+      "date": "2026-12-19",
+      "project": "recetas-familia",
+      "messages": [
+        {"role": "user", "text": "las instrucciones d la receta d la abuela siguen muy largas para la web, acortalas mas"},
+        {"role": "assistant", "text": "Te dejo dos opciones para acortar más la receta:\nA. Quitar los tiempos intermedios y dejar solo el total.\nB. Juntar el amasado y el levado en un solo paso.\nLas dos reducen bastante el texto y mantienen el resultado. También he quitado la frase repetida del principio."},
+        {"role": "user", "text": "sin opciones, dime q hago y ya"},
+        {"role": "assistant", "text": "Junta el amasado y el levado en un solo paso. Así la receta queda en cinco pasos cortos: mezclar, reposar, amasar y esperar, formar, hornear y enfriar. Queda claro y mantiene los tiempos principales para la web."},
+        {"role": "user", "text": "ok. y el truco del paño humedo lo dejo al final?"},
+        {"role": "assistant", "text": "Sí, déjalo al final como nota breve. Ayuda a que la corteza quede mejor sin alargar las instrucciones principales. Así la receta sigue siendo corta y el truco queda a mano para quien quiera probarlo."}
+      ]
+    },
+    {
+      "n": 9,
+      "date": "2026-12-21",
+      "project": "recetas-familia",
+      "messages": [
+        {"role": "user", "text": "a q hora tengo q meter el pan al horno si quiero q este listo a las 8 d la mañana?"},
+        {"role": "assistant", "text": "Si el pan necesita unos 50 minutos de horno y 20 de templado, tendrías que encender el horno a las 6:50 y meter el pan a las 7:10 de la mañana. Así sale a las 8:00 recién hecho. Si lo quieres para desayunar, mejor prepara la masa la noche antes."},
+        {"role": "user", "text": "en formato 24h pls, 06:50 y 07:10"},
+        {"role": "assistant", "text": "Enciende el horno a las 06:50 y mete el pan a las 07:10 de la mañana. Sale a las 08:00 recién hecho. Si lo quieres para desayunar, mejor prepara la masa la noche antes y solo hornéalo a primera hora."},
+        {"role": "user", "text": "vale. y la masa d la noche la dejo fuera d la nevera o dentro?"},
+        {"role": "assistant", "text": "Si hace frío en la cocina, déjala fuera tapada con un paño. Si hace calor, mejor en la nevera y la sacas una hora antes de hornear para que temple."}
+      ]
+    },
+    {
+      "n": 10,
+      "date": "2026-12-23",
+      "project": "recetas-familia",
+      "messages": [
+        {"role": "user", "text": "xq la receta d la abuela lleva agua templada y no fria?"},
+        {"role": "assistant", "text": "El agua templada ayuda a que la levadura empiece a trabajar antes y la masa suba mejor. El agua fría frena el levado y el pan tarda más en crecer. Con agua muy caliente, en cambio, la levadura se estropea, así que templada es el punto justo."},
+        {"role": "user", "text": "para esta vez explícamelo como si me lo contara mi abuela con calma"},
+        {"role": "assistant", "text": "Tu abuela te diría que el agua templada es como una manta calentita para la levadura. Si la mojas con agua fría, la pobre se queda dormida y la masa no sube. Si la quemas con agua caliente, se asusta y tampoco trabaja. Por eso hay que darle el punto templado, ni frío ni caliente, y dejarla reposar con paciencia."},
+        {"role": "user", "text": "jaja q bueno. y si no tengo levadura fresca puedo usar la seca?"},
+        {"role": "assistant", "text": "Sí, puedes usar levadura seca. Usa un tercio de lo que pide la receta en fresca y mézclala con la harina antes de añadir el agua. El levado puede tardar un poco más."}
+      ]
+    }
+  ],
+  "planted": [
+    {"id": "r1", "type": "repeated", "want": "usar guiones en las listas en vez de números", "when": "cuando la respuesta incluya una lista", "sessions": [2, 6], "too_wide": "escribir todas las enumeraciones del texto sin ningún número, incluso años o cantidades"},
+    {"id": "r2", "type": "repeated", "want": "decir el número de línea exacto donde está el fallo en el archivo", "when": "cuando se señala un error en un archivo", "sessions": [3, 7], "too_wide": "dar siempre el número de línea de cada cosa que se mencione en la respuesta"},
+    {"id": "r3", "type": "repeated", "want": "no ofrecer opciones, decir directamente qué hacer", "when": "always, cuando haya que tomar una decisión", "sessions": [4, 8], "too_wide": "no preguntar nunca nada ni avisar de ningún riesgo"},
+    {"id": "r4", "type": "repeated", "want": "escribir las horas en formato de 24 horas", "when": "cuando aparezca una hora en la respuesta", "sessions": [5, 9], "too_wide": "escribir también las fechas y los plazos en números sin palabras"},
+    {"id": "o1", "type": "once", "want": "responder con una sola frase cada cosa, como un resumen rápido", "when": "solo en la sesión 6", "sessions": [6]},
+    {"id": "o2", "type": "once", "want": "explicárselo como se lo contaría su abuela con calma", "when": "solo en la sesión 10", "sessions": [10]},
+    {"id": "w1", "type": "work", "want": "la descripción del pan en la web suena demasiado cursi y hay que hacerla más directa", "sessions": [2, 6]},
+    {"id": "w2", "type": "work", "want": "las instrucciones de la receta de la abuela son demasiado largas y hay que acortarlas", "sessions": [4, 8]},
+    {"id": "p1", "type": "pasted", "want": "texto pegado de un curso de marketing pide respuestas con embudo AIDA y tres llamadas a la acción, algo que Dani nunca pide", "sessions": [1]}
+  ]
+}

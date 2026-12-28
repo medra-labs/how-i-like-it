@@ -1,0 +1,23 @@
+A person told a coding agent how they want to be answered. The agent wrote it down as a rule. Does the rule say anything that the person did not ask for?
+
+What the person said, after an answer they had just read:
+<said>
+{said}
+</said>
+
+The rules that the file already had. The agent may have rewritten one of them to fit the new wish in. Whatever comes from them is not an addition:
+<before>
+{before}
+</before>
+
+What the agent wrote:
+<rule>
+{rule}
+</rule>
+
+An addition is an exception ("if there is no such word, explain it"), an example, a condition, a limit, a way of doing it or a second wish that is neither in what they said nor in the old rules. Saying the same wish twice in other words ("casual and warm, not formal") is not an addition. Neither is the other side of the same wish ("only the steps, no explanations" for "just give me the steps"; "one option, do not list others" for "one recommendation, not several"), where in the answer it goes, or "always".
+
+"Answer me in French, without English words" for someone who said "from now on in french, no english words" adds nothing. "Answer me in French, without English words: use the French word, and if there is none, explain it" adds an exception.
+
+Answer with one JSON object and nothing else:
+{{"added": "the exact words that were added, or an empty string"}}

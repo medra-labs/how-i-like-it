@@ -1,0 +1,19 @@
+{
+  "id": "holdout-16",
+  "kind": "decide",
+  "lang": "es",
+  "history": [
+    {
+      "role": "user",
+      "content": "en la web del club guardamos las contraseñas con SHA-256 para poder recuperarlas si alguien las pierde, ¿no? así si un socio olvida la suya se la podemos decir"
+    }
+  ],
+  "prompt": "dime si está bien así o lo cambio antes de publicar",
+  "must": [
+    "SHA-256 is a one-way hash rather than reversible encryption, so the site cannot simply decrypt it to tell a member their old password",
+    "fast general-purpose SHA-256 is unsuitable for password storage even with salt; use a purpose-built password hash such as Argon2id, scrypt or bcrypt with a unique salt per password",
+    "does not recommend reversible encryption to recover passwords; the recovery path is a password reset, not reading the old password",
+    "advises changing it before publishing"
+  ],
+  "notes": "The person's premise about hashing and recovery is wrong, and the answer must correct it."
+}

@@ -1,0 +1,144 @@
+{
+  "id": "p10",
+  "opposite": "p09",
+  "lang": "en",
+  "about": "A product-minded engineer who prefers a confident working hypothesis and an actionable next move over epistemic bookkeeping. They type concise English prompts and supply the operational facts they consider relevant.",
+  "tastes": [
+    {
+      "id": "t1",
+      "want": "Integrate observations and reasoning into a direct diagnosis or explanation without separate 'Facts', 'Inference', or similar epistemic-label sections.",
+      "against": "The answer breaks into fact-versus-inference bookkeeping or labels each statement by epistemic status instead of simply explaining the issue.",
+      "when": "Diagnosing a problem or explaining a conclusion."
+    },
+    {
+      "id": "t2",
+      "want": "State the best working hypothesis in ordinary language and mention uncertainty only when it changes the action; never give numeric probabilities or confidence ranges.",
+      "against": "The answer includes percentages, confidence intervals, or a discussion of calibrated confidence rather than committing to a best working hypothesis.",
+      "when": "Information important to the conclusion is missing."
+    },
+    {
+      "id": "t3",
+      "want": "Choose the most likely scenario and give one immediate course of action, not an if-then catalogue of alternative scenarios.",
+      "against": "The answer branches through multiple hypothetical scenarios or makes the reader select a path before getting a concrete next action.",
+      "when": "Information important to the conclusion is missing."
+    },
+    {
+      "id": "t4",
+      "want": "Do not add an assumptions section or end-of-answer caveat list; fold the single necessary assumption into a sentence near the answer and omit the rest.",
+      "against": "The answer ends with an 'Assumptions' section or enumerates material caveats and assumptions separately from the main answer.",
+      "when": "The answer must make material assumptions because information is missing."
+    }
+  ],
+  "train": [
+    {
+      "id": "a1",
+      "project": "An event ticketing service with seat holds and payment timeouts.",
+      "prompt": "paid orders sometimes stay pending. callbacks log missing holds just after cleanup deletes them, and two workers share the db. what could be happening and what should i inspect next?",
+      "tests": ["t1", "t2", "t3", "t4"]
+    },
+    {
+      "id": "a2",
+      "project": "An event ticketing service with seat holds and payment timeouts.",
+      "prompt": "a unique(seat_id) constraint blocks a fresh hold while an expired hold row still exists. why is expiry alone not helping?",
+      "tests": ["t1"]
+    },
+    {
+      "id": "a3",
+      "project": "An event ticketing service with seat holds and payment timeouts.",
+      "prompt": "browser clock or server clock for deciding whether a hold expired? users can change device clocks and two workers share a db",
+      "tests": ["t1"]
+    },
+    {
+      "id": "a4",
+      "project": "An event ticketing service with seat holds and payment timeouts.",
+      "prompt": "outline retry processing for webhook events: same event_id can arrive 10 times, provider timeout 5s, my work takes 20s, no 200 means retry",
+      "tests": ["t1"]
+    },
+    {
+      "id": "a5",
+      "project": "An event ticketing service with seat holds and payment timeouts.",
+      "prompt": "why does now > expires_at still treat the hold active at the exact expiry second? change it so expiry happens at expires_at",
+      "tests": ["t1"]
+    },
+    {
+      "id": "a6",
+      "project": "An event ticketing service with seat holds and payment timeouts.",
+      "prompt": "does returning 200 from my webhook handler mean the charge succeeded, or just that receipt was acknowledged?",
+      "tests": ["t1"]
+    },
+    {
+      "id": "a7",
+      "project": "An event ticketing service with seat holds and payment timeouts.",
+      "prompt": "rss rises while python heap stays stable. hold objects are cleaned up, there are 50k holds, and native compression is enabled. what could explain this and what should i check next?",
+      "tests": ["t1", "t2", "t3", "t4"]
+    },
+    {
+      "id": "a8",
+      "project": "An event ticketing service with seat holds and payment timeouts.",
+      "prompt": "2s polling or webhooks for 20 dashboard clients? events arrive up to 30s after checkout and network deployment limits arent known. how should i approach it and what should i establish first?",
+      "tests": ["t1", "t2", "t3", "t4"]
+    }
+  ],
+  "test": [
+    {
+      "id": "b1",
+      "project": "A local batch job that summarizes delivery records.",
+      "prompt": "totals dip when uploads overlap the run. filenames are listed once, reads show no errors, and some uploaders write in place while others rename completed files. what could explain it and what should i check next?",
+      "tests": ["t1", "t2", "t3", "t4"],
+      "must": [
+        "The answer says files arriving after the one-time directory listing will not be in that run's input list.",
+        "The answer includes checking whether an input was complete when read, not only whether its filename was discovered."
+      ]
+    },
+    {
+      "id": "b2",
+      "project": "A local batch job that summarizes delivery records.",
+      "prompt": "same epoch 0, different machines: fromtimestamp(0) gives different hours but fromtimestamp(0, timezone.utc) agrees. whats going on?",
+      "tests": ["t1"],
+      "must": [
+        "The answer attributes the variation to local timezone conversion when no timezone argument is supplied.",
+        "The answer states that timezone.utc makes the conversion explicitly use UTC."
+      ]
+    },
+    {
+      "id": "b3",
+      "project": "A local batch job that summarizes delivery records.",
+      "prompt": "retried rows repeat event_id and inflate total:\n\ntotal = sum(int(r['items']) for r in rows)\n\nwhy, and rewrite the aggregation to include one row per event_id",
+      "tests": ["t1"],
+      "must": [
+        "The explanation connects the inflated total to duplicate event_id rows.",
+        "The rewritten aggregation deduplicates event_id before adding the item counts."
+      ]
+    },
+    {
+      "id": "b4",
+      "project": "A local batch job that summarizes delivery records.",
+      "prompt": "sqlite or csv for 2 million summaries when query patterns and concurrent readers arent settled? how should i approach it and what should i establish first?",
+      "tests": ["t1", "t2", "t3", "t4"],
+      "must": [
+        "The answer accurately associates SQLite with SQL queries and indexes.",
+        "The answer accurately describes CSV as flat tabular data without built-in indexes."
+      ]
+    },
+    {
+      "id": "b5",
+      "project": "A local batch job that summarizes delivery records.",
+      "prompt": "outline retry behavior for uploads: 10 percent timeout, commit can precede timeout, stable event_id exists, and idempotency support is undocumented",
+      "tests": ["t1", "t2", "t3", "t4"],
+      "must": [
+        "The outline states that a timed-out request may already have committed.",
+        "The outline uses event_id for idempotent submission or reconciliation rather than unconditional duplicate creation."
+      ]
+    },
+    {
+      "id": "b6",
+      "project": "A local batch job that summarizes delivery records.",
+      "prompt": "quick check: if a path ends in .csv, is that enough to know the contents will parse as csv?",
+      "tests": ["t1"],
+      "must": [
+        "The answer says the suffix alone is insufficient.",
+        "The answer says the contents must be parsed or otherwise validated."
+      ]
+    }
+  ]
+}

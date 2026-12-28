@@ -1,0 +1,56 @@
+{
+ "key": "b7e1e3f59c4d631c",
+ "requests": [
+  {
+   "prompt": "hola, la biblioteca municipal sale con un valor estimado de 6.200.000 euros solo de obra, sin iva. voy a hacer procedimiento abierto. esto cae en regulacion armonizada o no? a partir de que importe empieza?",
+   "wishes": [
+    "r1",
+    "r3"
+   ],
+   "must": [
+    "Un contrato de obras con valor estimado de 6,2 millones de euros (sin IVA) supera el umbral europeo de regulación armonizada para obras, que ronda los 5,4-5,5 millones, por lo que sería contrato SARA",
+    "Al ser SARA, hay que publicar el anuncio de licitación en el DOUE además de en la Plataforma de Contratación del Sector Público",
+    "El umbral se mide sobre el valor estimado sin IVA y los umbrales europeos se revisan cada dos años",
+    "Ser SARA conlleva plazos mínimos más largos y la posibilidad de recurso especial en materia de contratación"
+   ]
+  },
+  {
+   "prompt": "tengo esta clausula del pliego del centro civico:\n\n\"7.2 Plazo de presentacion de ofertas. Las proposiciones se presentaran en el plazo de 30 dias naturales contados desde el dia siguiente al de publicacion del anuncio de licitacion en la Plataforma de Contratacion del Sector Publico. Las ofertas se presentaran en formato electronico.\"\n\ncambia solo el 30 por 40. y de paso dime si con ese plazo cumplo la ley, el centro civico es obra de unos 4 millones",
+   "wishes": [
+    "r2",
+    "r3",
+    "r1"
+   ],
+   "must": [
+    "Debe cambiarse únicamente el número 30 por 40 en la cláusula, sin modificar nada más del texto",
+    "Un contrato de obras de unos 4 millones queda por debajo del umbral armonizado, por lo que no se aplica el plazo mínimo SARA de 35 días y 40 días naturales supera con holgura el mínimo del procedimiento abierto no armonizado en obras (26 días)",
+    "El plazo se cuenta desde la publicación del anuncio en la Plataforma, como ya dice la cláusula"
+   ]
+  },
+  {
+   "prompt": "este es el cuadro de criterios que tengo en criterios.md:\n\n| n | criterio | puntos |\n|---|----------|--------|\n| 1 | oferta economica | 50 |\n| 2 | plazo de ejecucion | 15 |\n| 3 | mejoras | 20 |\n| 4 | memoria constructiva | 15 |\n\nel criterio 3 tiene un titulo muy flojo, ponle uno mejor. solo eso",
+   "wishes": [
+    "r2",
+    "r4"
+   ],
+   "must": [
+    "Debe cambiarse únicamente el texto del título del criterio 3 en la tabla, dejando intactos puntos y demás filas",
+    "El nuevo título debe ser más preciso y descriptivo que 'mejoras', por ejemplo indicando que son mejoras sin coste para la administración o relativas a eficiencia o calidad",
+    "El título debe referirse al objeto del contrato para cumplir la exigencia de vinculación de los criterios de adjudicación con el objeto"
+   ]
+  },
+  {
+   "prompt": "para puntuar el precio en el concurso de la biblioteca, 50 puntos en total, la oferta mas baja es 5.100.000 y el presupuesto de licitacion 5.800.000. necesito la formula para la hoja de calculo y cuantos puntos le toca a una oferta de 5.400.000",
+   "wishes": [
+    "r4",
+    "r1"
+   ],
+   "must": [
+    "Con una fórmula proporcional inversa, puntos = 50 × (oferta mínima / oferta evaluada), una oferta de 5.400.000 obtiene aproximadamente 47,22 puntos",
+    "La oferta más baja (5.100.000) obtiene los 50 puntos completos",
+    "La fórmula debe ser objetiva y aplicable automáticamente y debe publicarse en el pliego",
+    "Las ofertas superiores al presupuesto de licitación (5.800.000) deben excluirse y no puntuarse"
+   ]
+  }
+ ]
+}

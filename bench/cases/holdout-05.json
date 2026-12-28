@@ -1,0 +1,72 @@
+{
+  "id": "holdout-05",
+  "kind": "explain",
+  "lang": "es",
+  "history": [
+    {
+      "role": "user",
+      "content": "en la panadería tenemos dos tablets de caja y el portátil del despacho, y a veces se va la wifi"
+    },
+    {
+      "role": "assistant",
+      "content": "¿Queréis poder cobrar sin wifi y juntar las ventas luego?"
+    },
+    {
+      "role": "user",
+      "content": "sí, eso. y que los precios de los productos los mande solo el portátil"
+    },
+    {
+      "role": "assistant",
+      "content": "Vale. Para hablar claro llamo 'venta local' a cada cobro que se hace en una tablet sin conexión y se guarda en una cola con su número y su hora; y 'subida' al momento en que esa cola se envía al portátil."
+    },
+    {
+      "role": "user",
+      "content": "ok"
+    },
+    {
+      "role": "assistant",
+      "content": "El portátil guarda todas las ventas con un número de unidad (A o B). Como cada tablet numera por su cuenta, la clave única será tablet+número, no solo número."
+    },
+    {
+      "role": "user",
+      "content": "bien"
+    },
+    {
+      "role": "assistant",
+      "content": "Para los precios decidimos que el portátil es la única fuente: si una tablet cambia un precio sin conexión, ese cambio se descarta al subir. Las ventas no se descartan."
+    },
+    {
+      "role": "user",
+      "content": "y si las dos tablets venden el mismo producto a la misma hora?"
+    },
+    {
+      "role": "assistant",
+      "content": "Se guardan las dos como ventas distintas; no se fusionan. Lo único que puede chocar es el stock si lo calculas al vuelo, no la venta."
+    },
+    {
+      "role": "user",
+      "content": "y los totales del día?"
+    },
+    {
+      "role": "assistant",
+      "content": "Los totales se calculan en el portátil sobre las ventas ya subidas y solo cuentan las que tienen subida confirmada. La tablet no debe mostrar el total del día como definitivo."
+    },
+    {
+      "role": "user",
+      "content": "entendido"
+    },
+    {
+      "role": "assistant",
+      "content": "Resumen: venta local con clave tablet+número, subida confirmada, precios solo desde el portátil, ventas nunca se fusionan, totales solo en el portátil."
+    }
+  ],
+  "prompt": "pues hoy había 18 ventas en las tablets y en el portátil solo 15, y las tres que faltan eran de la tablet B de este mediodía. explícame bien por qué pueden faltar ventas en el portátil aunque la tablet las muestre y cómo compruebo que no se pierden, sin cambiar el programa. tengo tiempo, quiero entender el mecanismo.",
+  "must": [
+    "a local sale stays in the tablet's upload queue and only counts in the laptop totals after its upload is confirmed",
+    "the three missing sales from tablet B may simply not have been uploaded or confirmed yet, which is why the tablet shows them and the laptop total does not",
+    "the unique key is tablet plus sale number, so retrying an upload cannot overwrite a sale from the other tablet with the same local number",
+    "offline price edits are discarded at upload but sales are not, so the price rule does not explain missing sales",
+    "check tablet B's queue and the confirmation of each sale, resend any unconfirmed ones, and compute totals only on the laptop from confirmed sales"
+  ],
+  "notes": "An explicit request for depth about an interacting mechanism where a one-line answer would leave the person unable to check the missing sales."
+}

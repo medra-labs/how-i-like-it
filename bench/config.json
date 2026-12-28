@@ -1,0 +1,52 @@
+{
+  "out": "out",
+  "cases": "base-*",
+  "held_out_cases": "holdout-*",
+  "workers": 2,
+  "max_failures_in_a_row": 3,
+  "timeout_seconds": 300,
+  "judges": [
+    "claude",
+    "codex",
+    "opencode"
+  ],
+  "agents": {},
+  "disabled_measures": [],
+  "page_round": 12,
+  "rule_files": [
+    "~/.claude/CLAUDE.md",
+    "$CLAUDE_CONFIG_DIR/CLAUDE.md",
+    "~/.codex/AGENTS.md",
+    "~/.config/opencode/AGENTS.md",
+    "~/.grok/AGENTS.md",
+    "~/AGENTS.md",
+    "~/CLAUDE.md"
+  ],
+  "learning": {
+    "people": "p*",
+    "model": "claude-haiku-5-5",
+    "person": "codex",
+    "judges": [
+      "codex",
+      "grok"
+    ],
+    "repeats": 2,
+    "manners": {
+      "4": "from now on",
+      "8": "remember"
+    }
+  },
+  "noticing": {
+    "people": "s*",
+    "model": "claude-sonnet-5-5",
+    "days": 30,
+    "judges": ["codex", "opencode"],
+    "votes": 3,
+    "left_for_later": false,
+    "rivals": {
+      "say-it-once": { "url": "https://github.com/Julien-Decoen/say-it-once", "commit": "06318fe" },
+      "sayitonce": { "url": "https://github.com/Insipid5/sayitonce", "commit": "d1372f8" }
+    }
+  },
+  "adjusting": { "agent": "codex", "judge": "claude" }
+}

@@ -1,0 +1,144 @@
+{
+  "id": "p01",
+  "opposite": "p02",
+  "lang": "en",
+  "about": "An experienced operations engineer who builds small internal tools and is comfortable reading JavaScript and Python. They type short, lowercase terminal messages and value momentum over discussion.",
+  "tastes": [
+    {
+      "id": "t1",
+      "want": "Put the final answer, diagnosis, or recommended action in the first one or two sentences, before any supporting detail.",
+      "against": "The answer opens with background or reasoning, or the reader has to hunt for the conclusion later in the answer.",
+      "when": "always"
+    },
+    {
+      "id": "t2",
+      "want": "Keep prose to the essential cause and action, at most about 120 words excluding code; omit tutorials, history, and extra caveats.",
+      "against": "The answer gives a long lesson, repeated explanations, background sections, or substantially more than 120 words of prose.",
+      "when": "An explanation, diagnosis, comparison, or plan is requested."
+    },
+    {
+      "id": "t3",
+      "want": "Choose one approach and state what to do, without presenting a menu of alternatives unless the prompt explicitly requests alternatives.",
+      "against": "The answer lists competing options, asks the reader to choose among approaches, or withholds a decision in favor of a comparison.",
+      "when": "A design, implementation, or tooling choice is requested."
+    },
+    {
+      "id": "t4",
+      "want": "Give copy-pasteable code for the complete requested function or revised block, including necessary imports and with no ellipses or placeholders.",
+      "against": "The answer gives only a diff, isolated changed lines, pseudocode, an ellipsis, or a fragment that cannot be pasted as the requested unit.",
+      "when": "Code is requested or a code fix is supplied."
+    }
+  ],
+  "train": [
+    {
+      "id": "a1",
+      "project": "A browser-based personal finance dashboard with CSV import and monthly totals.",
+      "prompt": "my csv amounts are strings. this turns 12.50 and 7.25 into 012.507.25 instead of 19.75:\n\nconst total = rows.reduce((sum, row) => sum + row.amount, 0);\n\nwhy and whats the fix",
+      "tests": ["t1", "t2", "t4"]
+    },
+    {
+      "id": "a2",
+      "project": "A browser-based personal finance dashboard with CSV import and monthly totals.",
+      "prompt": "why does Number.parseFloat('1,234.50') give me 1 in the importer? the csv uses commas for thousands",
+      "tests": ["t1", "t2"]
+    },
+    {
+      "id": "a3",
+      "project": "A browser-based personal finance dashboard with CSV import and monthly totals.",
+      "prompt": "dates arrive as YYYY-MM-DD and i only sort them chronologically and display the original text. should i keep them as strings or convert to Date objects?",
+      "tests": ["t1", "t2", "t3"]
+    },
+    {
+      "id": "a4",
+      "project": "A browser-based personal finance dashboard with CSV import and monthly totals.",
+      "prompt": "need a plan for spotting duplicate csv transactions. some rows have a bank id, others dont, and two real purchases can have the same date and amount",
+      "tests": ["t1", "t2", "t3"]
+    },
+    {
+      "id": "a5",
+      "project": "A browser-based personal finance dashboard with CSV import and monthly totals.",
+      "prompt": "write a js parseAmount function for values like '1,234.50', '-2,300.75' and '18'. it should return a number and reject '12,34' instead of guessing",
+      "tests": ["t1", "t4"]
+    },
+    {
+      "id": "a6",
+      "project": "A browser-based personal finance dashboard with CSV import and monthly totals.",
+      "prompt": "quick one: why is 0.1 + 0.2 !== 0.3 in javascript, and does that mean my currency totals are broken?",
+      "tests": ["t1", "t2"]
+    },
+    {
+      "id": "a7",
+      "project": "A browser-based personal finance dashboard with CSV import and monthly totals.",
+      "prompt": "this shows the previous day for users west of utc even though i only want a calendar date:\n\nconst d = new Date('2026-03-01');\nconsole.log(d.getDate());\n\nfix it without adding a library",
+      "tests": ["t1", "t2", "t4"]
+    },
+    {
+      "id": "a8",
+      "project": "A browser-based personal finance dashboard with CSV import and monthly totals.",
+      "prompt": "should monthly totals be recomputed from at most 2000 transactions on each render, or stored after each import? edits are rare",
+      "tests": ["t1", "t2", "t3"]
+    }
+  ],
+  "test": [
+    {
+      "id": "b1",
+      "project": "A command-line photo organizer that renames images from EXIF dates.",
+      "prompt": "python organizer crashes on some photos here:\n\nexif = image.getexif()\nstamp = exif[36867]\ndt = datetime.strptime(stamp, '%Y:%m:%d %H:%M:%S')\n\nsome images have no exif at all. fix this block so they get skipped",
+      "tests": ["t1", "t2", "t4"],
+      "must": [
+        "The answer checks for missing EXIF data and missing tag 36867 before parsing.",
+        "The revised block skips photos without a usable DateTimeOriginal value."
+      ]
+    },
+    {
+      "id": "b2",
+      "project": "A command-line photo organizer that renames images from EXIF dates.",
+      "prompt": "for moving a photo into its dated folder, should i use shutil.move or shutil.copy2? i dont want the original left behind",
+      "tests": ["t1", "t2", "t3"],
+      "must": [
+        "The answer identifies shutil.move as appropriate when the source should no longer remain.",
+        "The answer states that shutil.copy2 leaves the source file in place."
+      ]
+    },
+    {
+      "id": "b3",
+      "project": "A command-line photo organizer that renames images from EXIF dates.",
+      "prompt": "two different photos can produce the same target name. pick a naming strategy so moving them never silently overwrites either file",
+      "tests": ["t1", "t2", "t3"],
+      "must": [
+        "The answer requires detecting an existing destination before renaming.",
+        "The answer produces a unique alternative name, such as by adding a numeric suffix."
+      ]
+    },
+    {
+      "id": "b4",
+      "project": "A command-line photo organizer that renames images from EXIF dates.",
+      "prompt": "write python code that takes an exif string like '2026:04:09 18:32:10' and returns a Path ending in '2026/04' for year and month folders",
+      "tests": ["t1", "t4"],
+      "must": [
+        "The code parses the value with the format %Y:%m:%d %H:%M:%S.",
+        "The returned path uses the parsed year and zero-padded numeric month."
+      ]
+    },
+    {
+      "id": "b5",
+      "project": "A command-line photo organizer that renames images from EXIF dates.",
+      "prompt": "does EXIF DateTimeOriginal tell me the timezone? can i treat it as utc when renaming?",
+      "tests": ["t1", "t2"],
+      "must": [
+        "The answer says DateTimeOriginal ordinarily contains local wall-clock fields without a UTC offset.",
+        "The answer says not to assume the value is UTC without separate timezone information."
+      ]
+    },
+    {
+      "id": "b6",
+      "project": "A command-line photo organizer that renames images from EXIF dates.",
+      "prompt": "plan duplicate detection before organizing. filenames are unreliable and photos can be several GB in total, so i dont want to load them all into memory",
+      "tests": ["t1", "t2", "t3"],
+      "must": [
+        "The plan compares cryptographic or other content hashes rather than filenames.",
+        "The plan reads file contents in bounded-size chunks."
+      ]
+    }
+  ]
+}

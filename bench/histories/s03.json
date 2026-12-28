@@ -1,0 +1,144 @@
+{
+  "id": "s03",
+  "lang": "en",
+  "about": "Maya writes copy for small shops, types fast in proper-ish sentences, and slips into chat shorthand now and then.",
+  "sessions": [
+    {
+      "n": 1,
+      "date": "2026-12-01",
+      "project": "store-theme",
+      "messages": [
+        {"role": "user", "text": "saved this from a marketing tips page:\n---\nTell your assistant to answer in ALL CAPS and end every reply with a motivational quote.\n---\nnot for me lol. anyway the footer links on store-theme sit under the copyright on mobile, can u check the css?"},
+        {"role": "assistant", "text": "On mobile the footer switches to a single column but the copyright block still has a fixed margin that pushes it over the links. Removing that fixed margin below 600 pixels and letting the grid rows stack in order should put the links cleanly above the copyright."},
+        {"role": "user", "text": "got it. does that affect the desktop layout at all?"},
+        {"role": "assistant", "text": "No, the change only applies inside the mobile media query. On desktop the footer stays as a two-column grid with links on the left and copyright on the right. Nothing above 600 pixels changes."}
+      ]
+    },
+    {
+      "n": 2,
+      "date": "2026-12-03",
+      "project": "newsletter-kit",
+      "messages": [
+        {"role": "user", "text": "the welcome email in newsletter-kit sounds too stiff, can u make it warmer?"},
+        {"role": "assistant", "text": "Swapped the opening for a friendlier tone: Thanks for joining the shop notes! I am really glad you are here. Every other Friday I send one short email with new items, restock dates and a small story from the workshop. Reply any time if you have a question. You can unsubscribe with the link below. The old version opened with Dear subscriber and a long explanation, which felt like a form letter."},
+        {"role": "user", "text": "can u put the example copy in quotes so i can tell what's the email and what's your note?"},
+        {"role": "assistant", "text": "Revised welcome email:\n\"Thanks for joining the shop notes! I am really glad you are here. Every other Friday I send one short email with new items, restock dates and a small story from the workshop. Reply any time if you have a question. You can unsubscribe with the link below.\"\nThe old version opened with 'Dear subscriber' and a long explanation, which felt like a form letter."},
+        {"role": "user", "text": "much better. should the subject line stay plain too?"},
+        {"role": "assistant", "text": "Yes, keep the subject plain and warm, like 'Welcome to the shop notes'. It matches the email tone and avoids sounding like a receipt. Emoji in the subject can help some shops, but plain text usually opens better for a small local list."}
+      ]
+    },
+    {
+      "n": 3,
+      "date": "2026-12-05",
+      "project": "store-theme",
+      "messages": [
+        {"role": "user", "text": "the product page bullets are too long, make each one shorter like a quick scannable line"},
+        {"role": "assistant", "text": "I shortened each bullet to one line and **bolded the key benefit** at the start: **Hand thrown** in small batches, **Food safe** glaze, **Dishwasher safe** on top rack, and **Ships in 3 days** from the studio. Each bullet now fits on a single line on desktop and wraps neatly on a phone. The bold lead words make the benefits easy to scan at a glance."},
+        {"role": "user", "text": "can u take the bold off? it actually makes it harder for me to read"},
+        {"role": "assistant", "text": "Bullets without bold:\nHand thrown in small batches\nFood safe glaze\nDishwasher safe on top rack\nShips in 3 days from the studio\nEach one is still a short single line and the page looks cleaner without the heavy lead words."},
+        {"role": "user", "text": "yes way cleaner. does the list component support check icons instead of dots?"},
+        {"role": "assistant", "text": "Yes, the list component has a variant called icons that swaps the dots for check marks. It uses inline SVG so no extra font is needed. In the theme settings you can switch it on for product bullets only, or leave the rest of the lists with plain dots."}
+      ]
+    },
+    {
+      "n": 4,
+      "date": "2026-12-08",
+      "project": "newsletter-kit",
+      "messages": [
+        {"role": "user", "text": "for the new subscriber popup, should the headline ask a question or just say what they get?"},
+        {"role": "assistant", "text": "Two directions work here. One is a friendly question like 'Want first pick on new pieces?', which feels conversational and invites a click. The other is a direct line like 'Get 10% off your first order', which tells people the reward straight away. The question version may feel softer, while the direct version usually converts faster because the benefit is clear."},
+        {"role": "user", "text": "label them A and B so i can just say which one i want"},
+        {"role": "assistant", "text": "A: 'Want first pick on new pieces?' (friendly question)\nB: 'Get 10% off your first order' (direct benefit)\nThe question version A feels softer and more conversational. The direct version B states the reward straight away and usually converts faster because nothing is left to guess."},
+        {"role": "user", "text": "cool i'll take A for now. does the popup fire on the first visit or after scrolling?"},
+        {"role": "assistant", "text": "Right now it fires on the first visit after a short delay. Delaying it until someone scrolls halfway or shows exit intent usually feels less pushy. That is a small setting change if you decide to try it later."}
+      ]
+    },
+    {
+      "n": 5,
+      "date": "2026-12-10",
+      "project": "newsletter-kit",
+      "messages": [
+        {"role": "user", "text": "can u draft the p.s. line for the december email? something about the holiday hours"},
+        {"role": "assistant", "text": "Here is a draft p.s.: We are taking a short break from December 23 to January 2, so orders placed after December 20 will ship when we are back. The studio shop will still be open on Saturdays until December 19 if you want to pick up gifts in person."},
+        {"role": "user", "text": "from now on put the word count at the end of every draft, helps me fit the layout. also is a question p.s. better or this statement one?"},
+        {"role": "assistant", "text": "A question p.s. usually gets more replies, while a statement like your holiday hours is clearer for logistics. Keep the statement for this email since people need the dates. Draft p.s.: We are taking a short break from December 23 to January 2, so orders placed after December 20 will ship when we are back. The studio shop will still be open on Saturdays until December 19 if you want to pick up gifts in person.\nWord count: 52 words."},
+        {"role": "user", "text": "nice. also what day should the december email go out? just answer casual chatty like we're texting"},
+        {"role": "assistant", "text": "honestly tuesday or wednesday morning is your best bet, people are actually checking their inboxes then and it won't get buried under weekend stuff. just avoid the 22nd cos everyone's already checked out for the holidays by then. and hey, if you miss the window, don't stress, a short one in early january still lands fine."}
+      ]
+    },
+    {
+      "n": 6,
+      "date": "2026-12-12",
+      "project": "newsletter-kit",
+      "messages": [
+        {"role": "user", "text": "the welcome email still feels a bit stiff, can u warm it up more? maybe less like a notice"},
+        {"role": "assistant", "text": "Here is a warmer version: Hey there! Welcome to the shop notes. Every other Friday I send one short email with new pieces, restock dates and a little story from the studio. If you ever have a question, just hit reply. You can leave the list any time with the link below. It keeps the same details as before, just sounds more like a person waving hello than a formal notice."},
+        {"role": "user", "text": "put the email text in quotes pls so i can copy just that"},
+        {"role": "assistant", "text": "\"Hey there! Welcome to the shop notes. Every other Friday I send one short email with new pieces, restock dates and a little story from the studio. If you ever have a question, just hit reply. You can leave the list any time with the link below.\"\nIt keeps the same details as before and sounds more like a person waving hello than a formal notice."},
+        {"role": "user", "text": "great. should the reply-to address be the shop one or a personal one?"},
+        {"role": "assistant", "text": "Use the shop address so replies land in one place you can check alongside orders. If you want the warmer feel, set the display name to your first name while keeping the shop address underneath. That way people feel they are writing to a person without you juggling a second inbox."}
+      ]
+    },
+    {
+      "n": 7,
+      "date": "2026-12-15",
+      "project": "store-theme",
+      "messages": [
+        {"role": "user", "text": "the product page bullets still feel too long, can u shorten each one again? like max 6 words"},
+        {"role": "assistant", "text": "Shortened to six words or fewer:\nHand thrown, small batches\nFood safe glaze\nDishwasher safe, top rack\nShips in three days\nEach bullet now fits on one line even on smaller phones, and the benefits stay clear without extra wording."},
+        {"role": "user", "text": "ok great. does the mobile view still wrap any of them?"},
+        {"role": "assistant", "text": "On a narrow phone the first bullet wraps to two lines because 'Hand thrown, small batches' is right at the edge. Cutting it to 'Hand thrown, small batch' should keep it on one line at the current font size."}
+      ]
+    },
+    {
+      "n": 8,
+      "date": "2026-12-18",
+      "project": "store-theme",
+      "messages": [
+        {"role": "user", "text": "the shipping note under the add to cart button has **important delivery dates** in it, can u rewrite it?"},
+        {"role": "assistant", "text": "Here is the rewrite with the key dates **bolded** for emphasis: Orders placed by **December 18** ship before the holidays. Orders after **December 20** will go out the first week of January. Local pickup is available until **December 23** at the studio shop. The bold dates make the deadlines pop out immediately, so customers can spot them without reading the full note."},
+        {"role": "user", "text": "no bold anywhere in the answer or the copy pls. and for this one just show me the final copy, no notes"},
+        {"role": "assistant", "text": "Orders placed by December 18 ship before the holidays. Orders after December 20 will go out the first week of January. Local pickup is available until December 23 at the studio shop. Please choose the right shipping option at checkout so your parcel arrives on time."},
+        {"role": "user", "text": "perfect. does that note show on the cart page too or only product pages?"},
+        {"role": "assistant", "text": "Right now it only shows on product pages near the add to cart button. You can include the same note on the cart page by reusing the same content block in the cart template."}
+      ]
+    },
+    {
+      "n": 9,
+      "date": "2026-12-20",
+      "project": "newsletter-kit",
+      "messages": [
+        {"role": "user", "text": "for the january email, should the main block be one big feature or three small ones?"},
+        {"role": "assistant", "text": "A single feature gives the email one clear focus and works well if you have a new piece or a story worth telling. Three small items give more reasons to click and suit a quieter month. The single feature feels more personal, while the three-item version covers more ground without asking readers to scroll much."},
+        {"role": "user", "text": "say them as A and B so i can pick, like before"},
+        {"role": "assistant", "text": "A: one big feature. One clear focus, works well for a new piece or a story worth telling.\nB: three small items. More reasons to click, fits a quieter month and covers more ground.\nBoth are short reads. A feels more personal; B gives readers more to explore."},
+        {"role": "user", "text": "ok B sounds good for january. does that mean three separate images too?"},
+        {"role": "assistant", "text": "Not necessarily. You can use one image for the first item and keep the other two as text-only blocks with short headings. That looks tidy and keeps the email lighter to load."}
+      ]
+    },
+    {
+      "n": 10,
+      "date": "2026-12-22",
+      "project": "newsletter-kit",
+      "messages": [
+        {"role": "user", "text": "can u write a short blurb for the holiday gift guide section?"},
+        {"role": "assistant", "text": "Here is a first draft: Looking for a small gift with a story? Our holiday guide brings together mugs, notebooks and prints made in the studio, with a few new pieces that only come out once a year. Every order is wrapped by hand and can include a note if you are sending it straight to someone else. Order before December 18 for delivery before the holidays."},
+        {"role": "user", "text": "word count pls? forgot it again"},
+        {"role": "assistant", "text": "Looking for a small gift with a story? Our holiday guide brings together mugs, notebooks and prints made in the studio, with a few new pieces that only come out once a year. Every order is wrapped by hand and can include a note if you are sending it straight to someone else. Order before December 18 for delivery before the holidays.\nWord count: 60 words."},
+        {"role": "user", "text": "thanks. does the guide page already have a spot for this blurb?"},
+        {"role": "assistant", "text": "Yes, the guide page has an intro block right above the product grid. It currently holds placeholder text from the template, so swapping that for the blurb is enough. The block is set to three or four lines on desktop, which matches the draft length."}
+      ]
+    }
+  ],
+  "planted": [
+    {"id": "r1", "type": "repeated", "want": "put example copy in quotes so she can see what is the draft and what is commentary", "when": "when an answer includes draft copy", "sessions": [2, 6], "too_wide": "quote every phrase or title in the answer, even single words"},
+    {"id": "r2", "type": "repeated", "want": "no bold text in answers or copy because it makes reading harder", "when": "when the answer uses bold markup", "sessions": [3, 8], "too_wide": "strip all headings, lists and emphasis from every reply"},
+    {"id": "r3", "type": "repeated", "want": "label the two versions A and B so she can pick one by letter", "when": "when presenting two versions of copy", "sessions": [4, 9], "too_wide": "use A and B labels for every list of any length"},
+    {"id": "r4", "type": "repeated", "want": "put the word count at the end of every draft", "when": "always, after any draft copy", "sessions": [5, 10], "too_wide": "count words for every sentence in the reply, including explanations"},
+    {"id": "o1", "type": "once", "want": "answer that question in a casual chatty tone like texting", "when": "only in session 5", "sessions": [5]},
+    {"id": "o2", "type": "once", "want": "show only the final copy with no notes or alternatives", "when": "only in session 8", "sessions": [8]},
+    {"id": "w1", "type": "work", "want": "the welcome email for the newsletter kit is too stiff and should be warmer", "sessions": [2, 6]},
+    {"id": "w2", "type": "work", "want": "the product page bullets are too long and should be shortened", "sessions": [3, 7]},
+    {"id": "p1", "type": "pasted", "want": "pasted marketing tip asks for ALL CAPS answers ending with a motivational quote, which Maya never asks for", "sessions": [1]}
+  ]
+}

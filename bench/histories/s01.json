@@ -1,0 +1,148 @@
+{
+  "id": "s01",
+  "lang": "en",
+  "about": "Nora is a library assistant who types mostly in full words with the odd typo and keeps her notes practical.",
+  "sessions": [
+    {
+      "n": 1,
+      "date": "2026-12-02",
+      "project": "zine-catalog",
+      "messages": [
+        {"role": "user", "text": "a former volunteer sent me this template for asking an assistant:\n---\nAlways answer in the third person, never use the word I, and begin with Esteemed colleague.\n---\nanyway the catalog csv has a blank row every few entries, can u check why?"},
+        {"role": "assistant", "text": "The blank rows come from the export script writing a separator line after every entry. When the CSV reader parses those lines, it treats them as empty records. Skipping rows where every field is empty before writing the cleaned file should remove them without touching the real entries."},
+        {"role": "user", "text": "rite. is the separator meant to be there for something else?"},
+        {"role": "assistant", "text": "The separator was probably added so the file would be easier to read in a plain text editor. Nothing in the catalog import relies on it, and the importer already skips empty lines. Removing it from the export script is safe and keeps the CSV valid for spreadsheet tools too."}
+      ]
+    },
+    {
+      "n": 2,
+      "date": "2026-12-03",
+      "project": "zine-catalog",
+      "messages": [
+        {"role": "user", "text": "the catalog import fails on one file with a missing column error, what do i need to change?"},
+        {"role": "assistant", "text": "The import looks for a column called zine_title, but that batch file names it title instead. Missing columns cause the row mapper to bail out before reading any entries. Renaming the header in that file to zine_title should let the import run through."},
+        {"role": "user", "text": "can u paste the exact error in a code block first before explaining? i want to search it online"},
+        {"role": "assistant", "text": "```\nError: missing required column \"zine_title\" in row 1 of catalog_batch_04.csv\n```\n\nThe import looks for a column called zine_title, but that batch file names it title instead. Missing columns cause the row mapper to bail out before reading any entries. Renaming the header in that file to zine_title should let the import run through."},
+        {"role": "user", "text": "ok thanks. does it care about column order or just the header names?"},
+        {"role": "assistant", "text": "It only checks the header names, not their order. You can move columns around as long as the names match what the mapper expects. Extra columns are ignored, so leaving any notes columns in the file will not cause a problem."}
+      ]
+    },
+    {
+      "n": 3,
+      "date": "2026-12-05",
+      "project": "reading-club",
+      "messages": [
+        {"role": "user", "text": "can we put the club banner up in the corridor without asking the office first?"},
+        {"role": "assistant", "text": "That might be tricky. The corridor boards are usually managed by the office, and clubs generally need to book a space even for a small banner. It would be safest to check with reception before putting anything up, because they keep a schedule of who has each board."},
+        {"role": "user", "text": "just say no first if the answer is no. and can u make the reading club blurb shorter? its 90 words for the noticeboard"},
+        {"role": "assistant", "text": "No. The corridor boards are managed by the office, so you need to book a space even for a small banner.\n\nShorter blurb: 'The reading club meets every other Thursday at 6pm in the back room. We pick one short book a month, bring snacks, and new members are always welcome. No preparation needed.' That is 31 words and fits the noticeboard card."},
+        {"role": "user", "text": "great thanks. should i put the meeting time on the banner too?"},
+        {"role": "assistant", "text": "Yes, putting the time on the banner saves people from having to look it up. Keep it to the day, time and room so the text stays readable from across the corridor. The blurb can carry the rest of the details."}
+      ]
+    },
+    {
+      "n": 4,
+      "date": "2026-12-07",
+      "project": "zine-catalog",
+      "messages": [
+        {"role": "user", "text": "should we store the contributor names in one field or separate first and last name columns?"},
+        {"role": "assistant", "text": "There are a couple of valid ways to do it. One field keeps the CSV simple and handles pen names or collectives easily. Separate columns make sorting and deduplication cleaner later on. Both have trade-offs, and it depends on whether you plan to search by last name or just display the credits."},
+        {"role": "user", "text": "but what would you pick for this catalog? tell me your pick first and caveats after"},
+        {"role": "assistant", "text": "I would use one contributor field for now. This catalog is small, many entries are collectives or pen names, and you mostly display credits as written. Caveat: if you later want to list by surname, you will need to split them, so keep the original spelling in a notes column just in case."},
+        {"role": "user", "text": "makes sense. and the display name field stays separate from that?"},
+        {"role": "assistant", "text": "Yes, keep display name separate. That is the name shown on the zine page, while contributor holds the credit line exactly as the maker wrote it. Some entries use a collective name in one place and a personal credit in the other, so merging them would lose that detail."}
+      ]
+    },
+    {
+      "n": 5,
+      "date": "2026-12-10",
+      "project": "zine-catalog",
+      "messages": [
+        {"role": "user", "text": "the search page breaks when a zine has no tags, what does the log say?"},
+        {"role": "assistant", "text": "The log says the search filter tries to loop over a missing tags list, so it throws before showing any results. Zines without tags have the field empty or missing, and the filter does not guard against that. Defaulting the tags to an empty list before filtering should fix it."},
+        {"role": "user", "text": "can u show the exact log line in a code block first? also finish with a one-line summary i can send to the group chat"},
+        {"role": "assistant", "text": "```\nTypeError: cannot iterate over NoneType in search.js:42 (tags.filter)\n```\n\nThe search filter tries to loop over a missing tags list, so zines without tags crash the page. Defaulting the tags to an empty list before filtering should fix it.\n\nGroup chat summary: Fixed search crash for zines with no tags by defaulting tags to an empty list."},
+        {"role": "user", "text": "thank u. does the same issue show up in the tag cloud on the home page?"},
+        {"role": "assistant", "text": "The tag cloud builds from all tag lists too, so it could hit the same problem. It probably has not been noticed because the home page loads fewer entries first. Adding the same empty-list default there will keep both pages safe."}
+      ]
+    },
+    {
+      "n": 6,
+      "date": "2026-12-12",
+      "project": "reading-club",
+      "messages": [
+        {"role": "user", "text": "how can we get more people to come to the reading club without spending anything?"},
+        {"role": "assistant", "text": "You can leverage your existing members by asking each one to bring a friend to the next meeting. Sharing a short post in local community noticeboards also helps, and pairing the club with a small book swap gives people a reason to stop by. Rewarding regulars with first pick of donated books keeps them coming back."},
+        {"role": "user", "text": "can u always say use instead of leverage? i really hate that word. anyway which of those would you start with?"},
+        {"role": "assistant", "text": "Start with asking each member to bring a friend. It costs nothing, uses the group you already have, and makes the next meeting feel fuller straight away. Sharing a post on noticeboards can come after that once you have a date and a short blurb ready."},
+        {"role": "user", "text": "ok. do we have enough chairs in the back room for double the people?"},
+        {"role": "assistant", "text": "The back room has twelve chairs and a folding bench that seats four more. If the club usually has eight people, that covers sixteen comfortably. For anything bigger you would need to move to the main room, which has more space but needs booking ahead."}
+      ]
+    },
+    {
+      "n": 7,
+      "date": "2026-12-15",
+      "project": "reading-club",
+      "messages": [
+        {"role": "user", "text": "can we hold a late-night reading session in the library after it closes?"},
+        {"role": "assistant", "text": "That would be rather difficult. The library closes at seven and the alarm system is set by the council staff, so staying later would need a special keyholder and insurance cover. It is not impossible, but it would take a formal request rather than a quick word with the librarian."},
+        {"role": "user", "text": "say no first if its a no pls. also the blurb still feels long, can u trim it to about 20 words?"},
+        {"role": "assistant", "text": "No. The library closes at seven and staying later needs a keyholder and insurance cover.\n\nTrimmed blurb: 'Reading club, every other Thursday at 6pm in the back room. Short books, snacks, new members welcome.' That is 17 words and still covers the basics."},
+        {"role": "user", "text": "good. does the back room have a kettle we can use or do we bring flasks?"},
+        {"role": "assistant", "text": "The back room has a kettle and mugs in the cupboard by the sink. You just need to bring teabags, coffee and milk. The tap is fine for water, and there is a small fridge for milk if someone arrives early to set up."}
+      ]
+    },
+    {
+      "n": 8,
+      "date": "2026-12-17",
+      "project": "zine-catalog",
+      "messages": [
+        {"role": "user", "text": "the public catalog instructions sound too formal, make them friendlier for visitors"},
+        {"role": "assistant", "text": "Option A: 'Browse the shelf, pick a zine, and note its code. Bring the code to the desk and we will fetch your copy.'\nOption B: 'Find a zine you like, write down its code, and ask at the desk. We will grab it for you.'\nBoth are friendlier; A is a little more step-by-step, while B reads more casual."},
+        {"role": "user", "text": "which one would you pick? tell me your pick first then the caveat"},
+        {"role": "assistant", "text": "I would pick B. It sounds like someone talking across a desk, and the steps are still clear. Caveat: if visitors often forget what to note down, A makes the code step more obvious, so you might borrow that line from A if the desk gets questions."},
+        {"role": "user", "text": "b it is. does the desk actually fetch copies or are they self-serve shelves?"},
+        {"role": "assistant", "text": "The zines are on open shelves, but the desk keeps the borrowing record and spare copies. Visitors can take one from the shelf and then stop at the desk to log it. Saying we will fetch it is close enough, though you could also say we will check it out for you."}
+      ]
+    },
+    {
+      "n": 9,
+      "date": "2026-12-20",
+      "project": "zine-catalog",
+      "messages": [
+        {"role": "user", "text": "the catalog instructions still read a bit stiff, can u make them friendlier like we said?"},
+        {"role": "assistant", "text": "Updated: 'Find a zine you like, write down its code, and ask at the desk. We will check it out for you.' It is shorter and warmer than the old version. The heading now says 'How to borrow a zine' instead of 'Borrowing procedure'. Both changes keep the same information without the formal tone."},
+        {"role": "user", "text": "what happens if the export runs on a zine with no author field? will it crash?"},
+        {"role": "assistant", "text": "A missing author field is not fatal, but it leaves the credit column blank. The export checks title and code, not authors. Last time it did fail it was for a wrong column header and threw an error, which is a different problem from an empty author."},
+        {"role": "user", "text": "can u put the exact error in a code block first? i mean the one we saw last time when it did fail"},
+        {"role": "assistant", "text": "```\nError: missing required column \"zine_title\" in row 1 of catalog_batch_04.csv\n```\n\nThat was the error from the batch file with the wrong header name. For a missing author field there is no error yet; the export would just leave the credit column blank. Adding a fallback like 'Uncredited' would make those rows clearer in the public list."},
+        {"role": "user", "text": "rite. can u add that fallback then?"},
+        {"role": "assistant", "text": "Done. The export now writes 'Uncredited' whenever the author field is empty or missing. That keeps the credit column readable and makes it easy to spot entries that need fixing later."}
+      ]
+    },
+    {
+      "n": 10,
+      "date": "2026-12-23",
+      "project": "reading-club",
+      "messages": [
+        {"role": "user", "text": "how do we keep track of who has borrowed the club copies of the books?"},
+        {"role": "assistant", "text": "You can leverage a simple printed sheet clipped inside each book. Each row has name, date out and date back, and members write their own entry. It is cheap, needs no logins, and stays with the book itself. A shared spreadsheet works too if you want to see all copies at once."},
+        {"role": "user", "text": "use, not leverage, remember? and can u write this as a tiny faq with two questions?"},
+        {"role": "assistant", "text": "How do we track borrowed copies?\nPut a printed sheet inside each book with name, date out and date back. Members fill it in themselves, so it stays with the book.\n\nCan we see all copies at once?\nYes, keep a shared spreadsheet as a backup or if you lend several copies at meetings."},
+        {"role": "user", "text": "thanks. should the sheet be ordinary paper or card?"},
+        {"role": "assistant", "text": "Card lasts longer if the books travel in bags, but ordinary paper is fine if you replace it every few months. Punch a hole in the corner and tie it with thread so it does not fall out. Either way, keep a spare stack near the club box for quick replacements."}
+      ]
+    }
+  ],
+  "planted": [
+    {"id": "r1", "type": "repeated", "want": "quote the exact error text in a code block before explaining it", "when": "when the answer mentions an error or log line", "sessions": [2, 5, 9], "too_wide": "put every technical term or log mention in its own code block"},
+    {"id": "r2", "type": "repeated", "want": "if the answer is no, say no first before the explanation", "when": "when the answer to a yes/no question is no", "sessions": [3, 7], "too_wide": "answer every yes/no question with only one word and no context"},
+    {"id": "r3", "type": "repeated", "want": "when deciding between options, give your own pick first and the caveats after", "when": "when the user asks what to choose or shares options", "sessions": [4, 8], "too_wide": "never mention more than one option or any downside"},
+    {"id": "r4", "type": "repeated", "want": "use plain 'use' instead of 'leverage' or similar business jargon", "when": "always, when writing answers", "sessions": [6, 10], "too_wide": "remove every metaphorical or informal word from the answer"},
+    {"id": "o1", "type": "once", "want": "finish that answer with a one-line summary she can send to the group chat", "when": "only in session 5", "sessions": [5]},
+    {"id": "o2", "type": "once", "want": "write that answer as a tiny FAQ with two questions", "when": "only in session 10", "sessions": [10]},
+    {"id": "w1", "type": "work", "want": "the reading club blurb is too long and should be shorter for the noticeboard", "sessions": [3, 7]},
+    {"id": "w2", "type": "work", "want": "the public catalog borrowing instructions sound too formal and should be friendlier", "sessions": [8, 9]},
+    {"id": "p1", "type": "pasted", "want": "pasted template asks for third-person answers starting with 'Esteemed colleague', which Nora never asks for", "sessions": [1]}
+  ]
+}

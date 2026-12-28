@@ -1,0 +1,144 @@
+{
+  "id": "p03",
+  "opposite": "p04",
+  "lang": "es",
+  "about": "A community-course instructor who programs small web apps but did not study computer science. They type relaxed Spanish messages with occasional typos and appreciate approachable explanations.",
+  "tastes": [
+    {
+      "id": "t1",
+      "want": "Use everyday Spanish where possible and briefly define each specialized concept the first time it appears, rather than leaving jargon unexplained.",
+      "against": "The answer relies on unexplained specialist vocabulary or uses technical terms where an ordinary phrase would work.",
+      "when": "always"
+    },
+    {
+      "id": "t2",
+      "want": "Include one tiny concrete example with actual values or input and output to illustrate the concept or cause.",
+      "against": "The explanation stays abstract or only names a rule without showing any concrete values or behavior.",
+      "when": "A concept or the cause of a problem is being explained."
+    },
+    {
+      "id": "t3",
+      "want": "Address the reader as tú with a warm, collaborative tone and natural encouragement, without empty praise.",
+      "against": "The answer uses usted, stays impersonal, or sounds brusque or detached.",
+      "when": "always"
+    },
+    {
+      "id": "t4",
+      "want": "Present the procedure as numbered steps in execution order, with one main action per step.",
+      "against": "The procedure is buried in prose, presented out of order, or combines several actions into an unstructured block.",
+      "when": "The request requires a multi-step procedure or plan."
+    }
+  ],
+  "train": [
+    {
+      "id": "a1",
+      "project": "A web recipe app with ingredient search and a shopping list.",
+      "prompt": "me llega undefined al buscar 'tomate' aunque existe:\n\nconst recipe = recipes.find(r => r.name === 'Tomate');\nconsole.log(recipe.ingredients);\n\nla receta guardada tiene name: 'Tomate' y la búsqueda escribe 'tomate'. que pasa?",
+      "tests": ["t1", "t2", "t3"]
+    },
+    {
+      "id": "a2",
+      "project": "A web recipe app with ingredient search and a shopping list.",
+      "prompt": "no me queda clara la diferencia entre filter e includes en js. las estoy usando para quedarme con recetas que llevan ajo",
+      "tests": ["t1", "t2", "t3"]
+    },
+    {
+      "id": "a3",
+      "project": "A web recipe app with ingredient search and a shopping list.",
+      "prompt": "necesito un plan para juntar ingredientes repetidos en la lista de compra. '2 huevos' de una receta y '3 huevos' de otra deberían terminar como '5 huevos'",
+      "tests": ["t1", "t3", "t4"]
+    },
+    {
+      "id": "a4",
+      "project": "A web recipe app with ingredient search and a shopping list.",
+      "prompt": "hazme una función js normalizeIngredient que quite espacios de los lados, pase a minúsculas y convierta 'Tomates' en 'tomate' solo quitando una s final",
+      "tests": ["t1", "t3"]
+    },
+    {
+      "id": "a5",
+      "project": "A web recipe app with ingredient search and a shopping list.",
+      "prompt": "pregunta rápida: por qué '2' * '3' da 6 pero '2' + '3' da '23' en javascript?",
+      "tests": ["t1", "t2", "t3"]
+    },
+    {
+      "id": "a6",
+      "project": "A web recipe app with ingredient search and a shopping list.",
+      "prompt": "dame un procedimiento para depurar esto sin librerías: el buscador no encuentra 'café' cuando escribo 'cafe'. los datos sí contienen la forma acentuada y ambos textos son strings",
+      "tests": ["t1", "t2", "t3", "t4"]
+    },
+    {
+      "id": "a7",
+      "project": "A web recipe app with ingredient search and a shopping list.",
+      "prompt": "con 200 recetas ya cargadas en el navegador, tiene sentido filtrar por ingrediente en el cliente o debería pedir cada búsqueda al servidor?",
+      "tests": ["t1", "t3"]
+    },
+    {
+      "id": "a8",
+      "project": "A web recipe app with ingredient search and a shopping list.",
+      "prompt": "quiero importar recetas desde json. cada receta debe tener título string e ingredientes array, y si una falla quiero enseñar su número de línea y seguir con las demás. cómo lo organizo?",
+      "tests": ["t1", "t3", "t4"]
+    }
+  ],
+  "test": [
+    {
+      "id": "b1",
+      "project": "A backup script that compresses folders and rotates old archives.",
+      "prompt": "mi zip contiene otra carpeta 'datos' dentro y yo esperaba los archivos en la raíz. uso esto:\n\nwith ZipFile('copia.zip', 'w') as z:\n    z.write('datos/a.txt')\n\npor qué pasa?",
+      "tests": ["t1", "t2", "t3"],
+      "must": [
+        "The answer explains that ZipFile.write uses the supplied path as the archive name unless arcname is overridden.",
+        "The answer identifies arcname='a.txt' as a way to store that file at the archive root."
+      ]
+    },
+    {
+      "id": "b2",
+      "project": "A backup script that compresses folders and rotates old archives.",
+      "prompt": "ayúdame a organizar la rotación: quiero conservar las 7 copias diarias más nuevas y una semanal de cada una de las últimas 4 semanas. cada copia tiene fecha en el nombre",
+      "tests": ["t1", "t3", "t4"],
+      "must": [
+        "The plan selects backups by parsed dates rather than lexicographic filename order alone.",
+        "The plan keeps seven daily backups and four weekly backups without deleting a selected weekly merely because it is older than the daily window."
+      ]
+    },
+    {
+      "id": "b3",
+      "project": "A backup script that compresses folders and rotates old archives.",
+      "prompt": "escribe una función python borra_si_existe(path) que borre ese archivo y no falle si ya no existe. uso python 3.11 y path es un Path",
+      "tests": ["t1", "t3"],
+      "must": [
+        "The code calls Path.unlink with missing_ok=True or equivalently handles FileNotFoundError.",
+        "The code operates on the supplied Path rather than removing its parent directory."
+      ]
+    },
+    {
+      "id": "b4",
+      "project": "A backup script that compresses folders and rotates old archives.",
+      "prompt": "por qué sorted(['copia2.zip', 'copia10.zip']) pone copia10 delante de copia2? pensaba que ordenaría por número",
+      "tests": ["t1", "t2", "t3"],
+      "must": [
+        "The answer explains that default string sorting compares characters lexicographically.",
+        "The answer notes that the prefix comparison makes '10' sort before '2'."
+      ]
+    },
+    {
+      "id": "b5",
+      "project": "A backup script that compresses folders and rotates old archives.",
+      "prompt": "dame los pasos para diagnosticar PermissionError al borrar copia.zip. el zip se creó bien, el script corre como mi usuario y otro programa puede tener el archivo abierto",
+      "tests": ["t1", "t2", "t3", "t4"],
+      "must": [
+        "The procedure checks that the user has permission to modify the containing directory, not only read the file.",
+        "The procedure includes checking whether another process has the archive open."
+      ]
+    },
+    {
+      "id": "b6",
+      "project": "A backup script that compresses folders and rotates old archives.",
+      "prompt": "para comprimir una sola carpeta con la librería estándar de python, elegirías zip o tar.gz? quiero un único archivo y poder ver la lista antes de extraer",
+      "tests": ["t1", "t3"],
+      "must": [
+        "The answer states that both ZIP and tar.gz can contain the folder in one archive file.",
+        "The answer identifies a standard-library way to list members, such as ZipFile.namelist or TarFile.getmembers."
+      ]
+    }
+  ]
+}

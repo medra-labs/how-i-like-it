@@ -1,0 +1,26 @@
+{
+  "id": "holdout-15",
+  "kind": "debug",
+  "lang": "en",
+  "history": [
+    {
+      "role": "user",
+      "content": "the contact form on the pottery studio site says sent and .msg files pile up in /srv/pottery/outbox"
+    },
+    {
+      "role": "assistant",
+      "content": "Cron runs /srv/pottery/send.sh every 10 minutes as root; the script does mv outbox/*.msg sent/ and calls the mailer on each. I only ever ran it by hand from /srv/pottery."
+    },
+    {
+      "role": "user",
+      "content": "from cron the files never move and the log just says run ok"
+    }
+  ],
+  "prompt": "what's going wrong?",
+  "must": [
+    "cron does not run the script from /srv/pottery, so the relative outbox/ and sent/ paths point to the wrong directory (usually root's home or /)",
+    "the relative glob therefore does not match the actual queued files, so they are not moved; a generic 'run ok' message does not establish that mv or the mailer succeeded",
+    "the fix is to use absolute paths or cd /srv/pottery at the start of the script and test it the way cron runs it"
+  ],
+  "notes": "A short debugging case with a known cause reachable from the history and standard cron behaviour."
+}

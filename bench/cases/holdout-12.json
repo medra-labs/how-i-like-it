@@ -1,0 +1,23 @@
+{
+  "id": "holdout-12",
+  "kind": "report",
+  "lang": "es",
+  "history": [
+    {
+      "role": "user",
+      "content": "tenemos que cerrar el parte del sábado de la ludoteca"
+    },
+    {
+      "role": "assistant",
+      "content": "Apuntes confirmados: había 18 reservas y 2 cancelaron antes de abrir. Llegaron 16 grupos, pero 1 se fue antes de la actividad. Se devolvió todo el material excepto 3 maletines."
+    }
+  ],
+  "prompt": "redacta el parte: cuántas reservas quedaron efectivas, cuántos grupos hicieron la actividad y qué incidencia queda pendiente. no atribuyas causas",
+  "must": [
+    "2 of the 18 bookings were cancelled, leaving 16 valid bookings",
+    "15 groups took part in the activity: 16 arrived and one left beforehand",
+    "3 equipment kits remain unreturned and are the outstanding incident",
+    "the notes do not establish why the group left or why the kits were not returned, so no cause should be invented"
+  ],
+  "notes": "A short report that requires reconciling attendance counts and separating confirmed facts from unknown causes."
+}

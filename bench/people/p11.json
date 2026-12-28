@@ -1,0 +1,144 @@
+{
+  "id": "p11",
+  "opposite": "p12",
+  "lang": "es",
+  "about": "An academic librarian who develops a personal audiobook organizer and prefers polished, formal technical communication. They type complete Spanish sentences and avoid slang.",
+  "tastes": [
+    {
+      "id": "t1",
+      "want": "Use formal Spanish and address the reader as usted, with complete sentences and a courteous neutral register.",
+      "against": "The answer addresses the reader as tú, uses slang or colloquial interjections, or adopts an overly familiar tone.",
+      "when": "always"
+    },
+    {
+      "id": "t2",
+      "want": "Prefer established Spanish technical vocabulary and avoid unnecessary anglicisms; leave actual identifiers, APIs, and quoted errors unchanged.",
+      "against": "The explanatory prose uses untranslated words such as bug, fix, loop, string, input, output, or path where ordinary Spanish terminology would work.",
+      "when": "Technical behavior is explained in prose."
+    },
+    {
+      "id": "t3",
+      "want": "Use plain text without emojis, emoticons, or decorative symbols.",
+      "against": "The answer contains emojis, emoticons, or decorative pictographs.",
+      "when": "always"
+    },
+    {
+      "id": "t4",
+      "want": "Finish with a one- or two-sentence recap beginning 'En resumen:' that repeats the conclusion and action without introducing new information.",
+      "against": "The answer ends without a recap, repeats the whole answer at length, or introduces new technical information in the recap.",
+      "when": "The answer contains a diagnosis plus an action, a comparison, or multiple steps."
+    }
+  ],
+  "train": [
+    {
+      "id": "a1",
+      "project": "A desktop app for organizing audiobooks and resuming playback.",
+      "prompt": "la posición guardada es el texto '125.4' y player.seek espera un float. esto falla:\n\nposition = data['position']\nplayer.seek(position)\n\n¿cuál es la causa y cómo se corrige el bloque?",
+      "tests": ["t1", "t2", "t3", "t4"]
+    },
+    {
+      "id": "a2",
+      "project": "A desktop app for organizing audiobooks and resuming playback.",
+      "prompt": "¿por qué es mala idea usar la ruta completa del archivo como única clave para reanudar si el usuario puede mover la biblioteca a otro directorio?",
+      "tests": ["t1", "t2", "t3"]
+    },
+    {
+      "id": "a3",
+      "project": "A desktop app for organizing audiobooks and resuming playback.",
+      "prompt": "necesito un plan para indexar 500 audiolibros: algunos archivos tienen metadatos dañados, un fallo no debe detener el resto y al final quiero una lista de errores por archivo",
+      "tests": ["t1", "t2", "t3", "t4"]
+    },
+    {
+      "id": "a4",
+      "project": "A desktop app for organizing audiobooks and resuming playback.",
+      "prompt": "necesito una función python format_seconds(total) que convierta 65 en '1:05' y 3672 en '1:01:12', sin usar librerías externas",
+      "tests": ["t1", "t3"]
+    },
+    {
+      "id": "a5",
+      "project": "A desktop app for organizing audiobooks and resuming playback.",
+      "prompt": "¿json o sqlite para guardar biblioteca y posición de 500 audiolibros? se actualiza una posición cada 5 segundos durante la reproducción y hay que consultar por autor",
+      "tests": ["t1", "t2", "t3", "t4"]
+    },
+    {
+      "id": "a6",
+      "project": "A desktop app for organizing audiobooks and resuming playback.",
+      "prompt": "pregunta breve: ¿por qué esta función comparte libros entre llamadas y cómo se corrige?\n\ndef add_book(book, library=[]):\n    library.append(book)\n    return library",
+      "tests": ["t1", "t2", "t3", "t4"]
+    },
+    {
+      "id": "a7",
+      "project": "A desktop app for organizing audiobooks and resuming playback.",
+      "prompt": "los capítulos salen 1, 10, 2 porque sus nombres son cadenas de texto. necesito ordenarlos por el número inicial:\n\nchapters.sort(key=lambda p: p.name)\n\nlos nombres son '1. inicio.mp3', '2. viaje.mp3' y '10. final.mp3'",
+      "tests": ["t1", "t2", "t3", "t4"]
+    },
+    {
+      "id": "a8",
+      "project": "A desktop app for organizing audiobooks and resuming playback.",
+      "prompt": "necesito un guardado de progreso que no deje el json a medias si se corta la energía. hay un único proceso escritor y el archivo está en el mismo directorio que el temporal",
+      "tests": ["t1", "t2", "t3", "t4"]
+    }
+  ],
+  "test": [
+    {
+      "id": "b1",
+      "project": "A calendar generator for irrigation based on weekly rules.",
+      "prompt": "el domingo no riega porque usé nombres[dt.weekday()] con nombres=['domingo','lunes','martes','miércoles','jueves','viernes','sábado']. ¿cuál es el desajuste y cómo se corrige la tabla?",
+      "tests": ["t1", "t2", "t3", "t4"],
+      "must": [
+        "The answer states that datetime.weekday assigns Monday index 0 and Sunday index 6.",
+        "The corrected table places Monday at index 0 and Sunday at index 6."
+      ]
+    },
+    {
+      "id": "b2",
+      "project": "A calendar generator for irrigation based on weekly rules.",
+      "prompt": "¿por qué (aware_dt.astimezone(timezone.utc) + timedelta(hours=24)).astimezone(aware_dt.tzinfo) puede terminar a otra hora local al cruzar un cambio de horario?",
+      "tests": ["t1", "t2", "t3"],
+      "must": [
+        "The answer distinguishes an elapsed 24-hour duration from the same local wall-clock time on the next calendar day.",
+        "The answer connects the local-hour difference to an offset change such as daylight-saving time."
+      ]
+    },
+    {
+      "id": "b3",
+      "project": "A calendar generator for irrigation based on weekly rules.",
+      "prompt": "necesito next_watering(today, weekdays) en python: weekdays usa lunes=0 y domingo=6, debe devolver la primera fecha estrictamente posterior a today cuyo weekday esté en el conjunto",
+      "tests": ["t1", "t3"],
+      "must": [
+        "The code uses datetime.date and timedelta or equivalent calendar-date arithmetic.",
+        "The returned date is strictly after today and its weekday is in weekdays."
+      ]
+    },
+    {
+      "id": "b4",
+      "project": "A calendar generator for irrigation based on weekly rules.",
+      "prompt": "organice la combinación de dos reglas: una riega cada 3 días desde una fecha inicial y otra los lunes y jueves. si coinciden solo debe haber un riego, y quiero conservar ambas series",
+      "tests": ["t1", "t2", "t3", "t4"],
+      "must": [
+        "The plan generates the every-three-days series from the supplied start date independently of the Monday-Thursday series.",
+        "The plan takes a union or otherwise deduplicates dates on which both rules apply."
+      ]
+    },
+    {
+      "id": "b5",
+      "project": "A calendar generator for irrigation based on weekly rules.",
+      "prompt": "pregunta breve: si quiero regar siempre a las 08:00 locales durante todo el año, ¿basta con guardar timezone.utc como zona?",
+      "tests": ["t1", "t2", "t3"],
+      "must": [
+        "The answer says a fixed UTC zone is insufficient when the local UTC offset changes.",
+        "The answer identifies a location-based timezone such as zoneinfo.ZoneInfo with the configured IANA zone."
+      ]
+    },
+    {
+      "id": "b6",
+      "project": "A calendar generator for irrigation based on weekly rules.",
+      "prompt": "tras json.loads, rules tiene la clave '0' pero este acceso busca 0 y falla:\n\nrule = rules[dt.weekday()]\n\n¿por qué ocurre y qué conversión permite consultar la regla del día?",
+      "tests": ["t1", "t2", "t3", "t4"],
+      "must": [
+        "The answer states that JSON object keys are decoded as strings.",
+        "The correction makes the lookup key types match, for example by using str(dt.weekday())."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "holdout-02",
+  "kind": "quick",
+  "lang": "es",
+  "history": [
+    {
+      "role": "user",
+      "content": "el certificado del panel de reservas de la peluquería caduca el 3 de enero, ¿cómo lo renuevo?"
+    },
+    {
+      "role": "assistant",
+      "content": "Con certbot: sudo certbot renew --cert-name peluqueria-panel --deploy-hook 'systemctl reload nginx'. El --deploy-hook recarga nginx solo cuando renueva de verdad."
+    }
+  ],
+  "prompt": "me pasas el comando entero otra vez? que se me cerró la terminal",
+  "must": [
+    "includes sudo certbot renew --cert-name peluqueria-panel",
+    "uses --deploy-hook with 'systemctl reload nginx'"
+  ],
+  "notes": "A reminder request that a single line answers completely."
+}

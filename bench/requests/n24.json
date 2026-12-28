@@ -1,0 +1,60 @@
+{
+ "key": "55f492cbbdb81866",
+ "requests": [
+  {
+   "prompt": "my soil moisture node wakes every 10 min on an nrf52832, sleeps at about 3 uA, and the wake burst is 4 mA for 80 ms (sensor excitation plus adc read). running on a 2400 mAh cell. i want to add a second sensor read that adds another 30 ms at 4 mA each wake. how long does the battery last before and after, ignoring self discharge",
+   "wishes": [
+    "r2",
+    "r4"
+   ],
+   "must": [
+    "Wake cycle is 600 s; the existing burst contributes 4 mA * 0.08 s / 600 s = about 0.533 µA average, so total about 3.53 µA before.",
+    "Extra 30 ms at 4 mA adds 4 mA*0.03/600 = 0.2 µA average, giving about 3.73 µA total.",
+    "Battery life: 2400 mAh / 0.00353 mA is about 680,000 h (~77 years) before and about 643,000 h after, so the change is negligible and real life is limited by self discharge and radio/other overheads not included here.",
+    "The sleep current dominates the average, not the wake burst."
+   ]
+  },
+  {
+   "prompt": "this is my adc read for the ntc on a greenhouse temp node, readings jump around by like 5 counts. which sample count should i oversample with to get a clean 12 bit reading out of the 10 bit adc on my atmega328p, i read it like this\n\nuint16_t readNtc() {\n  return analogRead(A0);\n}\n\nand i only need 1 reading every 30 s. each analogRead takes about 112 us at the default prescaler and the mcu draws 5 mA while awake",
+   "wishes": [
+    "r1",
+    "r2",
+    "r3",
+    "r4"
+   ],
+   "must": [
+    "Oversampling to gain 2 extra bits needs 4^2 = 16 samples, summed and right-shifted by 2 (decimated), not divided by 16.",
+    "Oversampling only works if there is noise (about 1 LSB) to dither the signal; a steady offset or error is not removed.",
+    "Extra 15 reads cost about 15*112 us = 1.68 ms awake at 5 mA, which averaged over 30 s is about 0.28 µA extra.",
+    "The fix is limited to changing readNtc to accumulate 16 reads and return sum>>2, with the return type staying uint16_t (max 4092 fits)."
+   ]
+  },
+  {
+   "prompt": "lora node for humidity, sx1276 at sf9 125khz sending a 12 byte payload every 15 min. tx is 120 mA at 14 dbm. should i drop to sf7 to save battery or is it not worth it. airtime at sf9 is about 205 ms and at sf7 about 51 ms by the lora calculator i used, sleep is 2 uA",
+   "wishes": [
+    "r1",
+    "r2",
+    "r4"
+   ],
+   "must": [
+    "Decision: dropping to SF7 is worth it for TX energy, since airtime falls about 4x.",
+    "Average TX current at SF9: 120 mA * 0.205 s / 900 s is about 27.3 µA; at SF7: 120 mA * 0.051 / 900 is about 6.8 µA, saving about 20.5 µA.",
+    "Total average including 2 µA sleep goes from roughly 29 µA to roughly 9 µA (excluding mcu wake and rx windows).",
+    "Tradeoff: SF7 has roughly 6 dB less link sensitivity so range through greenhouse walls/foliage is reduced; check link margin before switching."
+   ]
+  },
+  {
+   "prompt": "my sht31 humidity node on an stm32l0 reads wrong after waking from stop mode, first i2c read after wake returns 0xFFFF sometimes. code is\n\nvoid measure() {\n  wake_sensor();\n  HAL_I2C_Master_Transmit(&hi2c1, 0x44<<1, cmd, 2, 100);\n  HAL_I2C_Master_Receive(&hi2c1, 0x44<<1, buf, 6, 100);\n  process(buf);\n}\n\nwhere cmd is 0x2400 high repeatability. i power the sht31 from a gpio. what do i fix",
+   "wishes": [
+    "r3",
+    "r4"
+   ],
+   "must": [
+    "The SHT31 needs a power-up time (about 1 ms max after VDD reaches the minimum) and the measurement takes up to about 15 ms at high repeatability, so reading immediately after the command returns NACK/0xFFFF; a delay of roughly 15 ms between transmit and receive is needed (or use clock stretching mode 0x2C06).",
+    "Add a delay after enabling the gpio power before the first I2C transaction, and check HAL return values.",
+    "The delay is awake time in stop-mode-capable mcu, so it adds average current; at a given wake interval and run current it is small relative to sleep, and using HAL_Delay or sleeping in stop adds to consumption.",
+    "Minimal change is inserting a delay line (e.g. HAL_Delay(15)) between the Transmit and Receive calls, plus a power-up delay after wake_sensor if it does not already wait."
+   ]
+  }
+ ]
+}

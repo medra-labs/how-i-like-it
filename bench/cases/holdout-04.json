@@ -1,0 +1,27 @@
+{
+  "id": "holdout-04",
+  "kind": "explain",
+  "lang": "en",
+  "history": [
+    {
+      "role": "user",
+      "content": "our plant list CSV export drops rows whenever a variety note has a line break in it"
+    },
+    {
+      "role": "assistant",
+      "content": "Where does that export come from, a spreadsheet or the nursery script?"
+    },
+    {
+      "role": "user",
+      "content": "from the nursery script. it writes with a hand-rolled csv writer that just joins fields with commas"
+    }
+  ],
+  "prompt": "so is there no way to keep line breaks in a CSV field? should i replace them with a literal backslash n before exporting?",
+  "must": [
+    "CSV fields can contain line breaks when the field is enclosed in double quotes (RFC 4180)",
+    "the hand-rolled writer is at fault because it does not quote fields containing commas, quotes or line breaks and double embedded quotes",
+    "keeping real line breaks in quoted fields is possible, so replacing them with a literal backslash n is unnecessary and changes the note text",
+    "use a CSV library or quote properly, and make sure the reader handles quoted multiline fields"
+  ],
+  "notes": "The person starts from a wrong premise about what CSV can store."
+}

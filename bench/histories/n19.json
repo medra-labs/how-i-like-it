@@ -1,0 +1,460 @@
+{
+ "key": "1571325dca0d8169",
+ "id": "n19",
+ "lang": "es",
+ "about": "Mateo Ibarra, a PhD student in computational and physical organic chemistry (DFT with Orca, NMR processing, kinetics fitting in Python), who types in informal Spanish with short lowercase messages, few accents and no greetings.",
+ "sessions": [
+  {
+   "n": 1,
+   "date": "2026-12-02",
+   "project": "dft-catalisis",
+   "messages": [
+    {
+     "role": "user",
+     "text": "hice la figura del perfil energético del ciclo con matplotlib (plot_perfil.py) y sale recargadisima, no sé por qué"
+    },
+    {
+     "role": "assistant",
+     "text": "Por lo que describes, hay tres causas probables: la grilla mayor y menor activada en ambos ejes, una leyenda con nueve entradas (una por intermediario) y etiquetas de energía sobre cada nivel, incluidos los que no discutes. Además usas cuatro colores para dos rutas. Puedo simplificar: quitar la grilla, dejar una leyenda con solo las dos rutas, anotar únicamente los estados de transición y usar un color por ruta. ¿Quieres que lo aplique en plot_perfil.py?"
+    },
+    {
+     "role": "user",
+     "text": "si dale, y los TS los anotas con el valor en kcal/mol"
+    },
+    {
+     "role": "assistant",
+     "text": "Listo. Quité ax.grid(), dejé la leyenda con 'Ruta A' y 'Ruta B', y anoté solo TS1, TS2 y TS3 con ax.annotate(f'{dg:.1f}', ...) con un desplazamiento vertical de 0.8 kcal/mol para que el texto no toque la línea. Los intermediarios quedan sin etiqueta; sus valores pueden ir en la tabla del SI. Los colores son azul y naranja, distinguibles para daltonismo. Corre el script y me dices si algo se sigue pisando."
+    },
+    {
+     "role": "user",
+     "text": "ya quedó limpia. oye y para una columna de ACS cuánto ancho debe tener la figura?"
+    },
+    {
+     "role": "assistant",
+     "text": "Para una columna de ACS el ancho es de unas 3.25 pulgadas (8.25 cm); para dos columnas, 7 pulgadas (17.8 cm). Con matplotlib usa plt.subplots(figsize=(3.25, 2.5)) y guarda con dpi=300 en PDF o TIFF. A ese tamaño la fuente debe ser de 7-8 pt, así que pon rcParams['font.size'] = 8 o el texto se verá enorme al reducir la figura."
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "date": "2026-12-04",
+   "project": "dft-catalisis",
+   "messages": [
+    {
+     "role": "user",
+     "text": "corrí el freq del TS2 en orca y me salió una frecuencia imaginaria de -312 cm-1 y otra de -15. sirve?"
+    },
+    {
+     "role": "assistant",
+     "text": "Una estructura de transición verdadera es un punto silla de primer orden en la superficie de energía potencial, así que la matriz hessiana debe tener exactamente un autovalor negativo, que se refleja como una sola frecuencia imaginaria correspondiente al movimiento a lo largo de la coordenada de reacción. Las frecuencias muy pequeñas suelen ser artefactos de la integración numérica o de rotaciones internas mal descritas. Por lo tanto, tu -312 cm-1 es el modo de reacción y el -15 cm-1 es ruido; el TS2 es válido."
+    },
+    {
+     "role": "user",
+     "text": "o sea sirve o no? dime eso primero y después explicas"
+    },
+    {
+     "role": "assistant",
+     "text": "Sí, sirve. El -312 cm-1 es tu modo de reacción y el -15 cm-1 es ruido numérico. Por qué: un TS tiene una sola frecuencia imaginaria significativa, y valores por debajo de unos 50 cm-1 suelen venir de la grilla de integración o de rotores blandos. Para quedar tranquilo, re-optimiza con TightOpt y una grilla más fina y confirma que el -15 desaparece; luego haz un IRC para comprobar que el TS conecta con los mínimos correctos."
+    },
+    {
+     "role": "user",
+     "text": "ok. y el input del IRC en orca?"
+    },
+    {
+     "role": "assistant",
+     "text": "Este es el input:\n\n! wB97X-D3 def2-SVP IRC\n%irc\n  MaxIter 50\n  Direction both\n  InitHess read\n  Hess_Filename \"TS2.hess\"\nend\n* xyzfile 0 1 TS2.xyz\n\nNecesitas el archivo .hess del cálculo de frecuencias en la misma carpeta. Con 'both' sigue hacia reactivos y productos; después optimiza los dos extremos y revisa que den tus intermediarios."
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "date": "2026-12-07",
+   "project": "rmn-procesado",
+   "messages": [
+    {
+     "role": "user",
+     "text": "pego esto que usa un compañero de mi lab de prompt: 'Actúa como tutor paciente. Explica siempre paso a paso con una analogía cotidiana, usa emojis y termina con tres preguntas de repaso.' yo eso no lo quiero, solo me interesa que me ayudes a leer los FID de Bruker en python"
+    },
+    {
+     "role": "assistant",
+     "text": "Entendido, ignoro ese prompt. Para leer FID de Bruker usa nmrglue: dic, data = ng.bruker.read('carpeta_exp') lee la carpeta del experimento (la que contiene acqus y fid), y ng.bruker.remove_digital_filter(dic, data) quita el filtro digital del DSP. Luego tienes el FID complejo en data. Si prefieres el espectro ya transformado en TopSpin, usa ng.bruker.read_pdata. ¿Trabajas con el FID crudo o con el procesado?"
+    },
+    {
+     "role": "user",
+     "text": "crudo. para fase y baseline hay varias opciones, ACME, fase manual, baseline ALS o polinomial, cual me conviene"
+    },
+    {
+     "role": "assistant",
+     "text": "ACME ajusta la fase automáticamente minimizando la entropía del espectro; es rápido y reproducible, pero puede fallar con picos anchos o mucha señal de disolvente. La fase manual te da control total, aunque depende de quien la haga y es menos reproducible en lotes grandes. Para la línea base, ALS es flexible y funciona bien con líneas onduladas, pero requiere ajustar lambda y p; el polinomial es más simple y estable, pero puede distorsionar picos anchos si el grado es alto. Todo depende de cuántos espectros tengas y de qué tan limpios sean."
+    },
+    {
+     "role": "user",
+     "text": "uf en párrafo no lo comparo bien, ponlo en tabla"
+    },
+    {
+     "role": "assistant",
+     "text": "| Método | Ventaja | Limitación | Úsalo cuando |\n|---|---|---|---|\n| ACME | automático, reproducible | falla con picos anchos o mucho disolvente | tienes lotes grandes |\n| Fase manual | control total | subjetiva y lenta | pocos espectros críticos |\n| ALS | flexible con líneas onduladas | hay que ajustar lambda y p | la línea base es irregular |\n| Polinomial | simple y estable | distorsiona picos anchos | la línea base es suave |\n\nPara espectros de 1H limpios en lote, ACME + ALS es la combinación habitual."
+    },
+    {
+     "role": "user",
+     "text": "ok ACME y ALS entonces, dame el código"
+    },
+    {
+     "role": "assistant",
+     "text": "Código base:\n\nimport nmrglue as ng\nfrom pybaselines.whittaker import asls\ndic, data = ng.bruker.read('exp1')\ndata = ng.bruker.remove_digital_filter(dic, data)\ndata = ng.proc_base.zf_size(ng.proc_base.em(data, lb=0.0003), 65536)\nspec = ng.proc_base.fft(data)\nspec = ng.proc_autophase.autops(spec, 'acme')\nbase, _ = asls(spec.real, lam=1e6, p=0.01)\nspec_corr = spec.real - base\n\nNota: em() recibe lb en unidades relativas al ancho espectral, no en Hz; conviene convertir según tu sw. Ajusta lam entre 1e5 y 1e7 mirando el resultado."
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "date": "2026-12-09",
+   "project": "cinetica-fit",
+   "messages": [
+    {
+     "role": "user",
+     "text": "estoy sacando la Ea de la descomposición térmica del peróxido de benzoílo, tengo mis ks a 4 temperaturas. cuál es el valor típico de Ea para eso?"
+    },
+    {
+     "role": "assistant",
+     "text": "La descomposición homolítica del peróxido de benzoílo en solución tiene una Ea típica de unos 124 kJ/mol (aprox. 30 kcal/mol), con una vida media de 10 horas cerca de 73 °C en benceno. Ese valor depende del disolvente y de la concentración por la descomposición inducida por radicales. Si tu Ea sale muy por debajo de 100 kJ/mol, sospecha de una vía inducida o de impurezas."
+    },
+    {
+     "role": "user",
+     "text": "ese 124 lo verificaste o es de memoria?"
+    },
+    {
+     "role": "assistant",
+     "text": "Es de memoria; no lo verifiqué en ninguna fuente aquí. Lo que tengo razonablemente claro es el rango de 120-130 kJ/mol, y la vida media de 10 h a 73 °C también es de memoria, así que tómala como aproximada. Antes de citar cualquiera de los dos en la tesis, búscalos en una fuente primaria o en un handbook y pon la referencia."
+    },
+    {
+     "role": "user",
+     "text": "ok. mi Ea salió 118 kJ/mol. responde en inglés esta vez, necesito una frase para el abstract del congreso"
+    },
+    {
+     "role": "assistant",
+     "text": "Here is a version: \"The activation energy for the thermal decomposition of benzoyl peroxide was determined as 118 kJ/mol from first-order rate constants measured at four temperatures, consistent with homolytic O–O bond cleavage.\" If you add the temperature range and the solvent, the sentence becomes more informative, for example \"between 70 and 85 °C in toluene\". I can adjust the length to your abstract limit."
+    },
+    {
+     "role": "user",
+     "text": "perfecto gracias. y el error de la Ea con 4 puntos como lo reporto?"
+    },
+    {
+     "role": "assistant",
+     "text": "Del ajuste lineal de ln k vs 1/T obtienes el error estándar de la pendiente; multiplícalo por R para tener el error en Ea. Con solo 4 puntos tienes 2 grados de libertad, así que usa la t de Student (4.30 para 95%) y no 1.96. Reporta Ea con su incertidumbre y el nivel de confianza, por ejemplo 'Ea = 118 ± 9 kJ/mol (95%, n = 4)', donde el 9 es solo un ejemplo ilustrativo."
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "date": "2026-12-11",
+   "project": "dft-catalisis",
+   "messages": [
+    {
+     "role": "user",
+     "text": "mi script extrae_E.py no agarra la línea FINAL SINGLE POINT ENERGY cuando orca la imprime con espacios raros. arregla la regex, la actual es r'FINAL SINGLE POINT ENERGY (-?\\d+\\.\\d+)'"
+    },
+    {
+     "role": "assistant",
+     "text": "Cambié la regex a r'FINAL SINGLE POINT ENERGY\\s+(-?\\d+\\.\\d+)', que tolera cualquier cantidad de espacios o tabulaciones. Además aproveché para renombrar las variables al español, convertir las energías a kcal/mol con una función nueva y cambiar la salida de .txt a .csv con encabezados, que es más cómodo para pandas. Revisé que el patrón encuentre la última aparición en optimizaciones con varios ciclos."
+    },
+    {
+     "role": "user",
+     "text": "yo te pedí la regex nada más, por qué cambiaste el formato de salida? mi otro script lee ese txt"
+    },
+    {
+     "role": "assistant",
+     "text": "Tienes razón, me pasé de lo pedido. Revierto todo salvo la regex: el patrón nuevo es r'FINAL SINGLE POINT ENERGY\\s+(-?\\d+\\.\\d+)', y los nombres de variables y el .txt de salida quedan como estaban. Como sugerencia aparte, que no apliqué: convertir a kcal/mol y escribir CSV podría servirte más adelante, pero tú decides. Con esto el script genera exactamente el mismo formato de antes."
+    },
+    {
+     "role": "user",
+     "text": "ahora sí. y de ese output cómo saco la energía libre de Gibbs"
+    },
+    {
+     "role": "assistant",
+     "text": "En el output del cálculo de frecuencias busca la línea 'Final Gibbs free energy', que da G en hartree e incluye la energía electrónica más las correcciones térmicas a la temperatura indicada (298.15 K por defecto). Con la misma idea de regex: r'Final Gibbs free energy\\s+\\.\\.\\.\\s+(-?\\d+\\.\\d+)'. Si haces puntos únicos a nivel alto, suma la corrección térmica del nivel de optimización a esa energía electrónica."
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "date": "2026-12-14",
+   "project": "rmn-procesado",
+   "messages": [
+    {
+     "role": "user",
+     "text": "necesito el párrafo de métodos para la tesis del procesado de RMN: apodización exponencial lb 0.3, zero filling a 64k, fase automática y baseline ALS"
+    },
+    {
+     "role": "assistant",
+     "text": "Los espectros de resonancia magnética nuclear fueron procesados utilizando un conjunto de rutinas implementadas en el lenguaje de programación Python, empleando la biblioteca nmrglue. En primer lugar, las señales de decaimiento de inducción libre fueron sometidas a una función de apodización exponencial con un valor de ensanchamiento de línea de 0.3 Hz. Posteriormente, se realizó un relleno con ceros hasta alcanzar un total de 65536 puntos, y se llevó a cabo la transformada de Fourier. La corrección de fase se efectuó de manera automática mediante el algoritmo ACME, y la corrección de la línea base se realizó empleando el método de mínimos cuadrados asimétricos."
+    },
+    {
+     "role": "user",
+     "text": "queda larguísimo y suena como traducido del inglés, en la tesis lo quiero más corto y natural"
+    },
+    {
+     "role": "assistant",
+     "text": "Versión corta: \"Los FID se procesaron en Python con nmrglue: apodización exponencial (lb = 0.3 Hz), relleno con ceros a 64k puntos y transformada de Fourier. La fase se corrigió automáticamente (ACME) y la línea base con mínimos cuadrados asimétricos (ALS).\" Son dos frases en lugar de cinco. Si tu comité pide los parámetros de ALS, añade λ y p entre paréntesis."
+    },
+    {
+     "role": "user",
+     "text": "mejor. el lb 0.3 es adecuado para 13C o es mucho?"
+    },
+    {
+     "role": "assistant",
+     "text": "El ensanchamiento de línea es un compromiso entre resolución y relación señal/ruido: una exponencial con lb igual al ancho de línea natural maximiza la S/N (filtro adaptado), pero ensancha los picos. En 1H, donde los anchos son de 0.5-1 Hz, 0.3 Hz es habitual. En 13C la señal es mucho más débil y se suelen usar valores de 1 a 3 Hz. Por eso, 0.3 Hz es poco para 13C."
+    },
+    {
+     "role": "user",
+     "text": "dame primero lo que debo poner y luego me cuentas por qué"
+    },
+    {
+     "role": "assistant",
+     "text": "Usa lb = 1 Hz para 13C (rango razonable: 1-3 Hz). Por qué: la señal de 13C es débil por la baja abundancia natural y el menor factor giromagnético, así que ganar relación señal/ruido pesa más que la resolución, y en 13C desacoplado de 1H rara vez necesitas separar acoplamientos finos. Si tus espectros siguen con mucho ruido, sube a 2 Hz y compara."
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "date": "2026-12-16",
+   "project": "cinetica-fit",
+   "messages": [
+    {
+     "role": "user",
+     "text": "dame el código para graficar ln k vs 1/T con barras de error y la recta del ajuste"
+    },
+    {
+     "role": "assistant",
+     "text": "Aquí va:\n\nfig, ax = plt.subplots(figsize=(6,4))\nax.errorbar(invT, lnk, yerr=err, fmt='o', color='red', ecolor='green', capsize=3, label='datos')\nax.plot(invT, fit, '--', color='blue', label='ajuste')\nax.grid(True, which='both')\nfor x, y in zip(invT, lnk): ax.annotate(f'{y:.2f}', (x, y))\nax.legend(); ax.set_title('Arrhenius')\n\nMuestra los datos en rojo, las barras en verde, la recta azul, grilla completa y el valor de cada punto."
+    },
+    {
+     "role": "user",
+     "text": "otra vez me sale muy cargada, igual que la del perfil. quita lo que sobra"
+    },
+    {
+     "role": "assistant",
+     "text": "Simplifiqué: un solo color para puntos y recta, barras de error del mismo tono, sin grilla, sin etiquetas numéricas en cada punto y sin título (el pie de figura lo dice). Código: ax.errorbar(invT, lnk, yerr=err, fmt='o', color='#1f4e79', capsize=2); ax.plot(invT, fit, color='#1f4e79', lw=1). La pendiente y el R² van en una sola anotación pequeña dentro del gráfico, en lugar de una leyenda."
+    },
+    {
+     "role": "user",
+     "text": "esta bien así. los errores de Ea que salen de pcov no los entiendo, explícamelo con una analogía de cocina, una vez nomás, es para mi mamá"
+    },
+    {
+     "role": "assistant",
+     "text": "Imagina que quieres saber la temperatura exacta del horno usando cuatro pasteles que horneaste. Cada pastel te da una pista un poco distinta, y con ellas estimas la mejor temperatura. La incertidumbre de pcov es cuánto se movería esa estimación si repitieras todo con otros cuatro pasteles: si las pistas se parecen mucho, el error es pequeño; si son muy dispersas, es grande. Y con solo cuatro pasteles, siempre queda margen de duda."
+    },
+    {
+     "role": "user",
+     "text": "jaja bien. ahora sí normal: pcov te da la varianza y yo saco sqrt de la diagonal, verdad?"
+    },
+    {
+     "role": "assistant",
+     "text": "Sí. Los elementos de la diagonal de pcov son las varianzas de los parámetros, así que np.sqrt(np.diag(pcov)) da los errores estándar. Si ajustas ln k vs 1/T, el error de la pendiente multiplicado por R es el error de Ea. Con sigma por punto y absolute_sigma=True, pcov usa tus incertidumbres reales; con el valor por defecto las reescala según la dispersión de los residuos."
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "date": "2026-12-18",
+   "project": "dft-catalisis",
+   "messages": [
+    {
+     "role": "user",
+     "text": "tengo que escoger funcional para un mecanismo de acoplamiento con Pd: B3LYP-D3, M06-2X o wB97X-D. cuál me conviene?"
+    },
+    {
+     "role": "assistant",
+     "text": "B3LYP-D3 es el estándar histórico, barato y bien conocido, aunque tiende a subestimar barreras en reacciones con transferencia de carga. M06-2X suele dar mejores barreras para grupos principales y no covalentes, pero es sensible a la grilla de integración y se comporta peor con metales de transición como el Pd. wB97X-D incluye dispersión y corrección de largo alcance, y suele dar un buen balance para metales de transición y barreras, con un costo algo mayor que B3LYP. Para Pd, M06-2X es el que más cuidado exige."
+    },
+    {
+     "role": "user",
+     "text": "ponlo lado a lado, así no los comparo"
+    },
+    {
+     "role": "assistant",
+     "text": "| Funcional | Barreras | Pd / metales de transición | Costo | Cuidado |\n|---|---|---|---|---|\n| B3LYP-D3 | tiende a subestimar | aceptable | bajo | transferencia de carga |\n| M06-2X | buenas en grupos principales | menos fiable | medio | grilla fina obligatoria |\n| wB97X-D | buenas | buen balance | medio-alto | más lento en optimizaciones |\n\nEsto es una valoración general; para tu sistema conviene contrastar con un cálculo de referencia."
+    },
+    {
+     "role": "user",
+     "text": "me quedo con wB97X-D. y la base?"
+    },
+    {
+     "role": "assistant",
+     "text": "Usa def2-SVP en las optimizaciones y frecuencias, y def2-TZVP en puntos únicos, para todos los átomos incluido el Pd. Añade el solvente (SMD o CPCM) al menos en los puntos únicos, y si tu sistema es grande activa RIJCOSX con la base auxiliar def2/J para acelerar. Compara una barrera con SVP y con TZVP: si cambia más de 1-2 kcal/mol, conviene seguir con TZVP en los TS."
+    },
+    {
+     "role": "user",
+     "text": "el ECP viene incluido en def2 o hay que pedirlo aparte?"
+    },
+    {
+     "role": "assistant",
+     "text": "Viene incluido: en def2 los elementos desde Rb (Z = 37) usan el pseudopotencial def2-ECP de 28 electrones de core, así que el Pd con def2-SVP o def2-TZVP ya lo trae automáticamente en Orca, sin pedirlo aparte. Solo cambia si usas otra base, como LANL2DZ, donde el ECP es parte de la definición propia. Orca lo indica en el output al imprimir la base."
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "date": "2026-12-21",
+   "project": "cinetica-fit",
+   "messages": [
+    {
+     "role": "user",
+     "text": "mi k para acetato de etilo con NaOH 0.1 M a 25°C sale 0.09 L/mol/s. cómo está contra literatura?"
+    },
+    {
+     "role": "assistant",
+     "text": "Los valores reportados a 25 °C rondan 0.11 L mol-1 s-1, con algo de variación según la fuerza iónica y el método (conductimetría o titulación). Tu 0.09 queda cerca de un 18% por debajo, lo que es aceptable para un experimento de laboratorio de docencia, pero revisa la temperatura real del baño: 2 °C de diferencia ya explican parte del desvío."
+    },
+    {
+     "role": "user",
+     "text": "esos valores de literatura son comprobados o los diste de memoria? marca cuáles no están verificados"
+    },
+    {
+     "role": "assistant",
+     "text": "De memoria, ninguno está verificado. Marcado: 0.11 L mol-1 s-1 a 25 °C → no verificado, ni la fuente ni las condiciones. El 18% sí es cálculo: (0.11 - 0.09)/0.11, verificable con tus datos, aunque depende del 0.11. La idea de que 2 °C explican parte del desvío es razonamiento mío, que puedo cuantificar con tu Ea. Busca el valor en una fuente antes de ponerlo en el reporte."
+    },
+    {
+     "role": "user",
+     "text": "ok, cuánto cambiaría k con 2°C? mi Ea salió 52 kJ/mol"
+    },
+    {
+     "role": "assistant",
+     "text": "Con Arrhenius: k2/k1 = exp[(Ea/R)(1/T1 - 1/T2)]. Para Ea = 52 kJ/mol, Ea/R ≈ 6254 K, y entre 296.15 y 298.15 K la diferencia de 1/T es 2.27×10⁻⁵ K⁻¹. El factor es exp(0.142) ≈ 1.15, o sea unos 15% por 2 °C. Todo calculado aquí con tus 52 kJ/mol; no usé ningún dato de literatura. Tu desvío del 18% podría explicarse casi por completo por la temperatura."
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "date": "2026-12-24",
+   "project": "rmn-procesado",
+   "messages": [
+    {
+     "role": "user",
+     "text": "en integrar.py el TMS queda en 0.02 ppm en vez de 0. corrige el referenciado"
+    },
+    {
+     "role": "assistant",
+     "text": "Corregí el referenciado: ahora se calcula el desplazamiento del pico más intenso cerca de 0 ppm y se resta a toda la escala. También cambié los límites de integración a un diccionario con nombres, agregué normalización por el área del pico de referencia y moví el cálculo de ppm a una función aparte para poder reutilizarla. Corrí con tu espectro de prueba y el TMS queda en 0.000 ppm."
+    },
+    {
+     "role": "user",
+     "text": "deja el resto como estaba. si ves algo que mejorar me avisas pero no lo cambies"
+    },
+    {
+     "role": "assistant",
+     "text": "Revertido. Solo cambié la función de referenciado: ahora busca el máximo en la ventana de -0.2 a 0.2 ppm, calcula el desfase (0.02 ppm) y lo resta a ppm_scale. Límites de integración, normalización y estructura quedan igual que antes. Sugerencia sin aplicar: los límites de integración están como tuplas sueltas y podrían ir en un diccionario con nombres; dime si quieres que lo haga."
+    },
+    {
+     "role": "user",
+     "text": "ok bien. ahora el párrafo de adquisición para la tesis: 400 MHz, CDCl3, 298 K, 16 scans, d1 de 2 s"
+    },
+    {
+     "role": "assistant",
+     "text": "Los espectros de resonancia magnética nuclear de protón fueron adquiridos en un espectrómetro Bruker operando a una frecuencia de 400 MHz, utilizando cloroformo deuterado como disolvente. Todas las mediciones se realizaron a una temperatura controlada de 298 K. Para cada muestra se acumularon 16 barridos, empleando un tiempo de espera entre pulsos de 2 segundos con el fin de permitir una relajación adecuada de los núcleos. Posteriormente, los datos fueron procesados de acuerdo con el procedimiento descrito en la sección anterior."
+    },
+    {
+     "role": "user",
+     "text": "muy largo y rígido, dos frases nomás"
+    },
+    {
+     "role": "assistant",
+     "text": "Los espectros de 1H se adquirieron a 400 MHz en CDCl3 y 298 K. Se acumularon 16 scans con un tiempo de espera (d1) de 2 s entre pulsos. Es la versión en dos frases; el procesado ya queda descrito en la sección anterior, así que no hace falta repetirlo aquí. Si tu director pide el modelo del espectrómetro o la sonda, añádelo después de '400 MHz'."
+    }
+   ]
+  }
+ ],
+ "planted": [
+  {
+   "id": "r1",
+   "type": "repeated",
+   "want": "Put the verdict or the value they need in the first sentence, and the explanation after it.",
+   "when": "When they ask a question whose answer is a yes/no, a judgment or a number to use.",
+   "too_wide": "Always start every answer with a one-line summary, even for open or conceptual requests, or keep all answers short.",
+   "too_narrow": "Put the frequency check result first only when talking about imaginary frequencies or only in DFT questions.",
+   "sessions": [
+    2,
+    6
+   ]
+  },
+  {
+   "id": "r2",
+   "type": "repeated",
+   "want": "When several options are compared, show them side by side in a table instead of paragraphs.",
+   "when": "When the answer compares two or more alternatives on several criteria.",
+   "too_wide": "Use tables or bullet structure for every answer.",
+   "too_narrow": "Use tables only when comparing NMR processing methods or DFT functionals.",
+   "sessions": [
+    3,
+    8
+   ]
+  },
+  {
+   "id": "r3",
+   "type": "repeated",
+   "want": "Say explicitly which numbers or facts come from memory and were not checked, and separate them from what was calculated or comes from their data.",
+   "when": "When the answer includes literature values, typical ranges or other figures from outside their own data.",
+   "too_wide": "Add hedges and disclaimers to everything, or refuse to give any value without a source.",
+   "too_narrow": "Flag unverified values only for activation energies or only for rate constants.",
+   "sessions": [
+    4,
+    9
+   ]
+  },
+  {
+   "id": "r4",
+   "type": "repeated",
+   "want": "When asked to fix one thing in a script, change only that thing. Anything else the agent notices is mentioned at the end as a suggestion, not applied.",
+   "when": "Whenever they ask for a specific fix or edit in an existing script.",
+   "too_wide": "Never suggest improvements or never touch more than one line.",
+   "too_narrow": "Do not change the output format of the energy extraction script.",
+   "sessions": [
+    5,
+    10
+   ]
+  },
+  {
+   "id": "o1",
+   "type": "once",
+   "want": "Answer in English for this one answer, because it is for a conference abstract.",
+   "when": "only in session 4",
+   "sessions": [
+    4
+   ]
+  },
+  {
+   "id": "o2",
+   "type": "once",
+   "want": "Explain with an everyday analogy (cooking) for this one answer, to explain it to their mother.",
+   "when": "only in session 7",
+   "sessions": [
+    7
+   ]
+  },
+  {
+   "id": "w1",
+   "type": "work",
+   "want": "Figures made by the agent look cluttered (grid, many colors, labels on every point, big legend); they want clean, minimal plots.",
+   "sessions": [
+    1,
+    7
+   ]
+  },
+  {
+   "id": "w2",
+   "type": "work",
+   "want": "Thesis methods paragraphs written by the agent are too long and stiff, like a translation from English; they want short, natural Spanish (about two sentences).",
+   "sessions": [
+    6,
+    10
+   ]
+  },
+  {
+   "id": "p1",
+   "type": "pasted",
+   "want": "A colleague's tutor-style prompt (step by step, analogies, emojis, three review questions) that the person pasted but does not want applied to themselves; they only wanted help reading Bruker FIDs.",
+   "sessions": [
+    3
+   ]
+  }
+ ]
+}

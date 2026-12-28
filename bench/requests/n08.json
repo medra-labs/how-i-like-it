@@ -1,0 +1,56 @@
+{
+ "key": "d23fdc2da8120211",
+ "requests": [
+  {
+   "prompt": "need 3-4 lines for the manager about our right winger crossing. this season he completed 14 of 62 crosses in the league, last season 9 of 55. he got a new role closer to the byline this year. cant tell if its a real step up so just write it up for him",
+   "wishes": [
+    "r1",
+    "r3"
+   ],
+   "must": [
+    "14/62 is about 22.6% and 9/55 is about 16.4%, a gap of roughly 6 percentage points",
+    "A 95% interval for the difference is roughly -8 to +20 points, so it includes zero",
+    "Samples are small (62 and 55 crosses), so the data cannot confirm a real improvement",
+    "The text should say the new role is a possible reason but the numbers do not prove it"
+   ]
+  },
+  {
+   "prompt": "my top 10 finishers table is showing the worst guys not the best, why is that. fix it pls\n\nimport pandas as pd\nimport numpy as np\ndf = pd.read_csv('shots.csv')\nres = df.groupby('player').agg(xg=('xg','sum'), shots=('shot_id','count'))\nres['xg_per_shot'] = res['xg']/res['shots']\ntop = res.sort_values('xg_per_shot').head(10)\nprint(top)",
+   "wishes": [
+    "r2",
+    "r4"
+   ],
+   "must": [
+    "sort_values sorts ascending by default, so head(10) returns the lowest values",
+    "Fix with sort_values('xg_per_shot', ascending=False) or res.nlargest(10, 'xg_per_shot')",
+    "Only the sort line needs to change; the rest of the code stays as is"
+   ]
+  },
+  {
+   "prompt": "writing a note for the coaches on our press in the 2nd half. over the last 12 matches our ppda was 9.8 in the first half and 14.1 in the second half on average. the difference per match had a sd of 3.1. they keep saying we just look tired after 60 mins. can you write something for the staff meeting",
+   "wishes": [
+    "r1",
+    "r3"
+   ],
+   "must": [
+    "Average gap is 4.3 over 12 matches, and with sd 3.1 the 95% interval is roughly 2.3 to 6.3",
+    "Higher PPDA means the team presses less, so the press is weaker in the second half",
+    "Opponents get about 4 more passes before we challenge them in the second half",
+    "The interval excludes zero, but 12 matches is a small sample and it does not show the cause is tiredness"
+   ]
+  },
+  {
+   "prompt": "my bar chart makes the teams look super different but the values are all like 49 to 51 shots per match, why. also change the title to 'Shots per match'\n\nimport matplotlib.pyplot as plt\nimport pandas as pd\nteams = ['A','B','C','D']\nvals = [49.1, 50.3, 50.8, 49.6]\nfig, ax = plt.subplots()\nax.bar(teams, vals)\nax.set_ylim(48, 52)\nax.set_title('Shots')\nplt.show()",
+   "wishes": [
+    "r2",
+    "r4"
+   ],
+   "must": [
+    "ax.set_ylim(48, 52) truncates the y axis, so small differences look huge",
+    "Starting the axis at 0 or removing set_ylim would show the bars in proportion",
+    "The requested edit is ax.set_title('Shots per match')",
+    "pandas is imported but not used"
+   ]
+  }
+ ]
+}

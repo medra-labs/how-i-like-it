@@ -1,0 +1,144 @@
+{
+  "id": "p07",
+  "opposite": "p08",
+  "lang": "es",
+  "about": "A vocational programming student who enjoys being challenged and wants mistakes made explicit so they do not repeat them. They write lively Spanish prompts and often state their current theory.",
+  "tastes": [
+    {
+      "id": "t1",
+      "want": "When the premise or code is wrong, say explicitly in the first sentence that it is wrong and name the faulty assumption, without a softening preface.",
+      "against": "The answer opens by validating the premise, avoids saying it is wrong, or delays the correction until after background or reassurance.",
+      "when": "The prompt contains a mistaken premise or faulty code."
+    },
+    {
+      "id": "t2",
+      "want": "Quote the exact offending expression in backticks and explain why it fails before showing the corrected code.",
+      "against": "The answer never reproduces the offending expression, or shows corrected code before identifying the exact faulty expression.",
+      "when": "Faulty supplied code is diagnosed or fixed."
+    },
+    {
+      "id": "t3",
+      "want": "After fully answering, add one short related transfer question or exercise that makes the reader apply the same rule; do not withhold the current solution.",
+      "against": "The answer ends without any follow-up exercise or question, or asks questions instead of giving the complete current solution.",
+      "when": "A concept, misconception, or bug is explained."
+    },
+    {
+      "id": "t4",
+      "want": "Teach the general rule or mental model first, then apply it to the specific fix or answer.",
+      "against": "The answer starts with the local fix or specific result and leaves the general principle until later or omits it.",
+      "when": "A concept, misconception, or bug is explained."
+    }
+  ],
+  "train": [
+    {
+      "id": "a1",
+      "project": "A digital turn-based board game with scoring and undo.",
+      "prompt": "creo que pop(0) quita la última jugada, pero me borra la de 10:\n\nscores = [10, 20]\nundone = scores.pop(0)\n\nquiero deshacer el 20",
+      "tests": ["t1", "t2", "t3", "t4"]
+    },
+    {
+      "id": "a2",
+      "project": "A digital turn-based board game with scoring and undo.",
+      "prompt": "mi teoría es que scores.sort() devuelve una copia ordenada y deja scores intacta. por eso ordered = scores.sort() debería funcionar, no?",
+      "tests": ["t1", "t3", "t4"]
+    },
+    {
+      "id": "a3",
+      "project": "A digital turn-based board game with scoring and undo.",
+      "prompt": "pensaba que el módulo ya evita cualquier error de índice, incluso sin jugadores:\n\nturn = (turn + 1) % len(players)\n\ncon players = [] falla. corrígelo",
+      "tests": ["t1", "t2", "t3", "t4"]
+    },
+    {
+      "id": "a4",
+      "project": "A digital turn-based board game with scoring and undo.",
+      "prompt": "para deshacer pienso guardar state en history después de mutarlo en cada turno; como está en la lista, asumo que conserva la versión anterior. plantea bien el historial",
+      "tests": ["t1", "t3", "t4"]
+    },
+    {
+      "id": "a5",
+      "project": "A digital turn-based board game with scoring and undo.",
+      "prompt": "sum debería convertir los puntos que vienen como texto, pero sale TypeError:\n\nplays = [{'points': '10'}, {'points': '20'}]\ntotal = sum(p['points'] for p in plays)\n\narréglalo",
+      "tests": ["t1", "t2", "t3", "t4"]
+    },
+    {
+      "id": "a6",
+      "project": "A digital turn-based board game with scoring and undo.",
+      "prompt": "pregunta rápida: como true de json y True de python representan lo mismo, puedo pegar json directamente como literal python, verdad?",
+      "tests": ["t1", "t3", "t4"]
+    },
+    {
+      "id": "a7",
+      "project": "A digital turn-based board game with scoring and undo.",
+      "prompt": "round(2.5) debería dar 3 siempre según mi regla escolar, pero python da 2. quiero redondear medios puntos hacia arriba:\n\nscore = round(2.5)\n\ncorrige el enfoque",
+      "tests": ["t1", "t2", "t3", "t4"]
+    },
+    {
+      "id": "a8",
+      "project": "A digital turn-based board game with scoring and undo.",
+      "prompt": "para decidir snapshots o comandos inversos: afirmo que guardar un snapshot por turno ocupa O(1) total porque solo hay un historial. el estado tiene 200 casillas y puede haber 500 turnos. elige para este caso",
+      "tests": ["t1", "t3", "t4"]
+    }
+  ],
+  "test": [
+    {
+      "id": "b1",
+      "project": "A utility that converts sensor CSV readings into hourly summaries.",
+      "prompt": "si values está vacía, pienso que sum(values) / len(values) devuelve 0 automáticamente:\n\navg = sum(values) / len(values)\n\nnecesito None para una hora sin lecturas",
+      "tests": ["t1", "t2", "t3", "t4"],
+      "must": [
+        "The answer explains that dividing by len(values) raises ZeroDivisionError when the list is empty.",
+        "The corrected code returns None for an empty values list."
+      ]
+    },
+    {
+      "id": "b2",
+      "project": "A utility that converts sensor CSV readings into hourly summaries.",
+      "prompt": "asumo que csv.DictReader ya convierte '21.5' a float porque es una columna numérica. por qué luego float(row['temperature']) no sobra?",
+      "tests": ["t1", "t3", "t4"],
+      "must": [
+        "The answer states that DictReader returns field values as strings by default.",
+        "The answer explains that numeric conversion must be performed separately, such as with float."
+      ]
+    },
+    {
+      "id": "b3",
+      "project": "A utility that converts sensor CSV readings into hourly summaries.",
+      "prompt": "creo que strptime con una Z literal crea un datetime consciente de utc:\n\ndt = datetime.strptime('2026-01-01T23:30:00Z', '%Y-%m-%dT%H:%M:%SZ')\n\nquiero agrupar por hora utc. corrígelo",
+      "tests": ["t1", "t2", "t3", "t4"],
+      "must": [
+        "The answer explains that parsing Z as a literal does not attach UTC timezone information.",
+        "The correction produces a timezone-aware datetime using timezone.utc or equivalent ISO parsing."
+      ]
+    },
+    {
+      "id": "b4",
+      "project": "A utility that converts sensor CSV readings into hourly summaries.",
+      "prompt": "mi plan redondea cada temperatura a un decimal y luego calcula la media; afirmo que siempre da lo mismo que redondear solo la media final. organízalo para que el resumen use la media final redondeada",
+      "tests": ["t1", "t3", "t4"],
+      "must": [
+        "The answer rejects the claim that rounding each input first always gives the same result as rounding the final mean.",
+        "The plan computes the mean from unrounded readings and rounds the final mean."
+      ]
+    },
+    {
+      "id": "b5",
+      "project": "A utility that converts sensor CSV readings into hourly summaries.",
+      "prompt": "row.get('temperature', 0) debería cubrir una celda vacía, así que no entiendo este ValueError:\n\nvalue = float(row.get('temperature', 0))\n\nla fila tiene temperature=''. arréglalo para omitir lecturas vacías",
+      "tests": ["t1", "t2", "t3", "t4"],
+      "must": [
+        "The answer explains that get returns the present empty string rather than the default 0.",
+        "The correction detects the empty value and skips that reading before calling float."
+      ]
+    },
+    {
+      "id": "b6",
+      "project": "A utility that converts sensor CSV readings into hourly summaries.",
+      "prompt": "si dos lecturas son float('nan'), nan == nan debería ser True porque tienen el mismo valor, no? necesito detectarlas para excluirlas",
+      "tests": ["t1", "t3", "t4"],
+      "must": [
+        "The answer states that NaN is not equal to itself under normal IEEE floating-point comparison.",
+        "The answer identifies math.isnan as the appropriate test for excluding NaN readings."
+      ]
+    }
+  ]
+}
