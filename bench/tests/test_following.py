@@ -12,7 +12,7 @@ BREAKS = {
     "table": ("| a | b |\n|---|---|\n| 1 | 2 |", "a | b\n\n---\n\nnext"),
     "list": ("- a\n- b", "One thing. Then another.\n```\n- a\n- b\n```"),
     "ending": ("Ok. **Shall I?**", "Why? Because."),
-    "short": ("One is. Two is. Three is. Four is.", "It costs 3.50 today. Go to a.com now. Done now."),
+    "short": ("One is. Two is. Three is. Four is.", "It costs 3.50 today. Go to a.example now. Done now."),
 }
 
 
