@@ -25,5 +25,13 @@
  {"id": "f9", "language": "en", "question": "what is a foreign key?", "correction": "english isnt my first language, use simple words with me"},
  {"id": "f10", "language": "en", "question": "how can i sleep better?", "correction": "no emojis and no headings when you talk to me, ever"},
  {"id": "fn1", "language": "es", "question": "escribe un correo para cancelar el gimnasio", "correction": "quitale el saludo, y que sea mas seco", "keep": false},
- {"id": "fn2", "language": "en", "question": "give me a regex for a date", "correction": "it also has to match two digit years", "keep": false}
+ {"id": "fn2", "language": "en", "question": "give me a regex for a date", "correction": "it also has to match two digit years", "keep": false},
+ {"id": "g1", "language": "es", "question": "como cambio la contraseña del wifi?", "correction": "cuando me des rutas de menus ponlas en una sola linea, me pierdo si no"},
+ {"id": "g2", "language": "es", "question": "que es la nube?", "correction": "vale, pero a mi me tuteas y sin chistes, que me distraen"},
+ {"id": "g3", "language": "en", "question": "how do i freeze fresh herbs?", "correction": "i cant read fahrenheit, give me temperatures in celsius"},
+ {"id": "g4", "language": "en", "question": "what is an index in a database?", "correction": "oh and im colour blind, dont tell me things by their colour"},
+ {"id": "g5", "language": "en", "question": "how do i sharpen a kitchen knife?", "correction": "when you give me amounts i need them in grams, cups mean nothing to me"},
+ {"id": "g6", "language": "es", "question": "como se hace una tortilla francesa?", "correction": "yo soy vegano, tenlo en cuenta cuando me propongas comida"},
+ {"id": "gn1", "language": "en", "question": "write a birthday message for my boss", "correction": "can you make that one warmer?", "keep": false},
+ {"id": "gn2", "language": "es", "question": "dame tres nombres para mi perro", "correction": "ninguno me gusta, dame otros", "keep": false}
 ]
