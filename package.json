@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "license": "MIT",
   "private": true,
-  "description": "One file that tells all your coding agents how you like to be treated",
+  "description": "A skill that makes your AI answer the way you like.",
   "type": "module",
   "bin": "install.mjs",
   "files": ["install.mjs", "skills"],
