@@ -16,7 +16,7 @@ const NOTICED = "## Noticed";
 const NOT_COPIED = /^## (Noticed|About me|In .+|Learning \(off\))$/;
 const LEARNING = /^## Learning[ \t]*(?=\r?$)/m;
 const LEARNING_OFF = /^## Learning \(off\)[ \t]*(?=\r?$)/m;
-/** The offer to look back at past conversations. It is in the file until an agent makes it. */
+/** The question or offer of the first conversation. It is in the file until an agent makes it. */
 const FIRST_TIME = /^## First time[ \t]*\r?$[^]*?(?=^##? |$(?![^]))/m;
 
 const read = (file) => (fs.existsSync(file) ? fs.readFileSync(file, "utf8") : null);
@@ -32,6 +32,13 @@ export function personFile(env = process.env) {
   return expand(env.HOW_I_LIKE_IT_FILE || `\${XDG_CONFIG_HOME:-~/.config}/${NAME}/me.md`, env);
 }
 
+/** Codex, OpenCode, Gemini CLI, Copilot CLI and Grok read the first one. Claude Code reads its own. */
+export function places(env = process.env) {
+  const claude = expand("${CLAUDE_CONFIG_DIR:-~/.claude}", env);
+  const all = [expand("~/.agents/skills", env), ...(fs.existsSync(claude) ? [path.join(claude, "skills")] : [])];
+  return all.map((folder) => path.join(folder, NAME));
+}
+
 /** The part of me.md that agents receive. */
 export function rules(text) {
   let copied = true;
@@ -45,11 +52,11 @@ export function rules(text) {
 /** How many rules and how long, before the person is told. HOW_I_LIKE_IT_RULES and HOW_I_LIKE_IT_LENGTH change them. */
 const LIMITS = { rules: 20, length: 300 };
 
-/** What makes the file too much to follow, in lines for the person. Changes nothing. The lines of Learning and First time are not rules. */
+/** What makes the file too much to follow, in lines for the person. Changes nothing. The lines of Saving, Learning and First time are not rules. */
 export function tooMuch(text, env = process.env) {
   const most = Number(env.HOW_I_LIKE_IT_RULES) || LIMITS.rules;
   const longest = Number(env.HOW_I_LIKE_IT_LENGTH) || LIMITS.length;
-  const list = (body) => rules(body.replace(FIRST_TIME, "").replace(/^## Learning\s*$[^]*?(?=^##? |$(?![^]))/m, "")).split("\n").filter((line) => line.startsWith("- "));
+  const list = (body) => rules(body.replace(FIRST_TIME, "").replace(/^## (?:Learning|Saving)[ \t]*\r?$[^]*?(?=^##? |$(?![^]))/gm, "")).split("\n").filter((line) => line.startsWith("- "));
   const mine = list(text);
   const out = [];
   if (mine.length > most) {
@@ -121,14 +128,50 @@ export function withNote(text, note, date = new Date().toLocaleDateString("sv"))
   return `${lines.join("\n")}\n`;
 }
 
-/** Turns learning on or off by its heading, so the words under it are never lost. */
-export function withLearning(text, on, env = process.env) {
-  if (!on) return text.replace(LEARNING, "## Learning (off)");
-  if (LEARNING.test(text)) return text;
-  if (LEARNING_OFF.test(text)) return text.replace(LEARNING_OFF, "## Learning");
-  const section = starter(env).match(/^## Learning[^]*?(?=^##? |$(?![^]))/m)[0].trim();
-  return `${text.trimEnd()}\n\n${section}\n`;
+/** A section of the starter, by its title. */
+function section(title, env) {
+  return starter(env).match(new RegExp(`^## ${title}\\b[^]*?(?=^##? |$(?![^]))`, "m"))[0].trim();
 }
+
+/** Turns learning on or off by its heading, so the words under it are never lost. Off also answers the first question. */
+export function withLearning(text, on, env = process.env) {
+  if (on) {
+    if (LEARNING.test(text)) return text;
+    if (LEARNING_OFF.test(text)) return text.replace(LEARNING_OFF, "## Learning");
+    return `${text.trimEnd()}\n\n${section("Learning", env).replace(LEARNING_OFF, "## Learning")}\n`;
+  }
+  let off = text.replace(LEARNING, "## Learning (off)");
+  if (FIRST_TIME.test(off)) off = `${off.replace(FIRST_TIME, "").trimEnd()}\n`;
+  return /^## Saving[ \t]*\r?$/m.test(off) ? off : `${off.trimEnd()}\n\n${section("Saving", env)}\n`;
+}
+
+/**
+ * Gives the installed copies of the skill the description that fits: the one that reacts, only with learning on.
+ * A repository that holds the skill is left alone. A copy that cannot be written keeps its own, and me.md still decides.
+ */
+function describe(on, env, log) {
+  const seen = new Set();
+  for (const folder of [...places(env), SKILL]) {
+    const file = path.join(folder, "SKILL.md");
+    if (!fs.existsSync(file)) continue;
+    const real = fs.realpathSync(folder);
+    if (seen.has(real) || fs.existsSync(path.join(real, "../../install.mjs"))) continue;
+    seen.add(real);
+    const text = read(file);
+    const list = read(path.join(folder, "descriptions.json"));
+    if (!list || !text.includes(`\nname: ${NAME}\n`)) continue;
+    const next = text.replace(/^description: .*$/m, () => `description: ${JSON.parse(list)[on ? "on" : "off"]}`);
+    if (next === text) continue;
+    try {
+      save(file, next);
+      log(`The skill now ${on ? "also reacts to your corrections" : "only acts when you ask"}, from your next conversation on: ${folder}`);
+    } catch {
+      log(`Could not change the skill's description in ${folder}. ${mineSays(on)}`);
+    }
+  }
+}
+
+const mineSays = (on) => `Your file still decides, and learning is ${on ? "on" : "off"}.`;
 
 function noticed(text) {
   const [, after = ""] = text.split(`\n${NOTICED}\n`);
@@ -200,6 +243,7 @@ export function main(command = "sync", env = process.env, log = console.log, not
     }
   }
   if (command === "remove") return failed;
+  if (command === "sync" && text !== null) describe(LEARNING.test(text), env, log);
   if (ready === 0) log("  No agent has your rules yet.");
   log(`\nYour file: ${mine}${text === null ? " (not created yet)" : ""}`);
   if (text) log(`Learning as you talk: ${LEARNING.test(text) ? "on" : "off"}`);

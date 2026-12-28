@@ -132,7 +132,7 @@ test("the product can be renamed by renaming the folder and the text", (t) => {
 test("learning is turned off from the installer, and installing again respects it", (t) => {
   const HOME = lived(t);
   const rules = () => fs.readFileSync(path.join(HOME, ".claude/CLAUDE.md"), "utf8");
-  assert.match(run(HOME, []), /learning off/);
+  assert.match(run(HOME, ["install", "--learn"]), /learning off/);
   assert.match(rules(), /## Learning/);
   run(HOME, ["learning", "off"]);
   run(HOME, []);
@@ -146,4 +146,51 @@ test("the rule it proposes to try is in the language of the computer", (t) => {
   const said = (LANG) => execFileSync(process.execPath, [path.join(REPO, "install.mjs")], { env: { PATH: process.env.PATH, HOME: home(t), LANG }, encoding: "utf8" });
   assert.match(said("es_ES.UTF-8"), /sin negritas/);
   assert.match(said("fr_FR.UTF-8"), /without bold text/);
+});
+
+const DESCRIPTIONS = JSON.parse(fs.readFileSync(path.join(REPO, "skills", NAME, "descriptions.json"), "utf8"));
+const described = (HOME) => [".agents/skills", ".claude/skills"].map((folder) =>
+  fs.readFileSync(path.join(HOME, folder, NAME, "SKILL.md"), "utf8").match(/^description: (.*)$/m)[1]);
+
+test("the skill ships with the description that does not react, and the other one is only for learning", () => {
+  assert.equal(fs.readFileSync(path.join(REPO, "skills", NAME, "SKILL.md"), "utf8").match(/^description: (.*)$/m)[1], DESCRIPTIONS.off);
+  for (const text of Object.values(DESCRIPTIONS)) assert.ok(text.length <= 1024);
+});
+
+test("install, say no, then yes, then update: the description follows me.md", (t) => {
+  const HOME = lived(t);
+  const both = (which) => assert.deepEqual(described(HOME), [DESCRIPTIONS[which], DESCRIPTIONS[which]]);
+  run(HOME, ["install", "--no-learn"]);
+  both("off");
+  assert.doesNotMatch(fs.readFileSync(path.join(HOME, ".claude/CLAUDE.md"), "utf8"), /## First time|## Learning/);
+  assert.match(run(HOME, ["learning", "on"]), /from your next conversation/);
+  both("on");
+  run(HOME, []);
+  both("on");
+  run(HOME, ["learning", "off"]);
+  both("off");
+  assert.equal(fs.readFileSync(path.join(REPO, "skills", NAME, "SKILL.md"), "utf8").match(/^description: (.*)$/m)[1], DESCRIPTIONS.off);
+});
+
+test("a skill folder that cannot be written is said so, and me.md still decides", { skip: process.getuid?.() === 0 }, (t) => {
+  const HOME = lived(t);
+  run(HOME, []);
+  const folders = [".agents/skills", ".claude/skills"].map((folder) => path.join(HOME, folder, NAME));
+  for (const folder of folders) fs.chmodSync(folder, 0o500);
+  const script = path.join(folders[1], "scripts/sync.mjs");
+  const out = execFileSync(process.execPath, [script, "learning", "on"], { env: { PATH: process.env.PATH, HOME }, encoding: "utf8" });
+  assert.match(out, /Could not change the skill's description/);
+  assert.match(fs.readFileSync(path.join(HOME, ".claude/CLAUDE.md"), "utf8"), /## Learning/);
+  for (const folder of folders) fs.chmodSync(folder, 0o700);
+});
+
+test("one copy shared by a link is changed once, and the link stays", (t) => {
+  const HOME = lived(t);
+  run(HOME, []);
+  const [shared, linked] = [".agents/skills", ".claude/skills"].map((folder) => path.join(HOME, folder, NAME));
+  fs.rmSync(linked, { recursive: true });
+  fs.symlinkSync(shared, linked);
+  execFileSync(process.execPath, [path.join(linked, "scripts/sync.mjs"), "learning", "on"], { env: { PATH: process.env.PATH, HOME } });
+  assert.deepEqual(described(HOME), [DESCRIPTIONS.on, DESCRIPTIONS.on]);
+  assert.ok(fs.lstatSync(linked).isSymbolicLink());
 });

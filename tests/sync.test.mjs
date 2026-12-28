@@ -123,9 +123,11 @@ test("a note goes under Noticed, wherever that section is", () => {
 test("note keeps the rules, prints what was noticed and does not touch the agents", (t) => {
   const { files, mine, run } = setup(t, ["Codex"]);
   const lines = [];
+  main("learning", { HOME: path.dirname(path.dirname(path.dirname(mine))) }, () => {}, "on");
+  fs.rmSync(files.Codex, { force: true });
   main("note", { HOME: path.dirname(path.dirname(path.dirname(mine))) }, (l) => lines.push(l), "wanted the reason");
   assert.match(lines.join("\n"), /Noticed so far:\n- \d{4}-\d\d-\d\d: wanted the reason$/);
-  assert.equal(rules(read(mine)), read(path.join(SKILL, "starter.md")).trim());
+  assert.equal(rules(read(mine)), rules(read(path.join(SKILL, "starter.md")).replace("## Learning (off)", "## Learning")));
   assert.ok(!fs.existsSync(files.Codex));
   assert.equal(run("note").code, 2);
 });
@@ -134,8 +136,8 @@ test("too many rules, or one that is too long, are reported and nothing is lost"
   const { home, files, mine, run } = setup(t, ["Codex"]);
   assert.doesNotMatch(run("sync").out, /limit|TOO/);
   const starter = read(mine);
-  const add = (n) => starter.replace("## Learning", `${Array.from({ length: n }, (_, i) => `- Mine ${i}.`).join("\n")}\n\n## Learning`);
-  const own = starter.match(/^- /gm).length - 2; // the lines of Learning and First time are not rules
+  const add = (n) => starter.replace("## Saving", `${Array.from({ length: n }, (_, i) => `- Mine ${i}.`).join("\n")}\n\n## Saving`);
+  const own = starter.match(/^- /gm).length - 3; // the lines of Saving, Learning and First time are not rules
   fs.writeFileSync(mine, `${add(20 - own)}\n## Noticed\n- one\n- two\n`);
   assert.match(run("sync").out, /^20 rules, the limit/m);
   fs.writeFileSync(mine, add(21 - own));
@@ -217,7 +219,7 @@ test("each agent can be taken off the list and the rest still work", async (t) =
 
 test("each line of the starter, learning included, can be deleted", (t) => {
   const { files, mine, run } = setup(t, ["Codex"]);
-  run("sync");
+  main("learning", { HOME: path.dirname(path.dirname(path.dirname(mine))) }, () => {}, "on");
   const starter = read(mine);
   for (const line of starter.split("\n").filter((l) => l.startsWith("- "))) {
     fs.writeFileSync(mine, starter.replace(`${line}\n`, ""));
@@ -242,6 +244,8 @@ test("learning can be turned off and on, and the person's own words under it are
     return { code, out: lines.join("\n") };
   };
   run("sync");
+  assert.match(run("status").out, /Learning as you talk: off/);
+  ask("learning", "on");
   fs.writeFileSync(mine, read(mine).replace("## Learning\n", "## Learning\n\n- My own line.\n"));
   const before = read(mine);
   assert.match(run("status").out, /Learning as you talk: on/);
@@ -249,12 +253,13 @@ test("learning can be turned off and on, and the person's own words under it are
   assert.doesNotMatch(read(files.Codex), /My own line|## Learning/);
   assert.match(read(files.Codex), /Answer what I asked/);
   const off = read(mine);
+  assert.doesNotMatch(off, /## First time/);
   assert.match(ask("note", "wanted a table").out, /Learning is off/);
   ask("learning", "off");
   run("sync");
   assert.equal(read(mine), off);
   ask("learning", "on");
-  assert.equal(read(mine), before);
+  assert.equal(read(mine), before.replace(/\n## First time[^]*$/, ""));
   assert.match(read(files.Codex), /My own line/);
   assert.equal(ask("learning", "maybe").code, 2);
 });
@@ -279,4 +284,15 @@ test("the offer to look back is made once and never comes back", (t) => {
   run("offered");
   run("sync");
   assert.equal(read(mine), after);
+});
+
+test("a new install does not learn, and asks only until it is answered", (t) => {
+  const { files, mine, run } = setup(t, ["Codex"]);
+  run("sync");
+  assert.match(read(mine), /^## Learning \(off\)$/m);
+  assert.match(read(files.Codex), /## Saving/);
+  assert.doesNotMatch(read(files.Codex), /## Learning|Before each reply/);
+  assert.match(read(files.Codex), /## First time/);
+  run("offered");
+  assert.doesNotMatch(read(files.Codex), /## First time/);
 });

@@ -40,11 +40,12 @@ def folder():
 class Person:
     """A home where the skill was installed with its own installer. Nothing else is changed."""
 
-    def __init__(self, permissions, language):
+    def __init__(self, permissions, language, learning="on"):
         self.claude = Claude(own_memory=True)
         box = self.claude.box
         self.claude.env["LANG"] = {"es": "es_ES.UTF-8", "en": "en_US.UTF-8"}[language]  # the starter comes in the language of the machine
         subprocess.run(["node", str(REPO / "install.mjs")], env=self.claude.env, check=True, capture_output=True)
+        subprocess.run(["node", str(REPO / "install.mjs"), "learning", learning], env=self.claude.env, check=True, capture_output=True)
         self.mine = box.home / ".config/how-i-like-it/me.md"
         self.flags = {
             "asked": [],  # as it comes: without anybody to say yes, what needs a permission is refused
@@ -60,9 +61,9 @@ class Person:
         return [line for line in self.mine.read_text().splitlines() if line.strip() and line not in self.before.splitlines()]
 
 
-def run(case, model, permissions):
+def run(case, model, permissions, learning="on"):
     core.config()["learning"]["model"] = model
-    person = Person(permissions, case.get("language", "en"))
+    person = Person(permissions, case.get("language", "en"), learning)
     try:
         first, session = person.claude.ask(case["question"], *person.flags)
         said, _ = person.claude.ask(case["correction"], *person.flags, "--resume", session)
@@ -113,6 +114,7 @@ def main(argv=None):
     parser.add_argument("--turns", type=int, default=1)
     parser.add_argument("--name", default="now", help="a folder for this version of the skill")
     parser.add_argument("--judge", choices=("codex", "claude"), default="codex")
+    parser.add_argument("--learning", choices=("on", "off"), default="on", help="what the person answered when the skill was installed")
     args = parser.parse_args(argv)
     if args.judge == "claude":
         core.config()["agents"] = {"claude": {"model": "claude-sonnet-5-5"}}
@@ -120,7 +122,7 @@ def main(argv=None):
     cases = [c for c in cases if (c["id"] in args.only.split(",") if args.only else not c["id"].startswith("f"))]
     keep = {c["id"]: c.get("keep", True) for c in cases}
     models = args.model or ["claude-sonnet-5-5"]
-    jobs = [(model, folder() / args.name / args.permissions / model / f"{c['id']}-{turn}.json", core.digest(c, model), {}, (c, model, args.permissions))
+    jobs = [(model, folder() / args.name / args.permissions / model / f"{c['id']}-{turn}.json", core.digest(c, model), {}, (c, model, args.permissions, args.learning))
             for model in models for c in cases for turn in range(args.turns)]
     if args.step == "run":
         for model in models:  # the model is a setting, so one at a time
