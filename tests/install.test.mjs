@@ -141,3 +141,9 @@ test("learning is turned off from the installer, and installing again respects i
   run(HOME, ["learning", "on"]);
   assert.match(rules(), /## Learning/);
 });
+
+test("the rule it proposes to try is in the language of the computer", (t) => {
+  const said = (LANG) => execFileSync(process.execPath, [path.join(REPO, "install.mjs")], { env: { PATH: process.env.PATH, HOME: home(t), LANG }, encoding: "utf8" });
+  assert.match(said("es_ES.UTF-8"), /sin negritas/);
+  assert.match(said("fr_FR.UTF-8"), /without bold text/);
+});

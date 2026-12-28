@@ -9,6 +9,12 @@ const SKILLS = path.join(path.dirname(fileURLToPath(import.meta.url)), "skills")
 const NAME = fs.readdirSync(SKILLS)[0];
 const { main: sync, expand, personFile } = await import(`./skills/${NAME}/scripts/sync.mjs`);
 
+/** A rule to try, in the language of the computer. It must not clash with the starting rules. */
+const EXAMPLES = {
+  en: "From now on, answer without bold text.",
+  es: "A partir de ahora, contéstame sin negritas.",
+};
+
 /** Codex, OpenCode, Gemini CLI, Copilot CLI and Grok read the first one. Claude Code reads its own. */
 function places(env) {
   const claude = expand("${CLAUDE_CONFIG_DIR:-~/.claude}", env);
@@ -52,7 +58,8 @@ export function main(args = [], env = process.env, log = console.log) {
     log("It asks before it reads anything.");
     log("\nIt also learns when you correct it. To turn that off: node install.mjs learning off");
     log("\nTry it: open a new session, ask something, and then say how you would rather have it. For example:");
-    log('  "From now on, end every explanation with a short question to check I got it."');
+    const language = (env.LC_ALL || env.LC_MESSAGES || env.LANG || "").slice(0, 2);
+    log(`  "${EXAMPLES[language] ?? EXAMPLES.en}"`);
     return failed;
   }
   const failed = sync("remove", env, log);
