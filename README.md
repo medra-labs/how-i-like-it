@@ -15,7 +15,7 @@
 
 **A skill that makes AI answer clearly, and the way you like.** · [Español](README.es.md)
 
-It comes with a few rules that make answers easy to read. The first time, if you let it, it goes over your past conversations and adapts to you. After that it can keep learning when you correct it, or you can turn that off. And you can use it in all your agents.
+It comes with a few rules that make answers easy to read. The first time, if you let it, it goes over your past conversations and adapts to you. After that it can keep learning when you correct it, or you can turn that off. And the same rules work in Claude Code, Codex, OpenCode and Grok.
 
 Going over past conversations works only in Claude Code and Codex for now.
 
@@ -31,7 +31,7 @@ Your preferences live in one file, `~/.config/how-i-like-it/me.md`. You can read
 
 ## Install
 
-You need git and Node 18 or later. This puts it in every agent you have, and they all follow the same file:
+You need git and Node 18 or later. This puts it in the agents it finds on your computer, and they all follow the same file:
 
 ```bash
 git clone https://github.com/medra-labs/how-i-like-it.git
@@ -46,6 +46,7 @@ Then open your agent and ask it anything, or say “go over my past conversation
 | Stop it from learning as you talk | Say “stop learning”, or run `node install.mjs learning off` |
 | Let it learn again | Say “learn from me again”, or run `node install.mjs learning on` |
 | Take it out and keep your file | `node install.mjs uninstall` |
+| Take it out, your file too | `node install.mjs uninstall --all` |
 
 ## What is known
 

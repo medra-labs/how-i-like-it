@@ -15,7 +15,7 @@
 
 **Una skill para que la IA te conteste claro y como a ti te gusta.** · [English](README.md)
 
-Viene con unas pocas reglas para que las respuestas se lean fácil. La primera vez, si le dejas, repasa tus conversaciones anteriores y se adapta a ti. Después puede seguir aprendiendo de lo que le corriges, o lo apagas. Y puedes usarla en todos tus agentes.
+Viene con unas pocas reglas para que las respuestas se lean fácil. La primera vez, si le dejas, repasa tus conversaciones anteriores y se adapta a ti. Después puede seguir aprendiendo de lo que le corriges, o lo apagas. Y las mismas reglas sirven en Claude Code, Codex, OpenCode y Grok.
 
 El repaso de conversaciones, por ahora, solo funciona en Claude Code y Codex.
 
@@ -31,7 +31,7 @@ Tus preferencias están en un solo archivo, `~/.config/how-i-like-it/me.md`. Pue
 
 ## Instalar
 
-Necesitas git y Node 18 o posterior. Esto la pone en todos los agentes que tengas, y todos siguen el mismo archivo:
+Necesitas git y Node 18 o posterior. Esto la pone en los agentes que encuentre en tu equipo, y todos siguen el mismo archivo:
 
 ```bash
 git clone https://github.com/medra-labs/how-i-like-it.git
@@ -46,6 +46,7 @@ Después abre tu agente y pregúntale lo que sea, o dile «repasa mis conversaci
 | Que deje de aprender mientras habláis | Dile «deja de aprender», o ejecuta `node install.mjs learning off` |
 | Que vuelva a aprender | Dile «vuelve a aprender de mí», o ejecuta `node install.mjs learning on` |
 | Quitarla y conservar tu archivo | `node install.mjs uninstall` |
+| Quitarla, con tu archivo | `node install.mjs uninstall --all` |
 
 ## Qué se sabe
 
