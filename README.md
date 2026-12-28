@@ -9,7 +9,7 @@
   <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/cover/cover-dark.svg">
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/cover/cover.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/cover/cover-animated-dark.svg">
-  <img src="assets/cover/cover-animated.svg" alt="An invented example. The same answer, first as one solid paragraph and then with what matters first and three steps. Then phrases said in different conversations become a proposal, and what is accepted stays on a page." width="100%">
+  <img src="assets/cover/cover-animated.svg" alt="An invented example. It comes with good rules, but the same question, why does my battery die so fast, has two answers: one with cats and one with dogs, as each person had asked. Then what one person said in past conversations becomes three rules. They choose two, and it can keep learning, or not." width="100%">
 </picture>
 <sub>A made-up example.</sub>
 

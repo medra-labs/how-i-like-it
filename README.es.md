@@ -9,7 +9,7 @@
   <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/cover/cover-dark.svg">
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/cover/cover.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/cover/cover-animated-dark.svg">
-  <img src="assets/cover/cover-animated.svg" alt="Un ejemplo inventado. La misma respuesta, primero en un párrafo macizo y luego con lo importante delante y tres pasos. Después, frases dichas en distintas conversaciones se convierten en una propuesta, y lo que se acepta queda en una hoja." width="100%">
+  <img src="assets/cover/cover-animated.svg" alt="Un ejemplo inventado. Trae buenas reglas, pero la misma pregunta, por qué se gasta tan rápido la batería, tiene dos respuestas: una con gatos y otra con perros, como cada persona había pedido. Después, lo que una persona dijo en conversaciones pasadas se convierte en tres reglas. Elige dos, y puede seguir aprendiendo o no." width="100%">
 </picture>
 <sub>Un ejemplo inventado.</sub>
 
