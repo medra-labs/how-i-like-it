@@ -15,7 +15,7 @@
 
 **A skill that makes AI answer clearly, and the way you like.** · [Español](README.es.md)
 
-It comes with a few rules that make answers easy to read. The first time, if you let it, it goes over your past conversations and adapts to you. After that it can keep learning when you correct it, or you can turn that off. And the same rules work in Claude Code, Codex, OpenCode and Grok.
+It comes with a few rules that make answers easy to read, and it saves what you ask it to. It asks once whether it should also learn from how you correct answers, and until you say yes it does not. If you say yes, it can also go over your past conversations and adapt to you. And the same rules work in Claude Code, Codex, OpenCode and Grok.
 
 Going over past conversations works only in Claude Code and Codex for now.
 
@@ -39,12 +39,13 @@ cd how-i-like-it
 node install.mjs
 ```
 
-Then open your agent and ask it anything, or say “go over my past conversations and adapt to how I like my answers”.
+The installer asks whether it should learn from your corrections (or pass `--learn` or `--no-learn`). If it cannot ask, your agent does in the first conversation. You can change your mind at any time.
 
 | To | Do this |
 |---|---|
-| Stop it from learning as you talk | Say “stop learning”, or run `node install.mjs learning off` |
-| Let it learn again | Say “learn from me again”, or run `node install.mjs learning on` |
+| Let it learn from your corrections | Say “learn from me”, or run `node install.mjs learning on` |
+| Stop it | Say “stop learning”, or run `node install.mjs learning off` |
+| Adapt to your past conversations | Say “go over my past conversations and adapt to how I like my answers” |
 | Take it out and keep your file | `node install.mjs uninstall` |
 | Take it out, your file too | `node install.mjs uninstall --all` |
 

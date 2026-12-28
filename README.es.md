@@ -15,7 +15,7 @@
 
 **Una skill para que la IA te conteste claro y como a ti te gusta.** · [English](README.md)
 
-Viene con unas pocas reglas para que las respuestas se lean fácil. La primera vez, si le dejas, repasa tus conversaciones anteriores y se adapta a ti. Después puede seguir aprendiendo de lo que le corriges, o lo apagas. Y las mismas reglas sirven en Claude Code, Codex, OpenCode y Grok.
+Viene con unas pocas reglas para que las respuestas se lean fácil, y guarda lo que le pidas. Pregunta una vez si además quieres que aprenda de cómo le corriges, y hasta que digas que sí, no lo hace. Si dices que sí, también puede repasar tus conversaciones anteriores y adaptarse a ti. Y las mismas reglas sirven en Claude Code, Codex, OpenCode y Grok.
 
 El repaso de conversaciones, por ahora, solo funciona en Claude Code y Codex.
 
@@ -39,12 +39,13 @@ cd how-i-like-it
 node install.mjs
 ```
 
-Después abre tu agente y pregúntale lo que sea, o dile «repasa mis conversaciones anteriores y adáptate a cómo me gustan las respuestas».
+El instalador pregunta si quieres que aprenda de tus correcciones (o pasa `--learn` o `--no-learn`). Si no puede preguntar, lo hace tu agente en la primera conversación. Puedes cambiar de idea cuando quieras.
 
 | Para | Haz esto |
 |---|---|
-| Que deje de aprender mientras habláis | Dile «deja de aprender», o ejecuta `node install.mjs learning off` |
-| Que vuelva a aprender | Dile «vuelve a aprender de mí», o ejecuta `node install.mjs learning on` |
+| Que aprenda de tus correcciones | Dile «aprende de mí», o ejecuta `node install.mjs learning on` |
+| Que deje de hacerlo | Dile «deja de aprender», o ejecuta `node install.mjs learning off` |
+| Que se adapte a tus conversaciones anteriores | Dile «repasa mis conversaciones anteriores y adáptate a cómo me gustan las respuestas» |
 | Quitarla y conservar tu archivo | `node install.mjs uninstall` |
 | Quitarla, con tu archivo | `node install.mjs uninstall --all` |
 
