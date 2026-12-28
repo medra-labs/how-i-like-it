@@ -13,9 +13,9 @@
 </picture>
 <sub>A made-up example.</sub>
 
-**A skill that makes AI answer clearly, and the way you like.** · [Español](README.es.md)
+**How I Like It is a skill that makes your AI answer the way you like.** · [Español](README.es.md)
 
-It comes with a few rules that make answers easy to read, and it saves what you ask it to. It asks once whether it should also learn from how you correct answers, and until you say yes it does not. If you say yes, it can also go over your past conversations and adapt to you. And the same rules work in Claude Code, Codex, OpenCode and Grok.
+You correct your AI on the same things again and again, and it forgets. How I Like It comes with a few rules that make answers easy to read, and it saves what you ask it to. But what is best for one person is not for another: it can go over your past conversations and propose your own rules, and you choose which to keep. It can also keep learning from how you correct it, or not. It asks once, offers the past conversations if you say yes, and until then does not learn by itself. The same rules work in Claude Code, Codex, OpenCode and Grok.
 
 Going over past conversations works only in Claude Code and Codex for now.
 

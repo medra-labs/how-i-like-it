@@ -13,9 +13,9 @@
 </picture>
 <sub>Un ejemplo inventado.</sub>
 
-**Una skill para que la IA te conteste claro y como a ti te gusta.** · [English](README.md)
+**Una skill para que tu IA te conteste como a ti te gusta.** · [English](README.md)
 
-Viene con unas pocas reglas para que las respuestas se lean fácil, y guarda lo que le pidas. Pregunta una vez si además quieres que aprenda de cómo le corriges, y hasta que digas que sí, no lo hace. Si dices que sí, también puede repasar tus conversaciones anteriores y adaptarse a ti. Y las mismas reglas sirven en Claude Code, Codex, OpenCode y Grok.
+Le corriges a la IA lo mismo una y otra vez, y se le olvida. How I Like It viene con unas pocas reglas para que las respuestas se lean fácil, y guarda lo que le pidas. Pero lo mejor para uno no lo es para otro: puede repasar tus conversaciones anteriores y proponerte tus propias reglas, y tú eliges cuáles se quedan. También puede seguir aprendiendo de cómo le corriges, o no. Pregunta una vez, ofrece repasar las conversaciones si dices que sí, y hasta entonces no aprende por su cuenta. Las mismas reglas sirven en Claude Code, Codex, OpenCode y Grok.
 
 El repaso de conversaciones, por ahora, solo funciona en Claude Code y Codex.
 
