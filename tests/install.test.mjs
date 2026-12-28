@@ -132,7 +132,8 @@ test("the product can be renamed by renaming the folder and the text", (t) => {
 test("learning is turned off from the installer, and installing again respects it", (t) => {
   const HOME = lived(t);
   const rules = () => fs.readFileSync(path.join(HOME, ".claude/CLAUDE.md"), "utf8");
-  assert.match(run(HOME, ["install", "--learn"]), /learning off/);
+  run(HOME, []);
+  assert.match(run(HOME, ["learning", "on"]), /Learning as you talk: on/);
   assert.match(rules(), /## Learning/);
   run(HOME, ["learning", "off"]);
   run(HOME, []);
@@ -160,9 +161,11 @@ test("the skill ships with the description that does not react, and the other on
 test("install, say no, then yes, then update: the description follows me.md", (t) => {
   const HOME = lived(t);
   const both = (which) => assert.deepEqual(described(HOME), [DESCRIPTIONS[which], DESCRIPTIONS[which]]);
-  run(HOME, ["install", "--no-learn"]);
+  run(HOME, []);
+  run(HOME, ["learning", "off"]);
   both("off");
-  assert.doesNotMatch(fs.readFileSync(path.join(HOME, ".claude/CLAUDE.md"), "utf8"), /## First time|## Learning/);
+  assert.match(fs.readFileSync(path.join(HOME, ".claude/CLAUDE.md"), "utf8"), /## First time \(learning decided\)/);
+  assert.doesNotMatch(fs.readFileSync(path.join(HOME, ".claude/CLAUDE.md"), "utf8"), /## Learning/);
   assert.match(run(HOME, ["learning", "on"]), /from your next conversation/);
   both("on");
   run(HOME, []);

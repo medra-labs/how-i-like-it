@@ -17,7 +17,7 @@ const NOT_COPIED = /^## (Noticed|About me|In .+|Learning \(off\))$/;
 const LEARNING = /^## Learning[ \t]*(?=\r?$)/m;
 const LEARNING_OFF = /^## Learning \(off\)[ \t]*(?=\r?$)/m;
 /** The question or offer of the first conversation. It is in the file until an agent makes it. */
-const FIRST_TIME = /^## First time[ \t]*\r?$[^]*?(?=^##? |$(?![^]))/m;
+const FIRST_TIME = /^## First time(?: \(learning decided\))?[ \t]*\r?$[^]*?(?=^##? |$(?![^]))/m;
 
 const read = (file) => (fs.existsSync(file) ? fs.readFileSync(file, "utf8") : null);
 
@@ -133,15 +133,15 @@ function section(title, env) {
   return starter(env).match(new RegExp(`^## ${title}\\b[^]*?(?=^##? |$(?![^]))`, "m"))[0].trim();
 }
 
-/** Turns learning on or off by its heading, so the words under it are never lost. Off also answers the first question. */
-export function withLearning(text, on, env = process.env) {
+/** Turns learning on or off by its heading, so the words under it are never lost. The first conversation then does not ask about it. */
+export function withLearning(before, on, env = process.env) {
+  const text = before.replace(/^## First time(?=[ \t]*\r?$)/m, "## First time (learning decided)");
   if (on) {
     if (LEARNING.test(text)) return text;
     if (LEARNING_OFF.test(text)) return text.replace(LEARNING_OFF, "## Learning");
     return `${text.trimEnd()}\n\n${section("Learning", env).replace(LEARNING_OFF, "## Learning")}\n`;
   }
-  let off = text.replace(LEARNING, "## Learning (off)");
-  if (FIRST_TIME.test(off)) off = `${off.replace(FIRST_TIME, "").trimEnd()}\n`;
+  const off = text.replace(LEARNING, "## Learning (off)");
   return /^## Saving[ \t]*\r?$/m.test(off) ? off : `${off.trimEnd()}\n\n${section("Saving", env)}\n`;
 }
 

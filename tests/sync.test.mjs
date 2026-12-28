@@ -253,13 +253,13 @@ test("learning can be turned off and on, and the person's own words under it are
   assert.doesNotMatch(read(files.Codex), /My own line|## Learning/);
   assert.match(read(files.Codex), /Answer what I asked/);
   const off = read(mine);
-  assert.doesNotMatch(off, /## First time/);
+  assert.match(off, /## First time \(learning decided\)/);
   assert.match(ask("note", "wanted a table").out, /Learning is off/);
   ask("learning", "off");
   run("sync");
   assert.equal(read(mine), off);
   ask("learning", "on");
-  assert.equal(read(mine), before.replace(/\n## First time[^]*$/, ""));
+  assert.equal(read(mine), before);
   assert.match(read(files.Codex), /My own line/);
   assert.equal(ask("learning", "maybe").code, 2);
 });

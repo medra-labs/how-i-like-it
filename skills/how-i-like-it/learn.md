@@ -11,7 +11,3 @@ Only while `me.md` has a `## Learning` section.
 - A rule already covers it: you did not follow it. Follow it, and propose only to make it more exact.
 
 Never open the reply by talking about preferences, notes or this skill.
-
-## Offer to look back
-
-Only in Claude Code and Codex. End your reply with one line in their language: `Shall I go over your past conversations and adapt to how you like your answers? I will tell you what I would read before I read it.` If they say yes, follow [look-back.md](look-back.md).

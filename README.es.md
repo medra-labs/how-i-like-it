@@ -15,7 +15,7 @@
 
 **Una skill para que tu IA te conteste como a ti te gusta.** · [English](README.md)
 
-Le corriges a la IA lo mismo una y otra vez, y se le olvida. How I Like It viene con unas pocas reglas para que las respuestas se lean fácil, y guarda lo que le pidas. Pero lo mejor para uno no lo es para otro: puede repasar tus conversaciones anteriores y proponerte tus propias reglas, y tú eliges cuáles se quedan. También puede seguir aprendiendo de cómo le corriges, o no. Pregunta una vez, ofrece repasar las conversaciones si dices que sí, y hasta entonces no aprende por su cuenta. Las mismas reglas sirven en Claude Code, Codex, OpenCode y Grok.
+Le corriges a la IA lo mismo una y otra vez, y se le olvida. How I Like It viene con unas pocas reglas para que las respuestas se lean fácil, y guarda lo que le pidas. Pero lo mejor para uno no lo es para otro: puede repasar tus conversaciones anteriores y proponerte tus propias reglas, y tú eliges cuáles se quedan. También puede seguir aprendiendo de cómo le corriges, o no. La primera vez pregunta las dos cosas: tus conversaciones anteriores y si sigue aprendiendo. Hasta que digas que sí a eso, no aprende por su cuenta. Las mismas reglas sirven en Claude Code, Codex, OpenCode y Grok.
 
 El repaso de conversaciones, por ahora, solo funciona en Claude Code y Codex.
 
@@ -39,7 +39,7 @@ cd how-i-like-it
 node install.mjs
 ```
 
-El instalador pregunta si quieres que aprenda de tus correcciones (o pasa `--learn` o `--no-learn`). Si no puede preguntar, lo hace tu agente en la primera conversación. Puedes cambiar de idea cuando quieras.
+Después abre tu agente y pregúntale lo que sea. En esa primera conversación pregunta si repasa las anteriores y si sigue aprendiendo. Puedes cambiar de idea cuando quieras.
 
 | Para | Haz esto |
 |---|---|

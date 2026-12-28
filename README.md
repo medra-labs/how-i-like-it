@@ -15,7 +15,7 @@
 
 **How I Like It is a skill that makes your AI answer the way you like.** · [Español](README.es.md)
 
-You correct your AI on the same things again and again, and it forgets. How I Like It comes with a few rules that make answers easy to read, and it saves what you ask it to. But what is best for one person is not for another: it can go over your past conversations and propose your own rules, and you choose which to keep. It can also keep learning from how you correct it, or not. It asks once, offers the past conversations if you say yes, and until then does not learn by itself. The same rules work in Claude Code, Codex, OpenCode and Grok.
+You correct your AI on the same things again and again, and it forgets. How I Like It comes with a few rules that make answers easy to read, and it saves what you ask it to. But what is best for one person is not for another: it can go over your past conversations and propose your own rules, and you choose which to keep. It can also keep learning from how you correct it, or not. The first time, it asks about both: your past conversations and whether to keep learning. Until you say yes to that, it does not learn by itself. The same rules work in Claude Code, Codex, OpenCode and Grok.
 
 Going over past conversations works only in Claude Code and Codex for now.
 
@@ -39,7 +39,7 @@ cd how-i-like-it
 node install.mjs
 ```
 
-The installer asks whether it should learn from your corrections (or pass `--learn` or `--no-learn`). If it cannot ask, your agent does in the first conversation. You can change your mind at any time.
+Then open your agent and ask it anything. In that first conversation it asks whether to go over your past ones and whether to keep learning. You can change your mind at any time.
 
 | To | Do this |
 |---|---|

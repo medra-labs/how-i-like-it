@@ -29,10 +29,12 @@ Asked to learn from past conversations, or what they keep correcting, follow [lo
 
 ## First time
 
-Only while `me.md` has a `## First time` section. Run `node scripts/sync.mjs offered` first: it happens only once. Then answer them.
+Only while `me.md` has a `## First time` section. Run `node scripts/sync.mjs offered` first: it happens only once. Answer them, then end with these two, together and short, in their language:
 
-- Learning is off: end with one question in their language, `Should I learn from how you correct my answers? If not, I only save what you ask me to.` On yes, run `learning on`, say that it is fully on from the next conversation, and follow "Offer to look back" in [learn.md](learn.md). On no, run `learning off`.
-- Learning is on: follow "Offer to look back" in [learn.md](learn.md).
+1. Only in Claude Code and Codex: `Shall I go over your past conversations and propose rules of your own? I say what I would read before I read it, and you choose.`
+2. Only if learning is off and that heading does not say `(learning decided)`: `Shall I keep learning from how you correct me? If not, I only save what you ask.`
+
+Each is answered on its own. Yes to the first: follow [look-back.md](look-back.md), whatever they say to the second. Yes to the second: run `learning on` and say it is fully on from the next conversation. No to it: run `learning off`.
 
 ## Write a rule
 
