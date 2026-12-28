@@ -19,6 +19,9 @@ const LEARNING_OFF = /^## Learning \(off\)[ \t]*(?=\r?$)/m;
 /** The question or offer of the first conversation. It is in the file until an agent makes it. */
 const FIRST_TIME = /^## First time(?: \(learning decided\))?[ \t]*\r?$[^]*?(?=^##? |$(?![^]))/m;
 
+/** Where the part about learning starts in an installed SKILL.md. */
+const PART = "\n<!-- learning -->\n";
+
 const read = (file) => (fs.existsSync(file) ? fs.readFileSync(file, "utf8") : null);
 
 /** Replaces a leading ~ and ${VAR:-default}. */
@@ -146,7 +149,8 @@ export function withLearning(before, on, env = process.env) {
 }
 
 /**
- * Gives the installed copies of the skill the description that fits: the one that reacts, only with learning on.
+ * Gives the installed copies of the skill the description and the pages that fit: the one that reacts, and learn.md
+ * at the end of SKILL.md, only with learning on.
  * A repository that holds the skill is left alone. A copy that cannot be written keeps its own, and me.md still decides.
  */
 function describe(on, env, log) {
@@ -160,7 +164,9 @@ function describe(on, env, log) {
     const text = read(file);
     const list = read(path.join(folder, "descriptions.json"));
     if (!list || !text.includes(`\nname: ${NAME}\n`)) continue;
-    const next = text.replace(/^description: .*$/m, () => `description: ${JSON.parse(list)[on ? "on" : "off"]}`);
+    const page = text.split(PART)[0].replace(/^description: .*$/m, () => `description: ${JSON.parse(list)[on ? "on" : "off"]}`);
+    const learning = on && read(path.join(folder, "learn.md"));
+    const next = learning ? `${page.trimEnd()}\n${PART}${learning}` : `${page.trimEnd()}\n`;
     if (next === text) continue;
     try {
       save(file, next);

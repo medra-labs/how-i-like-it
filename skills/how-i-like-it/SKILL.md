@@ -7,7 +7,7 @@ description: Saves, shows, changes and removes how this person wants to be answe
 
 How this person likes to be treated is in `~/.config/how-i-like-it/me.md`, copied into the rules of each agent.
 
-**Only if `me.md` has a `## Learning` section** (not `## Learning (off)`) is learning on: then also follow [learn.md](learn.md).
+Learning is on only if `me.md` has a `## Learning` section (not `## Learning (off)`). Then also follow "Learning is on" at the end of this page, or [learn.md](learn.md) if it is not there.
 
 ## Commands
 
@@ -21,7 +21,7 @@ To set up or remove the skill, follow [set-up.md](set-up.md).
 
 ## Save what they ask
 
-Save what they ask you to keep: "from now on", "always", "never", "remember this". Anything else, such as "shorter" or "in prose, please", is about this reply: do it and, unless learning is on, note nothing, propose nothing and save nothing. A wish about the work (a text, page, design or code, or "in this project") is not about you.
+Save at once a wish they mean to last, even inside a question or a complaint: "from now on", "always", "never", "remember", or anything said about how you are with them in general and not about this answer. What is only about this reply, such as "shorter" or "in prose, please", you just do: unless learning is on, note nothing, propose nothing and save nothing. A wish about the work (a text, page, design or code, or "in this project") is not about you.
 
 To save: write the rule, run the script and tell them in one line, in their language: `Saved: explain any name I make up.` Say saved only after the script has said `ready`. If you could not write or run it: `Not saved: I cannot write outside this project. Paste this line in your file: ...`. Never promise "from now on" for what lasts only this conversation.
 

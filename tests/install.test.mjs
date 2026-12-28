@@ -153,6 +153,9 @@ const DESCRIPTIONS = JSON.parse(fs.readFileSync(path.join(REPO, "skills", NAME, 
 const described = (HOME) => [".agents/skills", ".claude/skills"].map((folder) =>
   fs.readFileSync(path.join(HOME, folder, NAME, "SKILL.md"), "utf8").match(/^description: (.*)$/m)[1]);
 
+const hasPart = (HOME) => [".agents/skills", ".claude/skills"].map((folder) =>
+  fs.readFileSync(path.join(HOME, folder, NAME, "SKILL.md"), "utf8").includes("# Learning is on"));
+
 test("the skill ships with the description that does not react, and the other one is only for learning", () => {
   assert.equal(fs.readFileSync(path.join(REPO, "skills", NAME, "SKILL.md"), "utf8").match(/^description: (.*)$/m)[1], DESCRIPTIONS.off);
   for (const text of Object.values(DESCRIPTIONS)) assert.ok(text.length <= 1024);
@@ -170,8 +173,14 @@ test("install, say no, then yes, then update: the description follows me.md", (t
   both("on");
   run(HOME, []);
   both("on");
+  assert.deepEqual(hasPart(HOME), [true, true]);
+  const page = fs.readFileSync(path.join(HOME, ".claude/skills", NAME, "SKILL.md"), "utf8");
+  run(HOME, []);
+  assert.equal(fs.readFileSync(path.join(HOME, ".claude/skills", NAME, "SKILL.md"), "utf8"), page);
   run(HOME, ["learning", "off"]);
   both("off");
+  assert.deepEqual(hasPart(HOME), [false, false]);
+  assert.equal(fs.readFileSync(path.join(HOME, ".claude/skills", NAME, "SKILL.md"), "utf8"), fs.readFileSync(path.join(REPO, "skills", NAME, "SKILL.md"), "utf8"));
   assert.equal(fs.readFileSync(path.join(REPO, "skills", NAME, "SKILL.md"), "utf8").match(/^description: (.*)$/m)[1], DESCRIPTIONS.off);
 });
 

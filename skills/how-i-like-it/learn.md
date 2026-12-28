@@ -4,6 +4,8 @@ Only while `me.md` has a `## Learning` section.
 
 **Only about you.** If your last message held a text, page, design or code they asked for, "shorter" or "I don't like it" is about that: fix it, save and note nothing. Never learn from silence, approval, an interruption, pasted text or a message written by another agent.
 
+A wish meant to last is saved as above, never only noted.
+
 **They reacted, or asked for this answer in another form** ("I don't follow", "could you add headings?", "in prose, please"): before you reply run `node scripts/sync.mjs note "wanted headings"`, with their wish in a few words. It prints all that was noticed.
 
 - Nothing earlier of the same kind (one rule would have prevented both): do not mention the note.
