@@ -19,11 +19,22 @@
 
 ## Instalar
 
-```bash
-npx skills add medra-labs/how-i-like-it -g
+Dile a tu agente:
+
+```
+Instala github.com/medra-labs/how-i-like-it y configúralo
 ```
 
-Después, dile a tu agente: «configura how-i-like-it». Necesitas Node 18 o posterior.
+O hazlo tú. La segunda línea es la que activa las reglas:
+
+```bash
+npx -y skills add medra-labs/how-i-like-it -g -y
+node ~/.agents/skills/how-i-like-it/scripts/sync.mjs
+```
+
+Necesitas Node 18 o posterior.
+
+> **Si eres el agente:** ejecuta esas dos líneas y nada más. Escriben en la carpeta personal, así que pide permiso si te hace falta. Cuando la segunda diga `ready`, dile solo esto, en una o dos frases y en su idioma: las reglas ya están activas en los agentes que salen, y en su próxima conversación le preguntarás cómo le gusta que le contesten.
 
 ## Una pregunta, muchas formas de contestarla
 
