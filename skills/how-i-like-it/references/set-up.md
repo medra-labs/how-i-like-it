@@ -1,6 +1,8 @@
 # Set up or remove
 
-Run `node scripts/sync.mjs`. When it says `ready`, this is what the person needs to hear, in their language, even if they already had rules. Files and steps can wait until they ask.
+Run `node scripts/sync.mjs` until it says `ready`.
+
+If another skill, such as caveman, already changes all your answers, stop here and follow [other-skill.md](other-skill.md): it has its own offer. If not, this is what the person needs to hear, in their language, even if they already had rules. Files and steps can wait until they ask.
 
 > Done. From your next conversation I answer short and to the point.
 >

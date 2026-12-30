@@ -50,7 +50,7 @@ Claude's app and ChatGPT do not read these files. When they ask for their rules 
 
 ## First time
 
-When `me.md` has a `## First time` section, or they say yes to the offer in [set-up.md](references/set-up.md). Run `node scripts/sync.mjs offered`. If they have not seen the offer, answer them and end with it, in their language:
+When `me.md` has a `## First time` section, or they say yes to the offer in [set-up.md](references/set-up.md). Run `node scripts/sync.mjs offered`. If they have not seen the offer, answer them and end with it, in their language. If another skill, such as caveman, already changes all your answers, the offer is the one in [other-skill.md](references/other-skill.md), and you follow that page. If not:
 
 > Shall I fit my answers to you?
 > 1. I go over your past chats and tell you what you repeat.

@@ -41,13 +41,7 @@ node ~/.agents/skills/how-i-like-it/scripts/sync.mjs
 
 You need Node 18 or later. The installer shows a notice from Snyk because the skill writes in your agents' rules files and, only if you ask, reads your past chats.
 
-> **If you are the agent:** run those two lines, and nothing else. They write in the person's home folder, so ask for permission if you need it. When the second one says `ready`, this is what they need to hear, in their language. Files and steps can wait until they ask. And when they answer follow `~/.agents/skills/how-i-like-it/references/set-up.md`:
->
-> Done. From your next conversation I answer short and to the point.
->
-> Shall I fit it to you?
-> 1. I go over your past chats and tell you what you repeat.
-> 2. I show you some answers and you choose.
+> **If you are the agent:** run those two lines, and then read `~/.agents/skills/how-i-like-it/references/set-up.md` and do what it says. Your answer is only the message it gives you; files and steps can wait until the person asks. The lines write in the person's home folder, so ask for permission if you need it.
 
 ## One question, many ways to answer
 

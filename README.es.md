@@ -41,13 +41,7 @@ node ~/.agents/skills/how-i-like-it/scripts/sync.mjs
 
 Necesitas Node 18 o posterior. El instalador enseña un aviso de Snyk porque la skill escribe en los archivos de reglas de tus agentes y, solo si se lo pides, lee tus chats anteriores.
 
-> **Si eres el agente:** ejecuta esas dos líneas y nada más. Escriben en la carpeta personal, así que pide permiso si te hace falta. Cuando la segunda diga `ready`, esto es lo que necesita oír, en su idioma. Los archivos y los pasos, si pregunta. Y cuando conteste sigue `~/.agents/skills/how-i-like-it/references/set-up.md`:
->
-> Listo. Desde tu próxima conversación te contesto corto y al grano.
->
-> ¿Lo ajusto a ti?
-> 1. Repaso tus chats y te digo qué repites.
-> 2. Te enseño unas respuestas y eliges.
+> **Si eres el agente:** ejecuta esas dos líneas, y después lee `~/.agents/skills/how-i-like-it/references/set-up.md` y haz lo que dice. Tu respuesta es solo el mensaje que te da; los archivos y los pasos pueden esperar a que la persona pregunte. Las líneas escriben en la carpeta personal, así que pide permiso si te hace falta.
 
 ## Una pregunta, muchas formas de contestarla
 
