@@ -35,7 +35,7 @@ No person has compared the answers yet. Every judge is a model.
 
 ## What keeps it honest
 
-- The bar for the learning test was committed before running it. This repository was published as one commit, so that order cannot be checked from its history.
+- The bar for the learning test was committed before running it. The public history leaves out the older versions of these pages, where the bars were written, so that order cannot be checked here.
 - The invented people and the held-out cases were written by another model. The author of the skill does not read them before the result.
 - The skill is frozen while it is tested. If it changes after a result, the next test needs new people.
 - Our skill is compared with rules learned from **somebody else**. If those help as much, it is not getting to know anyone.
