@@ -15,11 +15,11 @@
 
 **Una skill para que tu IA te conteste como a ti te gusta.** · [English](README.md)
 
-Viene con unas pocas reglas buenas, para que las respuestas se lean fácil desde el principio.
+Viene con unas pocas reglas para que las respuestas sean cortas y fáciles de leer. Luego la haces tuya:
 
-Pero lo mejor para ti no es lo mejor para otra persona. Por eso puede repasar tus conversaciones anteriores con todos tus agentes, encontrar lo que pides una y otra vez y proponerte tus propias reglas. O puede enseñarte unas respuestas de ejemplo para que elijas las que te gustan. Tú decides qué reglas se quedan. Se ha visto funcionar en Claude Code, Codex, OpenCode y Grok.
-
-Y puede seguir aprendiendo de cómo le corriges, o no. Tú decides.
+- Repasa tus conversaciones anteriores con todos tus agentes, encuentra lo que pides una y otra vez y te propone reglas.
+- O te enseña la misma respuesta escrita de siete maneras, y eliges.
+- Puede seguir aprendiendo de cómo le corriges, o no.
 
 <p align="center">
   <picture>
@@ -39,9 +39,9 @@ cd how-i-like-it
 node install.mjs
 ```
 
-Abre tu agente y pregúntale lo que sea. En esa primera conversación te pregunta si repasa las anteriores, si te enseña respuestas de ejemplo o las dos cosas, y si sigue aprendiendo.
+Abre tu agente y pregúntale lo que sea. La primera vez te ofrece las tres cosas.
 
-Tus preferencias están en `~/.config/how-i-like-it/me.md`. Puedes leerlo y editarlo, y todos los agentes reciben las mismas reglas. La hemos visto funcionar en Claude Code, Codex, OpenCode y Grok.
+Tus preferencias están en `~/.config/how-i-like-it/me.md`. Puedes editarlo, y todos los agentes reciben las mismas reglas. La hemos visto funcionar en Claude Code, Codex, OpenCode y Grok.
 
 | Para | Di o ejecuta |
 |---|---|

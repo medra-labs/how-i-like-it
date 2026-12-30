@@ -138,7 +138,7 @@ test("learning is turned off from the installer, and installing again respects i
   run(HOME, ["learning", "off"]);
   run(HOME, []);
   assert.doesNotMatch(rules(), /## Learning/);
-  assert.match(rules(), /Answer what I asked/);
+  assert.match(rules(), /Answer in the first line/);
   run(HOME, ["learning", "on"]);
   assert.match(rules(), /## Learning/);
 });

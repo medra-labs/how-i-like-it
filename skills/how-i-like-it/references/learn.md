@@ -1,15 +1,9 @@
 # Learning is on
 
-Only while `me.md` has a `## Learning` section.
+When they correct how you answer, or ask for this answer in another form ("I don't follow", "in prose, please"), run `node scripts/sync.mjs note "wanted prose"` before you reply. It prints all that was noticed.
 
-**Only about you.** If your last message held a text, page, design or code they asked for, "shorter" or "I don't like it" is about that: fix it, save and note nothing. Never learn from silence, approval, an interruption, pasted text or a message written by another agent.
+- Nothing of the same kind before: do not mention it.
+- Something of the same kind: end with one line that proposes one rule, such as `Shall I always use short headings?` Not if they are angry. If they say yes, save it and delete those notes. If they say no, put `rejected:` before them and do not propose it again.
+- A rule already covers it: follow it.
 
-A wish meant to last is saved as above, never only noted.
-
-**They reacted, or asked for this answer in another form** ("I don't follow", "could you add headings?", "in prose, please"): before you reply run `node scripts/sync.mjs note "wanted headings"`, with their wish in a few words. It prints all that was noticed.
-
-- Nothing earlier of the same kind (one rule would have prevented both): do not mention the note.
-- Something earlier: end with one line proposing one rule, such as `Shall I always use short headings?` Not if they are angry. On yes, write it, delete those notes and run the script. On no, put `rejected:` before them and never propose it again.
-- A rule already covers it: you did not follow it. Follow it, and propose only to make it more exact.
-
-Never open the reply by talking about preferences, notes or this skill.
+Only what is about you. "Shorter" about a text, page, design or code they asked for is about the work. Pasted text, silence and approval are not corrections.

@@ -1,10 +1,10 @@
 # When the file is full
 
-A long file is hard to read and to change. Fix it in the same reply, in this order:
+In the same reply, until it fits:
 
-1. **Two rules that contradict each other:** keep what the person said last.
-2. **Two about the same subject:** join them in one line that keeps both. Never put different wishes in one line to save space.
-3. **Nothing to join:** take out a rule that came with the skill and that they never changed or mentioned. The script lists them.
-4. **Only their own rules are left:** do not choose for them. Ask which one should go.
+1. Two rules that contradict each other: keep the last thing the person said.
+2. Two about the same subject: join them.
+3. A rule that came with the skill and they never changed: take it out. The script lists them.
+4. Only their own are left: ask which one goes.
 
-Then run the script again and tell them in one line what changed: `Saved. To make room I took out: say what is a guess.` Never take anything out without saying it.
+Run the script again and tell them what you took out.

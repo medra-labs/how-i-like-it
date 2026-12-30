@@ -15,11 +15,11 @@
 
 **A skill that makes your AI answer the way you like.** · [Español](README.es.md)
 
-It comes with a few good rules, so answers are easy to read from the start.
+It comes with a few rules that make answers short and easy to read. Then you make it yours:
 
-But what is best for you is not what is best for someone else. So it can go through your past conversations with all your agents, find what you keep asking for, and propose your own rules. Or it can show you a few sample answers, and you pick the ones you like. You choose which rules stay. It has been seen working in Claude Code, Codex, OpenCode and Grok.
-
-And it can keep learning from how you correct it, or not. You decide.
+- It goes through your past conversations with all your agents, finds what you keep asking for and proposes rules.
+- Or it shows you the same answer written in seven ways, and you pick.
+- It can keep learning from how you correct it, or not.
 
 <p align="center">
   <picture>
@@ -39,9 +39,9 @@ cd how-i-like-it
 node install.mjs
 ```
 
-Open your agent and ask it anything. In that first conversation it asks whether to go through your past ones, to show you sample answers, or both, and whether to keep learning.
+Open your agent and ask it anything. The first time, it offers all three.
 
-Your preferences live in `~/.config/how-i-like-it/me.md`. You can read it and edit it, and every agent gets the same rules. It has been seen working in Claude Code, Codex, OpenCode and Grok.
+Your preferences live in `~/.config/how-i-like-it/me.md`. You can edit it, and every agent gets the same rules. It has been seen working in Claude Code, Codex, OpenCode and Grok.
 
 | To | Say or run |
 |---|---|

@@ -35,7 +35,7 @@ test("sync creates the person's file and reaches every installed agent", (t) => 
   assert.equal(read(mine), read(path.join(SKILL, "assets/starter.md")));
   assert.equal(read(files.Grok), "Mine.\n", "Grok already reads Claude's file");
   delete files.Grok;
-  for (const file of Object.values(files)) assert.match(read(file), /^Mine\.\n[^]*Answer what I asked/);
+  for (const file of Object.values(files)) assert.match(read(file), /^Mine\.\n[^]*Answer in the first line/);
 });
 
 test("remove gives back each file byte for byte", (t) => {
@@ -85,7 +85,7 @@ test("an edit in the person's file replaces the old copy", (t) => {
   assert.match(run("status").out, /Codex: has an older copy/);
   run("sync");
   assert.match(read(files.Codex), /Only this/);
-  assert.doesNotMatch(read(files.Codex), /Answer what I asked/);
+  assert.doesNotMatch(read(files.Codex), /Answer in the first line/);
   assert.match(run("status").out, /Codex: ready/);
 });
 
@@ -141,7 +141,7 @@ test("too many rules, or one that is too long, are reported and nothing is lost"
   const { code, out } = run("sync");
   assert.equal(code, 0);
   assert.match(out, /TOO MANY RULES: 21, and the limit is 20/);
-  assert.match(out, /never changed them:\n  - Answer what I asked/);
+  assert.match(out, /never changed them:\n  - Answer in the first line/);
   assert.doesNotMatch(out, /  - Mine/);
   assert.equal(read(mine), add(21 - own));
   assert.match(read(files.Codex), new RegExp(`- Mine ${20 - own}\\.`));
@@ -177,7 +177,7 @@ test("OpenCode gets its own file even when Claude's exists", (t) => {
   const { files, run } = setup(t, ["Claude Code", "OpenCode"]);
   fs.writeFileSync(files["Claude Code"], "Mine.\n");
   run("sync");
-  assert.match(read(files.OpenCode), /Answer what I asked/);
+  assert.match(read(files.OpenCode), /Answer in the first line/);
 });
 
 test("a Codex override file is reported instead of writing where nobody reads", (t) => {
@@ -195,7 +195,7 @@ test("damaged markers stop that agent only, and its file is not touched", (t) =>
   assert.equal(code, 1);
   assert.match(out, /Claude Code: failed/);
   assert.equal(read(files["Claude Code"]), damaged);
-  assert.match(read(files.Codex), /Answer what I asked/);
+  assert.match(read(files.Codex), /Answer in the first line/);
 });
 
 test("each agent can be taken off the list and the rest still work", async (t) => {
@@ -209,7 +209,7 @@ test("each agent can be taken off the list and the rest still work", async (t) =
     assert.equal(run("sync", script.main).code, 0);
     for (const [name, file] of Object.entries(files)) {
       const expected = name === "Grok" ? gone.name === "Claude Code" : name !== gone.name;
-      assert.equal(read(file).includes("Answer what I asked"), expected, `${name} without ${gone.name}`);
+      assert.equal(read(file).includes("Answer in the first line"), expected, `${name} without ${gone.name}`);
     }
   }
 });
@@ -256,7 +256,7 @@ test("learning can be turned off and on, and the person's own words under it are
   assert.match(run("status").out, /Learning as you talk: on/);
   assert.match(ask("learning", "off").out, /Learning as you talk: off/);
   assert.doesNotMatch(read(files.Codex), /My own line|## Learning/);
-  assert.match(read(files.Codex), /Answer what I asked/);
+  assert.match(read(files.Codex), /Answer in the first line/);
   const off = read(mine);
   assert.match(off, /## First time \(learning decided\)/);
   assert.match(ask("note", "wanted a table").out, /Learning is off/);
