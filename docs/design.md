@@ -101,7 +101,7 @@ The counts come from [our reading of 17 skills](research/2-best-skills.md#rules-
 | Rule | Where it comes from |
 |---|---|
 | Answer in the first line | 4 skills: caveman, i-have-adhd, humanizer, visual-explainer |
-| Keep it short, a few lines | caveman, i-have-adhd. Asked for by the author on 30 December 2026. With Opus 5.6, eight answers with it and eight without: 154 words on average instead of 316. "No word to spare" follows caveman: with a page of notes to answer from, twelve answers each, Opus 5.6 went from 233 words to 187 and Sonnet 5.5 from 130 to 148, and no warning was lost |
+| Keep it short, a few lines | caveman, i-have-adhd. Asked for by the author on 30 December 2026. With Opus 5.6, eight answers with it and eight without: 154 words on average instead of 316 |
 | No introduction, no repeating, no goodbye | 3 skills: caveman, i-have-adhd, humanizer |
 | Direct, no praise for questions | i-have-adhd bans "Great question". Asked for by the author on 30 December 2026 |
 | Number the steps when there are several | 3 skills: i-have-adhd, grilling, visual-explainer |

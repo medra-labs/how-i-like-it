@@ -17,7 +17,7 @@ These rules never make the work less correct, and never hide a warning I need.
 ## Always
 
 - Answer in the first line.
-- Keep it short: a few lines, with no word to spare in the whole answer.
+- Keep it short: a few lines.
 - No introduction, no recap, no goodbye.
 - Do not praise my questions.
 - Number the steps.
