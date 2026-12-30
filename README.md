@@ -17,6 +17,15 @@
   <a href="README.es.md">Español</a>
 </p>
 
+*Why is the sky blue?*
+
+| By default | With your rules: “one line, and an everyday comparison when I ask why” |
+|---|---|
+| The sky is blue because of **Rayleigh scattering**. Sunlight contains all the visible colors, and as it passes through the atmosphere, gas molecules (mostly nitrogen and oxygen) scatter shorter wavelengths far more strongly than longer ones. The strength of the effect goes as 1/λ⁴, so blue light at about 450 nm scatters roughly 4 times more than red light at about 650 nm. That scattered blue light reaches your eyes from every direction, so the whole sky looks blue. […] | Air scatters sunlight's short blue waves far more than its long red ones, like small ripples bouncing off pebbles while big waves roll past, so blue reaches your eyes from every direction (at sunset, the light crosses more air and loses its blue, leaving red). |
+| **174 words** | **45 words** |
+
+<sub>Real answers from Claude Opus 5.6, one run each. [Read them whole](docs/examples/before-after.md).</sub>
+
 ## Install
 
 Tell your agent:
@@ -44,14 +53,14 @@ You need Node 18 or later. The installer shows a notice from Snyk because the sk
 
 ## One question, many ways to answer
 
-*Why does my phone battery die so fast?*
+*Why do my glasses fog up when I come in?*
 
 | You like | You get |
 |---|---|
-| One line | The screen: turn the brightness down. |
-| Telegram | Screen eats most. Then apps in background, then bad signal. Brightness down. Battery old? Change it. |
-| Like a friend | Ugh, how annoying, and it always dies at the worst moment! Don't worry, it is almost always easy to fix. […] |
-| Expert to expert | Check screen-on time and background wakelocks first, then modem draw under low RSRP. […] |
+| One line | Warm, damp air touches the cold glass and its water turns into tiny drops. |
+| Telegram | Air inside warm, damp. Glasses cold. They touch. Water turns into tiny drops. |
+| Like a friend | Ugh, so annoying, right when you walk in! It's the warm, damp air: it touches your cold glasses and its water turns into tiny drops. |
+| Expert to expert | The lens is below the dew point of the indoor air, so the vapour condenses on it. |
 
 It shows you three answers at a time and you pick. In two or three rounds it knows your way, and all your agents follow it.
 
@@ -69,6 +78,8 @@ It starts with six rules that keep answers short. To make it yours, say:
 | “Learn from me” | Proposes a rule when you correct the same thing again. Off until you ask |
 
 Your rules are in `~/.config/how-i-like-it/me.md`, and you can edit them.
+
+The Claude and ChatGPT apps do not read that file. Say “give me my rules for the app” and paste the text in their settings. If your rules change, paste it again.
 
 ## Remove
 

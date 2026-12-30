@@ -1,6 +1,6 @@
 ---
 name: how-i-like-it
-description: Saves, shows, changes and removes how this person wants to be answered, in one file that all their coding agents follow. Use only when they ask for it, to remember how to answer from now on ("from now on", "always", "never", "remember"), to see, change or forget their preferences, to get ideas for rules or choose between sample answers, to go over past conversations, to turn learning on or off, or to set the skill up. A one-off such as "shorter" is not a reason to use it.
+description: Saves, shows, changes and removes how this person wants to be answered, in one file that all their coding agents follow. Use only when they ask for it, to remember how to answer from now on ("from now on", "always", "never", "remember"), to see, change or forget their preferences, to get ideas for rules or choose between sample answers, to go over past conversations, to get their rules as text for a chat app, to turn learning on or off, or to set the skill up. A one-off such as "shorter" is not a reason to use it.
 compatibility: Needs Node.js 18 or later.
 ---
 
@@ -40,6 +40,13 @@ To forget something, delete its line. Leave `## About me` and `## In <app>` alon
 - Set up or remove: [set-up.md](references/set-up.md)
 - The script says the file is full or a rule is too long: [when-full.md](references/when-full.md)
 
+## For the chat apps
+
+Claude's app and ChatGPT do not read these files. When they ask for their rules for an app, give one block to copy: a short list of how they want to be answered, without facts about them or anything that only makes sense in a coding agent. Tell them where it goes, and to paste it again when their rules change:
+
+- Claude: Settings, Your Claude, "Instructions" (older versions: Settings, Account, "Instructions for Claude").
+- ChatGPT: Settings, Personalization, Custom instructions (on a phone: Settings, Customize ChatGPT). At most 1,500 characters on the free plan.
+
 ## First time
 
 When `me.md` has a `## First time` section, or they say yes to the offer in [set-up.md](references/set-up.md). Run `node scripts/sync.mjs offered`. If they have not seen the offer, answer them and end with it, in their language:
@@ -50,7 +57,4 @@ When `me.md` has a `## First time` section, or they say yes to the offer in [set
 
 For 1, follow [look-back.md](references/look-back.md). For 2, [choose.md](references/choose.md). For both, one at a time: 1, wait for their answer, and then 2, without asking again what they already told you.
 
-Once that is done, ask the last two together:
-
-- `Is there anything else you want to tell me about how to talk to you? In your own words.` Save it as rules.
-- Not if the heading said `(learning decided)`: `Shall I keep learning from how you correct me? Each correction takes me an extra step, and it may distract me from what you asked.` Then run `learning on` or `learning off`.
+Once their rules are saved, show the [before and after](references/before-after.md). In that same message, unless the heading said `(learning decided)`, ask last: `Shall I keep learning from how you correct me? Each correction takes me an extra step, and it may distract me from what you asked.` Then run `learning on` or `learning off`.

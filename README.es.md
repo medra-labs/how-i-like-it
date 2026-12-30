@@ -17,6 +17,15 @@
   <a href="README.md">English</a>
 </p>
 
+*¿Por qué el cielo es azul?*
+
+| Por defecto | Con tus reglas: «una línea, y una comparación cotidiana si pregunto por qué» |
+|---|---|
+| El cielo es azul por la **dispersión de Rayleigh**. La luz del Sol parece blanca, pero es una mezcla de todos los colores. Al atravesar la atmósfera, choca con las moléculas de nitrógeno y oxígeno, que son mucho más pequeñas que la longitud de onda de la luz. Estas moléculas dispersan mucho más las ondas cortas (azul, violeta) que las largas (rojo, naranja): la intensidad dispersada es proporcional a 1/λ⁴. Así, la luz azul se dispersa unas 4 o 5 veces más que la roja y nos llega desde todas las direcciones del cielo. […] | El aire dispersa mucho más la luz azul que la roja: como olitas que rebotan en los postes de un muelle mientras las olas grandes pasan de largo; por eso el atardecer es rojo, porque el azul se perdió por el camino. 🌅 |
+| **217 palabras** | **43 palabras** |
+
+<sub>Respuestas reales de Claude Opus 5.6, una vez cada una. [Léelas enteras](docs/examples/before-after.md).</sub>
+
 ## Instalar
 
 Dile a tu agente:
@@ -44,14 +53,14 @@ Necesitas Node 18 o posterior. El instalador enseña un aviso de Snyk porque la 
 
 ## Una pregunta, muchas formas de contestarla
 
-*¿Por qué se me gasta tan rápido la batería del móvil?*
+*¿Por qué se me empañan las gafas al entrar?*
 
 | Te gusta | Te contesta |
 |---|---|
-| Una línea | La pantalla: baja el brillo. |
-| Telegrama | Pantalla gasta más. Luego apps en segundo plano, luego mala cobertura. Brillo abajo. ¿Batería vieja? Cámbiala. |
-| Como un amigo | ¡Uf, qué rabia, y siempre se muere en el peor momento! Tranqui, casi siempre tiene fácil arreglo. […] |
-| De experto a experto | Mira primero el tiempo de pantalla y los wakelocks en segundo plano, luego el consumo del módem con RSRP bajo. […] |
+| Una línea | El aire caliente y húmedo toca el cristal frío y su agua se vuelve gotitas. |
+| Telegrama | Aire de dentro caliente, húmedo. Gafas frías. Se tocan. El agua se vuelve gotitas. |
+| Como un amigo | ¡Uf, qué rabia, justo al entrar! Es el aire caliente y húmedo: toca tus gafas frías y su agua se vuelve gotitas. |
+| De experto a experto | La lente está por debajo del punto de rocío del aire interior, así que el vapor condensa en ella. |
 
 Te enseña tres respuestas cada vez y eliges. En dos o tres rondas sabe cómo te gusta, y lo siguen todos tus agentes.
 
@@ -69,6 +78,8 @@ Empieza con seis reglas que mantienen las respuestas cortas. Para hacerla tuya, 
 | «Aprende de mí» | Propone una regla cuando vuelves a corregirle lo mismo. Apagado hasta que lo pidas |
 
 Tus reglas están en `~/.config/how-i-like-it/me.md`, y puedes editarlas.
+
+Las apps de Claude y ChatGPT no leen ese archivo. Di «dame mis reglas para la app» y pega el texto en sus ajustes. Si cambian tus reglas, vuelve a pegarlo.
 
 ## Quitar
 
