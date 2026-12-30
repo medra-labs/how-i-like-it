@@ -18,9 +18,9 @@ Get to know how they like to be answered, in five short rounds and in their lang
 
 At the end, draw them in three to five short lines: `This is how you like it: …`
 
-- Each line is what they chose, for that kind of question, or what they said in words.
+- Each line is what they chose, for that kind of question, or what they said in words. The length from round 1 goes as a number, the words of the answer they chose, and only for quick doubts.
 - What they did not choose is not a no. Never write "without X" or "never X" unless they said it.
-- A choice never removes or changes a rule already saved or found in their chats. Only their words do. The rules that came in `assets/starter.md` are not theirs, so never say they asked for one. A choice takes out only the one line that says the opposite. Keep the rest.
+- A choice never removes or changes a rule already saved or found in their chats. Only their words do. The rules that came in `assets/starter.md` are not theirs, so never say they asked for one. A choice takes out only a line that says the opposite. The 80 words stay for everything else.
 - One question at most. If a choice clashes with a saved rule or with another choice, ask about that. If nothing clashes, ask `Which line would you change?` Give no opinion.
 
 The lines they leave are a yes. Save each one as a rule and show the [before and after](before-after.md).
