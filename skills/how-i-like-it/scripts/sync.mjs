@@ -65,13 +65,10 @@ export function rules(text) {
   return lines.join("\n").trim();
 }
 
-/** How many rules and how long, before the person is told. HOW_I_LIKE_IT_RULES and HOW_I_LIKE_IT_LENGTH change them. */
-const LIMITS = { rules: 20, length: 300 };
-
-/** What makes the file too much to follow, in lines for the person. Changes nothing. The lines of Saving, Learning and First time are not rules. */
+/** What makes the file too much to follow, in lines for the person. Changes nothing. HOW_I_LIKE_IT_RULES and HOW_I_LIKE_IT_LENGTH change the limits. The lines of Saving, Learning and First time are not rules. */
 export function tooMuch(text, env = process.env) {
-  const most = Number(env.HOW_I_LIKE_IT_RULES) || LIMITS.rules;
-  const longest = Number(env.HOW_I_LIKE_IT_LENGTH) || LIMITS.length;
+  const most = Number(env.HOW_I_LIKE_IT_RULES) || 20;
+  const longest = Number(env.HOW_I_LIKE_IT_LENGTH) || 300;
   const list = (body) => rules(body.replace(FIRST_TIME, "").replace(/^## (?:Learning|Saving)[ \t]*\r?$[^]*?(?=^##? |$(?![^]))/gm, "")).split("\n").filter((line) => line.startsWith("- "));
   const mine = list(text);
   const out = [];
@@ -85,11 +82,6 @@ export function tooMuch(text, env = process.env) {
   }
   for (const line of mine.filter((rule) => rule.length > longest)) out.push(`TOO LONG, more than ${longest} characters: ${line.slice(0, 60)}...`);
   return out;
-}
-
-/** Titles of the sections that no agent receives. */
-function keptBack(text) {
-  return text.split(/\r?\n/).map((line) => line.trim()).filter((line) => NOT_COPIED.test(line)).map((line) => line.slice(3));
 }
 
 /** The first rules. */
@@ -163,7 +155,7 @@ function alone(mine, work) {
   }
 }
 
-/** The version of 30 December 2026 left copies next to the files. Deletes those that hold the same as the file without the rules. */
+/** shortcut: only for the copies that the version of 30 December 2026 left next to the files, remove in a later version. Deletes those that hold the same as the file without the rules. */
 function dropCopies(file, text) {
   const folder = path.dirname(file);
   for (const name of fs.readdirSync(folder).filter((name) => name.startsWith(`${path.basename(file)}.before-${NAME}`))) {
@@ -241,20 +233,17 @@ function describe(on, env, log) {
       save(file, next, text);
       log(`The skill now ${on ? "also reacts to your corrections" : "only acts when you ask"}, from your next conversation on: ${folder}`);
     } catch {
-      log(`Could not change the skill's description in ${folder}. ${mineSays(on)}`);
+      log(`Could not change the skill's description in ${folder}. Your file still decides, and learning is ${on ? "on" : "off"}.`);
     }
   }
 }
 
-const mineSays = (on) => `Your file still decides, and learning is ${on ? "on" : "off"}.`;
-
 const noticed = (text) => text.match(/^## Noticed[ \t]*\r?\n([^]*?)(?=^##? |$(?![^]))/m)[1].trim();
 
 function installedAgents(env) {
-  const list = JSON.parse(read(path.join(SKILL, "assets/agents.json")));
-  return list
-    .map((agent) => ({ ...agent, file: expand(agent.file, env), folder: path.dirname(expand(agent.file, env)) }))
-    .filter((agent) => fs.existsSync(agent.folder));
+  return JSON.parse(read(path.join(SKILL, "assets/agents.json")))
+    .map((agent) => ({ ...agent, file: expand(agent.file, env) }))
+    .filter((agent) => fs.existsSync(path.dirname(agent.file)));
 }
 
 /** Does the command for one agent. Returns [what to tell the person, whether the agent has the rules]. */
@@ -293,11 +282,9 @@ export function main(command = "sync", env = process.env, log = console.log, not
     return 2;
   }
   const mine = personFile(env);
-  const work = () => run(command, mine, env, log, note);
   try {
-    if (command === "status") return work();
-    if (command !== "remove" && command !== "offered") fs.mkdirSync(path.dirname(mine), { recursive: true });
-    return alone(mine, work);
+    if (["sync", "note", "learning"].includes(command)) fs.mkdirSync(path.dirname(mine), { recursive: true });
+    return alone(mine, () => run(command, mine, env, log, note));
   } catch (error) {
     log(`Stopped, nothing was changed: ${error.message} (${mine})`);
     return 1;
@@ -348,9 +335,11 @@ function run(command, mine, env, log, note) {
   if (command === "sync" && text !== null) describe(LEARNING.test(text), env, log);
   if (ready === 0) log("  No agent has your rules yet.");
   log(`\nYour file: ${mine}${text === null ? " (not created yet)" : ""}`);
-  if (text) log(`Learning as you talk: ${LEARNING.test(text) ? "on" : "off"}`);
-  if (text && keptBack(text).length) log(`Kept out of the agents: ${keptBack(text).join(", ")}`);
-  if (text) tooMuch(text, env).forEach((line) => log(line));
+  if (!text) return failed;
+  log(`Learning as you talk: ${LEARNING.test(text) ? "on" : "off"}`);
+  const keptBack = text.split("\n").map((line) => line.trim()).filter((line) => NOT_COPIED.test(line));
+  if (keptBack.length) log(`Kept out of the agents: ${keptBack.map((line) => line.slice(3)).join(", ")}`);
+  tooMuch(text, env).forEach((line) => log(line));
   return failed;
 }
 
