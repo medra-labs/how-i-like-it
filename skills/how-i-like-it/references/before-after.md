@@ -13,7 +13,7 @@ Show them, in their language, the same question answered without their rules and
 > (your answer)
 
 - **Question:** the one below where most of what they chose shows at once.
-- **By default:** read its file and copy all of it word for word, however long: that it looks long is the point. It is what Claude Opus 5.6 answered without rules on 30 December 2026. Say so in a few words. Never cut it, sum it up or make one up.
+- **By default:** read its file and copy all of it word for word, however long: that it looks long is the point. Never cut it, sum it up or make one up. The titles say only what the example shows. If they ask where it comes from: Claude Opus 5.6, without rules, on 30 December 2026.
 - **With you:** answer the question now with all their rules, and count your words with `wc -w`. If it comes out longer, that is fine: it is theirs.
 
 | Question | File | Words |
