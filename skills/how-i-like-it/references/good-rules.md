@@ -7,6 +7,7 @@ Ideas to choose from, or to write one like them. None is on until the person pic
 | Start | Give the answer or the command first. | [caveman](https://github.com/JuliusBrussee/caveman), [i-have-adhd](https://github.com/ayghri/i-have-adhd), [humanizer](https://github.com/blader/humanizer) |
 | Cut | No introduction, no recap, no goodbye. | caveman, i-have-adhd, humanizer |
 | Length | Short sentences, one idea in each. | caveman, [visual-explainer](https://github.com/nicobailon/visual-explainer) |
+| Words | Use plain words, and explain a technical term the first time. | our own research |
 | Steps | Number the steps. | i-have-adhd, visual-explainer |
 | End | Finish with one next step. | caveman, i-have-adhd |
 | Time | Give times in minutes, not "a while". | i-have-adhd |

@@ -60,4 +60,3 @@ Ugh, how annoying, and it always dies at the worst moment! Don't worry, it is al
 Check screen-on time and background wakelocks first, then modem draw under low RSRP. If neither explains the drain, look at the cell: with SoH under 80%, replace it.
 
 - Saves: `Talk to me as an expert: exact technical terms, without explaining them.`
-- Replaces: the rule about plain words.
