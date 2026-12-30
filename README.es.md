@@ -5,58 +5,39 @@
   </picture>
 </h1>
 
-<picture>
-  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/cover/cover-dark.svg">
-  <source media="(prefers-reduced-motion: reduce)" srcset="assets/cover/cover.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/cover/cover-animated-dark.svg">
-  <img src="assets/cover/cover-animated.svg" alt="Un ejemplo inventado. Trae buenas reglas, pero la misma pregunta, por qué se gasta tan rápido la batería, tiene dos respuestas: una con gatos y otra con perros, como cada persona había pedido. Después, lo que una persona dijo en conversaciones pasadas se convierte en tres reglas. Elige dos, y puede seguir aprendiendo o no." width="100%">
-</picture>
-<sub>Un ejemplo inventado.</sub>
-
 **Una skill para que tu IA te conteste como a ti te gusta.** · [English](README.md)
 
-Viene con unas pocas reglas para que las respuestas sean cortas y fáciles de leer. Luego la haces tuya:
+Empieza con unas pocas reglas que mantienen las respuestas cortas, y luego la haces tuya:
 
-- Repasa tus conversaciones anteriores con todos tus agentes, encuentra lo que pides una y otra vez y te propone reglas.
-- O te enseña la misma respuesta escrita de siete maneras, y eliges.
-- Puede seguir aprendiendo de cómo le corriges, o no.
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/example/example-es-dark.svg">
-    <img src="assets/example/example-es.svg" alt="Le preguntas a Claude Code: que necesito para montar un acuario? Contesta con una lista larga. Le dices: no me pongas listas, a partir de ahora escribemelo en frases. Se guarda una línea: No me pongas listas: escríbeme en frases. En una conversación nueva, Codex lee el mismo archivo y le preguntas: que documentos necesito para vender mi coche? Contesta en frases." width="480">
-  </picture>
-  <br><sub>Una prueba real con preguntas inventadas, cortada donde ves «…». Es un ejemplo, no una medida.</sub>
-</p>
+- Repasa tus conversaciones anteriores y te propone reglas.
+- Te enseña la misma respuesta escrita de siete maneras, y eliges.
+- Aprende de tus correcciones, solo si quieres.
 
 ## Instalar
 
-Necesitas git y Node 18 o posterior.
-
 ```bash
-git clone https://github.com/medra-labs/how-i-like-it.git
-cd how-i-like-it
-node install.mjs
+npx -y how-i-like-it
 ```
 
-Abre tu agente y pregúntale lo que sea. La primera vez te ofrece las tres cosas.
+Necesitas Node 18 o posterior. Abre tu agente y pregúntale lo que sea; te ofrece el resto. Funciona en Claude Code, Codex, OpenCode y Grok.
 
-Tus preferencias están en `~/.config/how-i-like-it/me.md`. Puedes editarlo, y todos los agentes reciben las mismas reglas. La hemos visto funcionar en Claude Code, Codex, OpenCode y Grok.
+## Uso
 
-| Para | Di o ejecuta |
+| Di | Qué hace |
 |---|---|
-| Que aprenda de tus conversaciones anteriores | «repasa mis conversaciones anteriores y adáptate a cómo me gustan las respuestas» |
-| Que siga aprendiendo, o que pare | «aprende de mí» / «deja de aprender», o `node install.mjs learning on` / `off` |
-| Elegir entre respuestas de ejemplo | «déjame elegir entre respuestas de ejemplo» |
-| Tener ideas para reglas | «enséñame algunas buenas reglas» |
-| Quitarla y conservar tu archivo | `node install.mjs uninstall` |
-| Quitarla, con tu archivo | `node install.mjs uninstall --all` |
+| «A partir de ahora, sin negritas» | Guarda una regla |
+| «Repasa mis conversaciones anteriores» | Propone reglas a partir de ellas |
+| «Déjame elegir entre respuestas de ejemplo» | Te enseña siete versiones |
+| «Enséñame algunas buenas reglas» | Te da ideas |
+| «Olvida la de las negritas» | Borra una regla |
 
-## Qué se sabe
+Tus reglas están en `~/.config/how-i-like-it/me.md`, y puedes editarlas.
 
-Solo se ha medido con personas y preguntas inventadas, y **todavía no está demostrado que dé mejores respuestas a personas reales.** Con 34 personas inventadas y una versión anterior de la skill, los deseos sin cumplir bajaron del 50 % con las reglas iniciales de entonces al 32 % tras repasar las conversaciones. Lo juzgó un modelo de la misma familia que contestó, y cada persona aceptó todas las propuestas.
+## Quitar
 
-[Cómo se prueba](docs/tests.md) · [Por qué existe](docs/product.md) · [Cómo funciona](docs/design.md) · [Decisiones](docs/DECISIONS.md) · [Roadmap](ROADMAP.md)
+`npx -y how-i-like-it uninstall` conserva tu archivo. Añade `--all` para borrarlo también.
+
+Solo se ha probado con personas inventadas, y todavía no está demostrado que dé mejores respuestas a personas reales. [Cómo se prueba](docs/tests.md) · [Cómo funciona](docs/design.md)
 
 ## Licencia
 
