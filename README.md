@@ -1,17 +1,21 @@
-<h1>
+<p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/logo/lockup-dark.svg">
-    <img src="assets/logo/lockup.svg" alt="How I Like It by Medra" width="420">
+    <img src="assets/logo/lockup.svg" alt="How I Like It by Medra" width="440">
   </picture>
-</h1>
+</p>
 
-**A skill that makes your AI answer the way you like.** · [Español](README.es.md)
+<p align="center">
+  <strong>A skill that makes your AI answer the way you like.</strong><br>
+  Claude Code · Codex · OpenCode · Grok
+</p>
 
-It starts with a few rules that keep answers short, and then you make it yours:
-
-- It goes over your past conversations and proposes rules.
-- It shows you the same answer written in seven ways, and you pick.
-- It learns from your corrections, only if you want.
+<p align="center">
+  <a href="#install">Install</a> ·
+  <a href="#use">Use</a> ·
+  <a href="docs/design.md">How it works</a> ·
+  <a href="README.es.md">Español</a>
+</p>
 
 ## Install
 
@@ -19,19 +23,33 @@ It starts with a few rules that keep answers short, and then you make it yours:
 npx skills add medra-labs/how-i-like-it -g
 ```
 
-Then tell your agent: “set up how-i-like-it”.
+Then tell your agent: “set up how-i-like-it”. You need Node 18 or later.
 
-You need Node 18 or later. Works in Claude Code, Codex, OpenCode and Grok.
+## One question, many ways to answer
+
+*Why does my phone battery die so fast?*
+
+| You like | You get |
+|---|---|
+| One line | The screen: turn the brightness down. |
+| Telegram | Screen eats most. Then apps in background, then bad signal. Brightness down. Battery old? Change it. |
+| Like a friend | Ugh, how annoying, and it always dies at the worst moment! Don't worry, it is almost always easy to fix. […] |
+| Expert to expert | Check screen-on time and background wakelocks first, then modem draw under low RSRP. […] |
+
+These are four of the seven samples you can choose from. Your choice is saved as a rule in all your agents.
 
 ## Use
+
+It starts with six rules that keep answers short. To make it yours, say:
 
 | Say | What it does |
 |---|---|
 | “From now on, no bold text” | Saves a rule |
-| “Go over my past conversations” | Proposes rules from them |
-| “Let me choose between sample answers” | Shows seven versions |
+| “Forget the one about bold text” | Removes it |
+| “Let me choose between sample answers” | Shows the seven samples |
+| “Go over my past conversations” | Proposes rules from what you repeat |
 | “Show me some good rules” | Gives you ideas |
-| “Forget the one about bold text” | Removes a rule |
+| “Learn from me” | Saves your corrections as you go. Off until you ask |
 
 Your rules are in `~/.config/how-i-like-it/me.md`, and you can edit them.
 
@@ -45,8 +63,8 @@ npx skills remove how-i-like-it -g
 
 Your file stays, in case you come back.
 
-It has only been tested with invented people, and it is not proven yet that it gives real people better answers. [How it is tested](docs/tests.md) · [How it works](docs/design.md)
+## Status
 
-## License
+First version, tested only with invented people. It is not proven yet that it gives real people better answers. [See the tests](docs/tests.md).
 
-[MIT](LICENSE).
+[MIT](LICENSE) © Medra

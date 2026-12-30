@@ -1,17 +1,21 @@
-<h1>
+<p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/logo/lockup-dark.svg">
-    <img src="assets/logo/lockup.svg" alt="How I Like It by Medra" width="420">
+    <img src="assets/logo/lockup.svg" alt="How I Like It by Medra" width="440">
   </picture>
-</h1>
+</p>
 
-**Una skill para que tu IA te conteste como a ti te gusta.** · [English](README.md)
+<p align="center">
+  <strong>Una skill para que tu IA te conteste como a ti te gusta.</strong><br>
+  Claude Code · Codex · OpenCode · Grok
+</p>
 
-Empieza con unas pocas reglas que mantienen las respuestas cortas, y luego la haces tuya:
-
-- Repasa tus conversaciones anteriores y te propone reglas.
-- Te enseña la misma respuesta escrita de siete maneras, y eliges.
-- Aprende de tus correcciones, solo si quieres.
+<p align="center">
+  <a href="#instalar">Instalar</a> ·
+  <a href="#uso">Uso</a> ·
+  <a href="docs/design.md">Cómo funciona</a> ·
+  <a href="README.md">English</a>
+</p>
 
 ## Instalar
 
@@ -19,19 +23,33 @@ Empieza con unas pocas reglas que mantienen las respuestas cortas, y luego la ha
 npx skills add medra-labs/how-i-like-it -g
 ```
 
-Después, dile a tu agente: «configura how-i-like-it».
+Después, dile a tu agente: «configura how-i-like-it». Necesitas Node 18 o posterior.
 
-Necesitas Node 18 o posterior. Funciona en Claude Code, Codex, OpenCode y Grok.
+## Una pregunta, muchas formas de contestarla
+
+*¿Por qué se me gasta tan rápido la batería del móvil?*
+
+| Te gusta | Te contesta |
+|---|---|
+| Una línea | La pantalla: baja el brillo. |
+| Telegrama | Pantalla gasta más. Luego apps en segundo plano, luego mala cobertura. Brillo abajo. ¿Batería vieja? Cámbiala. |
+| Como un amigo | ¡Uf, qué rabia, y siempre se muere en el peor momento! Tranqui, casi siempre tiene fácil arreglo. […] |
+| De experto a experto | Mira primero el tiempo de pantalla y los wakelocks en segundo plano, luego el consumo del módem con RSRP bajo. […] |
+
+Son cuatro de los siete ejemplos entre los que puedes elegir. El que elijas se guarda como regla en todos tus agentes.
 
 ## Uso
+
+Empieza con seis reglas que mantienen las respuestas cortas. Para hacerla tuya, di:
 
 | Di | Qué hace |
 |---|---|
 | «A partir de ahora, sin negritas» | Guarda una regla |
-| «Repasa mis conversaciones anteriores» | Propone reglas a partir de ellas |
-| «Déjame elegir entre respuestas de ejemplo» | Te enseña siete versiones |
+| «Olvida la de las negritas» | La borra |
+| «Déjame elegir entre respuestas de ejemplo» | Te enseña los siete ejemplos |
+| «Repasa mis conversaciones anteriores» | Propone reglas a partir de lo que repites |
 | «Enséñame algunas buenas reglas» | Te da ideas |
-| «Olvida la de las negritas» | Borra una regla |
+| «Aprende de mí» | Guarda tus correcciones sobre la marcha. Apagado hasta que lo pidas |
 
 Tus reglas están en `~/.config/how-i-like-it/me.md`, y puedes editarlas.
 
@@ -45,8 +63,8 @@ npx skills remove how-i-like-it -g
 
 Tu archivo se queda, por si vuelves.
 
-Solo se ha probado con personas inventadas, y todavía no está demostrado que dé mejores respuestas a personas reales. [Cómo se prueba](docs/tests.md) · [Cómo funciona](docs/design.md)
+## Estado
 
-## Licencia
+Primera versión, probada solo con personas inventadas. Todavía no está demostrado que dé mejores respuestas a personas reales. [Mira las pruebas](docs/tests.md).
 
-[MIT](LICENSE).
+[MIT](LICENSE) © Medra
