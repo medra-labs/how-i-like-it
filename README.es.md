@@ -17,14 +17,12 @@
   <a href="README.md">English</a>
 </p>
 
-*¿Por qué el cielo es azul?*
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/before-after/es-dark.png">
+  <img src="assets/before-after/es.png" width="900" alt="¿Por qué el cielo es azul? Por defecto, 217 palabras: El cielo es azul por la dispersión de Rayleigh. La luz del Sol parece blanca, pero es una mezcla de todos los colores. Al atravesar la atmósfera, choca con las moléculas de nitrógeno y oxígeno, que son mucho más pequeñas que la longitud de onda de la luz. Estas moléculas dispersan mucho más las ondas cortas (azul, violeta) que las largas (rojo, naranja): la intensidad dispersada es proporcional a 1/λ⁴. Así, la luz azul se dispersa unas 4 o 5 veces más que la roja y nos llega desde todas las direcciones del cielo. ¿Y por qué no es violeta? El violeta se dispersa aún más, pero: El Sol emite menos luz violeta que azul. Parte del violeta y casi todo el ultravioleta más energético se absorben en la alta atmósfera. Nuestros ojos son menos sensibles al violeta, y el cerebro interpreta la mezcla resultante como azul claro. ¿Por qué los atardeceres son rojizos? Con el Sol bajo, la luz recorre mucha más atmósfera. Casi todo el azul se dispersa por el camino y quedan sobre todo los tonos naranjas y rojos. ¿Y las nubes blancas? Sus gotas de agua son mucho más grandes que las moléculas del aire y dispersan todos los colores casi por igual, así que la mezcla se ve blanca. — Con tus reglas, 43 palabras: El aire dispersa mucho más la luz azul que la roja: como olitas que rebotan en los postes de un muelle mientras las olas grandes pasan de largo; por eso el atardecer es rojo, porque el azul se perdió por el camino. 🌅">
+</picture>
 
-| Por defecto | Con tus reglas: «una línea, y una comparación cotidiana si pregunto por qué» |
-|---|---|
-| El cielo es azul por la **dispersión de Rayleigh**. La luz del Sol parece blanca, pero es una mezcla de todos los colores. Al atravesar la atmósfera, choca con las moléculas de nitrógeno y oxígeno, que son mucho más pequeñas que la longitud de onda de la luz. Estas moléculas dispersan mucho más las ondas cortas (azul, violeta) que las largas (rojo, naranja): la intensidad dispersada es proporcional a 1/λ⁴. Así, la luz azul se dispersa unas 4 o 5 veces más que la roja y nos llega desde todas las direcciones del cielo. […] | El aire dispersa mucho más la luz azul que la roja: como olitas que rebotan en los postes de un muelle mientras las olas grandes pasan de largo; por eso el atardecer es rojo, porque el azul se perdió por el camino. 🌅 |
-| **217 palabras** | **43 palabras** |
-
-<sub>Respuestas reales de Claude Opus 5.6, una vez cada una. [Léelas enteras](docs/examples/before-after.md).</sub>
+<sub>Respuestas reales de Claude Opus 5.6, una vez cada una, con las reglas de una persona: una línea, y una comparación cotidiana si pregunta por qué. [Léelas en texto](docs/examples/before-after.md).</sub>
 
 ## Instalar
 
@@ -62,7 +60,7 @@ Necesitas Node 18 o posterior. El instalador enseña un aviso de Snyk porque la 
 | Como un amigo | ¡Uf, qué rabia, justo al entrar! Es el aire caliente y húmedo: toca tus gafas frías y su agua se vuelve gotitas. |
 | De experto a experto | La lente está por debajo del punto de rocío del aire interior, así que el vapor condensa en ella. |
 
-Te enseña tres respuestas cada vez y eliges. En dos o tres rondas sabe cómo te gusta, y lo siguen todos tus agentes.
+Te enseña tres respuestas cada vez y eliges. En unas cinco rondas cortas aprende cómo te gustan, y lo siguen todos tus agentes.
 
 ## Uso
 

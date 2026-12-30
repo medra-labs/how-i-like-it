@@ -2,7 +2,7 @@
 
 The first answer to each question, whole and not retouched: Claude Opus 5.6 in Claude Code 2.1.353, on 30 December 2026, in an empty home. Words counted with `wc -w`. One run each, so this shows what an answer looks like and not an average.
 
-The two about the sky were asked with no tools and no settings. Their four rules, one person's: one line, as short as possible; an everyday comparison when they ask why; a table when they compare or ask how something is going; and visual when it helps, with an opinion or one more thing to learn.
+The ones about the sky and the laptop were asked with no tools and no settings. The four rules used for the sky, one person's: one line, as short as possible; an everyday comparison when they ask why; a table when they compare or ask how something is going; and visual when it helps, with an opinion or one more thing to learn.
 
 ## Why does bread go hard?
 
@@ -195,3 +195,53 @@ Para la cebolla es una defensa contra los animales que intentan comérsela. A ti
 - **Ponte gafas ajustadas**, tipo natación: son muy eficaces, porque bloquean el paso del gas.
 
 Si te entra el gas en los ojos, no te los frotes con las manos con las que has cortado la cebolla, porque lo empeorarás. Aléjate un momento o enjuágalos con agua.
+
+## Should I buy a laptop or a tablet for studying?
+
+### Without rules (244 words)
+
+**Buy a laptop**, unless you already have a computer you can use. It handles everything studying tends to require: long essays, research across many tabs, spreadsheets, specialized software, and online exam tools, some of which don't run on tablets.
+
+**A tablet makes more sense if:**
+- You already have a decent laptop or desktop
+- Your work is mostly reading, annotating PDFs, and handwriting notes (great for math, chemistry diagrams, or anatomy)
+- Portability and battery life matter more to you than typing or multitasking
+
+Adding a keyboard and stylus to a tablet often brings the price up to that of a laptop, while still leaving you with app limitations.
+
+**If you want both typing and handwriting**, consider a 2-in-1 laptop with a touchscreen and pen support. It's usually a bit heavier than a tablet, but it avoids buying two devices.
+
+**For a laptop, aim for:**
+- 16 GB RAM (8 GB is workable on a tight budget)
+- 512 GB SSD (256 GB if you mostly use cloud storage)
+- A 13 to 14 inch screen, under about 1.5 kg if you'll carry it daily
+- 8+ hours of real-world battery life
+
+Before buying, check your school's or course's requirements. Engineering, architecture, and design programs may need Windows or a stronger graphics card. Also look at student discounts and refurbished models, which can save you a lot.
+
+What are you studying, and what's your rough budget? With that, I can narrow it down.
+
+## ¿Me compro un portátil o una tablet para estudiar?
+
+### Without rules (239 words)
+
+**Portátil**, salvo que ya tengas uno. Si solo vas a tener un dispositivo, es la opción segura: escribes trabajos largos con comodidad, manejas varias ventanas a la vez y puedes usar cualquier programa que te pidan (Office completo, programación, estadística, CAD...).
+
+**La tablet compensa si:**
+- Ya tienes un ordenador que funciona bien.
+- Tomas muchos apuntes a mano, con fórmulas, esquemas o dibujos (medicina, matemáticas, arquitectura).
+- Sobre todo lees y subrayas PDF.
+
+Ten en cuenta que, al sumar teclado y lápiz, una tablet suele acabar costando casi lo mismo que un portátil, y sigue siendo más limitada.
+
+**Qué buscar en un portátil para estudiar:**
+- 16 GB de RAM y SSD de 512 GB (mínimo 256 GB)
+- 13-14 pulgadas y menos de 1,5 kg si lo vas a llevar a clase
+- Batería de 8 horas reales o más
+- Procesador de gama media reciente (Intel Core 5/Ultra 5, Ryzen 5 o Apple serie M)
+
+Si vas justo de dinero, un portátil reacondicionado con garantía suele ser mejor compra que uno nuevo muy barato. Y si quieres escribir a mano y tener ordenador en un solo aparato, mira un convertible 2 en 1 con lápiz.
+
+Antes de comprar, comprueba si tu carrera exige algún programa concreto: algunos de ingeniería y arquitectura solo funcionan en Windows o necesitan tarjeta gráfica dedicada.
+
+¿Qué estudias, qué presupuesto tienes y ya cuentas con algún ordenador? Con eso te concreto más.
