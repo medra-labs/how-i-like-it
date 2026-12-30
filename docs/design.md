@@ -39,7 +39,7 @@ Plain Markdown, so another program can read it without this skill. Each rule is 
 | `## When …` | Rules for one moment, such as `## When debugging` | Yes |
 | `## Saving` | The line that tells the agent to use this skill when asked to remember something | Yes |
 | `## Learning` | The line that tells the agent to use this skill on corrections. It starts as `## Learning (off)`, which is not copied. A yes, or `learning on`, renames it, and `learning off` renames it back with the same words | Only when on |
-| `## First time` | The two questions of the first conversation: fit the answers to the person (go over past ones, choose between sample answers, or both), and keep learning. The heading says `(learning decided)` after `learning on` or `off`, and then only the first is asked. The first agent that asks takes the section out | Yes, until then |
+| `## First time` | The questions of the first conversation: fit the answers to the person (go over past ones, choose between sample answers, or both), anything else they want to say in their own words, and keep learning. The heading says `(learning decided)` after `learning on` or `off`, and then only the first is asked. The first agent that asks takes the section out | Yes, until then |
 | `## Noticed` | Dated reactions that are not a rule yet | No |
 | `## About me` | Facts about the person. They can be private, such as a diet or an illness | No |
 | `## In <app>` | Rules of one app, which writes and reads them | No |

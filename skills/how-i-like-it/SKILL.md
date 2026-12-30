@@ -40,9 +40,10 @@ To forget something, delete its line. Leave `## About me` and `## In <app>` alon
 
 ## First time
 
-Only while `me.md` has a `## First time` section. Run `node scripts/sync.mjs offered`, answer them, and end with these two questions, in their language:
+Only while `me.md` has a `## First time` section. Run `node scripts/sync.mjs offered`, answer them, and end with these questions, in their language:
 
 1. `Shall I fit my answers to you? a) I go over your past conversations, with all your agents, and propose rules. b) I show you the same answer written in seven ways and you pick. Or both.`
-2. Not if the heading says `(learning decided)`: `Shall I keep learning from how you correct me? Each correction takes me an extra step, and it may distract me from what you asked.`
+2. `Is there anything else you want to tell me about how to talk to you? In your own words.`
+3. Not if the heading says `(learning decided)`: `Shall I keep learning from how you correct me? Each correction takes me an extra step, and it may distract me from what you asked.`
 
-For a, follow [look-back.md](references/look-back.md). For b, [choose.md](references/choose.md). For both, in that order. Then run `learning on` or `learning off`, as they said.
+For a, follow [look-back.md](references/look-back.md). For b, [choose.md](references/choose.md). For both, in that order. Save what they answer to 2 as rules. Then run `learning on` or `learning off`, as they said.
