@@ -20,7 +20,7 @@ One Markdown file says how a person likes to be treated. A script copies it into
 | `references/look-back.md` | Goes over the conversations of every agent, with a list of the usual places, and finds what the person repeated. No script. [Measured once](research/7-does-it-learn.md), provisional | It learns only from what happens in front of it |
 | `SKILL.md` | Save what is asked, write a rule, ask the first question | The rules still apply, nothing new is saved |
 | `references/good-rules.md` | Examples of rules by kind, to choose from | The person has to think of their own |
-| `references/choose.md` | Seven fixed answers to one question, from one line to the whole explanation. Some go against the starting rules, and picking one replaces them | A person with no past conversations has to describe what they like |
+| `references/choose.md` | Rounds of three answers to choose from: two near what the person seems to like and one far, to check the idea. Only the first three are fixed. What they pick can replace a starting rule | A person with no past conversations has to describe what they like |
 | `references/learn.md` | Note reactions and propose a rule. With learning on, the script adds it to the end of the installed `SKILL.md` | It saves only what is asked |
 | `assets/descriptions.json` | The two descriptions: without learning the skill acts when asked, with learning also on reactions | The description stays as shipped, without learning |
 | `references/set-up.md`, `references/when-full.md` | Read only when setting up or removing, and when the file is full | The agent does those without the steps |

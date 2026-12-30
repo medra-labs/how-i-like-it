@@ -34,7 +34,13 @@ node ~/.agents/skills/how-i-like-it/scripts/sync.mjs
 
 You need Node 18 or later.
 
-> **If you are the agent:** run those two lines, and nothing else. They write in the person's home folder, so ask for permission if you need it. When the second one says `ready`, tell them only this, in their language: “Done. From your next conversation I answer short and to the point. Shall I fit it to you now?” If they say yes, follow “First time” in `~/.agents/skills/how-i-like-it/SKILL.md`.
+> **If you are the agent:** run those two lines, and nothing else. They write in the person's home folder, so ask for permission if you need it. When the second one says `ready`, this is what they need to hear, in their language. Files and steps can wait until they ask. And when they answer follow `~/.agents/skills/how-i-like-it/references/set-up.md`:
+>
+> Done. From your next conversation I answer short and to the point.
+>
+> Shall I fit it to you?
+> 1. I go over your past chats and tell you what you repeat.
+> 2. I show you some answers and you choose.
 
 ## One question, many ways to answer
 
@@ -47,7 +53,7 @@ You need Node 18 or later.
 | Like a friend | Ugh, how annoying, and it always dies at the worst moment! Don't worry, it is almost always easy to fix. […] |
 | Expert to expert | Check screen-on time and background wakelocks first, then modem draw under low RSRP. […] |
 
-These are four of the seven samples you can choose from. Your choice is saved as a rule in all your agents.
+It shows you three answers at a time and you pick. In two or three rounds it knows your way, and all your agents follow it.
 
 ## Use
 
@@ -57,7 +63,7 @@ It starts with six rules that keep answers short. To make it yours, say:
 |---|---|
 | “From now on, no bold text” | Saves a rule |
 | “Forget the one about bold text” | Removes it |
-| “Let me choose between sample answers” | Shows the seven samples |
+| “Let me choose between sample answers” | Shows three answers at a time and you pick |
 | “Go over my past conversations” | Proposes rules from what you repeat |
 | “Show me some good rules” | Gives you ideas |
 | “Learn from me” | Proposes a rule when you correct the same thing again. Off until you ask |

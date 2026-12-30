@@ -34,7 +34,13 @@ node ~/.agents/skills/how-i-like-it/scripts/sync.mjs
 
 Necesitas Node 18 o posterior.
 
-> **Si eres el agente:** ejecuta esas dos líneas y nada más. Escriben en la carpeta personal, así que pide permiso si te hace falta. Cuando la segunda diga `ready`, dile solo esto, en su idioma: «Listo. Desde tu próxima conversación te contesto corto y al grano. ¿Lo ajusto a ti ahora?». Si dice que sí, sigue «First time» en `~/.agents/skills/how-i-like-it/SKILL.md`.
+> **Si eres el agente:** ejecuta esas dos líneas y nada más. Escriben en la carpeta personal, así que pide permiso si te hace falta. Cuando la segunda diga `ready`, esto es lo que necesita oír, en su idioma. Los archivos y los pasos, si pregunta. Y cuando conteste sigue `~/.agents/skills/how-i-like-it/references/set-up.md`:
+>
+> Listo. Desde tu próxima conversación te contesto corto y al grano.
+>
+> ¿Lo ajusto a ti?
+> 1. Repaso tus chats y te digo qué repites.
+> 2. Te enseño unas respuestas y eliges.
 
 ## Una pregunta, muchas formas de contestarla
 
@@ -47,7 +53,7 @@ Necesitas Node 18 o posterior.
 | Como un amigo | ¡Uf, qué rabia, y siempre se muere en el peor momento! Tranqui, casi siempre tiene fácil arreglo. […] |
 | De experto a experto | Mira primero el tiempo de pantalla y los wakelocks en segundo plano, luego el consumo del módem con RSRP bajo. […] |
 
-Son cuatro de los siete ejemplos entre los que puedes elegir. El que elijas se guarda como regla en todos tus agentes.
+Te enseña tres respuestas cada vez y eliges. En dos o tres rondas sabe cómo te gusta, y lo siguen todos tus agentes.
 
 ## Uso
 
@@ -57,7 +63,7 @@ Empieza con seis reglas que mantienen las respuestas cortas. Para hacerla tuya, 
 |---|---|
 | «A partir de ahora, sin negritas» | Guarda una regla |
 | «Olvida la de las negritas» | La borra |
-| «Déjame elegir entre respuestas de ejemplo» | Te enseña los siete ejemplos |
+| «Déjame elegir entre respuestas de ejemplo» | Te enseña tres respuestas cada vez y eliges |
 | «Repasa mis conversaciones anteriores» | Propone reglas a partir de lo que repites |
 | «Enséñame algunas buenas reglas» | Te da ideas |
 | «Aprende de mí» | Propone una regla cuando vuelves a corregirle lo mismo. Apagado hasta que lo pidas |

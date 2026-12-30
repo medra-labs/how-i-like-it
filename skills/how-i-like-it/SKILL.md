@@ -42,10 +42,15 @@ To forget something, delete its line. Leave `## About me` and `## In <app>` alon
 
 ## First time
 
-Only while `me.md` has a `## First time` section. Run `node scripts/sync.mjs offered`, answer them, and end with these questions, in their language:
+When `me.md` has a `## First time` section, or they say yes to the offer in [set-up.md](references/set-up.md). Run `node scripts/sync.mjs offered`. If they have not seen the offer, answer them and end with it, in their language:
 
-1. `Shall I fit my answers to you? a) I go over your past conversations, with all your agents, and propose rules. b) I show you the same answer written in seven ways and you pick. Or both.`
-2. `Is there anything else you want to tell me about how to talk to you? In your own words.`
-3. Not if the heading says `(learning decided)`: `Shall I keep learning from how you correct me? Each correction takes me an extra step, and it may distract me from what you asked.`
+> Shall I fit my answers to you?
+> 1. I go over your past chats and tell you what you repeat.
+> 2. I show you some answers and you choose.
 
-For a, follow [look-back.md](references/look-back.md). For b, [choose.md](references/choose.md). For both, one at a time: a, wait for their answer, and then b, without asking again what they already told you. Save what they answer to 2 as rules. Then run `learning on` or `learning off`, as they said.
+For 1, follow [look-back.md](references/look-back.md). For 2, [choose.md](references/choose.md). For both, one at a time: 1, wait for their answer, and then 2, without asking again what they already told you.
+
+Once that is done, ask the last two together:
+
+- `Is there anything else you want to tell me about how to talk to you? In your own words.` Save it as rules.
+- Not if the heading said `(learning decided)`: `Shall I keep learning from how you correct me? Each correction takes me an extra step, and it may distract me from what you asked.` Then run `learning on` or `learning off`.
