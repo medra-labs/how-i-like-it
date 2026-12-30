@@ -17,7 +17,7 @@
 
 Viene con unas pocas reglas buenas, para que las respuestas se lean fácil desde el principio.
 
-Pero lo mejor para ti no es lo mejor para otra persona. Por eso puede repasar tus conversaciones anteriores con todos tus agentes, encontrar lo que pides una y otra vez y proponerte tus propias reglas. Tú eliges cuáles se quedan. Se ha visto funcionar en Claude Code, Codex, OpenCode y Grok.
+Pero lo mejor para ti no es lo mejor para otra persona. Por eso puede repasar tus conversaciones anteriores con todos tus agentes, encontrar lo que pides una y otra vez y proponerte tus propias reglas. O puede enseñarte unas respuestas de ejemplo para que elijas las que te gustan. Tú decides qué reglas se quedan. Se ha visto funcionar en Claude Code, Codex, OpenCode y Grok.
 
 Y puede seguir aprendiendo de cómo le corriges, o no. Tú decides.
 
@@ -39,7 +39,7 @@ cd how-i-like-it
 node install.mjs
 ```
 
-Abre tu agente y pregúntale lo que sea. En esa primera conversación te pregunta si repasa las anteriores y si sigue aprendiendo.
+Abre tu agente y pregúntale lo que sea. En esa primera conversación te pregunta si repasa las anteriores, si te enseña respuestas de ejemplo o las dos cosas, y si sigue aprendiendo.
 
 Tus preferencias están en `~/.config/how-i-like-it/me.md`. Puedes leerlo y editarlo, y todos los agentes reciben las mismas reglas. La hemos visto funcionar en Claude Code, Codex, OpenCode y Grok.
 
@@ -47,6 +47,8 @@ Tus preferencias están en `~/.config/how-i-like-it/me.md`. Puedes leerlo y edit
 |---|---|
 | Que aprenda de tus conversaciones anteriores | «repasa mis conversaciones anteriores y adáptate a cómo me gustan las respuestas» |
 | Que siga aprendiendo, o que pare | «aprende de mí» / «deja de aprender», o `node install.mjs learning on` / `off` |
+| Elegir entre respuestas de ejemplo | «déjame elegir entre respuestas de ejemplo» |
+| Tener ideas para reglas | «enséñame algunas buenas reglas» |
 | Quitarla y conservar tu archivo | `node install.mjs uninstall` |
 | Quitarla, con tu archivo | `node install.mjs uninstall --all` |
 

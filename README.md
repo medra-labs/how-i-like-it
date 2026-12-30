@@ -17,7 +17,7 @@
 
 It comes with a few good rules, so answers are easy to read from the start.
 
-But what is best for you is not what is best for someone else. So it can go through your past conversations with all your agents, find what you keep asking for, and propose your own rules. You choose which ones stay. It has been seen working in Claude Code, Codex, OpenCode and Grok.
+But what is best for you is not what is best for someone else. So it can go through your past conversations with all your agents, find what you keep asking for, and propose your own rules. Or it can show you a few sample answers, and you pick the ones you like. You choose which rules stay. It has been seen working in Claude Code, Codex, OpenCode and Grok.
 
 And it can keep learning from how you correct it, or not. You decide.
 
@@ -39,7 +39,7 @@ cd how-i-like-it
 node install.mjs
 ```
 
-Open your agent and ask it anything. In that first conversation it asks whether to go through your past ones and whether to keep learning.
+Open your agent and ask it anything. In that first conversation it asks whether to go through your past ones, to show you sample answers, or both, and whether to keep learning.
 
 Your preferences live in `~/.config/how-i-like-it/me.md`. You can read it and edit it, and every agent gets the same rules. It has been seen working in Claude Code, Codex, OpenCode and Grok.
 
@@ -47,6 +47,8 @@ Your preferences live in `~/.config/how-i-like-it/me.md`. You can read it and ed
 |---|---|
 | Learn from your past conversations | “go over my past conversations and adapt to how I like my answers” |
 | Keep learning, or stop | “learn from me” / “stop learning”, or `node install.mjs learning on` / `off` |
+| Choose between sample answers | “let me choose between sample answers” |
+| Get ideas for rules | “show me some good rules” |
 | Take it out and keep your file | `node install.mjs uninstall` |
 | Take it out, your file too | `node install.mjs uninstall --all` |
 

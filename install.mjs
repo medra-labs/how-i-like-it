@@ -51,7 +51,7 @@ export function main(args = [], env = process.env, log = console.log) {
     } else {
       log("\nIt only saves what you ask. To let it learn from your corrections: node install.mjs learning on");
     }
-    if (/^## First time/m.test(mine)) log("\nIn your first conversation your agent asks about your past conversations and about learning.");
+    if (/^## First time/m.test(mine)) log("\nIn your first conversation your agent offers to fit its answers to you, and asks about learning.");
     log("\nTry it: open a new session, ask something, and then say how you would rather have it. For example:");
     log(`  "${EXAMPLE}"`);
     return failed;

@@ -1,6 +1,6 @@
 # Look back
 
-Go over the person's past conversations with all their AI agents on this computer, find how they like to be answered, and propose it as rules. If they asked for it, or said yes when you offered it, start.
+Go over the person's past conversations with all their AI agents on this computer, find how they like to be answered, and propose it as rules. If they asked for it, or said yes when you offered it, do it now, and reply when you have the list.
 
 ## Read
 

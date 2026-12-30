@@ -1,6 +1,6 @@
 ---
 name: how-i-like-it
-description: Saves, shows, changes and removes how this person wants to be answered, in one file that all their coding agents follow. Use only when they ask for it, to remember how to answer from now on ("from now on", "always", "never", "remember"), to see, change or forget their preferences, to go over past conversations, to turn learning on or off, or to set the skill up. A one-off such as "shorter" is not a reason to use it.
+description: Saves, shows, changes and removes how this person wants to be answered, in one file that all their coding agents follow. Use only when they ask for it, to remember how to answer from now on ("from now on", "always", "never", "remember"), to see, change or forget their preferences, to get ideas for rules or choose between sample answers, to go over past conversations, to turn learning on or off, or to set the skill up. A one-off such as "shorter" is not a reason to use it.
 compatibility: Needs Node.js 18 or later.
 ---
 
@@ -28,14 +28,16 @@ To save: write the rule, run the script and tell them in one line, in their lang
 
 Asked to learn from past conversations, or what they keep correcting, follow [look-back.md](references/look-back.md). Never on your own.
 
+If they want ideas, or do not know what to ask for, show them [good-rules.md](references/good-rules.md). If they would rather choose between sample answers, follow [choose.md](references/choose.md).
+
 ## First time
 
 Only while `me.md` has a `## First time` section. Run `node scripts/sync.mjs offered` first: it happens only once. Answer them, then end with these two, together and short, in their language:
 
-1. `Shall I go over your past conversations, with all your agents, and propose rules of your own? You choose which ones stay.`
+1. `Shall I fit my answers to you? a) I go over your past conversations, with all your agents, and propose rules. b) I show you a few sample answers and you pick the ones you like. Or both. You choose which rules stay.`
 2. Only if learning is off and that heading does not say `(learning decided)`: `Shall I keep learning from how you correct me? Each correction takes me an extra step, and it may distract me from what you asked. If not, I only save what you ask.`
 
-Each is answered on its own. Yes to the first: follow [look-back.md](references/look-back.md), whatever they say to the second. Yes to the second: run `learning on` and say it is fully on from the next conversation. No to it: run `learning off`.
+Each is answered on its own. To the first, a: follow [look-back.md](references/look-back.md). b: follow [choose.md](references/choose.md). Both, or only yes: look back, and then choose for what is still unknown. Do it whatever they say to the second. Yes to the second: run `learning on` and say it is fully on from the next conversation. No to it: run `learning off`.
 
 ## Write a rule
 
