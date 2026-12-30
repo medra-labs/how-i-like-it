@@ -1,39 +1,41 @@
 # Choose by example
 
-Get to know how they like to be answered, in about five short rounds and in their language. Each round looks at one thing, with a question of its kind and three answers, A, B and C. Say which round it is (`2 of 5`). They reply with a letter, a mix or their own words, and can stop when they want.
+Get to know how they like to be answered, in five short rounds and in their language. Each round is one question with three answers, A, B and C. Say which round it is (`2 of 5`).
 
-| Round | Question | What changes |
+| Round | Question | The three answers |
 |---|---|---|
-| 1 | A quick doubt | How much: one line, short points, explained |
-| 2 | Why something happens | How it is explained: plain, with an everyday comparison, step by step |
-| 3 | A decision between two things | A table of facts, one clear recommendation, both |
-| 4 | How a job you gave me went | What you tell: only the result, only what is missing, the steps too |
-| 5 | Something they are unsure about | The manner, for every answer: dry, warm, with your opinion or without it |
+| 1 | A quick doubt | One line / short points / explained in a paragraph |
+| 2 | Why something happens | A direct sentence / an everyday comparison / a drawing in text, with arrows |
+| 3 | Which of three things to choose | A table / a short list / running text. All three recommend the same one |
+| 4 | How a job you gave me went | Only the result / what changed / the steps. All three say what is left to do |
+| 5 | Something they are unsure about | Warm / a blunt opinion / both sides, with no opinion |
 
-- The three answer exactly what is asked and say the same: only what the round looks at changes. If one of them needs another idea to fit, take another question. Everyday subjects, a new one each time. If you have just gone over their chats, use the kind of thing they really ask, with nothing personal, and skip the rounds those chats already answer.
-- Two are close and differ in one thing only. The third is far from what you expect of them by now. Do not say which, or what you are testing.
-- The order and what each round looks at are fixed. The question, the wording and the two close answers are yours: shape them with what they have chosen so far, their own words first.
-- The same choice twice ends nothing. If one clashes with the earlier ones, ask once what made them pick it, or add a round.
-- After the third, offer to stop: `Two more, or shall I show you how I see you?`
+- They can tell the three apart at a glance, without reading them. None is another one with a sentence more or less. They answer exactly what is asked and say the same: only the form changes, and in round 5 the manner.
+- The order and what each round looks at are fixed. The question is yours: an everyday subject, new each time, that fits what they have chosen so far. Put the answers in any order, one of them far from what you expect, without saying which.
+- If you have just gone over their chats, use the kind of thing they really ask, with nothing personal, and skip the rounds those chats already answer.
+- In the first round, end with `A, B or C? You can mix them or say it your way.` After that, only `A, B or C?`
+- Start the message of the fourth round with `Two left, or shall I show you now how I see you?`
 
 At the end, draw them in three to five short lines: `This is how you like it: …`
 
-- Say as sure only what they said in words or chose in two rounds. What they chose once goes as a question: `Dry, with no warmth. In every answer?` Leave out anything else, also what the answer they chose happened to have.
-- How long a quick doubt is and how long a why is are two things. Do not copy one into the other.
+- Each line is what they chose, for that kind of question, or what they said in words.
+- What they did not choose is not a no. Never write "without X" or "never X" unless they said it.
+- A choice never removes or changes a rule already saved or found in their chats. Only their words do. The rules that came in `assets/starter.md` are not theirs, so never say they asked for one. A choice takes out only the one line that says the opposite. Keep the rest.
+- One question at most. If a choice clashes with a saved rule or with another choice, ask about that. If nothing clashes, ask `Which line would you change?` Give no opinion.
 
-Ask once which line they would change; the lines they leave are a yes. Then save each one as a rule, take out the rules they contradict, and show the [before and after](before-after.md).
+The lines they leave are a yes. Save each one as a rule and show the [before and after](before-after.md).
 
 ## How a round looks
 
 **2 of 5. Why do my glasses fog up when I come in?**
 
-**A.** Warm, damp air touches the cold glass and its water turns into tiny drops.
+**A.** The damp air inside touches the cold glass, and its water turns into tiny drops.
 
-**B.** Warm, damp air touches the cold glass and its water turns into tiny drops, like a cold can that gets wet on a summer day.
+**B.** Like a cold can on a summer day: it gets wet because the damp air touches it, and your glasses come in just as cold.
 
 **C.**
-1. The air inside is warm and damp.
-2. Your glasses come in cold.
-3. Where they touch, the water in the air turns into tiny drops.
+```
+damp air inside ──→ cold glass ──→ tiny drops
+```
 
-`A, B or C? You can mix them or say it your way.`
+`A, B or C?`
