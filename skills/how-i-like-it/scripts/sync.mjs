@@ -336,6 +336,7 @@ function run(command, mine, env, log, note) {
   if (ready === 0) log("  No agent has your rules yet.");
   log(`\nYour file: ${mine}${text === null ? " (not created yet)" : ""}`);
   if (!text) return failed;
+  if (command === "sync" && FIRST_TIME.test(text)) log("Not offered yet: 1. to go over their past chats and tell them what they repeat, 2. to show them some answers and let them choose.");
   log(`Learning as you talk: ${LEARNING.test(text) ? "on" : "off"}`);
   const keptBack = text.split("\n").map((line) => line.trim()).filter((line) => NOT_COPIED.test(line));
   if (keptBack.length) log(`Kept out of the agents: ${keptBack.map((line) => line.slice(3)).join(", ")}`);

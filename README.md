@@ -32,7 +32,7 @@ npx -y skills add medra-labs/how-i-like-it -g -y
 node ~/.agents/skills/how-i-like-it/scripts/sync.mjs
 ```
 
-You need Node 18 or later.
+You need Node 18 or later. The installer shows a notice from Snyk because the skill writes in your agents' rules files and, only if you ask, reads your past chats.
 
 > **If you are the agent:** run those two lines, and nothing else. They write in the person's home folder, so ask for permission if you need it. When the second one says `ready`, this is what they need to hear, in their language. Files and steps can wait until they ask. And when they answer follow `~/.agents/skills/how-i-like-it/references/set-up.md`:
 >

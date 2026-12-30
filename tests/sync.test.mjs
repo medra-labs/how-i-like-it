@@ -299,6 +299,8 @@ test("a new install does not learn, and asks only until it is answered", (t) => 
   assert.match(read(files.Codex), /## Saving/);
   assert.doesNotMatch(read(files.Codex), /## Learning|Before each reply/);
   assert.match(read(files.Codex), /## First time/);
+  assert.match(run("sync").out, /Not offered yet/);
   run("offered");
   assert.doesNotMatch(read(files.Codex), /## First time/);
+  assert.doesNotMatch(run("sync").out, /Not offered yet/);
 });

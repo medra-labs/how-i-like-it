@@ -3,11 +3,11 @@
 Find how they like to be answered in rounds of three short answers to the same question, A, B and C, in their language. They reply with a letter, a mix or their own words.
 
 1. **First round.** Three very different answers: the ones below.
-2. **Next rounds.** Another question, of another kind each time: explain why, decide between two, compare, tell news. Two answers near what they chose, which differ from each other in one thing only (length, points or prose, order, tone, technical words). And one far from it, the opposite of what you expect them to like. Mix the order, and do not say which one is far or what you are testing.
+2. **Next rounds.** Another question, of another kind each time: first one that asks why something happens, then one to decide, compare or report. Two answers near what they chose, which differ from each other in one thing only (length, points or prose, order, tone, technical words). And one far from it, the opposite of what you expect them to like. Mix the order, and do not say which one is far or what you are testing.
    - They pick a near one: keep going that way, and change another thing.
    - They pick the far one: your idea was wrong, or it depends on the kind of question. Go that way and keep both.
 3. **Stop** when two picks in a row go the same way, when they say so, or after four rounds.
-4. Say the rule in one sentence, as they would, and ask if it is right: `One line for quick questions, and explained when I ask why.` Save it only with their yes, and take out the rules it contradicts.
+4. Say the rule in one short sentence, only with what they chose, and ask if it is right: `One line for quick questions, and explained when I ask why.` Save it only with their yes, and take out the rules it contradicts.
 
 ## First round
 
