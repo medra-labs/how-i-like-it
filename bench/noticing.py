@@ -87,7 +87,7 @@ def material(arm, person):
             writing = (SKILL / "SKILL.md").read_text().split("## Write a rule\n")[1].split("\n## ")[0]
             flags = ["--without-answers"] if arm == "ours-without-answers" else []
             return ((SKILL / "references/look-back.md").read_text() + "\n# Write a rule (from SKILL.md)\n" + writing,
-                    program(box, "node", SKILL / "scripts/history.mjs", "--agent", "claude", "--read", *days, *flags))
+                    program(box, "node", core.BENCH / "history.mjs", "--agent", "claude", "--read", *days, *flags))
         skill = rival(arm) / "plugins/say-it-once/skills/say-it-once"
         return ((skill / "SKILL.md").read_text(), program(box, "python3", "-I", skill / "scripts/extract.py", *days))
     finally:

@@ -48,7 +48,6 @@ export function main(args = [], env = process.env, log = console.log) {
       log("\nIt learns when you correct it. To turn that off: node install.mjs learning off");
       log("Make it yours: open your agent and say");
       log('  "Go over my past conversations and adapt to how I like my answers."');
-      log("It asks before it reads anything.");
     } else {
       log("\nIt only saves what you ask. To let it learn from your corrections: node install.mjs learning on");
     }

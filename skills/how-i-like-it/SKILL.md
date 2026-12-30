@@ -32,7 +32,7 @@ Asked to learn from past conversations, or what they keep correcting, follow [lo
 
 Only while `me.md` has a `## First time` section. Run `node scripts/sync.mjs offered` first: it happens only once. Answer them, then end with these two, together and short, in their language:
 
-1. `Shall I go over your past conversations and propose rules of your own? I say what I would read before I read it, and you choose.`
+1. `Shall I go over your past conversations, with all your agents, and propose rules of your own? You choose which ones stay.`
 2. Only if learning is off and that heading does not say `(learning decided)`: `Shall I keep learning from how you correct me? Each correction takes me an extra step, and it may distract me from what you asked. If not, I only save what you ask.`
 
 Each is answered on its own. Yes to the first: follow [look-back.md](references/look-back.md), whatever they say to the second. Yes to the second: run `learning on` and say it is fully on from the next conversation. No to it: run `learning off`.

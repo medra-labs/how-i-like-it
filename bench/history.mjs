@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// The skill had this script until 30 December 2026, and the tests in bench/ still use it.
 // Shows the past conversations that one agent keeps on this machine: what the person typed and how
 // the answer just before it looked. Without --read it only says which ones there are.
 // Changes nothing and sends nothing. What it learned about the two formats comes also from
@@ -8,7 +9,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { expand } from "./sync.mjs";
+import { expand } from "../skills/how-i-like-it/scripts/sync.mjs";
 
 const DAY = 24 * 60 * 60 * 1000;
 /** Text that the programs write in the person's place. */

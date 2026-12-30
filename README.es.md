@@ -17,7 +17,7 @@
 
 Viene con unas pocas reglas buenas, para que las respuestas se lean fácil desde el principio.
 
-Pero lo mejor para ti no es lo mejor para otra persona. Por eso puede repasar tus conversaciones anteriores, encontrar lo que pides una y otra vez y proponerte tus propias reglas. Tú eliges cuáles se quedan. Se ha visto funcionar en Claude Code, Codex, OpenCode y Grok.
+Pero lo mejor para ti no es lo mejor para otra persona. Por eso puede repasar tus conversaciones anteriores con todos tus agentes, encontrar lo que pides una y otra vez y proponerte tus propias reglas. Tú eliges cuáles se quedan. Se ha visto funcionar en Claude Code, Codex, OpenCode y Grok.
 
 Y puede seguir aprendiendo de cómo le corriges, o no. Tú decides.
 
@@ -52,7 +52,7 @@ Tus preferencias están en `~/.config/how-i-like-it/me.md`. Puedes leerlo y edit
 
 ## Qué se sabe
 
-Solo se ha medido con personas y preguntas inventadas, y **todavía no está demostrado que dé mejores respuestas a personas reales.** Con 34 personas inventadas, los deseos sin cumplir bajaron del 50 % con las reglas iniciales de entonces al 32 % tras repasar las conversaciones. Lo juzgó un modelo de la misma familia que contestó, y cada persona aceptó todas las propuestas.
+Solo se ha medido con personas y preguntas inventadas, y **todavía no está demostrado que dé mejores respuestas a personas reales.** Con 34 personas inventadas y una versión anterior de la skill, los deseos sin cumplir bajaron del 50 % con las reglas iniciales de entonces al 32 % tras repasar las conversaciones. Lo juzgó un modelo de la misma familia que contestó, y cada persona aceptó todas las propuestas.
 
 [Cómo se prueba](docs/tests.md) · [Por qué existe](docs/product.md) · [Cómo funciona](docs/design.md) · [Decisiones](docs/DECISIONS.md) · [Roadmap](ROADMAP.md)
 

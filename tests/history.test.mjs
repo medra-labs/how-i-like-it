@@ -7,7 +7,7 @@ import { test } from "node:test";
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SKILL = path.join(REPO, "skills", fs.readdirSync(path.join(REPO, "skills"))[0]);
-const { look, main } = await import(pathToFileURL(path.join(SKILL, "scripts/history.mjs")));
+const { look, main } = await import(pathToFileURL(path.join(REPO, "bench", "history.mjs")));
 
 const NOW = new Date().toISOString();
 const OLD = "2020-01-01T10:00:00Z";
@@ -81,5 +81,5 @@ test("a code block is counted as one and not as words", () => {
 
 test("looking back can be deleted and the rest does not notice", () => {
   const rest = ["assets/agents.json", "assets/starter.md", "scripts/sync.mjs"];
-  for (const file of rest) assert.doesNotMatch(fs.readFileSync(path.join(SKILL, file), "utf8"), /look-back|history\.mjs/, file);
+  for (const file of rest) assert.doesNotMatch(fs.readFileSync(path.join(SKILL, file), "utf8"), /look-back/, file);
 });

@@ -17,7 +17,7 @@
 
 It comes with a few good rules, so answers are easy to read from the start.
 
-But what is best for you is not what is best for someone else. So it can go through your past conversations, find what you keep asking for, and propose your own rules. You choose which ones stay. It has been seen working in Claude Code, Codex, OpenCode and Grok.
+But what is best for you is not what is best for someone else. So it can go through your past conversations with all your agents, find what you keep asking for, and propose your own rules. You choose which ones stay. It has been seen working in Claude Code, Codex, OpenCode and Grok.
 
 And it can keep learning from how you correct it, or not. You decide.
 
@@ -52,7 +52,7 @@ Your preferences live in `~/.config/how-i-like-it/me.md`. You can read it and ed
 
 ## What is known
 
-It has only been measured with invented people and questions, and **it has not been shown yet that it gives real people better answers.** With 34 invented people, the wishes not met fell from 50% with the starting rules of that day to 32% after going through past conversations. A model of the same family that answered judged it, and each person accepted every proposal.
+It has only been measured with invented people and questions, and **it has not been shown yet that it gives real people better answers.** With 34 invented people and an earlier version of the skill, the wishes not met fell from 50% with the starting rules of that day to 32% after going through past conversations. A model of the same family that answered judged it, and each person accepted every proposal.
 
 [How it is tested](docs/tests.md) · [Why it exists](docs/product.md) · [How it works](docs/design.md) · [Decisions](docs/DECISIONS.md) · [Roadmap](ROADMAP.md)
 
