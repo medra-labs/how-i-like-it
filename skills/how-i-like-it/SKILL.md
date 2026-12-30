@@ -26,7 +26,8 @@ Write the rule, run the script and, once it says `ready`, tell them in one line,
 - The wish, not the case: a table asked for while choosing a phone gives `Compare things in a table`.
 - If a rule already covers the subject, rewrite that one.
 - Under `## Always`, or under a heading such as `## When debugging` if it is only for that moment.
-- No secrets and no names of other people. Rules about code go in the project's own file.
+- No secrets and no names of other people.
+- Only what holds in every project. What they ask for one project ("in this repo, always…"), and any rule about code, goes in that project's own file, such as its `AGENTS.md` or `CLAUDE.md`, and you do not run the script.
 
 To forget something, delete its line. Leave `## About me` and `## In <app>` alone, and keep the headings in English.
 
