@@ -34,10 +34,10 @@ If they want ideas, or do not know what to ask for, show them [good-rules.md](re
 
 Only while `me.md` has a `## First time` section. Run `node scripts/sync.mjs offered` first: it happens only once. Answer them, then end with these two, together and short, in their language:
 
-1. `Shall I fit my answers to you? a) I go over your past conversations, with all your agents, and propose rules. b) I show you a few sample answers and you pick the ones you like. Or both. You choose which rules stay.`
+1. `Shall I fit my answers to you? a) I go over your past conversations, with all your agents, and propose rules. b) I show you the same answer written in seven ways and you pick. Or both. You choose which rules stay.`
 2. Only if learning is off and that heading does not say `(learning decided)`: `Shall I keep learning from how you correct me? Each correction takes me an extra step, and it may distract me from what you asked. If not, I only save what you ask.`
 
-Each is answered on its own. To the first, a: follow [look-back.md](references/look-back.md). b: follow [choose.md](references/choose.md). Both, or only yes: look back, and then choose for what is still unknown. Do it whatever they say to the second. Yes to the second: run `learning on` and say it is fully on from the next conversation. No to it: run `learning off`.
+Each is answered on its own. To the first, a: follow [look-back.md](references/look-back.md). b: follow [choose.md](references/choose.md). Both, or only yes: look back first, and then choose. Do it whatever they say to the second. Yes to the second: run `learning on` and say it is fully on from the next conversation. No to it: run `learning off`.
 
 ## Write a rule
 
