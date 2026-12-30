@@ -16,12 +16,12 @@ Empieza con unas pocas reglas que mantienen las respuestas cortas, y luego la ha
 ## Instalar
 
 ```bash
-git clone https://github.com/medra-labs/how-i-like-it.git
-cd how-i-like-it
-node install.mjs
+npx skills add medra-labs/how-i-like-it -g
 ```
 
-Necesitas git y Node 18 o posterior. Abre tu agente y pregúntale lo que sea; te ofrece el resto. Funciona en Claude Code, Codex, OpenCode y Grok.
+Después, dile a tu agente: «configura how-i-like-it».
+
+Necesitas Node 18 o posterior. Funciona en Claude Code, Codex, OpenCode y Grok.
 
 ## Uso
 
@@ -37,7 +37,13 @@ Tus reglas están en `~/.config/how-i-like-it/me.md`, y puedes editarlas.
 
 ## Quitar
 
-`node install.mjs uninstall` conserva tu archivo. Añade `--all` para borrarlo también.
+Dile a tu agente: «quita how-i-like-it de todos mis agentes». Después:
+
+```bash
+npx skills remove how-i-like-it -g
+```
+
+Tu archivo se queda, por si vuelves.
 
 Solo se ha probado con personas inventadas, y todavía no está demostrado que dé mejores respuestas a personas reales. [Cómo se prueba](docs/tests.md) · [Cómo funciona](docs/design.md)
 

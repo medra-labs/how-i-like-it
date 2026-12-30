@@ -16,12 +16,12 @@ It starts with a few rules that keep answers short, and then you make it yours:
 ## Install
 
 ```bash
-git clone https://github.com/medra-labs/how-i-like-it.git
-cd how-i-like-it
-node install.mjs
+npx skills add medra-labs/how-i-like-it -g
 ```
 
-You need git and Node 18 or later. Open your agent and ask it anything; it offers the rest. Works in Claude Code, Codex, OpenCode and Grok.
+Then tell your agent: “set up how-i-like-it”.
+
+You need Node 18 or later. Works in Claude Code, Codex, OpenCode and Grok.
 
 ## Use
 
@@ -37,7 +37,13 @@ Your rules are in `~/.config/how-i-like-it/me.md`, and you can edit them.
 
 ## Remove
 
-`node install.mjs uninstall` keeps your file. Add `--all` to delete it too.
+Tell your agent: “remove how-i-like-it from all my agents”. Then:
+
+```bash
+npx skills remove how-i-like-it -g
+```
+
+Your file stays, in case you come back.
 
 It has only been tested with invented people, and it is not proven yet that it gives real people better answers. [How it is tested](docs/tests.md) · [How it works](docs/design.md)
 
