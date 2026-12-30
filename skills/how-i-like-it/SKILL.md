@@ -25,7 +25,6 @@ Write the rule, run the script and, once it says `ready`, tell them in one line,
 - Only what they said. Add no exceptions, conditions or examples.
 - The wish, not the case: a table asked for while choosing a phone gives `Compare things in a table`.
 - If a rule already covers the subject, rewrite that one.
-- How long you answer is always a number of words, because "short" is forgotten after a lot of work. If they give none ("shorter", "as brief as you can"), choose it and tell them. Change only the number in the rule that has it, and keep the rest of that line.
 - Under `## Always`, or under a heading such as `## When debugging` if it is only for that moment.
 - No secrets and no names of other people. Rules about code go in the project's own file.
 
