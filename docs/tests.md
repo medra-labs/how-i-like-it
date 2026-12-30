@@ -26,6 +26,7 @@ No person has compared the answers yet. Every judge is a model.
 - **It did not learn from reactions.** The first version saved what it was told, and ignored "I don't understand you". It never opened the skill.
 - **It noticed and never asked.** The second version wrote the reaction down in 3 of 3 tries and proposed a rule in 0 of 3. It was told to wait for a pause, and nothing brought it back.
 - **A good score that was not real.** The next one got 11 of 12, with a test case that matched an example inside the skill. The 12 of 12 above comes from cases the skill does not mention.
+- **The script could damage a rules file.** Attacked on purpose on 30 December 2026, it broke the accents of files that were not UTF-8, erased text between two quoted markers, dropped rules written at the end of `me.md`, and lost notes when several agents wrote at once: 77 of 108 in one run, and none after the fix. Each case is now a test.
 - **OpenCode did not get the rules.** The installer trusted its documentation, which says it reads Claude's file. Looking at what the model received showed that it did not. It now gets its own file.
 - **The simulated person cheated.** It said "I told you already" when it had not, and answered "yes" to messages that asked nothing. Both were fixed before the real run.
 - **It learned too little.** People reacted in 23 of 96 sessions, and the skill missed many of those. It kept 9 of 48 tastes.

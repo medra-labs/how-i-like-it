@@ -67,7 +67,7 @@ export function main(args = [], env = process.env, log = console.log) {
     fs.rmSync(mine, { force: true });
     removeEmpty(path.dirname(mine), 2);
   }
-  log(fs.existsSync(mine) ? `Removed. Your own file stays: ${mine}` : "Removed. Nothing is left.");
+  log(fs.existsSync(mine) ? `Removed. Your own file stays: ${mine}` : "Removed, with your own file too.");
   return 0;
 }
 
