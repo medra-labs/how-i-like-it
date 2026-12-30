@@ -13,7 +13,7 @@ When they pick, save what it says under it and take out what it replaces. For a 
 The screen: turn the brightness down.
 
 - Saves: `Answer in one line. I will ask if I want more.`
-- Replaces: the rule about the first line, and the one about the next step.
+- Replaces: the rule about the first line, the one about keeping it short, and the one about the next step.
 
 ## 2. Telegram
 
@@ -46,7 +46,7 @@ Screen eats most. Then apps in background, then bad signal. Brightness down. Bat
 A phone spends energy on three things: lighting the screen, working and staying connected. The screen is usually the biggest, because it has to give off light all the time you are looking at it. Apps come next, since many keep working when you no longer see them. And where the signal is bad, the phone raises its power to reach the antenna, so it drains even in your pocket. On top of that, every battery holds less as the years go by, and below 80% of its health you notice it every day. So look first at what is using it in Settings, and if nothing stands out, the battery itself is probably worn out.
 
 - Saves: `Explain the reasons first, in full paragraphs without lists, and end with the conclusion.`
-- Replaces: the rule about the first line, and the one about numbering the steps.
+- Replaces: the rule about the first line, the one about keeping it short, and the one about numbering the steps.
 
 ## 6. Like a friend
 

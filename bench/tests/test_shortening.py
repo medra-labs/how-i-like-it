@@ -22,7 +22,7 @@ class Files(unittest.TestCase):
         self.assertEqual(shortening.figures("No figures here."), [])
 
     def test_header_is_the_head_of_the_installed_file_without_its_rules(self):
-        for language, words in (("en", "keep every fact, warning and step I need"), ("es", "conserva todos los datos, avisos y pasos")):
+        for language, words in (("en", "never hide a warning I need"), ("es", "conserva todos los datos, avisos y pasos")):
             text = shortening.person_file("header", language)
             self.assertIn(words, text)
             self.assertEqual([line for line in text.splitlines() if line.startswith("- ")], [f"- {shortening.LINES['short'][language]}"])
