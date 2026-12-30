@@ -39,7 +39,8 @@ def head(arm, language):
     """The title of the file, or for "header" all that the starter file has above its rules."""
     if arm != "header":
         return "# How to treat me\n\n"
-    starter = core.BENCH.parent / "skills/how-i-like-it" / ("starter.es.md" if language == "es" else "starter.md")
+    # The skill had a Spanish starter when this was run. It is kept here.
+    starter = core.BENCH / "styles/four-starter.es.md" if language == "es" else core.BENCH.parent / "skills/how-i-like-it/starter.md"
     return starter.read_text().split("## Always")[0]
 
 

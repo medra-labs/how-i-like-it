@@ -38,7 +38,7 @@ Each is answered on its own. Yes to the first: follow [look-back.md](look-back.m
 
 ## Write a rule
 
-- **Their language**, the one they type in, also for notes, proposals and rewritten lines.
+- **Their language**, the one they type in, even when the rest of the file is in English. Also for notes, proposals and rewritten lines.
 - **One rule per subject.** If one already speaks of it, rewrite it to say both. Never leave two that repeat or contradict each other.
 - **The wish, not the case.** Write what they want, not what the talk was about. A table asked for while choosing a phone gives `Compare things in a table`, with nothing about phones. Name a moment only if they named it, or if the wish means nothing outside it.
 - **Nothing they did not say.** "From now on in French, no English words" gives `Answer me in French, without English words`, and that is the whole rule. Add no exception ("unless…"), no condition ("only if…"), no fallback, example, limit or method, even if it seems sensible. Before you save, take out every part they could answer with "I never said that".

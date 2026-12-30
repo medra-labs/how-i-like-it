@@ -9,11 +9,8 @@ const SKILLS = path.join(path.dirname(fileURLToPath(import.meta.url)), "skills")
 const NAME = fs.readdirSync(SKILLS)[0];
 const { main: sync, personFile, places } = await import(`./skills/${NAME}/scripts/sync.mjs`);
 
-/** A rule to try, in the language of the computer. It must not clash with the starting rules. */
-const EXAMPLES = {
-  en: "From now on, answer without bold text.",
-  es: "A partir de ahora, contéstame sin negritas.",
-};
+/** A rule to try. It must not clash with the starting rules. */
+const EXAMPLE = "From now on, answer without bold text.";
 
 const exists = (file) => fs.lstatSync(file, { throwIfNoEntry: false }) !== undefined;
 const isOurs = (folder) => {
@@ -57,8 +54,7 @@ export function main(args = [], env = process.env, log = console.log) {
     }
     if (/^## First time/m.test(mine)) log("\nIn your first conversation your agent asks about your past conversations and about learning.");
     log("\nTry it: open a new session, ask something, and then say how you would rather have it. For example:");
-    const language = (env.LC_ALL || env.LC_MESSAGES || env.LANG || "").slice(0, 2);
-    log(`  "${EXAMPLES[language] ?? EXAMPLES.en}"`);
+    log(`  "${EXAMPLE}"`);
     return failed;
   }
   const failed = sync("remove", env, log);

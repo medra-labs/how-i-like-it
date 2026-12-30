@@ -63,7 +63,7 @@ export function tooMuch(text, env = process.env) {
   const mine = list(text);
   const out = [];
   if (mine.length > most) {
-    const came = fs.readdirSync(SKILL).filter((name) => /^starter.*\.md$/.test(name)).flatMap((name) => list(read(path.join(SKILL, name))));
+    const came = list(starter());
     out.push(`TOO MANY RULES: ${mine.length}, and the limit is ${most}. Join two that ask for the same thing or take one out, and tell the person which.`);
     const untouched = mine.filter((line) => came.includes(line));
     if (untouched.length) out.push("These came with the skill and the person never changed them:", ...untouched.map((line) => `  ${line}`));
@@ -79,11 +79,8 @@ function keptBack(text) {
   return text.split(/\r?\n/).map((line) => line.trim()).filter((line) => NOT_COPIED.test(line)).map((line) => line.slice(3));
 }
 
-/** The first rules, in the language of the computer if there is a file for it. */
-function starter(env) {
-  const language = (env.LC_ALL || env.LC_MESSAGES || env.LANG || "").slice(0, 2);
-  return read(path.join(SKILL, `starter.${language}.md`)) ?? read(path.join(SKILL, "starter.md"));
-}
+/** The first rules. */
+const starter = () => read(path.join(SKILL, "starter.md"));
 
 /** Returns [before, after] around the block, or null if there is none. */
 function split(text) {
@@ -132,20 +129,20 @@ export function withNote(text, note, date = new Date().toLocaleDateString("sv"))
 }
 
 /** A section of the starter, by its title. */
-function section(title, env) {
-  return starter(env).match(new RegExp(`^## ${title}\\b[^]*?(?=^##? |$(?![^]))`, "m"))[0].trim();
+function section(title) {
+  return starter().match(new RegExp(`^## ${title}\\b[^]*?(?=^##? |$(?![^]))`, "m"))[0].trim();
 }
 
 /** Turns learning on or off by its heading, so the words under it are never lost. The first conversation then does not ask about it. */
-export function withLearning(before, on, env = process.env) {
+export function withLearning(before, on) {
   const text = before.replace(/^## First time(?=[ \t]*\r?$)/m, "## First time (learning decided)");
   if (on) {
     if (LEARNING.test(text)) return text;
     if (LEARNING_OFF.test(text)) return text.replace(LEARNING_OFF, "## Learning");
-    return `${text.trimEnd()}\n\n${section("Learning", env).replace(LEARNING_OFF, "## Learning")}\n`;
+    return `${text.trimEnd()}\n\n${section("Learning").replace(LEARNING_OFF, "## Learning")}\n`;
   }
   const off = text.replace(LEARNING, "## Learning (off)");
-  return /^## Saving[ \t]*\r?$/m.test(off) ? off : `${off.trimEnd()}\n\n${section("Saving", env)}\n`;
+  return /^## Saving[ \t]*\r?$/m.test(off) ? off : `${off.trimEnd()}\n\n${section("Saving")}\n`;
 }
 
 /**
@@ -221,7 +218,7 @@ export function main(command = "sync", env = process.env, log = console.log, not
     return 2;
   }
   const mine = personFile(env);
-  if (["sync", "note", "learning"].includes(command) && !fs.existsSync(mine)) save(mine, starter(env));
+  if (["sync", "note", "learning"].includes(command) && !fs.existsSync(mine)) save(mine, starter());
   if (command === "note") {
     if (!LEARNING.test(read(mine))) {
       log("Learning is off, so nothing was noted. Do not mention it.");
@@ -231,7 +228,7 @@ export function main(command = "sync", env = process.env, log = console.log, not
     log(`Noticed so far:\n${noticed(read(mine))}`);
     return 0;
   }
-  if (command === "learning") save(mine, withLearning(read(mine), note === "on", env));
+  if (command === "learning") save(mine, withLearning(read(mine), note === "on"));
   if (command === "offered" && fs.existsSync(mine)) save(mine, read(mine).replace(FIRST_TIME, ""));
   if (["learning", "offered"].includes(command)) command = "sync";
   const text = read(mine);

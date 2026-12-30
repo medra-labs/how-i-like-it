@@ -109,7 +109,7 @@ test("the product has one name everywhere", () => {
     for (const [, image] of text(file).matchAll(/(?:src|srcset)="([^"]+)"/g)) assert.ok(fs.existsSync(path.join(REPO, image)), image);
   }
   assert.match(text(`skills/${NAME}/SKILL.md`), new RegExp(`^---\nname: ${NAME}\n[^]*\n# ${title}\n`));
-  for (const file of ["starter.md", "starter.es.md"]) assert.ok(text(`skills/${NAME}/${file}`).includes(`\`${NAME}\``), file);
+  assert.ok(text(`skills/${NAME}/starter.md`).includes(`\`${NAME}\``));
 });
 
 test("the product can be renamed by renaming the folder and the text", (t) => {
@@ -118,7 +118,7 @@ test("the product can be renamed by renaming the folder and the text", (t) => {
   const before = snapshot(HOME);
   fs.copyFileSync(path.join(REPO, "install.mjs"), path.join(copy, "install.mjs"));
   fs.cpSync(path.join(REPO, "skills", NAME), path.join(copy, "skills/new-name"), { recursive: true });
-  for (const file of ["SKILL.md", "starter.md", "starter.es.md"]) {
+  for (const file of ["SKILL.md", "starter.md"]) {
     const target = path.join(copy, "skills/new-name", file);
     fs.writeFileSync(target, fs.readFileSync(target, "utf8").replaceAll(NAME, "new-name"));
   }
@@ -143,10 +143,9 @@ test("learning is turned off from the installer, and installing again respects i
   assert.match(rules(), /## Learning/);
 });
 
-test("the rule it proposes to try is in the language of the computer", (t) => {
+test("it proposes a rule to try, the same in any computer", (t) => {
   const said = (LANG) => execFileSync(process.execPath, [path.join(REPO, "install.mjs")], { env: { PATH: process.env.PATH, HOME: home(t), LANG }, encoding: "utf8" });
-  assert.match(said("es_ES.UTF-8"), /sin negritas/);
-  assert.match(said("fr_FR.UTF-8"), /without bold text/);
+  for (const language of ["en_US.UTF-8", "es_ES.UTF-8"]) assert.match(said(language), /without bold text/);
 });
 
 const DESCRIPTIONS = JSON.parse(fs.readFileSync(path.join(REPO, "skills", NAME, "descriptions.json"), "utf8"));

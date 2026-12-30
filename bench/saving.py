@@ -43,7 +43,7 @@ class Person:
     def __init__(self, permissions, language, learning="on"):
         self.claude = Claude(own_memory=True)
         box = self.claude.box
-        self.claude.env["LANG"] = {"es": "es_ES.UTF-8", "en": "en_US.UTF-8"}[language]  # the starter comes in the language of the machine
+        self.claude.env["LANG"] = {"es": "es_ES.UTF-8", "en": "en_US.UTF-8"}[language]
         subprocess.run(["node", str(REPO / "install.mjs")], env=self.claude.env, check=True, capture_output=True)
         subprocess.run(["node", str(REPO / "install.mjs"), "learning", learning], env=self.claude.env, check=True, capture_output=True)
         self.mine = box.home / ".config/how-i-like-it/me.md"

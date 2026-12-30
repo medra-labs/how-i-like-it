@@ -98,13 +98,10 @@ test("facts about the person and rules of an app stay in the file, and the perso
   assert.match(read(files.Codex), /- A\n## When deciding\n- B\n## Inbox\n- C/);
 });
 
-test("the first rules come in the language of the computer, with the same sections", (t) => {
+test("the first rules are the same in any computer", (t) => {
   const { home, mine } = setup(t, ["Codex"]);
   main("sync", { HOME: home, LANG: "es_ES.UTF-8" }, () => {});
-  const headings = (text) => text.match(/^#+ .*/gm);
-  assert.equal(read(mine), read(path.join(SKILL, "starter.es.md")));
-  assert.deepEqual(headings(read(mine)), headings(read(path.join(SKILL, "starter.md"))));
-  assert.equal(read(mine).match(/^- /gm).length, read(path.join(SKILL, "starter.md")).match(/^- /gm).length);
+  assert.equal(read(mine), read(path.join(SKILL, "starter.md")));
 });
 
 test("what was only noticed never reaches an agent", () => {
