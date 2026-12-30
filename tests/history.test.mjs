@@ -80,6 +80,6 @@ test("a code block is counted as one and not as words", () => {
 });
 
 test("looking back can be deleted and the rest does not notice", () => {
-  const rest = ["agents.json", "starter.md", "scripts/sync.mjs"];
+  const rest = ["assets/agents.json", "assets/starter.md", "scripts/sync.mjs"];
   for (const file of rest) assert.doesNotMatch(fs.readFileSync(path.join(SKILL, file), "utf8"), /look-back|history\.mjs/, file);
 });

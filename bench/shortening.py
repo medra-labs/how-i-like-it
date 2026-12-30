@@ -40,7 +40,7 @@ def head(arm, language):
     if arm != "header":
         return "# How to treat me\n\n"
     # The skill had a Spanish starter when this was run. It is kept here.
-    starter = core.BENCH / "styles/four-starter.es.md" if language == "es" else core.BENCH.parent / "skills/how-i-like-it/starter.md"
+    starter = core.BENCH / "styles/four-starter.es.md" if language == "es" else core.BENCH.parent / "skills/how-i-like-it/assets/starter.md"
     return starter.read_text().split("## Always")[0]
 
 

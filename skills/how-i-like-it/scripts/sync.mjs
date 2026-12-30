@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Copies the person's file into the rules file of every installed agent, inside a marked block.
-// Everything outside the block is left as it was. Agents are listed in agents.json.
+// Everything outside the block is left as it was. Agents are listed in assets/agents.json.
 
 import fs from "node:fs";
 import os from "node:os";
@@ -80,7 +80,7 @@ function keptBack(text) {
 }
 
 /** The first rules. */
-const starter = () => read(path.join(SKILL, "starter.md"));
+const starter = () => read(path.join(SKILL, "assets/starter.md"));
 
 /** Returns [before, after] around the block, or null if there is none. */
 function split(text) {
@@ -159,10 +159,10 @@ function describe(on, env, log) {
     if (seen.has(real) || fs.existsSync(path.join(real, "../../install.mjs"))) continue;
     seen.add(real);
     const text = read(file);
-    const list = read(path.join(folder, "descriptions.json"));
+    const list = read(path.join(folder, "assets/descriptions.json"));
     if (!list || !text.includes(`\nname: ${NAME}\n`)) continue;
     const page = text.split(PART)[0].replace(/^description: .*$/m, () => `description: ${JSON.parse(list)[on ? "on" : "off"]}`);
-    const learning = on && read(path.join(folder, "learn.md"));
+    const learning = on && read(path.join(folder, "references/learn.md"));
     const next = learning ? `${page.trimEnd()}\n${PART}${learning}` : `${page.trimEnd()}\n`;
     if (next === text) continue;
     try {
@@ -182,7 +182,7 @@ function noticed(text) {
 }
 
 function installedAgents(env) {
-  const list = JSON.parse(read(path.join(SKILL, "agents.json")));
+  const list = JSON.parse(read(path.join(SKILL, "assets/agents.json")));
   return list
     .map((agent) => ({ ...agent, file: expand(agent.file, env), folder: path.dirname(expand(agent.file, env)) }))
     .filter((agent) => fs.existsSync(agent.folder));

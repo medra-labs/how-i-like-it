@@ -109,7 +109,7 @@ test("the product has one name everywhere", () => {
     for (const [, image] of text(file).matchAll(/(?:src|srcset)="([^"]+)"/g)) assert.ok(fs.existsSync(path.join(REPO, image)), image);
   }
   assert.match(text(`skills/${NAME}/SKILL.md`), new RegExp(`^---\nname: ${NAME}\n[^]*\n# ${title}\n`));
-  assert.ok(text(`skills/${NAME}/starter.md`).includes(`\`${NAME}\``));
+  assert.ok(text(`skills/${NAME}/assets/starter.md`).includes(`\`${NAME}\``));
 });
 
 test("the product can be renamed by renaming the folder and the text", (t) => {
@@ -118,7 +118,7 @@ test("the product can be renamed by renaming the folder and the text", (t) => {
   const before = snapshot(HOME);
   fs.copyFileSync(path.join(REPO, "install.mjs"), path.join(copy, "install.mjs"));
   fs.cpSync(path.join(REPO, "skills", NAME), path.join(copy, "skills/new-name"), { recursive: true });
-  for (const file of ["SKILL.md", "starter.md"]) {
+  for (const file of ["SKILL.md", "assets/starter.md"]) {
     const target = path.join(copy, "skills/new-name", file);
     fs.writeFileSync(target, fs.readFileSync(target, "utf8").replaceAll(NAME, "new-name"));
   }
@@ -148,7 +148,7 @@ test("it proposes a rule to try, the same in any computer", (t) => {
   for (const language of ["en_US.UTF-8", "es_ES.UTF-8"]) assert.match(said(language), /without bold text/);
 });
 
-const DESCRIPTIONS = JSON.parse(fs.readFileSync(path.join(REPO, "skills", NAME, "descriptions.json"), "utf8"));
+const DESCRIPTIONS = JSON.parse(fs.readFileSync(path.join(REPO, "skills", NAME, "assets/descriptions.json"), "utf8"));
 const described = (HOME) => [".agents/skills", ".claude/skills"].map((folder) =>
   fs.readFileSync(path.join(HOME, folder, NAME, "SKILL.md"), "utf8").match(/^description: (.*)$/m)[1]);
 

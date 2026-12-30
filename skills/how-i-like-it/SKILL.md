@@ -1,13 +1,14 @@
 ---
 name: how-i-like-it
 description: Saves, shows, changes and removes how this person wants to be answered, in one file that all their coding agents follow. Use only when they ask for it, to remember how to answer from now on ("from now on", "always", "never", "remember"), to see, change or forget their preferences, to go over past conversations, to turn learning on or off, or to set the skill up. A one-off such as "shorter" is not a reason to use it.
+compatibility: Needs Node.js 18 or later. Going over past conversations works only in Claude Code and Codex.
 ---
 
 # How I Like It
 
 How this person likes to be treated is in `~/.config/how-i-like-it/me.md`, copied into the rules of each agent.
 
-Learning is on only if `me.md` has a `## Learning` section (not `## Learning (off)`). Then also follow "Learning is on" at the end of this page, or [learn.md](learn.md) if it is not there.
+Learning is on only if `me.md` has a `## Learning` section (not `## Learning (off)`). Then also follow "Learning is on" at the end of this page, or [learn.md](references/learn.md) if it is not there.
 
 ## Commands
 
@@ -17,7 +18,7 @@ Learning is on only if `me.md` has a `## Learning` section (not `## Learning (of
 - `status`: shows the file and who has it
 - `learning on`, `learning off`: when they ask to be learned from, or to stop
 
-To set up or remove the skill, follow [set-up.md](set-up.md).
+To set up or remove the skill, follow [set-up.md](references/set-up.md).
 
 ## Save what they ask
 
@@ -25,7 +26,7 @@ Save at once a wish they mean to last, even inside a question or a complaint: "f
 
 To save: write the rule, run the script and tell them in one line, in their language: `Saved: explain any name I make up.` Say saved only after the script has said `ready`. If you could not write or run it: `Not saved: I cannot write outside this project. Paste this line in your file: ...`. Never promise "from now on" for what lasts only this conversation.
 
-Asked to learn from past conversations, or what they keep correcting, follow [look-back.md](look-back.md). Never on your own.
+Asked to learn from past conversations, or what they keep correcting, follow [look-back.md](references/look-back.md). Never on your own.
 
 ## First time
 
@@ -34,7 +35,7 @@ Only while `me.md` has a `## First time` section. Run `node scripts/sync.mjs off
 1. Only in Claude Code and Codex: `Shall I go over your past conversations and propose rules of your own? I say what I would read before I read it, and you choose.`
 2. Only if learning is off and that heading does not say `(learning decided)`: `Shall I keep learning from how you correct me? If not, I only save what you ask.`
 
-Each is answered on its own. Yes to the first: follow [look-back.md](look-back.md), whatever they say to the second. Yes to the second: run `learning on` and say it is fully on from the next conversation. No to it: run `learning off`.
+Each is answered on its own. Yes to the first: follow [look-back.md](references/look-back.md), whatever they say to the second. Yes to the second: run `learning on` and say it is fully on from the next conversation. No to it: run `learning off`.
 
 ## Write a rule
 
@@ -45,7 +46,7 @@ Each is answered on its own. Yes to the first: follow [look-back.md](look-back.m
 - **No other wish.** "Skip the examples" is `Do not give me examples`, not `Always be brief`. When rewriting, keep the parts they did not complain about.
 - **Short and easy to check:** one plain sentence, no examples or reasons. `Give the command before the explanation`, not `be clear`.
 - **Place:** under `## Always`, or under a heading such as `## When debugging` if only for that moment.
-- **One wish per line, 20 lines at most**, so they can delete one without losing another. If the script says the file is full or a rule is too long, follow [when-full.md](when-full.md) in the same reply.
+- **One wish per line, 20 lines at most**, so they can delete one without losing another. If the script says the file is full or a rule is too long, follow [when-full.md](references/when-full.md) in the same reply.
 - No secrets, names of other people or project details. Rules about code go in the project's own rules file.
 
 Keep headings in English. `## Noticed`, `## Learning (off)`, `## About me` and `## In <app>` are not copied to agents. Leave the last two alone. To forget something, delete its line and run the script.

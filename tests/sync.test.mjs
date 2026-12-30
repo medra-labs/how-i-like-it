@@ -6,7 +6,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { test } from "node:test";
 
 const SKILL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../skills/how-i-like-it");
-const AGENTS = JSON.parse(fs.readFileSync(path.join(SKILL, "agents.json"), "utf8"));
+const AGENTS = JSON.parse(fs.readFileSync(path.join(SKILL, "assets/agents.json"), "utf8"));
 const { main, rules, withNote } = await import(pathToFileURL(path.join(SKILL, "scripts/sync.mjs")));
 
 function setup(t, names = AGENTS.map((a) => a.name)) {
@@ -32,7 +32,7 @@ test("sync creates the person's file and reaches every installed agent", (t) => 
   const { files, mine, run } = setup(t);
   for (const file of Object.values(files)) fs.writeFileSync(file, "Mine.\n");
   assert.equal(run("sync").code, 0);
-  assert.equal(read(mine), read(path.join(SKILL, "starter.md")));
+  assert.equal(read(mine), read(path.join(SKILL, "assets/starter.md")));
   assert.equal(read(files.Grok), "Mine.\n", "Grok already reads Claude's file");
   delete files.Grok;
   for (const file of Object.values(files)) assert.match(read(file), /^Mine\.\n[^]*Answer what I asked/);
@@ -101,7 +101,7 @@ test("facts about the person and rules of an app stay in the file, and the perso
 test("the first rules are the same in any computer", (t) => {
   const { home, mine } = setup(t, ["Codex"]);
   main("sync", { HOME: home, LANG: "es_ES.UTF-8" }, () => {});
-  assert.equal(read(mine), read(path.join(SKILL, "starter.md")));
+  assert.equal(read(mine), read(path.join(SKILL, "assets/starter.md")));
 });
 
 test("what was only noticed never reaches an agent", () => {
@@ -124,7 +124,7 @@ test("note keeps the rules, prints what was noticed and does not touch the agent
   fs.rmSync(files.Codex, { force: true });
   main("note", { HOME: path.dirname(path.dirname(path.dirname(mine))) }, (l) => lines.push(l), "wanted the reason");
   assert.match(lines.join("\n"), /Noticed so far:\n- \d{4}-\d\d-\d\d: wanted the reason$/);
-  assert.equal(rules(read(mine)), rules(read(path.join(SKILL, "starter.md")).replace("## Learning (off)", "## Learning").replace("## First time", "## First time (learning decided)")));
+  assert.equal(rules(read(mine)), rules(read(path.join(SKILL, "assets/starter.md")).replace("## Learning (off)", "## Learning").replace("## First time", "## First time (learning decided)")));
   assert.ok(!fs.existsSync(files.Codex));
   assert.equal(run("note").code, 2);
 });
@@ -203,7 +203,7 @@ test("each agent can be taken off the list and the rest still work", async (t) =
     const { home, files, run } = setup(t);
     const copy = path.join(home, "skill");
     fs.cpSync(SKILL, copy, { recursive: true });
-    fs.writeFileSync(path.join(copy, "agents.json"), JSON.stringify(AGENTS.filter((a) => a !== gone)));
+    fs.writeFileSync(path.join(copy, "assets/agents.json"), JSON.stringify(AGENTS.filter((a) => a !== gone)));
     const script = await import(pathToFileURL(path.join(copy, "scripts/sync.mjs")));
     for (const file of Object.values(files)) fs.writeFileSync(file, "Mine.\n");
     assert.equal(run("sync", script.main).code, 0);
@@ -228,9 +228,17 @@ test("each line of the starter, learning included, can be deleted", (t) => {
 
 test("SKILL.md follows the open format", () => {
   const [, front] = read(path.join(SKILL, "SKILL.md")).split("---\n");
-  const { name, description } = Object.fromEntries(front.trim().split("\n").map((l) => l.split(/: (.*)/s)));
+  const { name, description, compatibility } = Object.fromEntries(front.trim().split("\n").map((l) => l.split(/: (.*)/s)));
   assert.equal(name, path.basename(SKILL));
   assert.ok(description.length <= 1024);
+  assert.ok(compatibility.length <= 500);
+  assert.ok(compatibility.includes(`Node.js ${JSON.parse(read(path.join(SKILL, "../../package.json"))).engines.node.match(/\d+/)[0]}`));
+});
+
+test("every page that SKILL.md sends to is there, and none is left out", () => {
+  const links = [...read(path.join(SKILL, "SKILL.md")).matchAll(/\]\(([^)#]+)\)/g)].map(([, link]) => link);
+  const pages = fs.readdirSync(path.join(SKILL, "references")).map((name) => `references/${name}`);
+  assert.deepEqual([...new Set(links)].sort(), pages.sort());
 });
 
 test("learning can be turned off and on, and the person's own words under it are kept", (t) => {
