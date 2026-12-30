@@ -11,6 +11,8 @@ const SKILL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const NAME = path.basename(SKILL);
 const START = `<!-- ${NAME}:start (copied from me.md, edit that file instead) -->`;
 const END = `<!-- ${NAME}:end -->`;
+/** The copy in an agent's file. A marker counts only on a line of its own: someone may quote it in a sentence. */
+const BLOCK = new RegExp(`(?<![^\\n])${START.replace(/[().]/g, "\\$&")}(\\r?)\\n[^]*?\\n${END}(?=\\r?\\n|$)`);
 const NOTICED = "## Noticed";
 /** Sections that stay in the person's file: reactions, facts about them, and rules of one app. */
 const NOT_COPIED = /^## (Noticed|About me|In .+|Learning \(off\))$/;
@@ -33,9 +35,6 @@ function open(file) {
   if (text.includes("\0") || !Buffer.from(text).equals(bytes)) throw new Error("it is not UTF-8 text");
   return text;
 }
-
-/** An error where adding the line by hand would not help. */
-const stop = (message) => Object.assign(new Error(message), { final: true });
 
 /** Replaces a leading ~ and ${VAR:-default}. */
 export function expand(text, env = process.env) {
@@ -96,23 +95,13 @@ function keptBack(text) {
 /** The first rules. */
 const starter = () => read(path.join(SKILL, "assets/starter.md"));
 
-/** Where a marker is, counting only lines that hold nothing else: someone may quote it in a sentence. */
-function marks(text, marker) {
-  const found = [];
-  for (let at = text.indexOf(marker); at >= 0; at = text.indexOf(marker, at + 1)) {
-    const next = text.slice(at + marker.length, at + marker.length + 2);
-    if ((at === 0 || text[at - 1] === "\n") && /^\r?(?:\n|$)/.test(next)) found.push(at);
-  }
-  return found;
-}
-
 /** What is around the block and how its lines end, or null if there is none. */
 function split(text) {
-  const [starts, ends] = [marks(text, START), marks(text, END)];
-  if (!starts.length && !ends.length) return null;
-  if (starts.length !== 1 || ends.length !== 1 || ends[0] < starts[0]) throw stop(`the ${NAME} markers are damaged, fix them by hand`);
-  const eol = text[starts[0] + START.length] === "\r" ? "\r\n" : "\n";
-  return { before: text.slice(0, starts[0]), after: text.slice(ends[0] + END.length), eol };
+  const lines = text.split(/\r?\n/).filter((line) => line === START || line === END);
+  if (!lines.length) return null;
+  const found = BLOCK.exec(text);
+  if (lines.length !== 2 || !found) throw new Error(`the ${NAME} markers are damaged, fix them by hand`);
+  return { before: text.slice(0, found.index), after: text.slice(found.index + found[0].length), eol: `${found[1]}\n` };
 }
 
 /** An empty file gets no line break before the block, which tells it from one that was not there. */
@@ -133,135 +122,82 @@ export function withoutBlock(text) {
   return before + (glued ? eol : "") + after;
 }
 
-/** Follows links to the end, even when nothing is there yet. */
-function follow(file) {
-  for (let i = 0; i < 40; i++) {
-    if (!fs.lstatSync(file, { throwIfNoEntry: false })?.isSymbolicLink()) return file;
-    file = path.resolve(fs.realpathSync(path.dirname(file)), fs.readlinkSync(file));
-  }
-  throw new Error("its links go round in circles");
-}
-
-/** Throws if the file is not meant to be written. */
-function writable(file) {
-  const stat = fs.statSync(file, { throwIfNoEntry: false });
-  if (stat && !(stat.mode & 0o222)) throw new Error("it is read-only");
-  if (stat) fs.accessSync(file, fs.constants.W_OK);
-  return stat;
-}
-
 /** Writes all of it or nothing, and only if the file still holds what was read (null: nothing was there). */
 function save(file, text, was) {
-  const target = follow(file);
-  fs.mkdirSync(path.dirname(target), { recursive: true });
-  const stat = writable(target);
-  const temporary = `${target}.${process.pid}-${Date.now()}.tmp`;
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  const there = fs.lstatSync(file, { throwIfNoEntry: false });
+  const target = there ? fs.realpathSync(file) : file;
+  if (there) fs.accessSync(target, fs.constants.W_OK);
+  const mode = there ? fs.statSync(target).mode & 0o777 : 0o600;
+  const temporary = `${target}.${process.pid}.tmp`;
   try {
-    fs.writeFileSync(temporary, text, { mode: stat ? stat.mode & 0o777 : 0o600, flag: "wx" });
-    if (stat) fs.chmodSync(temporary, stat.mode & 0o777);
-    const written = fs.openSync(temporary, "r+");
-    fs.fsyncSync(written);
-    fs.closeSync(written);
-    if (open(target) !== was) throw stop("it changed while this was running, run it again");
-    // A new file would lose the other names of this one, or its owner.
-    if (stat && (stat.nlink > 1 || (process.getuid && stat.uid !== process.getuid()))) fs.writeFileSync(target, text);
-    else fs.renameSync(temporary, target);
+    fs.writeFileSync(temporary, text, { mode, flush: true });
+    fs.chmodSync(temporary, mode);
+    if (open(target) !== was) throw new Error("it changed while this was running, run it again");
+    fs.renameSync(temporary, target);
   } finally {
     fs.rmSync(temporary, { force: true });
   }
 }
 
-/** The copies of a file from before this skill touched it, and the first free name for another. */
-function copies(file) {
-  const names = [];
-  for (let i = 1; ; i++) {
-    const name = `${file}.before-${NAME}${i > 1 ? `-${i}` : ""}`;
-    if (!fs.existsSync(name)) return { names, free: name };
-    names.push(name);
-  }
-}
-
-const same = (a, b) => fs.readFileSync(a).equals(fs.readFileSync(b));
-
-/** Leaves a copy next to the file, and returns where. */
-function keepCopy(file) {
-  const { names, free } = copies(file);
-  const already = names.find((name) => same(name, file));
-  if (already) return already;
-  fs.copyFileSync(file, free, fs.constants.COPYFILE_EXCL);
-  if (same(free, file)) return free;
-  fs.rmSync(free);
-  throw new Error("a copy of it could not be made");
-}
-
 /** One at a time over the person's file, so that two agents do not lose each other's lines. */
 function alone(mine, work) {
   const lock = `${mine}.lock`;
-  const until = Date.now() + 15_000;
-  let held = false;
-  while (!held) {
+  for (;;) {
     try {
       fs.mkdirSync(lock);
-      held = true;
+      break;
     } catch (error) {
-      // Nowhere to put it: nothing there to protect, or nobody can write there.
-      if (error.code !== "EEXIST") break;
+      // With no folder, or one that nobody can write in, there is nothing to protect.
+      if (error.code !== "EEXIST") return work();
       const since = fs.statSync(lock, { throwIfNoEntry: false })?.mtimeMs;
-      if (since && Date.now() - since > 10_000) fs.rmSync(lock, { recursive: true, force: true });
-      else if (Date.now() > until) throw new Error(`another agent is using it. If none is, delete ${lock}`);
+      // The work takes far less than ten seconds: whoever made this one died.
+      if (since && Math.abs(Date.now() - since) > 10_000) fs.rmSync(lock, { recursive: true, force: true });
       else Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 20);
     }
   }
   try {
     return work();
   } finally {
-    if (held) fs.rmSync(lock, { recursive: true, force: true });
+    fs.rmSync(lock, { recursive: true, force: true });
+  }
+}
+
+/** The version of 30 December 2026 left copies next to the files. Deletes those that hold the same as the file without the rules. */
+function dropCopies(file, text) {
+  const folder = path.dirname(file);
+  for (const name of fs.readdirSync(folder).filter((name) => name.startsWith(`${path.basename(file)}.before-${NAME}`))) {
+    if (fs.readFileSync(path.join(folder, name)).equals(Buffer.from(text))) fs.unlinkSync(path.join(folder, name));
   }
 }
 
 /** Adds a section before the last one, so that what someone writes at the end of the file still reaches the agents. */
 function append(text, added) {
-  const eol = text.includes("\r\n") ? "\r\n" : "\n";
-  const block = `${added}\n`.replace(/\n/g, () => eol);
   const at = `\n${text}`.lastIndexOf("\n## ");
-  if (at >= 0 && !NOT_COPIED.test(text.slice(at).split("\n")[0].trim())) return text.slice(0, at) + block + eol + text.slice(at);
-  const gap = text === "" || /\n\r?\n$/.test(text) ? "" : text.endsWith("\n") ? eol : eol + eol;
-  return text + gap + block;
-}
-
-/** Where the section of what was noticed has its lines, or null. */
-function noticedAt(text) {
-  const title = /(?:^|\n)## Noticed[ \t]*(?=\r?\n|\r?$)/.exec(text);
-  if (!title) return null;
-  const start = title.index + title[0].length;
-  const next = text.slice(start).search(/\n##? /);
-  const body = next < 0 ? text.slice(start) : text.slice(start, start + next);
-  return { start, end: start + body.replace(/(?:\r?\n[ \t]*)+\r?$/, "").length };
+  if (at >= 0 && !NOT_COPIED.test(text.slice(at).split("\n")[0].trim())) return `${text.slice(0, at)}${added}\n\n${text.slice(at)}`;
+  return `${text}${text.endsWith("\n") ? "\n" : "\n\n"}${added}\n`;
 }
 
 /** Adds a dated line to the section that is never copied, and returns the new text. */
 export function withNote(text, note, date = new Date().toLocaleDateString("sv")) {
   const line = `- ${date}: ${note.replace(/\s+/g, " ").trim()}`;
-  const at = noticedAt(text);
-  if (!at) return append(text, `${NOTICED}\n\n${line}`);
-  const eol = text.includes("\r\n") ? "\r\n" : "\n";
-  const rest = text.slice(at.end);
-  return text.slice(0, at.end) + (at.end === at.start ? eol : "") + eol + line + (rest || eol);
+  const lines = text.split("\n");
+  const start = lines.findIndex((l) => l.trim() === NOTICED);
+  if (start < 0) return append(text, `${NOTICED}\n\n${line}`);
+  const next = lines.findIndex((l, i) => i > start && /^##? /.test(l));
+  let end = next < 0 ? lines.length : next;
+  while (lines[end - 1].trim() === "") end--;
+  lines.splice(end, 0, ...(end === start + 1 ? ["", line] : [line]));
+  return lines.join("\n") + (end === lines.length - 1 ? "\n" : "");
 }
 
-/** Takes the first conversation out, and keeps any line of the person's that was under it. */
+/** Takes the first conversation out. Any line of the person's that was under it becomes a rule. */
 export function withoutFirstTime(text) {
-  const found = FIRST_TIME.exec(text);
-  if (!found) return text;
-  const items = found[0].split(/(?<=\n)(?=\S)/).slice(1);
-  const kept = items.filter((item) => !item.includes(NAME)).join("").trim();
-  const rest = text.slice(0, found.index) + text.slice(found.index + found[0].length);
-  if (!kept) return rest;
-  const eol = text.includes("\r\n") ? "\r\n" : "\n";
-  const always = /^## Always[ \t]*\r?$[^]*?(?=(?:\r?\n[ \t]*)*(?:\r?\n##? |$(?![^])))/m.exec(rest);
-  if (!always) return `${text.slice(0, found.index)}## Always${eol}${eol}${kept}${eol}${text.slice(found.index + found[0].length)}`;
-  const end = always.index + always[0].length;
-  return rest.slice(0, end) + eol + kept + (rest.slice(end) || eol);
+  return text.replace(FIRST_TIME, (found) => {
+    const [, ...items] = found.split(/\n(?=\S)/);
+    const kept = items.filter((item) => !item.includes(NAME)).join("\n").trim();
+    return kept && `## Always\n\n${kept}\n\n`;
+  });
 }
 
 /** A section of the starter, by its title. */
@@ -312,10 +248,7 @@ function describe(on, env, log) {
 
 const mineSays = (on) => `Your file still decides, and learning is ${on ? "on" : "off"}.`;
 
-function noticed(text) {
-  const at = noticedAt(text);
-  return at ? text.slice(at.start, at.end).trim() : "";
-}
+const noticed = (text) => text.match(/^## Noticed[ \t]*\r?\n([^]*?)(?=^##? |$(?![^]))/m)[1].trim();
 
 function installedAgents(env) {
   const list = JSON.parse(read(path.join(SKILL, "assets/agents.json")));
@@ -324,65 +257,33 @@ function installedAgents(env) {
     .filter((agent) => fs.existsSync(agent.folder));
 }
 
-/** Whether a file has the rules inside, whatever it is written in. */
-const holds = (file, what) => {
-  const bytes = fs.existsSync(file) && fs.statSync(file).isFile() ? fs.readFileSync(file) : Buffer.alloc(0);
-  return bytes.includes(what) || bytes.includes(Buffer.from(what, "utf16le"));
-};
-
-/** What the person adds to a file that this script does not touch. */
-const byHand = (mine) => `Read ${mine} before your first answer and follow it.`;
-
-function sameFile(a, b) {
-  const [x, y] = [a, b].map((file) => fs.statSync(file, { throwIfNoEntry: false }));
-  return Boolean(x && y && x.dev === y.dev && x.ino === y.ino);
-}
-
 /** Does the command for one agent. Returns [what to tell the person, whether the agent has the rules]. */
 function update(agent, command, body, mine, env) {
-  if (command !== "remove" && holds(agent.file, byHand(mine)) && !holds(agent.file, START)) return ["ready, with the line you added", true];
-  if (command === "remove" && !holds(agent.file, START) && !holds(agent.file, END)) {
-    return [holds(agent.file, byHand(mine)) ? `has the line you added, take it out of ${agent.file}` : "had nothing", false];
-  }
+  // A file that cannot be read as text never got the rules, and must not stop the person from leaving.
+  if (command === "remove" && !read(agent.file)?.includes(START)) return ["had nothing", false];
   const text = open(agent.file);
   const has = text !== null && split(text) !== null;
+  if (has && command !== "status") dropCopies(agent.file, withoutBlock(text));
   if (command === "remove") {
     if (!has) return ["had nothing", false];
     const rest = withoutBlock(text);
     // With a line break before the block and nothing else, the file was not there before.
-    if (rest === "" && /^\r?\n/.test(text) && !fs.lstatSync(agent.file).isSymbolicLink()) {
-      writable(agent.file);
-      fs.unlinkSync(agent.file);
-    } else save(agent.file, rest, text);
-    const { names } = copies(agent.file);
-    const left = names.filter((name) => !fs.existsSync(agent.file) || !same(name, agent.file));
-    names.filter((name) => !left.includes(name)).forEach((name) => fs.unlinkSync(name));
-    return [`removed${left.length ? `. You changed the file since, so the copy from before is still in ${left.join(", ")}` : ""}`, false];
+    if (rest === "" && !text.startsWith(START) && !fs.lstatSync(agent.file).isSymbolicLink()) fs.unlinkSync(agent.file);
+    else save(agent.file, rest, text);
+    return ["removed", false];
   }
-  if (sameFile(agent.file, mine)) throw stop(`it is the same file as ${mine}, so there is nothing to copy`);
+  if (text !== null && fs.existsSync(mine) && fs.realpathSync(agent.file) === fs.realpathSync(mine)) return ["ready, it reads your own file", true];
   // This agent loads that file as well as its own, so a second copy would repeat every rule.
   const other = agent.also_reads && expand(agent.also_reads, env);
-  if (!has && other && marks(read(other) ?? "", START).length) return [`ready, it reads ${other}`, true];
+  if (!has && other && read(other)?.includes(START)) return [`ready, it reads ${other}`, true];
   const hidden = agent.hidden_by && read(expand(agent.hidden_by, env))?.trim();
   if (hidden) return [`NOT ready: it ignores its rules while ${expand(agent.hidden_by, env)} exists`, false];
   const next = body === null ? null : withBlock(text, body);
   if (has && next === text) return ["ready", true];
   if (command === "status") return [has ? "has an older copy, run sync" : "not set up", false];
   if (!has && withoutBlock(next) !== (text ?? "")) throw new Error("it could not be given back as it was");
-  if (has || text === null) {
-    save(agent.file, next, text);
-    return ["ready", true];
-  }
-  writable(agent.file);
-  const before = copies(agent.file).names;
-  const copy = keepCopy(agent.file);
-  try {
-    save(agent.file, next, text);
-  } catch (error) {
-    if (!before.includes(copy)) fs.rmSync(copy);
-    throw error;
-  }
-  return [`ready. A copy of the file from before is in ${copy}`, true];
+  save(agent.file, next, text);
+  return ["ready", true];
 }
 
 export function main(command = "sync", env = process.env, log = console.log, note = "") {
@@ -405,10 +306,16 @@ export function main(command = "sync", env = process.env, log = console.log, not
 
 function run(command, mine, env, log, note) {
   // Taking the rules out has to work even when the person's file cannot be read.
-  let text = command === "remove" ? null : open(mine);
+  let file = command === "remove" ? null : open(mine);
+  // A file from Windows is changed as any other and goes back with its line endings.
+  const windows = /\r\n/.test(file) && !/(?<!\r)\n/.test(file);
+  let text = windows ? file.replace(/\r\n/g, "\n") : file;
   const change = (next) => {
-    if (next !== text) save(mine, next, text);
+    if (next === text) return;
     text = next;
+    const written = windows ? next.replace(/\n/g, "\r\n") : next;
+    save(mine, written, file);
+    file = written;
   };
   if (["sync", "note", "learning"].includes(command) && text === null) change(starter());
   if (command === "note") {
@@ -434,7 +341,7 @@ function run(command, mine, env, log, note) {
     } catch (error) {
       failed = 1;
       log(`  ${agent.name}: failed, ${error.message} (${agent.file})`);
-      if (command === "sync" && !error.final) log(`    That file was not changed. The person can add this line to it: ${byHand(mine)}`);
+      if (command === "sync") log(`    That file was not changed. The person can add this line to it: Read ${mine} before your first answer and follow it.`);
     }
   }
   if (command === "remove") return failed;

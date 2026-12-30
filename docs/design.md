@@ -27,7 +27,7 @@ One Markdown file says how a person likes to be treated. A script copies it into
 
 The tests remove each agent and each line of the starter and check that the rest works. Another one installs and uninstalls, and checks that the home folder is the same as before.
 
-The script writes in files that people care about, so it follows one rule: if a file cannot be read and written back byte for byte, it is not touched, and the person gets the line to add by hand. Before the first change to a file it leaves a copy next to it, `CLAUDE.md.before-how-i-like-it`, and says where. Removing the rules deletes that copy only when the file is again identical to it.
+The script writes in files that people care about, so it follows one rule: if a file cannot be read and written back byte for byte, it is not touched, and the person gets the line to add by hand.
 
 The scripts take the product name from the folder of the skill. To rename it, rename the folder and replace the name in the text files. A test does it.
 

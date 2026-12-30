@@ -67,7 +67,7 @@ test("files of every kind that the person already had come back, and so does wha
   assert.match(once["dotfiles/gemini.md"], /How to treat me/);
   fs.appendFileSync(at("dotfiles/gemini.md"), "Later.\n");
   run(HOME, ["uninstall", "--all"]);
-  assert.deepEqual(snapshot(HOME), { ...before, "dotfiles/gemini.md": "Linked.\nLater.\n", ".gemini/GEMINI.md": "Linked.\nLater.\n", [`.gemini/GEMINI.md.before-${NAME}`]: "Linked.\n" });
+  assert.deepEqual(snapshot(HOME), { ...before, "dotfiles/gemini.md": "Linked.\nLater.\n", ".gemini/GEMINI.md": "Linked.\nLater.\n" });
   assert.equal(fs.readlinkSync(at(".gemini/GEMINI.md")), at("dotfiles/gemini.md"));
 });
 

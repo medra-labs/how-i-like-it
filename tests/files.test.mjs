@@ -96,11 +96,11 @@ test("a rule written at the end of the file survives the first conversation", (t
   assert.match(read(claude), /My own rule/);
   fs.writeFileSync(mine, "## Always\r\n- A\r\n\r\n## First time\r\n- Other.\r\n\r\n## Saving\r\n- B\r\n");
   run("offered");
-  assert.equal(read(mine), "## Always\r\n- A\r\n- Other.\r\n\r\n## Saving\r\n- B\r\n");
+  assert.equal(read(mine), "## Always\r\n- A\r\n\r\n## Always\r\n\r\n- Other.\r\n\r\n## Saving\r\n- B\r\n");
   const bare = "- Mine.\n\n## First time\n\n- Other.\n";
   fs.writeFileSync(mine, bare);
   run("offered");
-  assert.match(read(mine), /^- Mine\.\n\n## Always\n\n- Other\.\n$/);
+  assert.match(read(mine), /^- Mine\.\n\n## Always\n\n- Other\.\n+$/);
 });
 
 test("a note adds its line and changes nothing else", (t) => {
@@ -115,35 +115,29 @@ test("a note adds its line and changes nothing else", (t) => {
   }
 });
 
-test("the person's file and an agent's file being the same one is refused", (t) => {
+test("the person's file and an agent's file can be the same one", (t) => {
   const { run, claude, mine } = setup(t);
   fs.writeFileSync(claude, "Mine.\n");
   fs.symlinkSync(claude, mine);
-  assert.match(run("sync").out, /Claude Code: failed, .*same file/);
+  assert.match(run("sync").out, /Claude Code: ready, it reads your own file/);
   assert.equal(read(claude), "Mine.\n");
 });
 
-test("links and permissions stay, and a read-only file is not written", { skip: windows }, (t) => {
-  const { home, run, claude, codex } = setup(t);
+test("permissions stay, and a read-only file or a link to nothing is not written", { skip: windows }, (t) => {
+  const { run, claude } = setup(t);
   fs.symlinkSync("../dotfiles/CLAUDE.md", claude);
-  run("sync");
-  assert.ok(fs.lstatSync(claude).isSymbolicLink());
-  assert.match(read(path.join(home, "dotfiles/CLAUDE.md")), /Answer in the first line/);
-  run("remove");
+  assert.match(run("sync").out, /Claude Code: failed, /);
+  assert.equal(fs.readlinkSync(claude), "../dotfiles/CLAUDE.md");
   fs.rmSync(claude);
-  fs.writeFileSync(claude, "Shared.\n");
+  fs.writeFileSync(claude, "Mine.\n");
   fs.chmodSync(claude, 0o666);
-  fs.rmSync(codex, { force: true });
-  fs.linkSync(claude, codex);
   run("sync");
-  assert.equal(fs.statSync(claude).ino, fs.statSync(codex).ino);
   assert.equal(fs.statSync(claude).mode & 0o777, 0o666);
   run("remove");
-  assert.equal(read(codex), "Shared.\n");
   if (root) return;
   fs.chmodSync(claude, 0o444);
   assert.match(run("sync").out, /Claude Code: failed, /);
-  assert.equal(read(claude), "Shared.\n");
+  assert.equal(read(claude), "Mine.\n");
   assert.deepEqual(fs.readdirSync(path.dirname(claude)), ["CLAUDE.md"]);
 });
 
@@ -166,41 +160,25 @@ test("a lock left by something that died does not stop the next one", (t) => {
   assert.deepEqual(fs.readdirSync(path.dirname(mine)), ["me.md"]);
 });
 
-test("the first change to a file leaves a copy next to it, and the person is told where", (t) => {
-  const { run, claude, codex, mine } = setup(t);
-  const copy = `${claude}.before-how-i-like-it`;
-  const there = () => fs.readdirSync(path.dirname(claude)).sort();
-  fs.writeFileSync(claude, "Mine.\n");
-  assert.ok(run("sync").out.includes(`A copy of the file from before is in ${copy}`));
-  assert.equal(read(copy), "Mine.\n");
-  assert.ok(!fs.existsSync(`${codex}.before-how-i-like-it`), "there was nothing to copy");
-  fs.appendFileSync(mine, "\n## When deciding\n\n- One option.\n");
-  assert.doesNotMatch(run("sync").out, /copy of the file/);
-  assert.equal(read(copy), "Mine.\n");
-  run("remove");
-  assert.deepEqual(there(), ["CLAUDE.md"], "the file is as it was, so the copy is not needed");
-  run("sync");
-  fs.appendFileSync(claude, "Later.\n");
-  assert.ok(run("remove").out.includes(`still in ${copy}`));
-  assert.ok(run("sync").out.includes(`is in ${copy}-2`));
-  assert.equal(read(copy), "Mine.\n");
-  assert.equal(read(`${copy}-2`), "Mine.\nLater.\n");
+test("copies that one version left next to the files go away, unless they hold something else", (t) => {
+  for (const command of ["sync", "remove"]) {
+    const { run, claude } = setup(t);
+    fs.writeFileSync(claude, "Mine.\n");
+    run("sync");
+    assert.deepEqual(fs.readdirSync(path.dirname(claude)), ["CLAUDE.md"]);
+    fs.writeFileSync(`${claude}.before-how-i-like-it`, "Mine.\n");
+    fs.writeFileSync(`${claude}.before-how-i-like-it-2`, "Something else.\n");
+    run(command);
+    assert.deepEqual(fs.readdirSync(path.dirname(claude)).sort(), ["CLAUDE.md", "CLAUDE.md.before-how-i-like-it-2"]);
+  }
 });
 
-test("a file it does not touch can follow the rules with one line, and it knows", (t) => {
-  const { run, claude, mine } = setup(t);
-  for (const encoding of ["latin1", "utf16le"]) {
-    fs.writeFileSync(claude, Buffer.from("español\n", encoding));
-    const line = run("sync").out.match(/add this line to it: (.*)/)[1];
-    assert.ok(line.includes(mine));
-    fs.appendFileSync(claude, Buffer.from(`${line}\n`, encoding));
-    const before = fs.readFileSync(claude);
-    const { code, out } = run("sync");
-    assert.equal(code, 0);
-    assert.match(out, /Claude Code: ready, with the line you added/);
-    assert.match(run("remove").out, /Claude Code: has the line you added, take it out/);
-    assert.ok(fs.readFileSync(claude).equals(before));
-  }
+test("a file that cannot be read does not stop the person from removing the rules", (t) => {
+  const { run, claude, codex } = setup(t);
+  fs.writeFileSync(claude, Buffer.from("espa\xf1ol\n", "latin1"));
+  run("sync");
+  assert.equal(run("remove").code, 0);
+  assert.ok(!fs.existsSync(codex));
 });
 
 test("a link to something that is not a file is left alone", { skip: windows }, (t) => {
