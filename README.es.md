@@ -17,7 +17,7 @@
 
 Viene con unas pocas reglas buenas, para que las respuestas se lean fácil desde el principio.
 
-Pero lo mejor para ti no es lo mejor para otra persona. Por eso puede repasar tus conversaciones anteriores, encontrar lo que pides una y otra vez y proponerte tus propias reglas. Tú eliges cuáles se quedan. Esto, por ahora, funciona en Claude Code y Codex.
+Pero lo mejor para ti no es lo mejor para otra persona. Por eso puede repasar tus conversaciones anteriores, encontrar lo que pides una y otra vez y proponerte tus propias reglas. Tú eliges cuáles se quedan. Se ha visto funcionar en Claude Code, Codex, OpenCode y Grok.
 
 Y puede seguir aprendiendo de cómo le corriges, o no. Tú decides.
 

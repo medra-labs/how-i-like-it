@@ -46,7 +46,7 @@ export function main(args = [], env = process.env, log = console.log) {
     const mine = fs.readFileSync(personFile(env), "utf8");
     if (/^## Learning[ \t]*\r?$/m.test(mine)) {
       log("\nIt learns when you correct it. To turn that off: node install.mjs learning off");
-      log("Make it yours: open Claude Code or Codex and say");
+      log("Make it yours: open your agent and say");
       log('  "Go over my past conversations and adapt to how I like my answers."');
       log("It asks before it reads anything.");
     } else {

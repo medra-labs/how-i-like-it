@@ -17,7 +17,7 @@
 
 It comes with a few good rules, so answers are easy to read from the start.
 
-But what is best for you is not what is best for someone else. So it can go through your past conversations, find what you keep asking for, and propose your own rules. You choose which ones stay. This works in Claude Code and Codex for now.
+But what is best for you is not what is best for someone else. So it can go through your past conversations, find what you keep asking for, and propose your own rules. You choose which ones stay. It has been seen working in Claude Code, Codex, OpenCode and Grok.
 
 And it can keep learning from how you correct it, or not. You decide.
 
