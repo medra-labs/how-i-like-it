@@ -1,8 +1,12 @@
 # Choose by example
 
-Show these seven answers in one message, translated to their language, without the lines "Saves" and "Replaces". Then ask: `Which one do you like? You can mix them, such as "1, but with the table from 4", or keep me as I am.`
+Find their way in short rounds, in their language:
 
-Save the rule of the one they pick, or the rules that give their mix, in their language, and take out what it replaces. Tell them in one line what changed.
+1. Show the seven answers below, without the lines "Saves" and "Replaces", and ask: `Which one do you like? You can mix them, such as "1, but with the table from 4", or keep me as I am.`
+2. Save nothing yet. Answer another question their way, of another kind: this one is about fixing something, so take one that explains, such as `Why is the sky blue?` Ask: `Like this, or what do I change?`
+3. Change what they say and show it again, with one or two answers and not seven. Two or three rounds are normal. They can stop when they want.
+
+Save only what they said yes to: the rule of the one they picked, or the rules that give their mix. Take out what it replaces.
 
 **Why does my phone battery die so fast?**
 

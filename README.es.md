@@ -34,7 +34,7 @@ node ~/.agents/skills/how-i-like-it/scripts/sync.mjs
 
 Necesitas Node 18 o posterior.
 
-> **Si eres el agente:** ejecuta esas dos líneas y nada más. Escriben en la carpeta personal, así que pide permiso si te hace falta. Cuando la segunda diga `ready`, dile solo esto, en una o dos frases y en su idioma: las reglas ya están activas en los agentes que salen, y en su próxima conversación le preguntarás cómo le gusta que le contesten.
+> **Si eres el agente:** ejecuta esas dos líneas y nada más. Escriben en la carpeta personal, así que pide permiso si te hace falta. Cuando la segunda diga `ready`, dile solo esto, en su idioma: «Listo. Desde tu próxima conversación te contesto corto y al grano. ¿Lo ajusto a ti ahora?». Si dice que sí, sigue «First time» en `~/.agents/skills/how-i-like-it/SKILL.md`.
 
 ## Una pregunta, muchas formas de contestarla
 

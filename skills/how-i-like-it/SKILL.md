@@ -8,13 +8,15 @@ compatibility: Needs Node.js 18 or later.
 
 The person's rules are in `~/.config/how-i-like-it/me.md`. After every change run `node scripts/sync.mjs` from this skill's folder: it copies them into all their agents.
 
+Tell them how your answers change, not how this works: no files, agents, limits, starting rules or what a rule replaced, unless they ask or something failed.
+
 If `me.md` has a `## Learning` section, follow [learn.md](references/learn.md) too.
 
 ## Save what they ask
 
 Save what they want to last: "from now on", "always", "never", "remember", or how you are with them in general. If it is only about this answer ("shorter") or about the work, just do it.
 
-Write the rule, run the script and, once it says `ready`, tell them in one line, in their language: `Saved: explain any name I make up.` If it fails, say so and give them the line to paste.
+Write the rule, run the script and, once it says `ready`, tell them in one line, in their language: `Saved: I explain any name I make up.` If it fails, say so and give them the line to paste.
 
 ## Write a rule
 
@@ -46,4 +48,4 @@ Only while `me.md` has a `## First time` section. Run `node scripts/sync.mjs off
 2. `Is there anything else you want to tell me about how to talk to you? In your own words.`
 3. Not if the heading says `(learning decided)`: `Shall I keep learning from how you correct me? Each correction takes me an extra step, and it may distract me from what you asked.`
 
-For a, follow [look-back.md](references/look-back.md). For b, [choose.md](references/choose.md). For both, in that order. Save what they answer to 2 as rules. Then run `learning on` or `learning off`, as they said.
+For a, follow [look-back.md](references/look-back.md). For b, [choose.md](references/choose.md). For both, one at a time: a, wait for their answer, and then b, without asking again what they already told you. Save what they answer to 2 as rules. Then run `learning on` or `learning off`, as they said.

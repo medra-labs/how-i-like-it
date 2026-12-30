@@ -34,7 +34,7 @@ node ~/.agents/skills/how-i-like-it/scripts/sync.mjs
 
 You need Node 18 or later.
 
-> **If you are the agent:** run those two lines, and nothing else. They write in the person's home folder, so ask for permission if you need it. When the second one says `ready`, tell them only this, in one or two sentences and in their language: the rules are on in the agents it lists, and in their next conversation you will ask how they like to be answered.
+> **If you are the agent:** run those two lines, and nothing else. They write in the person's home folder, so ask for permission if you need it. When the second one says `ready`, tell them only this, in their language: “Done. From your next conversation I answer short and to the point. Shall I fit it to you now?” If they say yes, follow “First time” in `~/.agents/skills/how-i-like-it/SKILL.md`.
 
 ## One question, many ways to answer
 
