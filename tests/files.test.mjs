@@ -94,6 +94,9 @@ test("a rule written at the end of the file survives the first conversation", (t
   assert.match(read(mine), /one next step\.\n- My own rule\.\n/);
   assert.doesNotMatch(read(mine), /First time/);
   assert.match(read(claude), /My own rule/);
+  fs.writeFileSync(mine, "## Always\r\n- A\r\n\r\n## First time\r\n- Other.\r\n\r\n## Saving\r\n- B\r\n");
+  run("offered");
+  assert.equal(read(mine), "## Always\r\n- A\r\n- Other.\r\n\r\n## Saving\r\n- B\r\n");
   const bare = "- Mine.\n\n## First time\n\n- Other.\n";
   fs.writeFileSync(mine, bare);
   run("offered");
@@ -107,7 +110,7 @@ test("a note adds its line and changes nothing else", (t) => {
     fs.writeFileSync(mine, before);
     assert.match(run("note", "wanted a table").out, /wanted a table/);
     assert.match(run("note", "wanted\n## a list").out, /wanted a table\r?\n.*wanted ## a list/);
-    assert.ok(read(mine).startsWith(before));
+    assert.equal(read(mine).replace(/## Noticed[^]*?(?=## Learning)/, ""), before);
     assert.equal(/[^\r]\n/.test(read(mine)), eol === "\n");
   }
 });
@@ -205,4 +208,51 @@ test("a link to something that is not a file is left alone", { skip: windows }, 
   fs.symlinkSync("/dev/null", claude);
   assert.match(run("sync").out, /Claude Code: failed, it is not a normal file/);
   assert.equal(fs.readlinkSync(claude), "/dev/null");
+});
+
+/** The file that new people got until 30 December 2026, with Always first. */
+const older = () => {
+  const [top, ...sections] = read(path.resolve(path.dirname(SCRIPT), "../assets/starter.md")).trimEnd().split(/\n\n(?=## )/);
+  const always = sections.findIndex((section) => section.startsWith("## Always"));
+  return `${[top, sections[always], ...sections.filter((_, i) => i !== always)].join("\n\n")}\n`;
+};
+
+test("what someone writes at the end reaches the agents, whatever happened before", (t) => {
+  const steps = [["offered"], ["learning", "on"], ["note", "wanted a table"], ["learning", "off"], ["sync"]];
+  for (let done = 0; done <= steps.length; done++) {
+    const { run, claude, mine } = setup(t);
+    run("sync");
+    for (const step of steps.slice(0, done)) run(...step);
+    fs.appendFileSync(mine, "- My own rule.\n");
+    run("sync");
+    assert.match(read(claude), /My own rule/, `after ${done} steps`);
+    assert.doesNotMatch(read(claude), /wanted a table/);
+  }
+});
+
+test("sections that the skill adds go before the last one, and nothing else moves", (t) => {
+  const { run, claude, mine } = setup(t);
+  fs.writeFileSync(mine, "## Always\r\n\r\n- Mine.");
+  run("learning", "on");
+  run("note", "wanted a table");
+  run("learning", "off");
+  assert.match(read(mine), /^## Learning \(off\)\r\n[^]*## Noticed\r\n\r\n- [^\n]*wanted a table\r\n\r\n## Saving\r\n[^]*\r\n\r\n## Always\r\n\r\n- Mine\.$/);
+  assert.doesNotMatch(read(mine), /[^\r]\n/);
+  assert.doesNotMatch(read(claude), /wanted a table/);
+});
+
+test("a me.md with the older order keeps it and works the same", (t) => {
+  const { run, claude, mine } = setup(t);
+  const before = older();
+  fs.writeFileSync(mine, before);
+  run("sync");
+  assert.equal(read(mine), before);
+  assert.match(read(claude), /Always[^]*Saving[^]*First time/);
+  run("offered");
+  assert.equal(read(mine), before.slice(0, before.indexOf("## First time")));
+  run("learning", "on");
+  run("note", "wanted a table");
+  assert.match(read(mine), /Always[^]*Saving[^]*## Noticed\n\n- [^\n]*wanted a table\n\n## Learning\n/);
+  assert.match(read(claude), /one next step[^]*Before each reply/);
+  assert.doesNotMatch(read(claude), /wanted a table/);
 });

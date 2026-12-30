@@ -219,11 +219,14 @@ function alone(mine, work) {
   }
 }
 
-/** Adds a section at the end, with the line endings of the file. */
+/** Adds a section before the last one, so that what someone writes at the end of the file still reaches the agents. */
 function append(text, added) {
   const eol = text.includes("\r\n") ? "\r\n" : "\n";
+  const block = `${added}\n`.replace(/\n/g, () => eol);
+  const at = `\n${text}`.lastIndexOf("\n## ");
+  if (at >= 0 && !NOT_COPIED.test(text.slice(at).split("\n")[0].trim())) return text.slice(0, at) + block + eol + text.slice(at);
   const gap = text === "" || /\n\r?\n$/.test(text) ? "" : text.endsWith("\n") ? eol : eol + eol;
-  return text + gap + `${added}\n`.replace(/\n/g, eol);
+  return text + gap + block;
 }
 
 /** Where the section of what was noticed has its lines, or null. */
@@ -233,7 +236,7 @@ function noticedAt(text) {
   const start = title.index + title[0].length;
   const next = text.slice(start).search(/\n##? /);
   const body = next < 0 ? text.slice(start) : text.slice(start, start + next);
-  return { start, end: start + body.replace(/(?:\r?\n[ \t]*)+$/, "").length };
+  return { start, end: start + body.replace(/(?:\r?\n[ \t]*)+\r?$/, "").length };
 }
 
 /** Adds a dated line to the section that is never copied, and returns the new text. */
@@ -255,7 +258,7 @@ export function withoutFirstTime(text) {
   const rest = text.slice(0, found.index) + text.slice(found.index + found[0].length);
   if (!kept) return rest;
   const eol = text.includes("\r\n") ? "\r\n" : "\n";
-  const always = /^## Always[ \t]*\r?$[^]*?(?=(?:\r?\n[ \t]*)*(?:\n##? |$(?![^])))/m.exec(rest);
+  const always = /^## Always[ \t]*\r?$[^]*?(?=(?:\r?\n[ \t]*)*(?:\r?\n##? |$(?![^])))/m.exec(rest);
   if (!always) return `${text.slice(0, found.index)}## Always${eol}${eol}${kept}${eol}${text.slice(found.index + found[0].length)}`;
   const end = always.index + always[0].length;
   return rest.slice(0, end) + eol + kept + (rest.slice(end) || eol);

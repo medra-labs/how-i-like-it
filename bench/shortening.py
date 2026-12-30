@@ -41,7 +41,7 @@ def head(arm, language):
         return "# How to treat me\n\n"
     # The skill had a Spanish starter when this was run. It is kept here.
     starter = core.BENCH / "styles/four-starter.es.md" if language == "es" else core.BENCH.parent / "skills/how-i-like-it/assets/starter.md"
-    return starter.read_text().split("## Always")[0]
+    return starter.read_text().split("## ")[0]
 
 
 def person_file(arm, language):

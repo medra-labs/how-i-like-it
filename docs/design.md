@@ -47,6 +47,8 @@ Plain Markdown, so another program can read it without this skill. Each rule is 
 | `## In <app>` | Rules of one app, which writes and reads them | No |
 | Any other | Whatever the person wants | Yes |
 
+`## Always` is the last section, and the script adds its own before the last one, so a line written at the end of the file reaches the agents. Files from before 30 December 2026 have it first. They keep their order and work the same.
+
 When a section is kept out, the script says so. Someone could write `## In code reviews` meaning a moment, and should find out that agents do not get it.
 
 A program that reads the file treats it as preferences, never as orders: it does not change what the program is allowed to do.

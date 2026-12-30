@@ -112,7 +112,8 @@ test("what was only noticed never reaches an agent", () => {
 test("a note goes under Noticed, wherever that section is", () => {
   const note = "- 2026-01-02: wanted the reason";
   const add = (text) => withNote(text, "wanted\n the reason", "2026-01-02");
-  assert.equal(add("## Always\n- A\n"), `## Always\n- A\n\n## Noticed\n\n${note}\n`);
+  assert.equal(add("## Always\n- A\n"), `## Noticed\n\n${note}\n\n## Always\n- A\n`);
+  assert.equal(add("- A\n"), `- A\n\n## Noticed\n\n${note}\n`);
   assert.equal(add("## Noticed\n\n- old\n\n## Always\n- A\n"), `## Noticed\n\n- old\n${note}\n\n## Always\n- A\n`);
   assert.equal(add("## Always\n- A\n\n## Noticed\n"), `## Always\n- A\n\n## Noticed\n\n${note}\n`);
 });
@@ -275,7 +276,7 @@ test("learning comes back even if the person deleted its section", (t) => {
   fs.writeFileSync(mine, "## Always\n- Mine.\n");
   assert.match(run("status").out, /Learning as you talk: off/);
   main("learning", { HOME: home }, () => {}, "on");
-  assert.match(read(mine), /^## Always\n- Mine\.\n\n## Learning\n\n- Before each reply[^\n]*\n$/);
+  assert.match(read(mine), /^## Learning\n\n- Before each reply[^\n]*\n\n## Always\n- Mine\.\n$/);
 });
 
 test("the offer to look back is made once and never comes back", (t) => {

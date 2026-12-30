@@ -2,15 +2,6 @@
 
 These rules never make the work less correct, and never hide a warning I need.
 
-## Always
-
-- Answer in the first line.
-- Keep it short: a few lines.
-- No introduction, no recap, no goodbye.
-- Do not praise my questions.
-- Number the steps.
-- If something is left to do, end with one next step.
-
 ## Saving
 
 - When I say how to treat me from now on ("always", "never", "remember"), or ask to see, change or forget it, use the `how-i-like-it` skill first, and then answer the rest.
@@ -22,3 +13,12 @@ These rules never make the work less correct, and never hide a warning I need.
 ## First time
 
 - Once, in our first conversation, whatever I ask: use the `how-i-like-it` skill first, section "First time", and end your answer with its questions. Not if you are a subagent.
+
+## Always
+
+- Answer in the first line.
+- Keep it short: a few lines.
+- No introduction, no recap, no goodbye.
+- Do not praise my questions.
+- Number the steps.
+- If something is left to do, end with one next step.
