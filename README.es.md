@@ -49,7 +49,7 @@ Empieza con seis reglas que mantienen las respuestas cortas. Para hacerla tuya, 
 | «Déjame elegir entre respuestas de ejemplo» | Te enseña los siete ejemplos |
 | «Repasa mis conversaciones anteriores» | Propone reglas a partir de lo que repites |
 | «Enséñame algunas buenas reglas» | Te da ideas |
-| «Aprende de mí» | Guarda tus correcciones sobre la marcha. Apagado hasta que lo pidas |
+| «Aprende de mí» | Propone una regla cuando vuelves a corregirle lo mismo. Apagado hasta que lo pidas |
 
 Tus reglas están en `~/.config/how-i-like-it/me.md`, y puedes editarlas.
 

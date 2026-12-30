@@ -49,7 +49,7 @@ It starts with six rules that keep answers short. To make it yours, say:
 | “Let me choose between sample answers” | Shows the seven samples |
 | “Go over my past conversations” | Proposes rules from what you repeat |
 | “Show me some good rules” | Gives you ideas |
-| “Learn from me” | Saves your corrections as you go. Off until you ask |
+| “Learn from me” | Proposes a rule when you correct the same thing again. Off until you ask |
 
 Your rules are in `~/.config/how-i-like-it/me.md`, and you can edit them.
 
